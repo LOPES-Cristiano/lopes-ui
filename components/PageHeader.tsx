@@ -93,7 +93,7 @@ export default function PageHeader({
   className,
   componentId,
   hideIfDenied = true,
-  onClose,
+  onClose: _onClose,
 }: PageHeaderProps) {
   const { canAccess } = useAccessControl();
   const hasPermission = componentId ? canAccess(componentId) : true;
@@ -146,33 +146,13 @@ export default function PageHeader({
             </div>
           </div>
 
-          {/* Botão Fechar no Mobile (topo direito alinhado ao título) */}
-          {onClose && (
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Fechar e sair da tela"
-              className="sm:hidden inline-flex min-h-8 min-w-8 items-center justify-center shrink-0 cursor-pointer rounded-xl p-1.5 text-muted-foreground opacity-75 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:opacity-100 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 border-none"
-            >
-              <X size={18} />
-            </button>
-          )}
+          {/* Mobile close button removed */}
         </div>
 
-        {/* Actions e Botão Fechar no Desktop */}
-        {(actions || onClose) && (
+        {/* Actions */}
+        {actions && (
           <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-start sm:justify-end shrink-0">
             {actions}
-            {onClose && (
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Fechar e sair da tela"
-                className="hidden sm:inline-flex min-h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-xl p-1.5 text-muted-foreground opacity-75 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:opacity-100 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 border-none"
-              >
-                <X size={18} />
-              </button>
-            )}
           </div>
         )}
       </div>

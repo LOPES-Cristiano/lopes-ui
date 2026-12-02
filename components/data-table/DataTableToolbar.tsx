@@ -67,7 +67,7 @@ export function DataTableToolbar<T = Record<string, unknown>>({
   selectionBannerSlot,
   onClearSelection,
   onActionError,
-  onClose,
+  onClose: _onClose,
   hasSortableColumns,
   onOpenMobileSort,
   sortKey,
@@ -223,8 +223,7 @@ export function DataTableToolbar<T = Record<string, unknown>>({
     description ||
     toolbarLeftSlot ||
     toolbarSlot ||
-    (tableActions && tableActions.length > 0) ||
-    Boolean(onClose);
+    (tableActions && tableActions.length > 0);
   const isInline = filterVariant === 'inline';
 
   return (
@@ -247,17 +246,6 @@ export function DataTableToolbar<T = Record<string, unknown>>({
                 </p>
               )}
             </div>
-            {onClose && (
-              <button
-                data-component-id="erp.data-table.mobile-close"
-                type="button"
-                onClick={onClose}
-                aria-label="Fechar e sair da tela"
-                className="md:hidden shrink-0 cursor-pointer rounded-xl p-1.5 text-muted-foreground opacity-70 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:opacity-100 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 active:scale-95 border-none"
-              >
-                <X size={18} />
-              </button>
-            )}
           </div>
           <div className="flex items-center gap-2 flex-wrap justify-end ml-auto">
             {globalSearch && (
