@@ -2,7 +2,13 @@
 
 import React, { useState, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
-import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Info } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "./primitives/tooltip";
 import { useAccessControl } from "./useAccessControl";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -30,6 +36,10 @@ export type TableColumn<T = Record<string, unknown>> = {
   sortFn?: (a: T, b: T) => number;
   /** Header className */
   headerClassName?: string;
+  /** Tooltip exibido ao passar o mouse (ou focar) no cabeçalho da coluna — útil para explicar fórmulas, métricas ou comentários. */
+  headerTooltip?: React.ReactNode;
+  /** Exibe ícone sutil de informação ao lado do cabeçalho quando `headerTooltip` está definido (padrão: true). */
+  headerTooltipIcon?: boolean;
   /** Cell className */
   cellClassName?: string;
   /** Summary calculation: 'sum' | 'count' | 'avg' | 'min' | 'max' | custom function */
@@ -288,44 +298,99 @@ export default function Table<T = Record<string, unknown>>({
       )}>
         <table className={twMerge("w-full border-collapse", tableClassName)}>
           {/* Head */}
-          <thead>
-            <tr className={twMerge(headerBg, bordered && "border-b border-zinc-200 dark:border-zinc-700")}>
-              {columns.map((col) => {
-                const isSorted = sortKey === col.key && sortDir !== null;
-                return (
-                  <th
-                    key={col.key}
-                    onClick={col.sortable ? () => handleSort(col) : undefined}
-                    className={twMerge(
-                      SIZE_TH[effectiveSize],
-                      "font-semibold text-zinc-600 dark:text-zinc-400 tracking-wide uppercase whitespace-nowrap",
-                      effectiveStickyHeader && "sticky top-0 z-10 bg-zinc-50 dark:bg-zinc-900 shadow-[0_1px_0_0_#e4e4e7] dark:shadow-[0_1px_0_0_#27272a]",
-                      col.sticky === "left" && "sticky left-0 z-20 bg-zinc-50 dark:bg-zinc-900",
-                      col.sticky === "right" && "sticky right-0 z-20 bg-zinc-50 dark:bg-zinc-900",
-                      col.sortable && "cursor-pointer select-none hover:text-zinc-900 dark:hover:text-zinc-200",
-                      bordered && "border-x border-zinc-200 dark:border-zinc-700 first:border-l-0 last:border-r-0",
-                      ALIGN[col.align ?? "left"],
-                      col.headerClassName,
-                    )}
-                    style={col.width ? { width: col.width, minWidth: col.width } : undefined}
-                  >
-                    {col.sortable ? (
-                      <span className="inline-flex items-center gap-1">
-                        <span>{col.label}</span>
-                        {isSorted ? (
-                          sortDir === "asc" ? <ArrowUp size={12} /> : <ArrowDown size={12} />
+          <TooltipProvider delayDuration={200}>
+            <thead>
+              <tr className={twMerge(headerBg, bordered && "border-b border-zinc-200 dark:border-zinc-700")}>
+                {columns.map((col) => {
+                  const isSorted = sortKey === col.key && sortDir !== null;
+                  const hasTooltip =
+                    col.headerTooltip !== undefined &&
+                    col.headerTooltip !== null &&
+                    col.headerTooltip !== false;
+                  const showTooltipIcon = hasTooltip && col.headerTooltipIcon !== false;
+
+                  const sortableInner = (
+                    <span className="inline-flex items-center gap-1">
+                      <span>{col.label}</span>
+                      {showTooltipIcon && (
+                        <Info
+                          size={12}
+                          aria-hidden="true"
+                          className="shrink-0 opacity-50 transition-opacity group-hover/th:opacity-100"
+                        />
+                      )}
+                      {isSorted ? (
+                        sortDir === "asc" ? <ArrowUp size={12} /> : <ArrowDown size={12} />
+                      ) : (
+                        <ArrowUpDown size={12} className="opacity-40" />
+                      )}
+                    </span>
+                  );
+
+                  return (
+                    <th
+                      key={col.key}
+                      onClick={col.sortable ? () => handleSort(col) : undefined}
+                      className={twMerge(
+                        SIZE_TH[effectiveSize],
+                        "group/th font-semibold text-zinc-600 dark:text-zinc-400 tracking-wide uppercase whitespace-nowrap",
+                        effectiveStickyHeader && "sticky top-0 z-10 bg-zinc-50 dark:bg-zinc-900 shadow-[0_1px_0_0_#e4e4e7] dark:shadow-[0_1px_0_0_#27272a]",
+                        col.sticky === "left" && "sticky left-0 z-20 bg-zinc-50 dark:bg-zinc-900",
+                        col.sticky === "right" && "sticky right-0 z-20 bg-zinc-50 dark:bg-zinc-900",
+                        col.sortable && "cursor-pointer select-none hover:text-zinc-900 dark:hover:text-zinc-200",
+                        bordered && "border-x border-zinc-200 dark:border-zinc-700 first:border-l-0 last:border-r-0",
+                        ALIGN[col.align ?? "left"],
+                        col.headerClassName,
+                      )}
+                      style={col.width ? { width: col.width, minWidth: col.width } : undefined}
+                    >
+                      {col.sortable ? (
+                        hasTooltip ? (
+                          <Tooltip>
+                            <TooltipTrigger asChild>{sortableInner}</TooltipTrigger>
+                            <TooltipContent
+                              side="top"
+                              className="max-w-xs whitespace-normal text-left font-normal normal-case tracking-normal leading-relaxed"
+                            >
+                              {col.headerTooltip}
+                            </TooltipContent>
+                          </Tooltip>
                         ) : (
-                          <ArrowUpDown size={12} className="opacity-40" />
-                        )}
-                      </span>
-                    ) : (
-                      col.label
-                    )}
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
+                          sortableInner
+                        )
+                      ) : hasTooltip ? (
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <span
+                              tabIndex={0}
+                              className="inline-flex items-center gap-1 cursor-help rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                            >
+                              <span>{col.label}</span>
+                              {showTooltipIcon && (
+                                <Info
+                                  size={12}
+                                  aria-hidden="true"
+                                  className="shrink-0 opacity-50 transition-opacity group-hover/th:opacity-100"
+                                />
+                              )}
+                            </span>
+                          </TooltipTrigger>
+                          <TooltipContent
+                            side="top"
+                            className="max-w-xs whitespace-normal text-left font-normal normal-case tracking-normal leading-relaxed"
+                          >
+                            {col.headerTooltip}
+                          </TooltipContent>
+                        </Tooltip>
+                      ) : (
+                        col.label
+                      )}
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+          </TooltipProvider>
 
           {/* Body */}
           <tbody>
