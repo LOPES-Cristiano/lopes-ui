@@ -30,6 +30,10 @@ export type DataTableColumn<T = any> = {
   width?: string | number;
   className?: string;
   headerClassName?: string;
+  /** Tooltip exibido ao passar o mouse (ou focar) no cabeçalho da coluna — útil para explicar fórmulas, métricas ou comentários. */
+  headerTooltip?: React.ReactNode;
+  /** Exibe ícone sutil de informação ao lado do cabeçalho quando `headerTooltip` está definido (padrão: true). */
+  headerTooltipIcon?: boolean;
   hidden?: boolean;
   required?: boolean;
   /** Papel semântico explícito da coluna na visualização em cards mobile */
