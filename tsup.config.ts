@@ -32,7 +32,6 @@ export default defineConfig([
       "code-block": "components/CodeBlock.tsx",
       isometric: "components/isometric/index.ts",
       hooks: "hooks/index.ts",
-      utils: "utils/index.ts",
     },
     format: ["esm", "cjs"],
     dts: true,
@@ -50,6 +49,20 @@ export default defineConfig([
       await fs.mkdir("dist", { recursive: true });
       await fs.copyFile("styles/lopes-ui.css", "dist/styles.css");
     },
+  },
+
+  // ── Isomorphic utils bundle (no "use client" banner) ────────────────────
+  {
+    entry: {
+      utils: "utils/index.ts",
+    },
+    format: ["esm", "cjs"],
+    dts: true,
+    sourcemap: true,
+    clean: false,
+    treeshake: true,
+    tsconfig: "tsconfig.build.json",
+    external: LIB_EXTERNALS,
   },
 
   // ── CLI bundle ──────────────────────────────────────────────────────────
