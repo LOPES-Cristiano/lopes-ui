@@ -44,31 +44,19 @@ describe("UI Builder — Complete Lopes UI Component Coverage", () => {
     expect(duplicates).toEqual([]);
   });
 
-  it("renders every single catalog component on the 2D canvas (edit & interactive preview) without crashing", () => {
-    const failures: { type: string; mode: string; error: string }[] = [];
-
-    for (const entry of COMPONENT_CATALOG) {
+  it.each(COMPONENT_CATALOG)(
+    "renders $type on the 2D canvas (edit & interactive preview) without crashing",
+    (entry) => {
       for (const interactive of [false, true]) {
-        try {
-          const el = createCatalogElement(entry.type, 24, 24);
-          const { container } = render(
-            <ElementRenderer element={el} interactive={interactive} />,
-          );
-          expect(container.firstChild).not.toBeNull();
-          cleanup();
-        } catch (err) {
-          failures.push({
-            type: entry.type,
-            mode: interactive ? "interactive" : "canvas",
-            error: err instanceof Error ? err.message : String(err),
-          });
-          cleanup();
-        }
+        const el = createCatalogElement(entry.type, 24, 24);
+        const { container } = render(
+          <ElementRenderer element={el} interactive={interactive} />,
+        );
+        expect(container.firstChild).not.toBeNull();
+        cleanup();
       }
-    }
-
-    expect(failures).toEqual([]);
-  });
+    },
+  );
 
   it("generates non-fallback TSX code for every single catalog component", () => {
     const baseConfig = STUDIO_PRESETS[0].config;
