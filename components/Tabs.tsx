@@ -129,6 +129,11 @@ export default function Tabs({
   const tabsMotionId = useId();
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const hasMountedRef = useRef(false);
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setHasMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
   const { canAccess } = useAccessControl();
   const hasRootPermission = !componentId || canAccess(componentId);
 
@@ -405,7 +410,7 @@ export default function Tabs({
             <motion.div
               key={`${item.value}-panel`}
               initial={
-                hasMountedRef.current && !prefersReducedMotion
+                hasMounted && !prefersReducedMotion
                   ? { opacity: 0, y: 6 }
                   : false
               }
