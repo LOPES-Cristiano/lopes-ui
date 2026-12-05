@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef } from "react";
+import React, { useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 
@@ -86,7 +86,6 @@ export default function PasswordStrength({
 }: PasswordStrengthProps) {
   const { level, label, hint } = useMemo(() => scorePassword(password), [password]);
   const reducedMotion = useReducedMotion();
-  const lastColorRef = useRef<string>("bg-red-500");
 
   // Use 5 segments so "very strong" fills all
   const SEGMENTS = 5;
@@ -98,10 +97,7 @@ export default function PasswordStrength({
     : 0;
 
   const computedColor = filledCount >= 5 ? "bg-emerald-500" : SEG_ACTIVE[level as PasswordStrengthLevel];
-  if (computedColor) {
-    lastColorRef.current = computedColor;
-  }
-  const activeColor = computedColor || lastColorRef.current;
+  const activeColor = computedColor || "bg-red-500";
 
   return (
     <div
