@@ -1375,8 +1375,10 @@ function Circular3D({
   const padAngle = data.length > 1 ? 0.032 : 0;
 
   const slices = useMemo(() => {
+    const result = [];
     let cursor = -Math.PI / 2;
-    return data.map((d, i) => {
+    for (let i = 0; i < data.length; i++) {
+      const d = data[i]!;
       const val = Math.max(0, Number(d[valueKey]) || 0);
       const pct = total > 0 ? val / total : 0;
       const sweep = pct * Math.PI * 2;
@@ -1395,7 +1397,7 @@ function Circular3D({
       const midR = (outerR + innerR) / 2;
       const depth = depthOf([ox + Math.cos(mid) * midR, oy + Math.sin(mid) * midR, BZ + zOffset], proj);
 
-      return {
+      result.push({
         idx: i,
         item: d,
         label: d.label,
@@ -1405,8 +1407,9 @@ function Circular3D({
         palette: getChartPalette(color),
         paths,
         depth,
-      };
-    });
+      });
+    }
+    return result;
   }, [data, valueKey, total, padAngle, hoveredIndex, innerR, proj]);
 
   const sortedSlices = useMemo(() => [...slices].sort((a, b) => a.depth - b.depth), [slices]);
