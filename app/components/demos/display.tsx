@@ -1841,7 +1841,7 @@ function ImageLightboxShowcaseDemo() {
               setActiveIndex(idx);
               setOpen(true);
             }}
-            className="group relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-900 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
+            className="group relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-900 text-left shadow-xs transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
