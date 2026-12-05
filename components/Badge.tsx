@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Slot } from "@radix-ui/react-slot";
@@ -239,9 +239,10 @@ export default function Badge({
 }: BadgeProps) {
   const { canAccess } = useAccessControl();
   const reducedMotion = useReducedMotion();
-  const mountedRef = useRef(false);
+  const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    mountedRef.current = true;
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
   }, []);
   const hasPermission = !componentId || canAccess(componentId);
   if (!hasPermission && hideIfDenied) return null;
@@ -348,7 +349,7 @@ export default function Badge({
             typeof count === "number" && content === formattedCount && !reducedMotion ? (
               <motion.span
                 key={formattedCount}
-                initial={mountedRef.current ? { scale: 0.72, y: -3, opacity: 0 } : false}
+                initial={mounted ? { scale: 0.72, y: -3, opacity: 0 } : false}
                 animate={{ scale: 1, y: 0, opacity: 1 }}
                 transition={{ type: "spring", stiffness: 520, damping: 24, mass: 0.6 }}
                 className="lopes-trim-cap inline-block"
