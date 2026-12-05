@@ -1,6 +1,6 @@
 # DESIGN.md — Lopes UI Design System
 
-> **Biblioteca:** `lopes-ui` (v1.3.0)  
+> **Biblioteca:** `lopes-ui` (v1.5.0)  
 > **Stack:** React 19 · Next.js 16 · Tailwind CSS v4 (`@theme inline`) · Radix UI · CVA · `motion/react`  
 > **Fonte da Verdade de Tokens:** [styles/lopes-ui.css](styles/lopes-ui.css)
 
@@ -68,7 +68,7 @@ Cada família expõe 6 níveis: base, `-foreground`, `-hover`, `-soft`, `-soft-f
 | Subpath Export | Conteúdo | Quando usar |
 | :--- | :--- | :--- |
 | **`lopes-ui`** | Componentes ricos de produto (`Button`, `Modal`, `Drawer`, `DataTable`, `Sidebar`, `Header`, `form/*`) | Padrão nas telas de produto: já incluem `AccessControl` (`componentId`), `tooltip`, `confirm`, `loading`, `FieldWrapper` e integrações corporativas |
-| **`lopes-ui/primitives`** | 20 primitives leves baseados em Radix UI + CVA (`button`, `badge`, `dialog`, `alert-dialog`, `sheet`, `table`, `tabs`, `popover`, `tooltip`, `select`, etc.) | Composição customizada ou componentes compostos internos onde você precisa de controle fino do DOM sem overhead de wrappers |
+| **`lopes-ui/primitives`** | 18 primitives leves baseados em Radix UI + CVA (`button`, `badge`, `dialog`, `alert-dialog`, `sheet`, `table`, `tabs`, `popover`, `tooltip`, `select`, etc.) | Composição customizada ou componentes compostos internos onde você precisa de controle fino do DOM sem overhead de wrappers |
 | **`lopes-ui/rich-text`** | `RichTextEditor`, `RichTextField`, `EmailComposer` (peer opcional: Tiptap) | Edição de texto rico e composição de e-mail |
 | **`lopes-ui/spreadsheet`** | `Spreadsheet` (peer opcional: TanStack Table/Virtual) | Planilhas editáveis de alta densidade |
 | **`lopes-ui/code-block`** | `CodeBlock` (peer opcional: Shiki) | Blocos de código com syntax highlight |
