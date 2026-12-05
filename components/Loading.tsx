@@ -397,6 +397,8 @@ export function Spin({
     return () => window.clearTimeout(id);
   }, [spinning, delay]);
 
+  const prefersReducedMotion = useReducedMotion();
+  const isAnimatedSpin = variant === "animated";
   const showSpinner = delay > 0 ? spinning && delayedReady : spinning;
 
   if (fullscreen) {
@@ -430,9 +432,6 @@ export function Spin({
       />
     );
   }
-
-  const prefersReducedMotion = useReducedMotion();
-  const isAnimatedSpin = variant === "animated";
 
   return (
     <div className={cn("relative", wrapperClassName)} aria-busy={showSpinner || undefined}>
