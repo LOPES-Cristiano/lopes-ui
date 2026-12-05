@@ -271,7 +271,7 @@ export default function TemplatesPage() {
                 key={tpl.id}
                 type="button"
                 onClick={() => handleSelectTemplate(tpl.id)}
-                className={`flex flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-all ${
+                className={`flex flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-colors ${
                   isActive
                     ? "border-indigo-600 bg-indigo-50/70 dark:border-indigo-500 dark:bg-indigo-950/40 shadow-xs"
                     : "border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/60 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-white dark:hover:bg-zinc-800/60"
@@ -1320,7 +1320,7 @@ function CatalogTemplate() {
         {CATALOG_PRODUCTS.map((prod) => (
           <div
             key={prod.id}
-            className="flex flex-col justify-between rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 transition-all hover:shadow-md"
+            className="flex flex-col justify-between rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 transition-shadow hover:shadow-md"
           >
             <div>
               <div className="relative mb-3">
