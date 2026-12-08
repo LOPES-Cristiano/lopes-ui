@@ -201,7 +201,7 @@ export function TouchChartCard({
                 type="button"
                 aria-label="Limpar inspeção"
                 onClick={onClearReadout}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 cursor-pointer"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground hover:bg-muted/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 <X size={14} />
               </button>

@@ -97,10 +97,10 @@ export default function SpreadsheetMultiSelect({ options, value, onChange, compo
         onClick={toggleOpen}
         title={selected.size ? Array.from(selected).join(', ') : 'Filtrar por lista'}
         className={twMerge(
-          'w-full h-5 px-1.5 text-[11px] rounded border flex items-center justify-between gap-1 cursor-pointer bg-transparent outline-none',
+          'w-full h-5 px-1.5 text-[11px] rounded border flex items-center justify-between gap-1 cursor-pointer bg-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
           selected.size
-            ? 'border-primary/50 text-primary bg-primary/5 font-medium'
-            : 'border-transparent hover:border-zinc-200 dark:hover:border-zinc-700 text-zinc-400'
+            ? 'border-brand-border text-brand-soft-foreground bg-brand-soft font-medium'
+            : 'border-transparent hover:border-border text-muted-foreground'
         )}
       >
         <span className="truncate">{label}</span>
@@ -113,37 +113,37 @@ export default function SpreadsheetMultiSelect({ options, value, onChange, compo
           <div
             ref={panelRef}
             data-floating-open="true"
-            className="fixed z-[1000] rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-2xl flex flex-col"
+            className="fixed z-[1000] rounded-[var(--radius-overlay)] border border-border bg-surface text-foreground shadow-[var(--shadow-floating)] flex flex-col"
             style={{ left: pos.left, top: pos.top, width: pos.width, maxHeight: 340 }}
           >
-            <div className="p-2 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="p-2 border-b border-border">
               <div className="relative">
-                <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-zinc-400" />
+                <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <input
                   autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Buscar..."
-                  className="w-full h-7 pl-7 pr-2 text-xs rounded-md border border-zinc-200 dark:border-zinc-700 bg-transparent outline-none focus:ring-2 focus:ring-primary/40"
+                  className="w-full h-7 pl-7 pr-2 text-xs rounded-[var(--radius-control)] border border-input-border bg-input text-input-foreground placeholder:text-input-placeholder focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 />
               </div>
               <div className="flex items-center gap-2 mt-1.5 text-[11px]">
                 <button
                   type="button"
-                  className="text-primary cursor-pointer"
+                  className="text-primary cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   onClick={() => commit(new Set([...selected, ...visible]))}
                 >
                   Marcar {query ? 'filtrados' : 'todos'}
                 </button>
-                <span className="text-zinc-300">·</span>
-                <button type="button" className="text-primary cursor-pointer" onClick={() => onChange(undefined)}>
+                <span className="text-border-strong">·</span>
+                <button type="button" className="text-primary cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40" onClick={() => onChange(undefined)}>
                   Limpar
                 </button>
-                <span className="ml-auto text-zinc-400">{selected.size} sel.</span>
+                <span className="ml-auto text-muted-foreground">{selected.size} sel.</span>
               </div>
             </div>
             <div className="overflow-auto p-1">
-              {visible.length === 0 && <div className="p-3 text-center text-xs text-zinc-400">Nada encontrado.</div>}
+              {visible.length === 0 && <div className="p-3 text-center text-xs text-muted-foreground">Nada encontrado.</div>}
               {visible.map((opt) => {
                 const checked = selected.has(opt);
                 return (
@@ -151,17 +151,17 @@ export default function SpreadsheetMultiSelect({ options, value, onChange, compo
                     key={opt}
                     type="button"
                     onClick={() => toggle(opt)}
-                    className="w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-left cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    className="w-full flex items-center gap-2 px-2 py-1 rounded-[var(--radius-control)] text-xs text-left cursor-pointer transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
                     <span
                       className={twMerge(
                         'h-3.5 w-3.5 shrink-0 rounded border flex items-center justify-center',
-                        checked ? 'border-primary bg-primary text-primary-foreground' : 'border-zinc-300 dark:border-zinc-600'
+                        checked ? 'border-primary bg-primary text-primary-foreground' : 'border-border-strong'
                       )}
                     >
                       {checked && <Check size={10} strokeWidth={3} />}
                     </span>
-                    <span className={twMerge('truncate', opt === EMPTY_OPTION && 'italic text-zinc-500')}>{opt}</span>
+                    <span className={twMerge('truncate', opt === EMPTY_OPTION && 'italic text-muted-foreground')}>{opt}</span>
                   </button>
                 );
               })}

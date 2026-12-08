@@ -137,7 +137,7 @@ function JsonTreeNode({
 
   const keyCls = twMerge(
     "font-semibold",
-    isDark ? "text-sky-300" : "text-indigo-700 dark:text-sky-300",
+    isDark ? "text-sky-300" : "text-brand dark:text-sky-300",
     keyMatches && "rounded bg-amber-300/40 px-0.5 text-amber-950 dark:text-amber-100",
   );
 
@@ -145,7 +145,7 @@ function JsonTreeNode({
     if (name === undefined) return null;
     if (typeof name === "number") {
       return (
-        <span className={twMerge("mr-1.5 select-none", isDark ? "text-zinc-500" : "text-zinc-400")}>
+        <span className="mr-1.5 select-none text-muted-foreground/75">
           {name}:
         </span>
       );
@@ -153,13 +153,13 @@ function JsonTreeNode({
     return (
       <span className="mr-1.5">
         <span className={keyCls}>&quot;{name}&quot;</span>
-        <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>:</span>
+        <span className="text-muted-foreground">:</span>
       </span>
     );
   };
 
   const renderActions = (serializedValue: string) => (
-    <span className="ml-2 inline-flex items-center gap-1 opacity-0 transition-opacity group-hover/jnode:opacity-100">
+    <span className="ml-2 inline-flex items-center gap-1 opacity-0 transition-opacity group-hover/jnode:opacity-100 focus-within:opacity-100">
       <button
         type="button"
         onClick={(e) => {
@@ -167,12 +167,7 @@ function JsonTreeNode({
           copyText(serializedValue, "val");
         }}
         title="Copiar valor"
-        className={twMerge(
-          "rounded px-1 py-0.5 text-[10px] font-sans font-medium transition-colors cursor-pointer",
-          isDark
-            ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
-            : "bg-zinc-200/80 text-zinc-700 hover:bg-zinc-300 dark:bg-zinc-800 dark:text-zinc-300",
-        )}
+        className="rounded px-1 py-0.5 text-[10px] font-sans font-medium transition-colors cursor-pointer bg-surface-muted text-foreground hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
       >
         {copiedMode === "val" ? "Copiado!" : "valor"}
       </button>
@@ -183,12 +178,7 @@ function JsonTreeNode({
           copyText(path, "path");
         }}
         title={`Copiar caminho (${path})`}
-        className={twMerge(
-          "rounded px-1 py-0.5 text-[10px] font-sans font-medium transition-colors cursor-pointer",
-          isDark
-            ? "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
-            : "bg-zinc-100 text-zinc-500 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400",
-        )}
+        className="rounded px-1 py-0.5 text-[10px] font-sans font-medium transition-colors cursor-pointer bg-surface-muted/70 text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
       >
         {copiedMode === "path" ? "✓ path" : "path"}
       </button>
@@ -203,7 +193,7 @@ function JsonTreeNode({
       valNode = <span className="italic text-rose-500 dark:text-rose-400">null</span>;
       rawCopy = "null";
     } else if (value === undefined) {
-      valNode = <span className="italic text-zinc-400">undefined</span>;
+      valNode = <span className="italic text-muted-foreground">undefined</span>;
       rawCopy = "undefined";
     } else if (typeof value === "boolean") {
       valNode = (
@@ -236,7 +226,7 @@ function JsonTreeNode({
       <div className="group/jnode flex items-baseline py-0.5 pl-4 leading-relaxed">
         {renderKeyPrefix()}
         {valNode}
-        {!isLast && <span className={isDark ? "text-zinc-500" : "text-zinc-400"}>,</span>}
+        {!isLast && <span className="text-muted-foreground/75">,</span>}
         {renderActions(rawCopy)}
       </div>
     );
@@ -256,11 +246,11 @@ function JsonTreeNode({
     return (
       <div className="group/jnode flex items-baseline py-0.5 pl-4 leading-relaxed">
         {renderKeyPrefix()}
-        <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>
+        <span className="text-muted-foreground">
           {openBracket}
           {closeBracket}
         </span>
-        {!isLast && <span className={isDark ? "text-zinc-500" : "text-zinc-400"}>,</span>}
+        {!isLast && <span className="text-muted-foreground/75">,</span>}
       </div>
     );
   }
@@ -269,51 +259,35 @@ function JsonTreeNode({
     <div className="py-0.5">
       <div
         onClick={() => setOpen((o) => !o)}
-        className={twMerge(
-          "group/jnode flex cursor-pointer items-center rounded px-1 py-0.5 select-none transition-colors",
-          isDark ? "hover:bg-white/5" : "hover:bg-zinc-100/90 dark:hover:bg-white/5",
-        )}
+        className="group/jnode flex cursor-pointer items-center rounded px-1 py-0.5 select-none transition-colors hover:bg-surface-hover/80"
       >
         <ChevronRight
           size={13}
           className={twMerge(
-            "mr-1 shrink-0 transition-transform duration-150",
-            isDark ? "text-zinc-400" : "text-zinc-500",
+            "mr-1 shrink-0 transition-transform duration-150 text-muted-foreground",
             effectiveOpen && "rotate-90",
           )}
         />
         {renderKeyPrefix()}
-        <span className={isDark ? "text-zinc-300" : "text-zinc-600 dark:text-zinc-300"}>
+        <span className="text-foreground/80">
           {openBracket}
         </span>
         {!effectiveOpen && (
           <>
-            <span
-              className={twMerge(
-                "mx-1.5 rounded px-1.5 py-0.2 text-[10px] font-sans font-medium",
-                isDark
-                  ? "bg-zinc-800 text-zinc-400"
-                  : "bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400",
-              )}
-            >
+            <span className="mx-1.5 rounded px-1.5 py-0.2 text-[10px] font-sans font-medium bg-surface-muted text-muted-foreground">
               {countLabel}
             </span>
-            <span className={isDark ? "text-zinc-300" : "text-zinc-600 dark:text-zinc-300"}>
+            <span className="text-foreground/80">
               {closeBracket}
             </span>
-            {!isLast && <span className={isDark ? "text-zinc-500" : "text-zinc-400"}>,</span>}
+            {!isLast && <span className="text-muted-foreground/75">,</span>}
           </>
         )}
         {renderActions(JSON.stringify(value, null, 2))}
       </div>
 
       {effectiveOpen && (
-        <div
-          className={twMerge(
-            "ml-2.5 border-l pl-2.5",
-            isDark ? "border-zinc-800" : "border-zinc-200 dark:border-zinc-800",
-          )}
-        >
+        <div className="ml-2.5 border-l border-border pl-2.5">
           {entries.map(([k, v], idx) => (
             <JsonTreeNode
               key={String(k)}
@@ -333,10 +307,10 @@ function JsonTreeNode({
 
       {effectiveOpen && (
         <div className="pl-4">
-          <span className={isDark ? "text-zinc-300" : "text-zinc-600 dark:text-zinc-300"}>
+          <span className="text-foreground/80">
             {closeBracket}
           </span>
-          {!isLast && <span className={isDark ? "text-zinc-500" : "text-zinc-400"}>,</span>}
+          {!isLast && <span className="text-muted-foreground/75">,</span>}
         </div>
       )}
     </div>
@@ -396,21 +370,16 @@ export default function JsonViewer({
     <div
       {...(componentId ? { "data-component-id": componentId } : {})}
       className={twMerge(
-        "flex flex-col overflow-hidden rounded-2xl border shadow-xs",
+        "flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border shadow-[var(--shadow-card)]",
         isDark
-          ? "border-zinc-800 bg-zinc-950 text-zinc-100"
-          : "border-border bg-surface text-surface-foreground",
+          ? "dark bg-background text-foreground"
+          : "bg-surface text-surface-foreground",
         !hasPermission && "opacity-60 pointer-events-none",
         className,
       )}
     >
       {showToolbar && (
-        <div
-          className={twMerge(
-            "flex flex-wrap items-center justify-between gap-2 border-b px-3.5 py-2.5",
-            isDark ? "border-zinc-800 bg-zinc-900/70" : "border-border bg-muted/35",
-          )}
-        >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-muted/40 px-3.5 py-2.5">
           <div className="flex items-center gap-2">
             <Braces size={15} className="text-primary" />
             <span className="text-xs font-bold tracking-tight">
@@ -430,19 +399,14 @@ export default function JsonViewer({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filtrar chave/valor..."
-                  className={twMerge(
-                    "w-full rounded-lg border py-1 pl-7 pr-6 text-xs focus:outline-none focus:ring-1 focus:ring-ring",
-                    isDark
-                      ? "border-zinc-700 bg-zinc-900 text-zinc-100 placeholder:text-zinc-500"
-                      : "border-input-border bg-input text-input-foreground placeholder:text-input-placeholder",
-                  )}
+                  className="w-full rounded-[var(--radius-control)] border border-input-border bg-input py-1 pl-7 pr-6 text-xs text-input-foreground placeholder:text-input-placeholder focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 />
                 {query && (
                   <button
                     type="button"
                     aria-label="Limpar busca"
                     onClick={() => setQuery("")}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
                     <X size={12} />
                   </button>
@@ -457,12 +421,7 @@ export default function JsonViewer({
               onClick={() =>
                 setExpandSignal((s) => ({ mode: "all", tick: s.tick + 1 }))
               }
-              className={twMerge(
-                "inline-flex h-7 w-7 items-center justify-center rounded-lg border text-xs transition-colors cursor-pointer",
-                isDark
-                  ? "border-zinc-800 bg-zinc-900 text-zinc-300 hover:bg-zinc-800"
-                  : "border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground",
-              )}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-xs text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <ChevronsUpDown size={13} />
             </button>
@@ -474,12 +433,7 @@ export default function JsonViewer({
               onClick={() =>
                 setExpandSignal((s) => ({ mode: "none", tick: s.tick + 1 }))
               }
-              className={twMerge(
-                "inline-flex h-7 w-7 items-center justify-center rounded-lg border text-xs transition-colors cursor-pointer",
-                isDark
-                  ? "border-zinc-800 bg-zinc-900 text-zinc-300 hover:bg-zinc-800"
-                  : "border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground",
-              )}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-xs text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <ChevronsDownUp size={13} />
             </button>
@@ -488,12 +442,7 @@ export default function JsonViewer({
               type="button"
               title="Copiar JSON formatado"
               onClick={handleCopyAll}
-              className={twMerge(
-                "inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-[11px] font-semibold transition-colors cursor-pointer",
-                isDark
-                  ? "border-zinc-800 bg-zinc-900 text-zinc-200 hover:bg-zinc-800"
-                  : "border-border bg-surface text-foreground hover:bg-surface-hover",
-              )}
+              className="inline-flex h-7 items-center gap-1 rounded-[var(--radius-control)] border border-border bg-surface px-2 text-[11px] font-semibold text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               {copiedAll ? (
                 <>

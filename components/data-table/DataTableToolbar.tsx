@@ -508,8 +508,9 @@ export function DataTableToolbar<T = Record<string, unknown>>({
                                 ).length;
                               } else {
                                 count = safeRows.filter((r) => {
-                                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                  const rowVal = (r as any)?.[field.key];
+                                  const rowVal = (r as Record<string, unknown> | null | undefined)?.[
+                                    field.key
+                                  ];
                                   return (
                                     String(rowVal ?? '').toLowerCase() === opt.value.toLowerCase()
                                   );
@@ -575,7 +576,7 @@ export function DataTableToolbar<T = Record<string, unknown>>({
                           <SelectTrigger className="h-8 w-auto min-w-[130px] shrink-0 gap-2 rounded-xl border border-border/80 bg-surface px-3 text-xs text-foreground shadow-2xs focus:ring-1 focus:ring-primary focus:border-primary">
                             <SelectValue placeholder={displayLabel}>{displayLabel}</SelectValue>
                           </SelectTrigger>
-                          <SelectContent className="rounded-xl border border-border bg-popover shadow-lg text-xs">
+                          <SelectContent className="rounded-[var(--radius-overlay)] border border-border bg-popover shadow-[var(--shadow-floating)] text-xs">
                             {field.options.map((opt) => (
                               <SelectItem
                                 key={opt.value || '__ALL__'}
@@ -610,7 +611,7 @@ export function DataTableToolbar<T = Record<string, unknown>>({
                           <SelectTrigger className="h-8 w-auto min-w-[120px] shrink-0 gap-2 rounded-xl border border-border/80 bg-surface px-3 text-xs text-foreground shadow-2xs focus:ring-1 focus:ring-primary focus:border-primary">
                             <SelectValue placeholder={booleanDisplay}>{booleanDisplay}</SelectValue>
                           </SelectTrigger>
-                          <SelectContent className="rounded-xl border border-border bg-popover shadow-lg text-xs">
+                          <SelectContent className="rounded-[var(--radius-overlay)] border border-border bg-popover shadow-[var(--shadow-floating)] text-xs">
                             <SelectItem
                               value="__ALL__"
                               className="text-xs py-1.5 px-2.5 rounded-lg cursor-pointer"

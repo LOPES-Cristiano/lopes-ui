@@ -190,8 +190,8 @@ export type KanbanBoardProps = {
 };
 
 const colorBorder: Record<KanbanCardColor, string> = {
-  zinc: "border-l-zinc-400 dark:border-l-zinc-500",
-  indigo: "border-l-indigo-500 dark:border-l-indigo-400",
+  zinc: "border-l-muted-foreground/70",
+  indigo: "border-l-brand",
   blue: "border-l-blue-500 dark:border-l-blue-400",
   emerald: "border-l-emerald-500 dark:border-l-emerald-400",
   amber: "border-l-amber-500 dark:border-l-amber-400",
@@ -209,32 +209,32 @@ export function PriorityBadge({ priority }: { priority?: string }) {
 
   if (p === "URGENTE" || p === "CRITICA") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-danger text-white shadow-2xs">
-        <Flame className="w-2.5 h-2.5 text-white" />
+      <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-danger text-danger-foreground shadow-2xs">
+        <Flame className="w-2.5 h-2.5" />
         Urgente
       </span>
     );
   }
   if (p === "ALTA") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-warning text-white shadow-2xs">
-        <ArrowUp className="w-2.5 h-2.5 text-white" />
+      <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-warning text-warning-foreground shadow-2xs">
+        <ArrowUp className="w-2.5 h-2.5" />
         Alta
       </span>
     );
   }
   if (p === "MEDIA") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-info text-white shadow-2xs">
-        <Minus className="w-2.5 h-2.5 text-white" />
+      <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-info text-info-foreground shadow-2xs">
+        <Minus className="w-2.5 h-2.5" />
         Média
       </span>
     );
   }
   if (p === "BAIXA") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-zinc-600 text-white shadow-2xs">
-        <ArrowDown className="w-2.5 h-2.5 text-white" />
+      <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-secondary text-secondary-foreground shadow-2xs">
+        <ArrowDown className="w-2.5 h-2.5" />
         Baixa
       </span>
     );
@@ -269,20 +269,20 @@ export function TagBadge({ tag, index = 0 }: { tag: KanbanTag | string; index?: 
   }
 
   const defaultTagColors = [
-    "bg-amber-500",
-    "bg-blue-600",
-    "bg-emerald-600",
-    "bg-indigo-600",
-    "bg-rose-600",
-    "bg-purple-600",
-    "bg-teal-600",
-    "bg-zinc-700",
+    "bg-amber-500 text-white",
+    "bg-blue-600 text-white",
+    "bg-emerald-600 text-white",
+    "bg-brand text-brand-foreground",
+    "bg-rose-600 text-white",
+    "bg-purple-600 text-white",
+    "bg-teal-600 text-white",
+    "bg-primary text-primary-foreground",
   ];
 
   return (
     <span
       className={clsx(
-        "text-[9px] rounded-md px-1.5 py-0.5 font-bold uppercase tracking-wider shadow-2xs text-white",
+        "text-[9px] rounded-md px-1.5 py-0.5 font-bold uppercase tracking-wider shadow-2xs",
         defaultTagColors[index % defaultTagColors.length],
       )}
     >
@@ -392,7 +392,7 @@ function KanbanCardItem({
         }}
         className={twMerge(
           "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 cursor-pointer",
-          isDragging && "opacity-40 scale-95 ring-2 ring-primary shadow-xl rounded-lg",
+          isDragging && "opacity-40 scale-95 ring-2 ring-primary shadow-[var(--shadow-floating)] rounded-[var(--radius-card)]",
         )}
       >
         {renderCard(card, column)}
@@ -447,13 +447,13 @@ function KanbanCardItem({
       onClick={() => onCardClick?.(card, columnId)}
       aria-grabbed={isDragging}
       className={twMerge(
-        "group relative rounded-xl bg-surface",
+        "group relative rounded-[var(--radius-card)] bg-surface",
         "border border-border/80",
-        "p-3.5 shadow-2xs hover:shadow-md hover:border-border transition-[color,background-color,border-color,box-shadow,opacity] duration-150 ease-out",
+        "p-3.5 shadow-[var(--shadow-control)] hover:shadow-[var(--shadow-card)] hover:border-border transition-[color,background-color,border-color,box-shadow,opacity] duration-150 ease-out",
         isCardDraggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
         "text-left",
         card.color && `border-l-4 ${colorBorder[card.color]}`,
-        isDragging && "opacity-40 scale-98 rotate-1 ring-2 ring-primary shadow-xl",
+        isDragging && "opacity-40 scale-98 rotate-1 ring-2 ring-primary shadow-[var(--shadow-floating)]",
         isTimerActive &&
           resolvedTimerStatus === "RODANDO" &&
           "ring-2 ring-success border-success/70 bg-success/5",
@@ -482,15 +482,15 @@ function KanbanCardItem({
 
         <div className="flex items-center gap-1.5 shrink-0">
           {card.isOverdue && !isConcluido && (
-            <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-extrabold uppercase bg-danger text-white shadow-2xs animate-pulse">
-              <AlertTriangle className="w-2.5 h-2.5 text-white" />
+            <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-extrabold uppercase bg-danger text-danger-foreground shadow-2xs animate-pulse">
+              <AlertTriangle className="w-2.5 h-2.5" />
               Atrasada
             </span>
           )}
 
           {isBlocked && (
-            <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-danger text-white shadow-2xs">
-              <Lock className="w-2.5 h-2.5 text-white" />
+            <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold bg-danger text-danger-foreground shadow-2xs">
+              <Lock className="w-2.5 h-2.5" />
               Bloqueada
             </span>
           )}
@@ -555,8 +555,8 @@ function KanbanCardItem({
           )}
 
           {isTimerActive && resolvedTimerStatus === "RODANDO" && (
-            <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-success text-white animate-pulse shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-success text-success-foreground animate-pulse shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-current" />
               Ativo
             </span>
           )}
@@ -820,7 +820,7 @@ export default function KanbanBoard({
                 const el = document.getElementById(`kanban-col-${col.id}`);
                 el?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
               }}
-              className="inline-flex min-h-7 items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap bg-surface text-foreground border border-border shadow-2xs hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer active:scale-95 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+              className="inline-flex min-h-7 items-center gap-1.5 px-2.5 py-1 rounded-[var(--radius-control)] text-xs font-semibold whitespace-nowrap bg-surface text-foreground border border-border shadow-[var(--shadow-control)] hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer active:scale-95 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
             >
               <span>{col.title}</span>
               <span className="text-[10px] font-bold font-mono tabular-nums px-1 rounded bg-muted text-muted-foreground">
@@ -839,7 +839,7 @@ export default function KanbanBoard({
         )}
       >
         {columns.length === 0 && (
-          <div className="flex flex-col items-center justify-center w-full py-16 text-center border-2 border-dashed border-border rounded-2xl bg-muted/20">
+          <div className="flex flex-col items-center justify-center w-full py-16 text-center border-2 border-dashed border-border rounded-[var(--radius-card)] bg-muted/20">
             <div className="p-3 rounded-full bg-primary/10 text-primary mb-3">
               <Columns className="w-6 h-6" />
             </div>
@@ -854,7 +854,7 @@ export default function KanbanBoard({
                 data-component-id="erp.kanban.create-first-col"
                 type="button"
                 onClick={onAddColumn}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors shadow-xs cursor-pointer"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors shadow-[var(--shadow-control)] cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Criar Primeira Coluna</span>
@@ -892,7 +892,7 @@ export default function KanbanBoard({
               onDragLeave={() => setDragOverColId(null)}
               onDrop={() => handleDropAt(column.id)}
               className={twMerge(
-                "flex flex-col w-[86vw] sm:w-[300px] lg:w-[320px] 2xl:flex-1 2xl:w-auto 2xl:min-w-[280px] shrink-0 snap-center snap-always md:snap-none rounded-xl bg-muted/35 border border-border/80 p-3 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 h-full max-h-full min-h-0",
+                "flex flex-col w-[86vw] sm:w-[300px] lg:w-[320px] 2xl:flex-1 2xl:w-auto 2xl:min-w-[280px] shrink-0 snap-center snap-always md:snap-none rounded-[var(--radius-card)] bg-muted/35 border border-border/80 p-3 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 h-full max-h-full min-h-0",
                 isTarget && "bg-primary/5 border-primary ring-2 ring-primary/30",
                 wipExceeded && "border-danger/50 bg-danger/5",
               )}
@@ -930,7 +930,7 @@ export default function KanbanBoard({
                             data-component-id={`erp.kanban.add-card-${column.id}`}
                             type="button"
                             onClick={() => onAddCard(column.id)}
-                            className="inline-flex h-6 w-6 items-center justify-center rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-control)] hover:bg-muted text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                             aria-label={addCardLabel}
                           >
                             <Plus className="w-3.5 h-3.5" />
@@ -943,7 +943,7 @@ export default function KanbanBoard({
                                 data-component-id={`erp.kanban.col-menu-${column.id}`}
                                 type="button"
                                 aria-label="Opções da coluna"
-                                className="inline-flex h-6 w-6 items-center justify-center rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
+                                className="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-control)] hover:bg-muted text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                               >
                                 <MoreVertical className="w-3.5 h-3.5" />
                               </button>
@@ -1044,7 +1044,7 @@ export default function KanbanBoard({
                   data-component-id={`erp.kanban.add-card-footer-${column.id}`}
                   type="button"
                   onClick={() => onAddCard(column.id)}
-                  className="shrink-0 mt-2.5 flex min-h-8 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-border py-2 text-xs font-medium text-muted-foreground hover:border-primary/50 hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
+                  className="shrink-0 mt-2.5 flex min-h-8 w-full items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-dashed border-border py-2 text-xs font-medium text-muted-foreground hover:border-primary/50 hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{addCardLabel}</span>
@@ -1059,7 +1059,7 @@ export default function KanbanBoard({
             data-component-id="erp.kanban.add-col-trailing"
             type="button"
             onClick={onAddColumn}
-            className="flex h-12 w-60 shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-surface/50 px-4 text-xs font-semibold text-muted-foreground hover:border-primary/50 hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
+            className="flex h-12 w-60 shrink-0 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-dashed border-border bg-surface/50 px-4 text-xs font-semibold text-muted-foreground hover:border-primary/50 hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Nova Coluna</span>

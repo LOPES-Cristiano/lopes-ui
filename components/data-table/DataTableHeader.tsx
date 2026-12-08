@@ -239,8 +239,8 @@ export function DataTableHeader<T = Record<string, unknown>>({
         {showLoadingBar && (
           <tr aria-hidden="true" className="border-0">
             <th colSpan={totalCols} className="relative h-0 border-0 p-0">
-              <div className="pointer-events-none absolute inset-x-0 -top-[2px] z-20 h-[2.5px] overflow-hidden bg-zinc-900/10 dark:bg-zinc-100/10">
-                <div className="lopes-indeterminate-bar h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-zinc-700 to-transparent dark:via-zinc-300" />
+              <div className="pointer-events-none absolute inset-x-0 -top-[2px] z-20 h-[2.5px] overflow-hidden bg-foreground/10">
+                <div className="lopes-indeterminate-bar h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-foreground/70 to-transparent" />
               </div>
             </th>
           </tr>

@@ -189,7 +189,7 @@ export function DataTablePagination({
               <form
                 onSubmit={handleJumpSubmit}
                 data-floating-open="true"
-                className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 z-[9200] flex items-center gap-1.5 rounded-xl border border-border bg-popover p-1.5 shadow-2xl animate-in fade-in zoom-in-95 duration-150 min-w-[144px]"
+                className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 z-[9200] flex items-center gap-1.5 rounded-[var(--radius-overlay)] border border-border bg-popover p-1.5 shadow-[var(--shadow-floating)] animate-in fade-in zoom-in-95 duration-150 min-w-[144px]"
               >
                 <span className="text-[11px] text-muted-foreground font-medium whitespace-nowrap">
                   Ir p/:
@@ -272,7 +272,7 @@ export function DataTablePagination({
                 role="listbox"
                 aria-label="Linhas por página"
                 data-floating-open="true"
-                className="absolute bottom-full mb-1 right-0 z-[9200] min-w-16 rounded-xl border border-border bg-popover p-1 shadow-xl animate-in fade-in zoom-in-95 duration-150"
+                className="absolute bottom-full mb-1 right-0 z-[9200] min-w-16 rounded-[var(--radius-overlay)] border border-border bg-popover p-1 shadow-[var(--shadow-floating)] animate-in fade-in zoom-in-95 duration-150"
               >
                 {resolvedOptions.map((opt) => {
                   const isSelected = opt === pageSize;

@@ -208,13 +208,13 @@ function TreeItem({ node }: { node: TreeNode }) {
   const chevSz     = size === "sm" ? 12               : 13;
   const checkCls   = size === "sm" ? "w-3.5 h-3.5"   : "w-4 h-4";
   const childIndent = showLines
-    ? (size === "sm" ? "border-l border-zinc-200 dark:border-zinc-700 ml-[1.3125rem] pl-0.5" : "border-l border-zinc-200 dark:border-zinc-700 ml-[1.5625rem] pl-0.5")
+    ? (size === "sm" ? "border-l border-border ml-[1.3125rem] pl-0.5" : "border-l border-border ml-[1.5625rem] pl-0.5")
     : (size === "sm" ? "ml-[1.3125rem]" : "ml-[1.5625rem]");
 
   const iconColorCls = isRowSelected
     ? "text-primary-foreground"
     : node.icon
-      ? "text-zinc-500"
+      ? "text-muted-foreground"
       : hasChildren
         ? "text-amber-400"
         : "text-blue-400";
@@ -291,7 +291,7 @@ function TreeItem({ node }: { node: TreeNode }) {
 
       {/* ── Drop-before indicator ── */}
       {isDropTarget && dropPos === "before" && (
-        <div className="h-0.5 rounded-full bg-blue-400 mx-1 mb-px" />
+        <div className="h-0.5 rounded-full bg-brand mx-1 mb-px" />
       )}
 
       {/* ── Row ── */}
@@ -304,13 +304,13 @@ function TreeItem({ node }: { node: TreeNode }) {
         aria-expanded={hasChildren ? isExpanded : undefined}
         onKeyDown={handleKeyDown}
         className={[
-          "group/ti relative flex items-center gap-1.5 rounded-md cursor-pointer select-none transition-colors duration-100 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40",
+          "group/ti relative flex items-center gap-1.5 rounded-[var(--radius-control)] cursor-pointer select-none transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           pad,
           isRowSelected
             ? "bg-primary text-primary-foreground"
-            : "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300",
+            : "hover:bg-surface-hover text-foreground",
           isDropTarget && dropPos === "inside"
-            ? "ring-2 ring-inset ring-blue-400 bg-blue-50 dark:bg-blue-950/30 text-zinc-700 dark:text-zinc-300"
+            ? "ring-2 ring-inset ring-brand bg-brand-soft text-foreground"
             : "",
         ].join(" ")}
         onClick={() => {
@@ -326,7 +326,7 @@ function TreeItem({ node }: { node: TreeNode }) {
       >
         {/* Drag handle */}
         {draggable && (
-          <span className="shrink-0 text-zinc-400 cursor-grab active:cursor-grabbing opacity-0 group-hover/ti:opacity-30 hover:!opacity-70 transition-opacity">
+          <span className="shrink-0 text-muted-foreground cursor-grab active:cursor-grabbing opacity-0 group-hover/ti:opacity-30 hover:!opacity-70 transition-opacity">
             <GripVertical size={iconSz - 1} />
           </span>
         )}
@@ -338,7 +338,7 @@ function TreeItem({ node }: { node: TreeNode }) {
             hasChildren
               ? isRowSelected
                 ? "text-primary-foreground/80 cursor-pointer"
-                : "text-zinc-400 cursor-pointer"
+                : "text-muted-foreground cursor-pointer"
               : "opacity-0 pointer-events-none",
             isExpanded ? "rotate-90" : "",
           ].join(" ")}
@@ -356,7 +356,7 @@ function TreeItem({ node }: { node: TreeNode }) {
               checkCls,
               isSelected || isIndeterminate
                 ? "bg-primary-foreground border-primary-foreground text-primary"
-                : "border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-900",
+                : "border-border-strong bg-surface",
             ].join(" ")}
             onClick={(e) => { e.stopPropagation(); toggleSelect(node); }}
           >
@@ -387,7 +387,7 @@ function TreeItem({ node }: { node: TreeNode }) {
             size === "sm" ? "text-[9px]" : "text-[10px]",
             isRowSelected
               ? "bg-primary-foreground/20 text-primary-foreground"
-              : "bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400",
+              : "bg-surface-muted text-muted-foreground",
           ].join(" ")}>
             {node.badge}
           </span>
@@ -396,7 +396,7 @@ function TreeItem({ node }: { node: TreeNode }) {
 
       {/* ── Drop-after indicator ── */}
       {isDropTarget && dropPos === "after" && (
-        <div className="h-0.5 rounded-full bg-blue-400 mx-1 mt-px" />
+        <div className="h-0.5 rounded-full bg-brand mx-1 mt-px" />
       )}
 
       {/* ── Children ── */}

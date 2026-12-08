@@ -39,7 +39,7 @@ export function DataTableColumnPanel<T = Record<string, unknown>>({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex w-full max-w-sm flex-col rounded-2xl bg-surface border border-border shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="flex w-full max-w-sm flex-col rounded-[var(--radius-overlay)] bg-surface border border-border shadow-[var(--shadow-floating)] overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border bg-muted/10 px-5 py-3.5">
           <div className="flex items-center gap-2">
@@ -52,7 +52,7 @@ export function DataTableColumnPanel<T = Record<string, unknown>>({
             data-component-id="erp.data-table.close-columns"
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
+            className="rounded-[var(--radius-control)] p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             aria-label="Fechar painel de colunas"
           >
             <X size={18} />
@@ -112,7 +112,7 @@ export function DataTableColumnPanel<T = Record<string, unknown>>({
             data-component-id="erp.data-table.done-columns"
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
+            className="rounded-[var(--radius-control)] bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
           >
             Concluir
           </button>

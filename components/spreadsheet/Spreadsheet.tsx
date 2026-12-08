@@ -418,12 +418,12 @@ export default function Spreadsheet<T = Record<string, unknown>>({
   }, [visibleCols.map((c) => c.id + c.getSize()).join('|'), colMap, rowNumOffset]);
   const hasGroups = groups.some((g) => g.label);
 
-  const cellBase = 'flex items-center shrink-0 px-2 text-xs border-r border-zinc-200/70 dark:border-zinc-800 overflow-hidden whitespace-nowrap';
+  const cellBase = 'flex items-center shrink-0 px-2 text-xs border-r border-border/70 overflow-hidden whitespace-nowrap';
 
   return (
     <div
       data-component-id={componentId}
-      className={twMerge('flex flex-col min-h-0 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden', className)}
+      className={twMerge('flex flex-col min-h-0 rounded-[var(--radius-card)] border border-border bg-surface text-foreground shadow-[var(--shadow-card)] overflow-hidden', className)}
       style={{ height }}
     >
       {ctx &&
@@ -431,14 +431,14 @@ export default function Spreadsheet<T = Record<string, unknown>>({
         createPortal(
           <div
             role="menu"
-            className="fixed z-[1000] w-56 max-w-[calc(100vw-16px)] rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-2xl p-1"
+            className="fixed z-[1000] w-56 max-w-[calc(100vw-16px)] rounded-[var(--radius-overlay)] border border-border bg-surface text-foreground shadow-[var(--shadow-floating)] p-1"
             style={{ left: ctx.x, top: ctx.y }}
             onClick={(e) => e.stopPropagation()}
             onContextMenu={(e) => e.preventDefault()}
           >
             {contextMenu(ctx.row).map((item, i) => (
               <div key={i}>
-                {item.separator && <div className="my-1 h-px bg-zinc-200 dark:bg-zinc-700" />}
+                {item.separator && <div className="my-1 h-px bg-border" />}
                 <button
                   type="button"
                   role="menuitem"
@@ -447,9 +447,9 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                     setCtx(null);
                     item.onClick();
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--radius-control)] text-xs text-left cursor-pointer transition-colors hover:bg-surface-hover disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 >
-                  {item.icon && <span className="shrink-0 text-zinc-500">{item.icon}</span>}
+                  {item.icon && <span className="shrink-0 text-muted-foreground">{item.icon}</span>}
                   <span className="truncate">{item.label}</span>
                 </button>
               </div>
@@ -459,21 +459,21 @@ export default function Spreadsheet<T = Record<string, unknown>>({
         )}
 
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900">
+      <div className="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-border bg-surface-muted/60">
         {(title || description) && (
           <div className="mr-2 min-w-0">
             {title && <div className="text-sm font-semibold text-foreground truncate">{title}</div>}
-            {description && <div className="text-xs text-zinc-500 truncate">{description}</div>}
+            {description && <div className="text-xs text-muted-foreground truncate">{description}</div>}
           </div>
         )}
         <div className="relative order-last sm:order-none basis-full sm:basis-auto flex-1 sm:min-w-[200px] sm:max-w-md">
-          <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+          <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
             data-component-id={`${componentId}.search`}
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full h-8 pl-8 pr-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 outline-none focus:ring-2 focus:ring-primary/40"
+            className="w-full h-8 pl-8 pr-2 text-xs rounded-[var(--radius-control)] border border-input-border bg-input text-input-foreground placeholder:text-input-placeholder focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           />
         </div>
         <button
@@ -481,14 +481,14 @@ export default function Spreadsheet<T = Record<string, unknown>>({
           data-component-id={`${componentId}.toggle-filters`}
           onClick={() => setShowFilters((v) => !v)}
           className={twMerge(
-            'h-8 px-2.5 text-xs rounded-lg border inline-flex items-center gap-1.5 cursor-pointer transition-colors',
-            showFilters ? 'border-primary/50 text-primary bg-primary/5' : 'border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300'
+            'h-8 px-2.5 text-xs rounded-[var(--radius-control)] border inline-flex items-center gap-1.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
+            showFilters ? 'border-brand-border text-brand-soft-foreground bg-brand-soft' : 'border-border text-muted-foreground hover:text-foreground hover:bg-surface-hover'
           )}
         >
           Filtros
         </button>
         {activeFilters > 0 && (
-          <button type="button" onClick={clearAll} className="h-8 px-2 text-xs rounded-lg inline-flex items-center gap-1 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer">
+          <button type="button" onClick={clearAll} className="h-8 px-2 text-xs rounded-[var(--radius-control)] inline-flex items-center gap-1 text-danger hover:bg-danger-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
             <X size={13} /> Limpar ({activeFilters})
           </button>
         )}
@@ -497,25 +497,25 @@ export default function Spreadsheet<T = Record<string, unknown>>({
             type="button"
             data-component-id={`${componentId}.columns`}
             onClick={() => setMenuOpen((v) => !v)}
-            className="h-8 px-2.5 text-xs rounded-lg border border-zinc-200 dark:border-zinc-700 inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            className="h-8 px-2.5 text-xs rounded-[var(--radius-control)] border border-border inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground cursor-pointer transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <Columns3 size={14} /> <span className="hidden sm:inline">Colunas</span>
           </button>
           {menuOpen && (
-            <div className="max-sm:fixed max-sm:inset-x-3 max-sm:top-32 sm:absolute sm:right-0 sm:top-9 z-30 sm:w-72 max-h-96 overflow-auto rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-xl p-1.5">
-              <div className="flex gap-1 px-1.5 pb-1.5 mb-1 border-b border-zinc-200 dark:border-zinc-800">
-                <button type="button" className="text-[11px] text-primary cursor-pointer" onClick={() => table.toggleAllColumnsVisible(true)}>
+            <div className="max-sm:fixed max-sm:inset-x-3 max-sm:top-32 sm:absolute sm:right-0 sm:top-9 z-30 sm:w-72 max-h-96 overflow-auto rounded-[var(--radius-overlay)] border border-border bg-surface text-foreground shadow-[var(--shadow-floating)] p-1.5">
+              <div className="flex gap-1 px-1.5 pb-1.5 mb-1 border-b border-border">
+                <button type="button" className="text-[11px] text-primary cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40" onClick={() => table.toggleAllColumnsVisible(true)}>
                   Mostrar todas
                 </button>
-                <span className="text-zinc-300">·</span>
-                <button type="button" className="text-[11px] text-primary cursor-pointer" onClick={() => table.toggleAllColumnsVisible(false)}>
+                <span className="text-border-strong">·</span>
+                <button type="button" className="text-[11px] text-primary cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40" onClick={() => table.toggleAllColumnsVisible(false)}>
                   Ocultar todas
                 </button>
               </div>
               {table.getAllLeafColumns().map((c) => {
                 const pinned = c.getIsPinned() === 'left';
                 return (
-                  <div key={c.id} className="flex items-center gap-2 px-1.5 py-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                  <div key={c.id} className="flex items-center gap-2 px-1.5 py-1 rounded-[var(--radius-control)] hover:bg-surface-hover transition-colors">
                     <label className="flex items-center gap-2 flex-1 min-w-0 text-xs cursor-pointer">
                       <input type="checkbox" checked={c.getIsVisible()} onChange={c.getToggleVisibilityHandler()} className="h-3.5 w-3.5 rounded" />
                       <span className="truncate">{colMap.get(c.id)?.header}</span>
@@ -524,7 +524,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                       type="button"
                       title={pinned ? 'Desafixar' : 'Fixar à esquerda'}
                       onClick={() => c.pin(pinned ? false : 'left')}
-                      className={twMerge('cursor-pointer', pinned ? 'text-primary' : 'text-zinc-400 hover:text-zinc-700')}
+                      className={twMerge('cursor-pointer rounded p-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40', pinned ? 'text-primary' : 'text-muted-foreground hover:text-foreground')}
                     >
                       {pinned ? <PinOff size={13} /> : <Pin size={13} />}
                     </button>
@@ -538,7 +538,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
           type="button"
           data-component-id={`${componentId}.export`}
           onClick={exportCsv}
-          className="h-8 px-2.5 text-xs rounded-lg border border-zinc-200 dark:border-zinc-700 inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800"
+          className="h-8 px-2.5 text-xs rounded-[var(--radius-control)] border border-border inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground cursor-pointer transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <Download size={14} /> <span className="hidden sm:inline">CSV</span>
         </button>
@@ -549,14 +549,14 @@ export default function Spreadsheet<T = Record<string, unknown>>({
       <div ref={scrollRef} className="flex-1 min-h-0 overflow-auto relative">
         <div style={{ width: totalWidth, minWidth: '100%' }}>
           {/* Cabeçalho */}
-          <div className="sticky top-0 z-10 bg-zinc-100 dark:bg-zinc-800 border-b border-zinc-300 dark:border-zinc-700">
+          <div className="sticky top-0 z-10 bg-surface-muted border-b border-border-strong">
             {hasGroups && (
-              <div className="relative h-6 border-b border-zinc-200 dark:border-zinc-700" style={{ width: totalWidth }}>
+              <div className="relative h-6 border-b border-border" style={{ width: totalWidth }}>
                 {groups.map((g, i) =>
                   g.label ? (
                     <div
                       key={i}
-                      className="absolute top-0 h-6 flex items-center justify-center text-[10px] font-bold uppercase tracking-wider text-zinc-500 border-x border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800"
+                      className="absolute top-0 h-6 flex items-center justify-center text-[10px] font-bold uppercase tracking-wider text-muted-foreground border-x border-border bg-surface-muted"
                       style={{ left: g.start, width: g.width }}
                     >
                       {g.label}
@@ -567,7 +567,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
             )}
             <div className="flex" style={{ width: totalWidth }}>
               {showRowNumbers && (
-                <div className={twMerge(cellBase, 'justify-center h-8 text-zinc-400 bg-zinc-100 dark:bg-zinc-800')} style={{ width: ROW_NUM_WIDTH, position: 'sticky', left: 0, zIndex: 3 }}>
+                <div className={twMerge(cellBase, 'justify-center h-8 text-muted-foreground bg-surface-muted')} style={{ width: ROW_NUM_WIDTH, position: 'sticky', left: 0, zIndex: 3 }}>
                   #
                 </div>
               )}
@@ -581,9 +581,9 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                     key={c.id}
                     className={twMerge(
                       cellBase,
-                      'h-8 font-semibold text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 select-none',
+                      'h-8 font-semibold text-muted-foreground bg-surface-muted select-none',
                       right ? 'justify-end' : def.align === 'center' ? 'justify-center' : 'justify-start',
-                      pinned && c.id === lastPinnedId && 'shadow-[2px_0_0_0_rgba(0,0,0,0.08)]'
+                      pinned && c.id === lastPinnedId && 'shadow-[2px_0_0_0_var(--border)]'
                     )}
                     style={{ width: c.getSize(), ...stickyLeft(c.id, pinned), zIndex: pinned ? 3 : undefined }}
                   >
@@ -592,7 +592,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                       disabled={!c.getCanSort()}
                       onClick={c.getToggleSortingHandler()}
                       title={def.header}
-                      className="inline-flex items-center gap-1 min-w-0 cursor-pointer disabled:cursor-default hover:text-foreground"
+                      className="inline-flex items-center gap-1 min-w-0 cursor-pointer disabled:cursor-default hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     >
                       <span className="truncate">{def.header}</span>
                       {c.getCanSort() &&
@@ -609,9 +609,9 @@ export default function Spreadsheet<T = Record<string, unknown>>({
               })}
             </div>
             {showFilters && (
-              <div className="flex bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-700" style={{ width: totalWidth }}>
+              <div className="flex bg-surface border-t border-border" style={{ width: totalWidth }}>
                 {showRowNumbers && (
-                  <div className={twMerge(cellBase, 'h-7 bg-white dark:bg-zinc-900')} style={{ width: ROW_NUM_WIDTH, position: 'sticky', left: 0, zIndex: 3 }} />
+                  <div className={twMerge(cellBase, 'h-7 bg-surface')} style={{ width: ROW_NUM_WIDTH, position: 'sticky', left: 0, zIndex: 3 }} />
                 )}
                 {visibleCols.map((c) => {
                   const def = colMap.get(c.id)!;
@@ -619,7 +619,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                   return (
                     <div
                       key={c.id}
-                      className={twMerge(cellBase, 'h-7 px-1 bg-white dark:bg-zinc-900')}
+                      className={twMerge(cellBase, 'h-7 px-1 bg-surface')}
                       style={{ width: c.getSize(), ...stickyLeft(c.id, pinned), zIndex: pinned ? 3 : undefined }}
                     >
                       {def.filterable !== false && def.filterType === 'multiselect' && (
@@ -635,7 +635,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                           value={(c.getFilterValue() as string) ?? ''}
                           onChange={(e) => c.setFilterValue(e.target.value || undefined)}
                           placeholder={isNumericType(def.type) ? '>10, 5..20' : 'filtrar'}
-                          className="w-full h-5 px-1.5 text-[11px] rounded border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700 focus:border-primary/60 bg-transparent outline-none"
+                          className="w-full h-5 px-1.5 text-[11px] rounded border border-transparent hover:border-border focus-visible:border-ring/60 bg-transparent text-foreground placeholder:text-input-placeholder focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                         />
                       )}
                     </div>
@@ -647,9 +647,9 @@ export default function Spreadsheet<T = Record<string, unknown>>({
 
           {/* Corpo virtualizado */}
           {loading ? (
-            <div className="p-10 text-center text-sm text-zinc-500">Carregando...</div>
+            <div className="p-10 text-center text-sm text-muted-foreground">Carregando...</div>
           ) : tableRows.length === 0 ? (
-            <div className="p-10 text-center text-sm text-zinc-500 sticky left-0">Nenhuma linha encontrada.</div>
+            <div className="p-10 text-center text-sm text-muted-foreground sticky left-0">Nenhuma linha encontrada.</div>
           ) : (
             <div style={{ height: virtualizer.getTotalSize(), position: 'relative', width: totalWidth }}>
               {virtualizer.getVirtualItems().map((vi) => {
@@ -679,16 +679,16 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                         : undefined
                     }
                     className={twMerge(
-                      'group absolute left-0 flex border-b border-zinc-100 dark:border-zinc-800/70 hover:bg-primary/[0.04]',
+                      'group absolute left-0 flex border-b border-border/60 hover:bg-primary/[0.04]',
                       ctx?.rowId === row.id && 'bg-primary/10',
-                      vi.index % 2 === 1 && 'bg-zinc-50/50 dark:bg-zinc-800/20',
+                      vi.index % 2 === 1 && 'bg-surface-muted/40',
                       extra
                     )}
                     style={{ top: 0, transform: `translateY(${vi.start}px)`, height: rowHeight, width: totalWidth }}
                   >
                     {showRowNumbers && (
                       <div
-                        className={twMerge(cellBase, 'justify-center text-zinc-400 bg-zinc-50 dark:bg-zinc-900 tabular-nums')}
+                        className={twMerge(cellBase, 'justify-center text-muted-foreground bg-surface-muted/70 tabular-nums')}
                         style={{ width: ROW_NUM_WIDTH, position: 'sticky', left: 0, zIndex: 2 }}
                       >
                         {vi.index + 1}
@@ -728,8 +728,8 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                             cellBase,
                             'tabular-nums',
                             right ? 'justify-end' : def.align === 'center' ? 'justify-center' : 'justify-start',
-                            pinned && 'bg-white dark:bg-zinc-900 group-hover:bg-zinc-50 dark:group-hover:bg-zinc-800',
-                            pinned && c.id === lastPinnedId && 'shadow-[2px_0_0_0_rgba(0,0,0,0.06)]',
+                            pinned && 'bg-surface group-hover:bg-surface-hover',
+                            pinned && c.id === lastPinnedId && 'shadow-[2px_0_0_0_var(--border)]',
                             def.editable && 'cursor-cell',
                             isEditing && 'p-0 ring-2 ring-primary ring-inset',
                             cond
@@ -749,7 +749,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                                   setEditing(null);
                                 }
                               }}
-                              className="w-full h-full px-2 text-xs bg-white dark:bg-zinc-900 outline-none"
+                              className="w-full h-full px-2 text-xs bg-surface text-foreground focus-visible:outline-none"
                             />
                           ) : def.format ? (
                             def.format(value, row.original)
@@ -768,11 +768,11 @@ export default function Spreadsheet<T = Record<string, unknown>>({
           {/* Rodapé de totais */}
           {showFooter && hasAggregates && (
             <div
-              className="sticky bottom-0 z-10 flex bg-zinc-100 dark:bg-zinc-800 border-t-2 border-zinc-300 dark:border-zinc-600"
+              className="sticky bottom-0 z-10 flex bg-surface-muted border-t-2 border-border-strong"
               style={{ width: totalWidth }}
             >
               {showRowNumbers && (
-                <div className={twMerge(cellBase, 'h-8 bg-zinc-100 dark:bg-zinc-800')} style={{ width: ROW_NUM_WIDTH, position: 'sticky', left: 0, zIndex: 3 }} />
+                <div className={twMerge(cellBase, 'h-8 bg-surface-muted')} style={{ width: ROW_NUM_WIDTH, position: 'sticky', left: 0, zIndex: 3 }} />
               )}
               {visibleCols.map((c) => {
                 const def = colMap.get(c.id)!;
@@ -782,7 +782,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
                 return (
                   <div
                     key={c.id}
-                    className={twMerge(cellBase, 'h-8 font-bold bg-zinc-100 dark:bg-zinc-800 tabular-nums', right ? 'justify-end' : 'justify-start')}
+                    className={twMerge(cellBase, 'h-8 font-bold bg-surface-muted tabular-nums', right ? 'justify-end' : 'justify-start')}
                     style={{ width: c.getSize(), ...stickyLeft(c.id, pinned), zIndex: pinned ? 3 : undefined }}
                     title={def.aggregate && def.aggregate !== 'none' ? `${def.aggregate} (linhas filtradas)` : undefined}
                   >
@@ -801,7 +801,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
           <div
             onMouseEnter={clearHoverTimers}
             onMouseLeave={scheduleHoverClose}
-            className="fixed z-[99999] rounded-xl border border-border/80 bg-background/95 p-4 text-foreground shadow-xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-150"
+            className="fixed z-[99999] rounded-[var(--radius-overlay)] border border-border/80 bg-surface/95 p-4 text-foreground shadow-[var(--shadow-floating)] backdrop-blur-md animate-in fade-in zoom-in-95 duration-150"
             style={{
               width: Math.min(hover.width, window.innerWidth - 32),
               maxWidth: 'calc(100vw - 32px)',
@@ -817,7 +817,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
         )}
 
       {/* Barra de status */}
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-3 py-1.5 text-[11px] text-zinc-500 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-3 py-1.5 text-[11px] text-muted-foreground border-t border-border bg-surface-muted/60">
         <span>
           {INT.format(filteredCount)} de {INT.format(rows.length)} linhas
         </span>

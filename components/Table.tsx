@@ -260,13 +260,13 @@ export default function Table<T = Record<string, unknown>>({
   const headerBg =
     variant === "minimal"
       ? "bg-transparent"
-      : "bg-zinc-50 dark:bg-zinc-900";
+      : "bg-surface-muted";
 
   const rowClass = (row: T, idx: number) =>
     twMerge(
-      effectiveStriped && idx % 2 === 1 ? "bg-zinc-50/70 dark:bg-zinc-800/40" : "bg-white dark:bg-zinc-950",
-      dividers && "border-b border-zinc-100 dark:border-zinc-800 last:border-0",
-      hoverable && "transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60",
+      effectiveStriped && idx % 2 === 1 ? "bg-surface-muted/60" : "bg-surface",
+      dividers && "border-b border-border/70 last:border-0",
+      hoverable && "transition-colors hover:bg-surface-hover",
       onRowClick && "cursor-pointer",
       rowClassName ? rowClassName(row, idx) : undefined,
     );
@@ -281,8 +281,8 @@ export default function Table<T = Record<string, unknown>>({
     none: "rounded-none",
     sm: "rounded-sm",
     md: "rounded-md",
-    lg: "rounded-lg",
-    xl: "rounded-xl",
+    lg: "rounded-[var(--radius-control)]",
+    xl: "rounded-[var(--radius-card)]",
   };
 
   return (
@@ -291,16 +291,16 @@ export default function Table<T = Record<string, unknown>>({
       className={twMerge("w-full", className)}
     >
       <div className={twMerge(
-        "w-full overflow-hidden border",
-        roundedClasses[rounded] ?? "rounded-xl",
-        bordered ? "border-zinc-200 dark:border-zinc-700" : "border-zinc-200 dark:border-zinc-800",
+        "w-full overflow-hidden border bg-surface shadow-[var(--shadow-card)]",
+        roundedClasses[rounded] ?? "rounded-[var(--radius-card)]",
+        bordered ? "border-border-strong" : "border-border",
         scrollable && "overflow-x-auto",
       )}>
         <table className={twMerge("w-full border-collapse", tableClassName)}>
           {/* Head */}
           <TooltipProvider delayDuration={200}>
             <thead>
-              <tr className={twMerge(headerBg, bordered && "border-b border-zinc-200 dark:border-zinc-700")}>
+              <tr className={twMerge(headerBg, bordered && "border-b border-border-strong")}>
                 {columns.map((col) => {
                   const isSorted = sortKey === col.key && sortDir !== null;
                   const hasTooltip =
@@ -333,12 +333,12 @@ export default function Table<T = Record<string, unknown>>({
                       onClick={col.sortable ? () => handleSort(col) : undefined}
                       className={twMerge(
                         SIZE_TH[effectiveSize],
-                        "group/th font-semibold text-zinc-600 dark:text-zinc-400 tracking-wide uppercase whitespace-nowrap",
-                        effectiveStickyHeader && "sticky top-0 z-10 bg-zinc-50 dark:bg-zinc-900 shadow-[0_1px_0_0_#e4e4e7] dark:shadow-[0_1px_0_0_#27272a]",
-                        col.sticky === "left" && "sticky left-0 z-20 bg-zinc-50 dark:bg-zinc-900",
-                        col.sticky === "right" && "sticky right-0 z-20 bg-zinc-50 dark:bg-zinc-900",
-                        col.sortable && "cursor-pointer select-none hover:text-zinc-900 dark:hover:text-zinc-200",
-                        bordered && "border-x border-zinc-200 dark:border-zinc-700 first:border-l-0 last:border-r-0",
+                        "group/th font-semibold text-muted-foreground tracking-wide uppercase whitespace-nowrap",
+                        effectiveStickyHeader && "sticky top-0 z-10 bg-surface-muted shadow-[0_1px_0_0_var(--border)]",
+                        col.sticky === "left" && "sticky left-0 z-20 bg-surface-muted",
+                        col.sticky === "right" && "sticky right-0 z-20 bg-surface-muted",
+                        col.sortable && "cursor-pointer select-none transition-colors hover:text-foreground",
+                        bordered && "border-x border-border first:border-l-0 last:border-r-0",
                         ALIGN[col.align ?? "left"],
                         col.headerClassName,
                       )}
@@ -399,13 +399,13 @@ export default function Table<T = Record<string, unknown>>({
                 <tr
                   key={`skeleton-${rIdx}`}
                   className={twMerge(
-                    "bg-white dark:bg-zinc-950",
-                    dividers && "border-b border-zinc-100 dark:border-zinc-800 last:border-0"
+                    "bg-surface",
+                    dividers && "border-b border-border/70 last:border-0"
                   )}
                 >
                   {columns.map((col) => (
                     <td key={col.key} className={SIZE_TD[effectiveSize]}>
-                      <div className="h-4 w-3/4 animate-pulse rounded bg-zinc-100 dark:bg-zinc-800" />
+                      <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
                     </td>
                   ))}
                 </tr>
@@ -414,7 +414,7 @@ export default function Table<T = Record<string, unknown>>({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="text-center py-12 text-zinc-400 text-sm"
+                  className="text-center py-12 text-muted-foreground text-sm"
                 >
                   {emptySlot ?? "Nenhum dado encontrado."}
                 </td>
@@ -434,10 +434,10 @@ export default function Table<T = Record<string, unknown>>({
                         key={col.key}
                         className={twMerge(
                           SIZE_TD[effectiveSize],
-                          "text-zinc-700 dark:text-zinc-300",
+                          "text-foreground",
                           col.sticky === "left" && "sticky left-0 z-10 bg-inherit",
                           col.sticky === "right" && "sticky right-0 z-10 bg-inherit",
-                          bordered && "border-x border-zinc-100 dark:border-zinc-800 first:border-l-0 last:border-r-0",
+                          bordered && "border-x border-border/70 first:border-l-0 last:border-r-0",
                           ALIGN[col.align ?? "left"],
                           col.cellClassName,
                         )}
@@ -453,17 +453,17 @@ export default function Table<T = Record<string, unknown>>({
 
           {/* Summary / Footer */}
           {footerSlot ? (
-            <tfoot className="border-t-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 font-semibold text-xs">
+            <tfoot className="border-t-2 border-border-strong bg-surface-muted font-semibold text-xs text-foreground">
               {footerSlot}
             </tfoot>
           ) : hasAnySummary && columnSummaries && !loading ? (
-            <tfoot className="border-t-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50/90 dark:bg-zinc-900/90 font-bold text-xs text-zinc-800 dark:text-zinc-200">
+            <tfoot className="border-t-2 border-border-strong bg-surface-muted/90 font-bold text-xs text-foreground">
               <tr>
                 {columns.map((col, idx) => {
                   let val = columnSummaries[idx];
                   if ((val === null || val === undefined) && idx === labelTargetIdx) {
                     val = (
-                      <span className="font-bold text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      <span className="font-bold text-xs uppercase tracking-wider text-muted-foreground">
                         Total
                       </span>
                     );
@@ -475,7 +475,7 @@ export default function Table<T = Record<string, unknown>>({
                       className={twMerge(
                         SIZE_TD[effectiveSize],
                         "font-semibold",
-                        bordered && "border-x border-zinc-200 dark:border-zinc-700 first:border-l-0 last:border-r-0",
+                        bordered && "border-x border-border first:border-l-0 last:border-r-0",
                         ALIGN[col.align ?? (idx === labelTargetIdx ? "right" : "left")],
                         col.summaryClassName,
                       )}
@@ -491,7 +491,7 @@ export default function Table<T = Record<string, unknown>>({
       </div>
 
       {caption && (
-        <p className="mt-2 text-xs text-zinc-400 text-center">{caption}</p>
+        <p className="mt-2 text-xs text-muted-foreground text-center">{caption}</p>
       )}
     </div>
   );

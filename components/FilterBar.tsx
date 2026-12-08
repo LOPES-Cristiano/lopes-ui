@@ -59,17 +59,17 @@ export default function FilterBar({
           className={clsx(
             "inline-flex items-center gap-1 rounded-full px-3 py-1",
             "text-sm font-medium",
-            "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
-            "border border-zinc-200 dark:border-zinc-700",
-            onFilterClick && "cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors",
+            "bg-surface-muted text-foreground",
+            "border border-border",
+            onFilterClick && "cursor-pointer hover:border-brand-border hover:bg-brand-soft/40 transition-colors",
           )}
         >
           {chip.icon && <span className="shrink-0 opacity-70">{chip.icon}</span>}
           <span>{chip.label}</span>
           {chip.value && (
-            <span className="text-zinc-500 dark:text-zinc-400">
+            <span className="text-muted-foreground">
               {chip.operator ? ` ${chip.operator} ` : ": "}
-              <strong className="font-semibold text-zinc-800 dark:text-zinc-100">{chip.value}</strong>
+              <strong className="font-semibold text-foreground">{chip.value}</strong>
             </span>
           )}
           {onRemove && (
@@ -83,9 +83,9 @@ export default function FilterBar({
               }}
               className={clsx(
                 "ml-0.5 rounded-full p-0.5 cursor-pointer",
-                "text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-100",
-                "hover:bg-zinc-200 dark:hover:bg-zinc-700",
-                "transition-colors",
+                "text-muted-foreground hover:text-foreground",
+                "hover:bg-surface-hover",
+                "transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
               )}
             >
               <X className="w-3 h-3" />
@@ -98,7 +98,7 @@ export default function FilterBar({
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="inline-flex items-center rounded-full border border-dashed border-zinc-300 dark:border-zinc-700 px-2.5 py-1 text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          className="inline-flex items-center rounded-full border border-dashed border-border-strong px-2.5 py-1 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           +{hiddenCount} {hiddenCount === 1 ? "filtro" : "filtros"}
         </button>
@@ -110,8 +110,8 @@ export default function FilterBar({
           type="button"
           onClick={onClearAll}
           className={clsx(
-            "text-sm text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100",
-            "underline underline-offset-2 transition-colors cursor-pointer",
+            "text-sm text-muted-foreground hover:text-foreground rounded-[var(--radius-control)]",
+            "underline underline-offset-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           )}
         >
           {clearAllLabel}

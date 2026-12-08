@@ -49,8 +49,8 @@ export type ActivityFeedProps = {
 // ── Color maps ────────────────────────────────────────────────────────────────
 
 const DOT_BG: Record<ActivityEventColor, string> = {
-  zinc:    "bg-zinc-400 dark:bg-zinc-500",
-  indigo:  "bg-indigo-500 dark:bg-indigo-400",
+  zinc:    "bg-muted-foreground/70",
+  indigo:  "bg-brand",
   blue:    "bg-blue-500 dark:bg-blue-400",
   emerald: "bg-emerald-500 dark:bg-emerald-400",
   amber:   "bg-amber-400 dark:bg-amber-300",
@@ -61,8 +61,8 @@ const DOT_BG: Record<ActivityEventColor, string> = {
 };
 
 const ICON_BG: Record<ActivityEventColor, string> = {
-  zinc:    "bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400",
-  indigo:  "bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400",
+  zinc:    "bg-surface-muted text-muted-foreground",
+  indigo:  "bg-brand-soft text-brand-soft-foreground",
   blue:    "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400",
   emerald: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400",
   amber:   "bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400",
@@ -73,8 +73,8 @@ const ICON_BG: Record<ActivityEventColor, string> = {
 };
 
 const ACTOR_BG: Record<ActivityEventColor, string> = {
-  zinc:    "bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300",
-  indigo:  "bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300",
+  zinc:    "bg-surface-muted text-foreground",
+  indigo:  "bg-brand-soft text-brand-soft-foreground",
   blue:    "bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300",
   emerald: "bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300",
   amber:   "bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300",
@@ -110,12 +110,12 @@ function SkeletonRow() {
   return (
     <div className="flex gap-4 animate-pulse">
       <div className="flex flex-col items-center">
-        <div className="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0" />
-        <div className="w-px flex-1 mt-1 bg-zinc-200 dark:bg-zinc-800" />
+        <div className="w-8 h-8 rounded-full bg-surface-muted shrink-0" />
+        <div className="w-px flex-1 mt-1 bg-border" />
       </div>
       <div className="pb-6 flex-1 min-w-0 pt-1 space-y-2">
-        <div className="h-3.5 w-48 rounded bg-zinc-200 dark:bg-zinc-800" />
-        <div className="h-3 w-64 rounded bg-zinc-100 dark:bg-zinc-800/70" />
+        <div className="h-3.5 w-48 rounded bg-surface-muted" />
+        <div className="h-3 w-64 rounded bg-surface-muted/70" />
       </div>
     </div>
   );
@@ -176,14 +176,14 @@ export default function ActivityFeed({
                 />
               )}
               {!isLast && (
-                <div className="w-px flex-1 mt-1 bg-zinc-200 dark:bg-zinc-700" />
+                <div className="w-px flex-1 mt-1 bg-border" />
               )}
             </div>
 
             {/* Right column — content */}
             <div className={twMerge("min-w-0 flex-1", !isLast ? "pb-5" : "pb-1")}>
               <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200 leading-snug">
+                <p className="text-sm font-medium text-foreground leading-snug">
                   {event.title}
                 </p>
                 <time
@@ -192,7 +192,7 @@ export default function ActivityFeed({
                       ? event.timestamp.toISOString()
                       : event.timestamp
                   }
-                  className="text-xs text-zinc-400 dark:text-zinc-500 whitespace-nowrap mt-0.5 shrink-0"
+                  className="text-xs text-muted-foreground/80 whitespace-nowrap mt-0.5 shrink-0"
                   suppressHydrationWarning
                 >
                   {relativeTime(event.timestamp)}
@@ -200,7 +200,7 @@ export default function ActivityFeed({
               </div>
 
               {event.description && (
-                <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="mt-0.5 text-sm text-muted-foreground">
                   {event.description}
                 </p>
               )}
@@ -229,7 +229,7 @@ export default function ActivityFeed({
                           .toUpperCase()}
                     </span>
                   )}
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="text-xs text-muted-foreground">
                     {event.actor.name}
                   </span>
                 </div>
@@ -245,7 +245,7 @@ export default function ActivityFeed({
             data-component-id="erp.activity-feed.load-more"
             type="button"
             onClick={onLoadMore}
-            className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-2 py-1"
+            className="text-sm font-medium text-brand hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-[var(--radius-control)] px-2 py-1"
           >
             {loadMoreLabel}
           </button>

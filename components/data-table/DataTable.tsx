@@ -202,8 +202,7 @@ export default function DataTable<T = Record<string, unknown>>({
           const actionId = `action-${idx}`;
           let rawLabel: unknown;
           try {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            rawLabel = typeof a.label === 'function' ? a.label(null as any) : a.label;
+            rawLabel = typeof a.label === 'function' ? a.label(null as unknown as T) : a.label;
           } catch {
             rawLabel = undefined;
           }
@@ -214,8 +213,9 @@ export default function DataTable<T = Record<string, unknown>>({
               id: actionId,
               label,
               icon: Icon ? <Icon size={16} /> : undefined,
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              onClick: () => a.onClick?.(null as any),
+              onClick: () => {
+                void a.onClick?.(null as unknown as T);
+              },
               variant: idx === 0 ? 'primary' : 'outline',
             });
           }
@@ -426,8 +426,9 @@ export default function DataTable<T = Record<string, unknown>>({
       if (tab.filter) {
         result = result.filter(tab.filter);
       } else if (tab.field && tab.value !== undefined) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        result = result.filter((r: any) => String(r[tab.field!] ?? '') === String(tab.value));
+        result = result.filter(
+          (r) => String((r as Record<string, unknown>)[tab.field!] ?? '') === String(tab.value),
+        );
       }
     }
     if (debouncedSearch) {
@@ -854,9 +855,9 @@ export default function DataTable<T = Record<string, unknown>>({
           {isAnimatedVariant && loading && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2.5px] overflow-hidden bg-zinc-900/10 dark:bg-zinc-100/10"
+              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2.5px] overflow-hidden bg-foreground/10"
             >
-              <div className="lopes-indeterminate-bar h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-zinc-700 to-transparent dark:via-zinc-300" />
+              <div className="lopes-indeterminate-bar h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-foreground/70 to-transparent" />
             </div>
           )}
           {loading ? (

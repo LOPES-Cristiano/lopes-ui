@@ -8,17 +8,13 @@ export type DataTableSize = 'sm' | 'md' | 'lg';
 export type ActionsDisplay = 'menu' | 'inline' | 'auto' | 'icons';
 export type DataTableMobileRole = 'code' | 'title' | 'status';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type DataTableColumn<T = any> = {
+export type DataTableColumn<T = Record<string, unknown>> = {
   key: string;
   header?: React.ReactNode;
   label?: React.ReactNode;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  accessor?: (row: T) => any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  getValue?: (row: T) => any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  sortValue?: (row: T) => any;
+  accessor?: (row: T) => unknown;
+  getValue?: (row: T) => unknown;
+  sortValue?: (row: T) => unknown;
   align?: 'left' | 'center' | 'right';
   sortable?: boolean;
   sortAccessor?: (row: T) => string | number | Date;
@@ -43,8 +39,7 @@ export type DataTableColumn<T = any> = {
 export type ActionTone = 'default' | 'info' | 'danger' | 'warning' | 'primary' | 'success' | 'purple';
 export type ActionVariant = 'detail' | 'edit' | 'delete' | 'custom';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type DataTableAction<T = any> = {
+export type DataTableAction<T = Record<string, unknown>> = {
   label: React.ReactNode | ((row: T) => React.ReactNode);
   icon?: LucideIcon;
   getIcon?: (row: T) => LucideIcon;
@@ -60,8 +55,7 @@ export type DataTableAction<T = any> = {
   iconClassName?: string | ((row: T) => string);
   disabled?: (row: T) => boolean;
   hidden?: (row: T) => boolean;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onClick: (row: T) => any;
+  onClick: (row: T) => unknown;
   confirm?:
     | {
         title: React.ReactNode;
@@ -86,21 +80,18 @@ export type DataTableAction<T = any> = {
   componentId?: string | ((row: T) => string);
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type DataTableBulkAction<T = any> = {
+export type DataTableBulkAction<T = Record<string, unknown>> = {
   label: React.ReactNode;
   icon?: LucideIcon;
   danger?: boolean;
   divider?: boolean;
   disabled?: (rows: T[]) => boolean;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onClick: (rows: T[]) => any;
+  onClick: (rows: T[]) => unknown;
   buttonClassName?: string;
   componentId?: string;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type DataTableTab<T = any> = {
+export type DataTableTab<T = Record<string, unknown>> = {
   label: React.ReactNode;
   componentId?: string;
   filter?: (row: T) => boolean;
@@ -120,8 +111,7 @@ export type FilterOption = {
   color?: 'default' | 'emerald' | 'rose' | 'amber' | 'sky' | 'purple' | 'primary';
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type FilterField<T = any> = {
+export type FilterField<T = Record<string, unknown>> = {
   key: string;
   label?: string;
   type: FilterType;
@@ -146,8 +136,7 @@ export type DataTableQueryState = {
 
 export type SummaryScope = 'page' | 'filtered' | 'server';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type DataTableProps<T = any> = {
+export type DataTableProps<T = Record<string, unknown>> = {
   columns: DataTableColumn<T>[];
   rows: T[];
   rowKey?: (row: T, index?: number) => string | number | undefined;
@@ -244,19 +233,14 @@ export type DataTableProps<T = any> = {
     description?: string;
     actions: Array<{
       id: string;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      label: string | ((row?: any) => string);
+      label: string | ((row?: T) => string);
       componentId?: string;
       placement: 'toolbar' | 'row';
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      icon?: any;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      iconClassName?: string | ((row?: any) => string);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      buttonClassName?: string | ((row?: any) => string);
+      icon?: React.ComponentType<{ size?: number; className?: string }>;
+      iconClassName?: string | ((row?: T) => string);
+      buttonClassName?: string | ((row?: T) => string);
       variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      disabled?: boolean | ((row?: any) => boolean);
+      disabled?: boolean | ((row?: T) => boolean);
       tooltip?: string;
       permission?: string;
       tabs?: unknown[];

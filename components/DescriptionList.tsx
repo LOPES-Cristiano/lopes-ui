@@ -82,7 +82,7 @@ export default function DescriptionList({
     <div
       className={cn(
         "w-full overflow-hidden",
-        bordered && "rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900",
+        bordered && "rounded-[var(--radius-card)] border border-border bg-surface shadow-[var(--shadow-card)]",
         className
       )}
     >
@@ -91,13 +91,13 @@ export default function DescriptionList({
           className={cn(
             "flex flex-wrap items-center justify-between gap-3",
             bordered
-              ? "border-b border-zinc-200 dark:border-zinc-800 px-4 py-3.5 bg-zinc-50/50 dark:bg-zinc-900/50"
+              ? "border-b border-border px-4 py-3.5 bg-surface-muted/50"
               : "mb-3"
           )}
         >
           <div>
-            {title && <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</h3>}
-            {subtitle && <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">{subtitle}</p>}
+            {title && <h3 className="text-sm font-semibold text-foreground">{title}</h3>}
+            {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
           </div>
           {extra && <div className="flex items-center gap-2">{extra}</div>}
         </div>
@@ -108,7 +108,7 @@ export default function DescriptionList({
           className={cn(
             "grid",
             GRID_COLS[columns],
-            "gap-px bg-zinc-200 dark:bg-zinc-800"
+            "gap-px bg-border"
           )}
           {...props}
         >
@@ -116,13 +116,13 @@ export default function DescriptionList({
             <div
               key={item.key ?? idx}
               className={cn(
-                "flex items-stretch bg-white dark:bg-zinc-900 min-w-0",
+                "flex items-stretch bg-surface min-w-0",
                 item.span && SPAN_CLASSES[item.span]
               )}
             >
               <dt
                 className={cn(
-                  "flex items-center shrink-0 w-36 sm:w-44 bg-zinc-50 dark:bg-zinc-800/70 border-r border-zinc-200 dark:border-zinc-800 font-medium text-zinc-600 dark:text-zinc-300",
+                  "flex items-center shrink-0 w-36 sm:w-44 bg-surface-muted/70 border-r border-border font-medium text-muted-foreground",
                   padClasses
                 )}
               >
@@ -130,7 +130,7 @@ export default function DescriptionList({
               </dt>
               <dd
                 className={cn(
-                  "flex flex-1 min-w-0 items-center justify-between gap-2 font-medium text-zinc-900 dark:text-zinc-100",
+                  "flex flex-1 min-w-0 items-center justify-between gap-2 font-medium text-foreground",
                   padClasses
                 )}
               >
@@ -145,7 +145,7 @@ export default function DescriptionList({
           className={cn(
             "grid",
             GRID_COLS[columns],
-            bordered && "divide-y sm:divide-y-0 gap-px bg-zinc-200 dark:bg-zinc-800"
+            bordered && "divide-y sm:divide-y-0 gap-px bg-border"
           )}
           {...props}
         >
@@ -153,13 +153,13 @@ export default function DescriptionList({
             <div
               key={item.key ?? idx}
               className={cn(
-                "flex flex-col justify-between gap-1 bg-white dark:bg-zinc-900",
+                "flex flex-col justify-between gap-1 bg-surface",
                 padClasses,
                 item.span && SPAN_CLASSES[item.span]
               )}
             >
-              <dt className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{item.label}</dt>
-              <dd className="flex items-center justify-between gap-2 font-medium text-zinc-900 dark:text-zinc-100">
+              <dt className="text-xs font-medium text-muted-foreground">{item.label}</dt>
+              <dd className="flex items-center justify-between gap-2 font-medium text-foreground">
                 <span className="min-w-0 break-words">{item.value}</span>
                 {item.copyValue && <CopyButton value={item.copyValue} size="xs" />}
               </dd>
@@ -167,7 +167,7 @@ export default function DescriptionList({
           ))}
         </dl>
       ) : (
-        <dl className="divide-y divide-zinc-100 dark:divide-zinc-800" {...props}>
+        <dl className="divide-y divide-border/70" {...props}>
           {items.map((item, idx) => (
             <div
               key={item.key ?? idx}
@@ -176,13 +176,13 @@ export default function DescriptionList({
                 layout === "horizontal"
                   ? "grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 items-center"
                   : "flex flex-col gap-1",
-                striped && idx % 2 === 1 && "bg-zinc-50/60 dark:bg-zinc-800/30"
+                striped && idx % 2 === 1 && "bg-surface-muted/50"
               )}
             >
-              <dt className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{item.label}</dt>
+              <dt className="text-xs font-medium text-muted-foreground">{item.label}</dt>
               <dd
                 className={cn(
-                  "flex items-center justify-between gap-2 font-medium text-zinc-900 dark:text-zinc-100",
+                  "flex items-center justify-between gap-2 font-medium text-foreground",
                   layout === "horizontal" && "sm:col-span-2"
                 )}
               >

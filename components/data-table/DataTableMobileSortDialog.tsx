@@ -88,7 +88,7 @@ export function DataTableMobileSortDialog<T = Record<string, unknown>>({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex w-full max-w-md max-h-[85vh] flex-col rounded-t-3xl sm:rounded-2xl bg-surface border border-border shadow-2xl overflow-hidden animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200">
+      <div className="flex w-full max-w-md max-h-[85vh] flex-col rounded-t-3xl sm:rounded-[var(--radius-overlay)] bg-surface border border-border shadow-[var(--shadow-floating)] overflow-hidden animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200">
         <div className="sm:hidden flex justify-center pt-2.5 pb-1">
           <div className="h-1.5 w-12 rounded-full bg-muted-foreground/30" />
         </div>
@@ -250,7 +250,7 @@ export function DataTableMobileSortDialog<T = Record<string, unknown>>({
             data-component-id="erp.data-table.mobile-sort.done"
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-primary px-5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer shadow-xs"
+            className="rounded-[var(--radius-control)] bg-primary px-5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer shadow-[var(--shadow-control)]"
           >
             Concluir
           </button>

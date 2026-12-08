@@ -441,7 +441,7 @@ export function DataTableRow<T = Record<string, unknown>>({
                               : undefined,
                           zIndex: 9999,
                         }}
-                        className="min-w-44 rounded-[var(--radius-card)] border border-border bg-popover text-popover-foreground p-1 shadow-[var(--shadow-floating)] animate-in fade-in-0 zoom-in-95 duration-150"
+                        className="min-w-44 rounded-[var(--radius-overlay)] border border-border bg-popover text-popover-foreground p-1 shadow-[var(--shadow-floating)] animate-in fade-in-0 zoom-in-95 duration-150"
                       >
                         {overflowActions.map((action, overflowIdx) => {
                           const absoluteIdx = inlineCount + overflowIdx;
@@ -508,7 +508,7 @@ export function DataTableRow<T = Record<string, unknown>>({
       {hasExpandable && isExpanded && expandedContent && (
         <tr
           key={`expanded-${rowSelectionKey}`}
-          className="bg-zinc-50/50 dark:bg-zinc-900/30 border-b border-border/60 transition-colors"
+          className="bg-surface-muted/50 border-b border-border/60 transition-colors"
         >
           <td
             colSpan={

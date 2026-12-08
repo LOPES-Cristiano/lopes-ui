@@ -280,7 +280,7 @@ export default function TransferList<T = unknown>({
     <div
       data-component-id={componentId}
       className={cn(
-        "relative flex flex-col md:flex-row items-stretch bg-card border border-border rounded-2xl shadow-xs overflow-hidden",
+        "relative flex flex-col md:flex-row items-stretch bg-card border border-border rounded-[var(--radius-card)] shadow-[var(--shadow-card)] overflow-hidden",
         disabled && "opacity-60 pointer-events-none",
         className
       )}
@@ -304,7 +304,7 @@ export default function TransferList<T = unknown>({
               checked={allSourceSelected}
               onChange={toggleAllSource}
               disabled={filteredSource.length === 0}
-              className="h-4 w-4 rounded border-input text-emerald-600 focus:ring-emerald-500/20 shrink-0 cursor-pointer"
+              className="h-4 w-4 rounded border-input-border text-success focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer disabled:cursor-not-allowed"
             />
             {sourceIcon || <ShieldCheck size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" />}
             <span className="text-xs font-bold uppercase tracking-wider text-foreground truncate">
@@ -329,7 +329,7 @@ export default function TransferList<T = unknown>({
                 placeholder={sourceSearchPlaceholder}
                 value={searchSource}
                 onChange={(e) => setSearchSource(e.target.value)}
-                className="w-full pl-7 pr-3 py-1 text-xs bg-background border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full pl-7 pr-3 py-1 text-xs bg-input text-input-foreground placeholder:text-input-placeholder border border-input-border rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               />
             </div>
           </div>
@@ -352,7 +352,7 @@ export default function TransferList<T = unknown>({
                   onDoubleClick={() => handleRemoveSingle(item)}
                   title="Duplo-clique para remover"
                   className={cn(
-                    "group flex items-center justify-between p-2 rounded-xl border transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer select-none",
+                    "group flex items-center justify-between p-2 rounded-[var(--radius-control)] border transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer select-none",
                     item.disabled && "opacity-45 cursor-not-allowed",
                     isChecked
                       ? "bg-emerald-500/10 border-emerald-500/30 text-foreground"
@@ -367,7 +367,7 @@ export default function TransferList<T = unknown>({
                       disabled={item.disabled}
                       onChange={() => toggleItemSource(item.id, idx)}
                       onClick={(e) => e.stopPropagation()}
-                      className="h-3.5 w-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500/20 shrink-0 cursor-pointer"
+                      className="h-3.5 w-3.5 rounded border-input-border text-success focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer disabled:cursor-not-allowed"
                     />
                     {item.avatarUrl ? (
                       <img src={item.avatarUrl} alt="" className="w-6 h-6 rounded-full object-cover shrink-0" />
@@ -396,7 +396,7 @@ export default function TransferList<T = unknown>({
                         handleRemoveSingle(item);
                       }}
                       title="Remover para lista de disponíveis"
-                      className="p-1 hover:bg-destructive/10 text-muted-foreground hover:text-destructive rounded-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer"
+                      className="p-1 hover:bg-destructive/10 text-muted-foreground hover:text-destructive rounded-[var(--radius-control)] opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-opacity cursor-pointer"
                     >
                       <ArrowRight size={13} />
                     </button>
@@ -445,7 +445,7 @@ export default function TransferList<T = unknown>({
             onClick={handleAddAll}
             disabled={filteredTarget.length === 0}
             title="Adicionar todos os disponíveis visíveis"
-            className="flex items-center justify-center gap-1 p-1 text-[10px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg disabled:opacity-30 cursor-pointer transition-colors"
+            className="flex items-center justify-center gap-1 p-1 text-[10px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted rounded-[var(--radius-control)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <ChevronsLeft size={13} />
             <span>Todos</span>
@@ -456,7 +456,7 @@ export default function TransferList<T = unknown>({
             onClick={handleRemoveAll}
             disabled={filteredSource.length === 0}
             title="Remover todos os vinculados visíveis"
-            className="flex items-center justify-center gap-1 p-1 text-[10px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg disabled:opacity-30 cursor-pointer transition-colors"
+            className="flex items-center justify-center gap-1 p-1 text-[10px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted rounded-[var(--radius-control)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <span>Todos</span>
             <ChevronsRight size={13} />
@@ -475,7 +475,7 @@ export default function TransferList<T = unknown>({
               checked={allTargetSelected}
               onChange={toggleAllTarget}
               disabled={filteredTarget.length === 0}
-              className="h-4 w-4 rounded border-input text-primary focus:ring-primary/20 shrink-0 cursor-pointer"
+              className="h-4 w-4 rounded border-input-border text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer disabled:cursor-not-allowed"
             />
             {targetIcon || <Users size={16} className="text-muted-foreground shrink-0" />}
             <span className="text-xs font-bold uppercase tracking-wider text-foreground truncate">
@@ -500,7 +500,7 @@ export default function TransferList<T = unknown>({
                 placeholder={targetSearchPlaceholder}
                 value={searchTarget}
                 onChange={(e) => setSearchTarget(e.target.value)}
-                className="w-full pl-7 pr-3 py-1 text-xs bg-background border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full pl-7 pr-3 py-1 text-xs bg-input text-input-foreground placeholder:text-input-placeholder border border-input-border rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               />
             </div>
           </div>
@@ -523,7 +523,7 @@ export default function TransferList<T = unknown>({
                   onDoubleClick={() => handleAddSingle(item)}
                   title="Duplo-clique para vincular"
                   className={cn(
-                    "group flex items-center justify-between p-2 rounded-xl border transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer select-none",
+                    "group flex items-center justify-between p-2 rounded-[var(--radius-control)] border transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer select-none",
                     item.disabled && "opacity-45 cursor-not-allowed",
                     isChecked
                       ? "bg-primary/10 border-primary/30 text-foreground"
@@ -538,7 +538,7 @@ export default function TransferList<T = unknown>({
                       disabled={item.disabled}
                       onChange={() => toggleItemTarget(item.id, idx)}
                       onClick={(e) => e.stopPropagation()}
-                      className="h-3.5 w-3.5 rounded border-input text-primary focus:ring-primary/20 shrink-0 cursor-pointer"
+                      className="h-3.5 w-3.5 rounded border-input-border text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer disabled:cursor-not-allowed"
                     />
                     {item.avatarUrl ? (
                       <img src={item.avatarUrl} alt="" className="w-6 h-6 rounded-full object-cover shrink-0" />
@@ -567,7 +567,7 @@ export default function TransferList<T = unknown>({
                         handleAddSingle(item);
                       }}
                       title="Adicionar aos itens vinculados"
-                      className="p-1 hover:bg-primary/10 text-muted-foreground hover:text-primary rounded-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer"
+                      className="p-1 hover:bg-primary/10 text-muted-foreground hover:text-primary rounded-[var(--radius-control)] opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-opacity cursor-pointer"
                     >
                       <ArrowLeft size={13} />
                     </button>

@@ -5,8 +5,8 @@ import { Skeleton } from '../primitives/skeleton';
 import type { DataTableColumn, DataTableSize } from './DataTable.types';
 import { twMerge } from 'tailwind-merge';
 
-interface DataTableRowsSkeletonProps {
-  columns: DataTableColumn[];
+interface DataTableRowsSkeletonProps<T = Record<string, unknown>> {
+  columns: DataTableColumn<T>[];
   rowCount?: number;
   size?: DataTableSize;
   selectable?: boolean;
@@ -43,7 +43,7 @@ function ShimmerCell({
   );
 }
 
-export function DataTableRowsSkeleton({
+export function DataTableRowsSkeleton<T = Record<string, unknown>>({
   columns,
   rowCount = 5,
   size = 'md',
@@ -52,7 +52,7 @@ export function DataTableRowsSkeleton({
   hasActions = false,
   striped = false,
   animated = false,
-}: DataTableRowsSkeletonProps) {
+}: DataTableRowsSkeletonProps<T>) {
   const padding = sizePaddingMap[size];
 
   if (animated) {
@@ -256,7 +256,7 @@ export function DataTableFullSkeleton({
   return (
     <div
       className={twMerge(
-        'w-full flex flex-col rounded-2xl border border-border/80 bg-surface shadow-2xs overflow-hidden',
+        'w-full flex flex-col rounded-[var(--radius-card)] border border-border/80 bg-surface shadow-[var(--shadow-card)] overflow-hidden',
         className,
       )}
     >

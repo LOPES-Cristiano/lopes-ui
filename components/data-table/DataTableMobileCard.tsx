@@ -82,8 +82,7 @@ export function DataTableMobileCard<T = Record<string, unknown>>({
 
   useEscKey(() => setMenuOpen(false), menuOpen);
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const r = row as any;
+  const r = row as Record<string, unknown> | null | undefined;
 
   const resolveCellValue = (col: DataTableColumn<T>) =>
     col.getValue ? col.getValue(row) : col.accessor ? col.accessor(row) : r?.[col.key];
@@ -204,14 +203,14 @@ export function DataTableMobileCard<T = Record<string, unknown>>({
                     {codeRendered}
                   </span>
                 ) : (
-                  codeRendered
+                  (codeRendered as React.ReactNode)
                 )}
               </div>
             )}
 
             <div className="min-w-0 flex-1">
               {isCustomRenderedTitle ? (
-                renderedTitle
+                (renderedTitle as React.ReactNode)
               ) : (
                 <div className="text-xs sm:text-[13px] font-bold text-foreground leading-snug truncate">
                   {titleStr}
@@ -229,7 +228,7 @@ export function DataTableMobileCard<T = Record<string, unknown>>({
                 aria-expanded={menuOpen}
                 aria-haspopup="menu"
                 onClick={() => setMenuOpen((v) => !v)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 <MoreVertical size={16} />
               </button>
@@ -243,7 +242,7 @@ export function DataTableMobileCard<T = Record<string, unknown>>({
                   <div
                     role="menu"
                     data-floating-open="true"
-                    className="absolute right-0 top-full mt-1.5 z-[9200] min-w-44 rounded-2xl border border-border bg-popover p-1.5 shadow-xl animate-in fade-in zoom-in-95 duration-150 flex flex-col gap-0.5"
+                    className="absolute right-0 top-full mt-1.5 z-[9200] min-w-44 rounded-[var(--radius-overlay)] border border-border bg-popover p-1.5 shadow-[var(--shadow-floating)] animate-in fade-in zoom-in-95 duration-150 flex flex-col gap-0.5"
                   >
                     {visibleActions.map((action, aIdx) => {
                       const Icon = action.getIcon ? action.getIcon(row) : action.icon;
@@ -316,7 +315,7 @@ export function DataTableMobileCard<T = Record<string, unknown>>({
                             handleActionClick(action, aIdx);
                           }}
                           className={twMerge(
-                            'flex min-h-10 w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
+                            'flex min-h-10 w-full items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2 text-xs font-semibold transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
                             isDisabled
                               ? 'opacity-40 cursor-not-allowed pointer-events-none'
                               : 'cursor-pointer',
@@ -371,7 +370,7 @@ export function DataTableMobileCard<T = Record<string, unknown>>({
                     {isPrimitive ? (
                       <span className="font-medium text-foreground/90 truncate">{rendered}</span>
                     ) : (
-                      rendered
+                      (rendered as React.ReactNode)
                     )}
                   </div>
                 );
@@ -385,7 +384,7 @@ export function DataTableMobileCard<T = Record<string, unknown>>({
                     {statusRendered}
                   </span>
                 ) : (
-                  statusRendered
+                  (statusRendered as React.ReactNode)
                 )}
               </div>
             )}

@@ -244,7 +244,7 @@ export default function Barcode({
     <div
       {...(componentId ? { "data-component-id": componentId } : {})}
       className={twMerge(
-        "inline-flex max-w-full flex-col rounded-2xl border border-border bg-surface p-4 text-surface-foreground shadow-xs",
+        "inline-flex max-w-full flex-col rounded-[var(--radius-card)] border border-border bg-surface p-4 text-surface-foreground shadow-[var(--shadow-card)]",
         !hasPermission && "opacity-60 pointer-events-none",
         className,
       )}
@@ -270,9 +270,9 @@ export default function Barcode({
                   title={copied ? "Copiado!" : "Copiar código"}
                   aria-label="Copiar código"
                   onClick={handleCopy}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 >
-                  {copied ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                  {copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
                 </button>
               )}
               {printable && (
@@ -281,7 +281,7 @@ export default function Barcode({
                   title="Imprimir etiqueta"
                   aria-label="Imprimir etiqueta"
                   onClick={handlePrint}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 >
                   <Printer size={13} />
                 </button>
