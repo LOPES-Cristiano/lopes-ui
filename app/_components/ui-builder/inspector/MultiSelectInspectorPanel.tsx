@@ -90,19 +90,19 @@ export default function MultiSelectInspectorPanel({
   };
 
   return (
-    <aside className="w-[88vw] max-w-80 lg:w-80 shrink-0 border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col h-full select-none">
-      <div className="p-3 border-b border-zinc-200 dark:border-zinc-800 bg-sky-50/60 dark:bg-sky-950/25">
+    <aside className="w-[88vw] max-w-80 lg:w-80 shrink-0 border-l border-border bg-surface flex flex-col h-full select-none">
+      <div className="p-3 border-b border-border bg-info-soft">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Layers size={15} className="text-sky-600 dark:text-sky-400" />
-            <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+            <Layers size={15} className="text-info" />
+            <span className="text-xs font-bold text-foreground">
               Multisseleção ({selectedElements.length} itens)
             </span>
           </div>
           {isSingleGroup && <Badge label="Agrupado" variant="info" size="xs" />}
         </div>
         {bounds && (
-          <p className="mt-1 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-[11px] font-mono text-muted-foreground">
             Caixa: X {bounds.minX}, Y {bounds.minY} · {bounds.width}×{bounds.height} px
           </p>
         )}
@@ -149,19 +149,19 @@ export default function MultiSelectInspectorPanel({
         </div>
 
         {/* 6-Way Alignment */}
-        <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-2 border-t border-border pt-3">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
               Alinhamento 2D
             </span>
             <button
               type="button"
               onClick={() => setAlignToArtboardInGroup((v) => !v)}
               className={cn(
-                "rounded px-1.5 py-0.5 text-[10px] font-semibold cursor-pointer",
+                "rounded-[var(--radius-control)] px-1.5 py-0.5 text-[10px] font-semibold cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 alignToArtboardInGroup
-                  ? "bg-indigo-600 text-white"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400",
+                  ? "bg-brand text-brand-foreground"
+                  : "bg-surface-muted text-muted-foreground hover:text-foreground",
               )}
             >
               {alignToArtboardInGroup ? "Ref: Prancheta" : "Ref: Seleção"}
@@ -183,7 +183,7 @@ export default function MultiSelectInspectorPanel({
                 type="button"
                 title={title}
                 onClick={() => onAlign(mode, alignToArtboardInGroup)}
-                className="h-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 hover:border-indigo-400 hover:text-indigo-600 flex items-center justify-center cursor-pointer transition-colors duration-150"
+                className="h-8 rounded-[var(--radius-control)] border border-border bg-surface-muted text-foreground hover:border-brand-border hover:text-brand flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 <Icon size={14} />
               </button>
@@ -213,8 +213,8 @@ export default function MultiSelectInspectorPanel({
         </div>
 
         {/* Match Dimensions */}
-        <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <div className="space-y-2 border-t border-border pt-3">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
             Igualar Dimensões (pelo 1º selecionado)
           </span>
           <div className="grid grid-cols-3 gap-1.5">
@@ -231,9 +231,9 @@ export default function MultiSelectInspectorPanel({
         </div>
 
         {/* Smart Auto-Arrange Row / Stack */}
-        <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-2 border-t border-border pt-3">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-500">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-brand">
               Auto-Layout Inteligente
             </span>
             <div className="flex items-center gap-1">
@@ -243,10 +243,10 @@ export default function MultiSelectInspectorPanel({
                   type="button"
                   onClick={() => setArrangeGap(g)}
                   className={cn(
-                    "rounded px-1.5 py-0.5 text-[10px] font-mono cursor-pointer",
+                    "rounded-[var(--radius-control)] px-1.5 py-0.5 text-[10px] font-mono cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                     arrangeGap === g
-                      ? "bg-indigo-600 text-white"
-                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-500",
+                      ? "bg-brand text-brand-foreground"
+                      : "bg-surface-muted text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {g}px
@@ -285,8 +285,8 @@ export default function MultiSelectInspectorPanel({
         </div>
 
         {/* Group Nudge */}
-        <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <div className="space-y-2 border-t border-border pt-3">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
             Ajuste Fino do Grupo (px)
           </span>
           <div className="grid grid-cols-4 gap-1">
@@ -306,8 +306,8 @@ export default function MultiSelectInspectorPanel({
         </div>
 
         {/* Batch Style */}
-        <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <div className="space-y-2 border-t border-border pt-3">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
             Estilo de Container em Lote
           </span>
           <div className="grid grid-cols-2 gap-2">
@@ -338,7 +338,7 @@ export default function MultiSelectInspectorPanel({
         </div>
 
         {/* Batch Duplicate / Delete */}
-        <div className="grid grid-cols-2 gap-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="grid grid-cols-2 gap-2 border-t border-border pt-3">
           <Button
             size="sm"
             variant="outline"

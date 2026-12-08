@@ -19,7 +19,7 @@ export default function DataDisplayPropsEditors({
   return (
     <>
       {el.type === "stat_card" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Título do KPI"
@@ -99,7 +99,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "chart" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <SelectField
             size="sm"
             label="Tipo de Gráfico"
@@ -196,7 +196,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, label: e.target.value };
                       updateSingleProp("series", next);
                     }}
-                    className="flex-1 min-w-0 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-xs"
+                    className="flex-1 min-w-0 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                   <select
                     value={asStr(obj.color, "indigo")}
@@ -205,7 +205,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, color: e.target.value };
                       updateSingleProp("series", next);
                     }}
-                    className="w-20 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1 py-1 text-[11px]"
+                    className="w-20 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1 py-1 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
                     <option value="indigo">Indigo</option>
                     <option value="emerald">Emerald</option>
@@ -219,7 +219,7 @@ export default function DataDisplayPropsEditors({
               );
             })}
           </div>
-          <div className="space-y-1.5 pt-1 border-t border-zinc-100 dark:border-zinc-800">
+          <div className="space-y-1.5 pt-1 border-t border-border">
             <div className="flex items-center justify-between">
               <span className="font-semibold">Pontos de Dados</span>
               <Button
@@ -250,7 +250,7 @@ export default function DataDisplayPropsEditors({
               return (
                 <div
                   key={idx}
-                  className="rounded border border-zinc-200 dark:border-zinc-800 p-1.5 space-y-1"
+                  className="rounded-[var(--radius-control)] border border-border bg-surface p-1.5 space-y-1"
                 >
                   <div className="flex items-center gap-1">
                     <input
@@ -262,7 +262,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, label: e.target.value };
                         updateSingleProp("data", next);
                       }}
-                      className="flex-1 min-w-0 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1.5 py-0.5 text-[11px] font-semibold"
+                      className="flex-1 min-w-0 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1.5 py-0.5 text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     {renderArrayRowControls(arr, idx, "data")}
                   </div>
@@ -273,7 +273,7 @@ export default function DataDisplayPropsEditors({
                         const sKey = asStr(sObj.key, `s${sIdx + 1}`);
                         const sLabel = asStr(sObj.label, sKey);
                         return (
-                          <label key={sKey} className="flex items-center gap-1 text-[10px] text-zinc-500">
+                          <label key={sKey} className="flex items-center gap-1 text-[10px] text-muted-foreground">
                             <span className="truncate max-w-[54px]" title={sLabel}>
                               {sLabel}:
                             </span>
@@ -285,7 +285,7 @@ export default function DataDisplayPropsEditors({
                                 next[idx] = { ...obj, [sKey]: Number(e.target.value) || 0 };
                                 updateSingleProp("data", next);
                               }}
-                              className="w-full min-w-0 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1 py-0.5 text-[11px] font-mono text-zinc-800 dark:text-zinc-200"
+                              className="w-full min-w-0 rounded-[var(--radius-control)] border border-input-border bg-surface-muted px-1 py-0.5 text-[11px] font-mono text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                             />
                           </label>
                         );
@@ -300,7 +300,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "progress" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Rótulo"
@@ -344,7 +344,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "service_status_card" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Nome do Serviço"
@@ -389,7 +389,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "table" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="grid grid-cols-2 gap-2">
             <SelectField
               size="sm"
@@ -454,7 +454,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, label: e.target.value };
                       updateSingleProp("columns", next);
                     }}
-                    className="flex-1 min-w-0 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-xs"
+                    className="flex-1 min-w-0 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                   <select
                     value={asStr(obj.align, "left")}
@@ -463,7 +463,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, align: e.target.value };
                       updateSingleProp("columns", next);
                     }}
-                    className="w-16 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1 py-1 text-[11px]"
+                    className="w-16 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1 py-1 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
                     <option value="left">Esq.</option>
                     <option value="center">Centro</option>
@@ -474,7 +474,7 @@ export default function DataDisplayPropsEditors({
               );
             })}
           </div>
-          <div className="space-y-1.5 pt-1 border-t border-zinc-100 dark:border-zinc-800">
+          <div className="space-y-1.5 pt-1 border-t border-border">
             <div className="flex items-center justify-between">
               <span className="font-semibold">Linhas da Grade</span>
               <Button
@@ -503,10 +503,10 @@ export default function DataDisplayPropsEditors({
               return (
                 <div
                   key={rIdx}
-                  className="rounded border border-zinc-200 dark:border-zinc-800 p-1.5 space-y-1"
+                  className="rounded-[var(--radius-control)] border border-border bg-surface p-1.5 space-y-1"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                       Linha #{rIdx + 1}
                     </span>
                     {renderArrayRowControls(arr, rIdx, "rows")}
@@ -528,7 +528,7 @@ export default function DataDisplayPropsEditors({
                             next[rIdx] = { ...rowObj, [cKey]: e.target.value };
                             updateSingleProp("rows", next);
                           }}
-                          className="min-w-0 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1.5 py-0.5 text-[11px]"
+                          className="min-w-0 rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-1.5 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                         />
                       );
                     })}
@@ -541,7 +541,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "filter_bar" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Texto Botão Limpar"
@@ -577,7 +577,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, label: e.target.value };
                       updateSingleProp("filters", next);
                     }}
-                    className="w-20 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1.5 py-1 text-xs"
+                    className="w-20 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1.5 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                   <input
                     type="text"
@@ -588,7 +588,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, value: e.target.value };
                       updateSingleProp("filters", next);
                     }}
-                    className="flex-1 min-w-0 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1.5 py-1 text-xs"
+                    className="flex-1 min-w-0 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1.5 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                   {renderArrayRowControls(arr, idx, "filters")}
                 </div>
@@ -599,7 +599,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "description_list" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Título"
@@ -649,7 +649,7 @@ export default function DataDisplayPropsEditors({
             {(Array.isArray(p.items) ? p.items : []).map((it, idx, arr) => {
               const obj = (it && typeof it === "object" ? it : {}) as Record<string, unknown>;
               return (
-                <div key={idx} className="space-y-1 rounded border border-zinc-200 dark:border-zinc-800 p-1.5">
+                <div key={idx} className="space-y-1 rounded-[var(--radius-control)] border border-border bg-surface p-1.5">
                   <div className="flex items-center gap-1">
                     <input
                       type="text"
@@ -659,7 +659,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, label: e.target.value };
                         updateSingleProp("items", next);
                       }}
-                      className="flex-1 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1.5 py-0.5 text-[11px] font-semibold"
+                      className="flex-1 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1.5 py-0.5 text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     {renderArrayRowControls(arr, idx, "items")}
                   </div>
@@ -671,7 +671,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, value: e.target.value };
                       updateSingleProp("items", next);
                     }}
-                    className="w-full rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1.5 py-0.5 text-[11px]"
+                    className="w-full rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-1.5 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                 </div>
               );
@@ -681,7 +681,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "timeline" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="grid grid-cols-2 gap-2">
             <SelectField
               size="sm"
@@ -733,7 +733,7 @@ export default function DataDisplayPropsEditors({
               return (
                 <div
                   key={idx}
-                  className="space-y-1 rounded border border-zinc-200 dark:border-zinc-800 p-1.5"
+                  className="space-y-1 rounded-[var(--radius-control)] border border-border bg-surface p-1.5"
                 >
                   <div className="flex items-center gap-1">
                     <input
@@ -745,7 +745,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, title: e.target.value };
                         updateSingleProp("items", next);
                       }}
-                      className="flex-1 min-w-0 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1.5 py-0.5 text-[11px] font-semibold"
+                      className="flex-1 min-w-0 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1.5 py-0.5 text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     {renderArrayRowControls(arr, idx, "items")}
                   </div>
@@ -759,7 +759,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, date: e.target.value };
                         updateSingleProp("items", next);
                       }}
-                      className="rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1.5 py-0.5 text-[11px]"
+                      className="rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-1.5 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     <input
                       type="text"
@@ -770,7 +770,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, badge: e.target.value };
                         updateSingleProp("items", next);
                       }}
-                      className="rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1.5 py-0.5 text-[11px]"
+                      className="rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-1.5 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                   </div>
                   <input
@@ -782,7 +782,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, description: e.target.value };
                       updateSingleProp("items", next);
                     }}
-                    className="w-full rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1.5 py-0.5 text-[11px]"
+                    className="w-full rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-1.5 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                 </div>
               );
@@ -792,7 +792,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "activity_feed" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Título do Feed"
@@ -827,7 +827,7 @@ export default function DataDisplayPropsEditors({
               return (
                 <div
                   key={idx}
-                  className="space-y-1 rounded border border-zinc-200 dark:border-zinc-800 p-1.5"
+                  className="space-y-1 rounded-[var(--radius-control)] border border-border bg-surface p-1.5"
                 >
                   <div className="flex items-center gap-1">
                     <input
@@ -839,7 +839,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, title: e.target.value };
                         updateSingleProp("events", next);
                       }}
-                      className="flex-1 min-w-0 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1.5 py-0.5 text-[11px] font-semibold"
+                      className="flex-1 min-w-0 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1.5 py-0.5 text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     {renderArrayRowControls(arr, idx, "events")}
                   </div>
@@ -853,7 +853,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, actorName: e.target.value };
                         updateSingleProp("events", next);
                       }}
-                      className="rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1.5 py-0.5 text-[11px]"
+                      className="rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-1.5 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     <input
                       type="text"
@@ -864,7 +864,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, timestamp: e.target.value };
                         updateSingleProp("events", next);
                       }}
-                      className="rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1.5 py-0.5 text-[11px]"
+                      className="rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-1.5 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                   </div>
                   <input
@@ -876,7 +876,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, description: e.target.value };
                       updateSingleProp("events", next);
                     }}
-                    className="w-full rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1.5 py-0.5 text-[11px]"
+                    className="w-full rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-1.5 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                 </div>
               );
@@ -886,7 +886,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "accordion" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="grid grid-cols-2 gap-2">
             <SelectField
               size="sm"
@@ -943,7 +943,7 @@ export default function DataDisplayPropsEditors({
               return (
                 <div
                   key={idx}
-                  className="space-y-1 rounded border border-zinc-200 dark:border-zinc-800 p-1.5"
+                  className="space-y-1 rounded-[var(--radius-control)] border border-border bg-surface p-1.5"
                 >
                   <div className="flex items-center gap-1">
                     <input
@@ -955,7 +955,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, title: e.target.value };
                         updateSingleProp("items", next);
                       }}
-                      className="flex-1 min-w-0 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1.5 py-0.5 text-[11px] font-semibold"
+                      className="flex-1 min-w-0 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1.5 py-0.5 text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     <input
                       type="text"
@@ -966,7 +966,7 @@ export default function DataDisplayPropsEditors({
                         next[idx] = { ...obj, badge: e.target.value };
                         updateSingleProp("items", next);
                       }}
-                      className="w-16 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1 py-0.5 text-[11px]"
+                      className="w-16 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1 py-0.5 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     {renderArrayRowControls(arr, idx, "items")}
                   </div>
@@ -979,7 +979,7 @@ export default function DataDisplayPropsEditors({
                       next[idx] = { ...obj, content: e.target.value };
                       updateSingleProp("items", next);
                     }}
-                    className="w-full rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-1.5 py-1 text-[11px]"
+                    className="w-full rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-1.5 py-1 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                 </div>
               );
@@ -989,7 +989,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "tree_view" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="grid grid-cols-2 gap-2">
             <SelectField
               size="sm"
@@ -1023,7 +1023,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "transfer_list" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Título Lista Origem"
@@ -1040,7 +1040,7 @@ export default function DataDisplayPropsEditors({
       )}
 
       {el.type === "calendar" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <SelectField
             size="sm"
             label="Densidade"

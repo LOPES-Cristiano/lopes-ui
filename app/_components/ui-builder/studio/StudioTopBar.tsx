@@ -85,10 +85,10 @@ export default function StudioTopBar({
 }: StudioTopBarProps) {
   return (
     <>
-    <header className="min-h-13 h-auto py-1.5 lg:py-0 lg:h-13 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 flex flex-wrap items-center justify-between gap-2 lg:gap-3 select-none">
+    <header className="min-h-13 h-auto py-1.5 lg:py-0 lg:h-13 shrink-0 border-b border-border bg-surface px-3 flex flex-wrap items-center justify-between gap-2 lg:gap-3 select-none">
       {/* Left: Studio Identity + Editable Title + Templates Trigger */}
       <div className="flex items-center gap-2.5 min-w-0">
-        <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+        <div className="h-8 w-8 rounded-[var(--radius-control)] bg-brand text-brand-foreground flex items-center justify-center shadow-[var(--shadow-control)] shrink-0">
           <LayoutDashboard size={16} />
         </div>
 
@@ -101,10 +101,10 @@ export default function StudioTopBar({
                 updateConfig((prev) => ({ ...prev, title: e.target.value }), false)
               }
               aria-label="Título da tela no UI Studio"
-              className="max-w-[200px] sm:max-w-[260px] truncate rounded px-1.5 py-0.5 text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="max-w-[200px] sm:max-w-[260px] truncate rounded-[var(--radius-control)] px-1.5 py-0.5 text-xs sm:text-sm font-bold text-foreground hover:bg-surface-hover focus:bg-background focus:outline-none focus:ring-1 focus:ring-brand"
             />
             {!isEasyMode && (
-              <span className="hidden xl:inline-flex items-center rounded-md bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+              <span className="hidden xl:inline-flex items-center rounded-[var(--radius-control)] bg-surface-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                 {config.route}
               </span>
             )}
@@ -122,7 +122,7 @@ export default function StudioTopBar({
             }
             setPresetsOpen((v) => !v);
           }}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100/80 dark:hover:bg-indigo-950/70 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 transition-colors duration-150 cursor-pointer shrink-0 active:scale-95"
+          className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-brand-border bg-brand-soft hover:bg-brand-soft/80 px-2.5 py-1.5 text-xs font-semibold text-brand-soft-foreground transition-colors duration-150 cursor-pointer shrink-0 active:scale-95"
         >
           <Sparkles size={13} />
           <span className="hidden sm:inline">{isEasyMode ? "Modelos" : "Templates"}</span>
@@ -131,7 +131,7 @@ export default function StudioTopBar({
       </div>
 
       {/* Center: Spring Animated Mode Switcher */}
-      <div className="flex items-center rounded-xl bg-zinc-100 dark:bg-zinc-800/90 p-1 gap-0.5 shrink-0">
+      <div className="flex items-center rounded-[var(--radius-card)] bg-surface-muted p-1 gap-0.5 shrink-0">
         {(isEasyMode
           ? ([
               { id: "canvas", label: "Montar Tela", icon: PenTool },
@@ -154,20 +154,20 @@ export default function StudioTopBar({
                 setInlineEditId(null);
               }}
               className={cn(
-                "relative rounded-lg px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 cursor-pointer",
+                "relative rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 cursor-pointer",
                 active
-                  ? "text-zinc-900 dark:text-zinc-100"
-                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {active && (
                 <motion.span
                   layoutId="ui-studio-mode-pill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-white dark:bg-zinc-900 shadow-xs"
+                  className="absolute inset-0 rounded-[var(--radius-control)] bg-surface shadow-[var(--shadow-control)]"
                 />
               )}
-              <Icon size={13} className={cn("relative z-10", active && "text-indigo-500")} />
+              <Icon size={13} className={cn("relative z-10", active && "text-brand")} />
               <span className="relative z-10 hidden md:inline">{item.label}</span>
             </button>
           );
@@ -180,7 +180,7 @@ export default function StudioTopBar({
         <div
           role="group"
           aria-label="Nível de interface do estúdio"
-          className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/90 dark:bg-zinc-800/80 p-0.5 text-[11px] font-semibold"
+          className="inline-flex items-center rounded-[var(--radius-control)] border border-border bg-surface-muted p-0.5 text-[11px] font-semibold"
         >
           <button
             type="button"
@@ -191,10 +191,10 @@ export default function StudioTopBar({
             }}
             title="Modo Fácil: interface limpa estilo Paint, sem termos técnicos"
             className={cn(
-              "rounded-md px-2 py-1 inline-flex items-center gap-1 transition-colors cursor-pointer",
+              "rounded-[var(--radius-control)] px-2 py-1 inline-flex items-center gap-1 transition-colors duration-150 cursor-pointer",
               isEasyMode
-                ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
-                : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
+                ? "bg-surface text-brand shadow-[var(--shadow-control)]"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             <Wand2 size={11} />
@@ -205,10 +205,10 @@ export default function StudioTopBar({
             onClick={() => setExperienceMode("pro")}
             title="Modo Avançado: réguas, código TSX, JSON, camadas e 160+ componentes"
             className={cn(
-              "rounded-md px-2 py-1 inline-flex items-center gap-1 transition-colors cursor-pointer",
+              "rounded-[var(--radius-control)] px-2 py-1 inline-flex items-center gap-1 transition-colors duration-150 cursor-pointer",
               !isEasyMode
-                ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs"
-                : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
+                ? "bg-surface text-foreground shadow-[var(--shadow-control)]"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             <SlidersHorizontal size={11} />
@@ -232,7 +232,7 @@ export default function StudioTopBar({
               type="button"
               title="Importar arquivo .json"
               onClick={() => fileInputRef.current?.click()}
-              className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors duration-150"
+              className="h-8 w-8 rounded-[var(--radius-control)] border border-border hover:bg-surface-hover flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors duration-150"
             >
               <Upload size={14} />
             </button>
@@ -241,14 +241,14 @@ export default function StudioTopBar({
               type="button"
               title="Exportar arquivo .json"
               onClick={handleDownloadJson}
-              className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors duration-150"
+              className="h-8 w-8 rounded-[var(--radius-control)] border border-border hover:bg-surface-hover flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors duration-150"
             >
               <FileJson size={14} />
             </button>
           </>
         )}
 
-        <div className="h-5 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5" />
+        <div className="h-5 w-px bg-border mx-0.5" />
 
         {mode === "canvas" && (
           <>
@@ -257,10 +257,10 @@ export default function StudioTopBar({
               title={showLeftCatalog ? "Ocultar Blocos" : "Mostrar Blocos"}
               onClick={() => setShowLeftCatalog((v) => !v)}
               className={cn(
-                "h-8 w-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors duration-150",
+                "h-8 w-8 rounded-[var(--radius-control)] border flex items-center justify-center cursor-pointer transition-colors duration-150",
                 showLeftCatalog
-                  ? "border-indigo-300 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400"
-                  : "border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                  ? "border-brand-border bg-brand-soft text-brand-soft-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground hover:bg-surface-hover",
               )}
             >
               <PanelLeft size={14} />
@@ -270,10 +270,10 @@ export default function StudioTopBar({
               title={showRightInspector ? "Ocultar Ajustes" : "Mostrar Ajustes"}
               onClick={() => setShowRightInspector((v) => !v)}
               className={cn(
-                "h-8 w-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors duration-150",
+                "h-8 w-8 rounded-[var(--radius-control)] border flex items-center justify-center cursor-pointer transition-colors duration-150",
                 showRightInspector
-                  ? "border-indigo-300 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400"
-                  : "border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                  ? "border-brand-border bg-brand-soft text-brand-soft-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground hover:bg-surface-hover",
               )}
             >
               <PanelRight size={14} />
@@ -286,10 +286,10 @@ export default function StudioTopBar({
           title={isFullscreen ? "Sair da Tela Cheia" : "Expandir em Tela Cheia"}
           onClick={() => setIsFullscreen((v) => !v)}
           className={cn(
-            "h-8 w-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors duration-150",
+            "h-8 w-8 rounded-[var(--radius-control)] border flex items-center justify-center cursor-pointer transition-colors duration-150",
             isFullscreen
-              ? "border-indigo-500 bg-indigo-600 text-white"
-              : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+              ? "border-brand bg-brand text-brand-foreground"
+              : "border-border text-muted-foreground hover:text-foreground hover:bg-surface-hover",
           )}
         >
           {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
@@ -309,10 +309,10 @@ export default function StudioTopBar({
           />
           <div
             style={{ top: presetsPos.top, left: presetsPos.left }}
-            className="fixed z-[6500] w-96 max-w-[calc(100vw-24px)] rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl p-2 space-y-1"
+            className="fixed z-[6500] w-96 max-w-[calc(100vw-24px)] rounded-[var(--radius-overlay)] border border-border bg-surface shadow-[var(--shadow-overlay)] p-2 space-y-1"
           >
-            <div className="px-2.5 py-1.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+            <div className="px-2.5 py-1.5 border-b border-border flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 {isEasyMode ? "Escolha um Modelo" : "Templates 2D — Lopes UI Studio"}
               </span>
               <Badge label={`${STUDIO_PRESETS.length} modelos`} variant="primary" size="xs" />
@@ -331,19 +331,19 @@ export default function StudioTopBar({
                 announce("Tela em branco pronta para desenhar.");
                 toast.success("Tela em branco criada! Arraste ou desenhe seus blocos.");
               }}
-              className="w-full text-left rounded-xl p-2.5 flex items-start gap-2.5 transition-colors duration-150 cursor-pointer hover:bg-emerald-50/80 dark:hover:bg-emerald-950/30 border border-dashed border-zinc-200 dark:border-zinc-700 mb-1"
+              className="w-full text-left rounded-[var(--radius-card)] p-2.5 flex items-start gap-2.5 transition-colors duration-150 cursor-pointer hover:bg-success-soft border border-dashed border-border-strong mb-1"
             >
-              <span className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+              <span className="h-8 w-8 rounded-[var(--radius-control)] bg-success-soft text-success flex items-center justify-center shrink-0 mt-0.5">
                 <Plus size={15} />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                  <span className="text-xs font-bold text-foreground">
                     Tela em Branco (Começar do Zero)
                   </span>
                   <Badge label="Livre" variant="success" size="xs" />
                 </div>
-                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5">
+                <p className="text-[11px] text-muted-foreground leading-snug mt-0.5">
                   Folha limpa para arrastar ou desenhar seus próprios blocos.
                 </p>
               </div>
@@ -362,23 +362,23 @@ export default function StudioTopBar({
                     toast.success(`Template "${preset.name}" carregado!`);
                   }}
                   className={cn(
-                    "w-full text-left rounded-xl p-2.5 flex items-start gap-2.5 transition-colors duration-150 cursor-pointer",
+                    "w-full text-left rounded-[var(--radius-card)] p-2.5 flex items-start gap-2.5 transition-colors duration-150 cursor-pointer",
                     isCurrent
-                      ? "bg-indigo-50/80 dark:bg-indigo-950/40 ring-1 ring-indigo-300 dark:ring-indigo-800"
-                      : "hover:bg-zinc-100 dark:hover:bg-zinc-800/70",
+                      ? "bg-brand-soft ring-1 ring-brand-border"
+                      : "hover:bg-surface-hover",
                   )}
                 >
-                  <span className="h-8 w-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="h-8 w-8 rounded-[var(--radius-control)] bg-brand-soft text-brand-soft-foreground flex items-center justify-center shrink-0 mt-0.5">
                     <IconComp size={15} />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                      <span className="text-xs font-bold text-foreground truncate">
                         {preset.name}
                       </span>
                       <Badge label={preset.badge} variant="info" size="xs" />
                     </div>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5">
+                    <p className="text-[11px] text-muted-foreground leading-snug mt-0.5">
                       {preset.description}
                     </p>
                   </div>

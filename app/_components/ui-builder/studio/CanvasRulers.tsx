@@ -33,10 +33,10 @@ export function CanvasXRuler({
   sessionRef,
 }: CanvasXRulerProps) {
   return (
-    <div className="sticky top-0 z-30 flex h-6 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xs border-b border-zinc-200 dark:border-zinc-800 select-none">
+    <div className="sticky top-0 z-30 flex h-6 bg-surface/95 backdrop-blur-xs border-b border-border select-none">
       <div
         style={{ width: RULER_SIZE, height: RULER_SIZE }}
-        className="sticky left-0 z-40 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center font-mono text-[9px] font-bold text-zinc-500"
+        className="sticky left-0 z-40 shrink-0 border-r border-border bg-surface-muted flex items-center justify-center font-mono text-[9px] font-bold text-muted-foreground"
       >
         px
       </div>
@@ -87,12 +87,12 @@ export function CanvasXRuler({
             >
               <div
                 className={cn(
-                  "w-px bg-zinc-300 dark:bg-zinc-700",
-                  t.major ? "h-3.5 bg-zinc-400 dark:bg-zinc-500" : t.medium ? "h-2" : "h-1",
+                  "w-px bg-border",
+                  t.major ? "h-3.5 bg-muted-foreground/60" : t.medium ? "h-2" : "h-1",
                 )}
               />
               {t.major && zoom >= 0.45 && (
-                <span className="absolute -top-2.5 left-1 font-mono text-[9px] text-zinc-400">
+                <span className="absolute -top-2.5 left-1 font-mono text-[9px] text-muted-foreground">
                   {t.pos}
                 </span>
               )}
@@ -103,7 +103,7 @@ export function CanvasXRuler({
         {mousePos && (
           <div
             style={{ left: (CANVAS_PAD + mousePos.x) * zoom }}
-            className="absolute inset-y-0 w-px bg-rose-500 pointer-events-none"
+            className="absolute inset-y-0 w-px bg-danger pointer-events-none"
           />
         )}
       </div>
@@ -162,7 +162,7 @@ export function CanvasYRuler({
         width: RULER_SIZE,
         height: (effectiveHeight + CANVAS_PAD * 2) * zoom,
       }}
-      className="sticky left-0 z-20 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xs overflow-hidden select-none cursor-col-resize"
+      className="sticky left-0 z-20 shrink-0 border-r border-border bg-surface/95 backdrop-blur-xs overflow-hidden select-none cursor-col-resize"
     >
       {/* Selection Projection Band on Y Ruler */}
       {selectionBounds && (
@@ -184,12 +184,12 @@ export function CanvasYRuler({
           >
             <div
               className={cn(
-                "h-px bg-zinc-300 dark:bg-zinc-700",
-                t.major ? "w-3.5 bg-zinc-400 dark:bg-zinc-500" : t.medium ? "w-2" : "w-1",
+                "h-px bg-border",
+                t.major ? "w-3.5 bg-muted-foreground/60" : t.medium ? "w-2" : "w-1",
               )}
             />
             {t.major && zoom >= 0.45 && (
-              <span className="absolute right-1.5 -top-3 font-mono text-[8px] text-zinc-400">
+              <span className="absolute right-1.5 -top-3 font-mono text-[8px] text-muted-foreground">
                 {t.pos}
               </span>
             )}
@@ -200,7 +200,7 @@ export function CanvasYRuler({
       {mousePos && (
         <div
           style={{ top: (CANVAS_PAD + mousePos.y) * zoom }}
-          className="absolute inset-x-0 h-px bg-rose-500 pointer-events-none"
+          className="absolute inset-x-0 h-px bg-danger pointer-events-none"
         />
       )}
     </div>

@@ -54,23 +54,23 @@ export default function ElementQuickBar({
     <div
       onMouseDown={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
-      className="absolute -top-11 left-0 z-50 flex items-center gap-0.5 rounded-xl bg-zinc-900/95 dark:bg-zinc-800/95 text-white px-2 py-1 shadow-xl border border-zinc-700/80 whitespace-nowrap select-none backdrop-blur-xs"
+      className="dark absolute -top-11 left-0 z-50 flex items-center gap-0.5 rounded-[var(--radius-card)] bg-surface/95 text-foreground px-2 py-1 shadow-[var(--shadow-floating)] border border-border whitespace-nowrap select-none backdrop-blur-xs"
     >
-      <span className="inline-flex items-center gap-1 pr-1.5 text-[11px] font-semibold text-zinc-200 max-w-[140px] truncate">
-        {element.locked && <Lock size={10} className="text-amber-400 shrink-0" />}
+      <span className="inline-flex items-center gap-1 pr-1.5 text-[11px] font-semibold text-foreground max-w-[140px] truncate">
+        {element.locked && <Lock size={10} className="text-warning shrink-0" />}
         <span className="truncate">{friendlyLabel}</span>
       </span>
 
       {!element.locked && (
         <>
-          <div className="h-4 w-px bg-zinc-700 mx-0.5" />
+          <div className="h-4 w-px bg-border mx-0.5" />
 
           {canEditInline && (
             <button
               type="button"
               onClick={onStartInlineEdit}
               title="Editar texto (ou clique 2 vezes no bloco)"
-              className="h-7 px-2 rounded-lg hover:bg-zinc-700/80 active:scale-95 text-[11px] font-semibold text-indigo-300 inline-flex items-center gap-1 cursor-pointer transition-all"
+              className="h-7 px-2 rounded-[var(--radius-control)] hover:bg-surface-hover active:scale-95 text-[11px] font-semibold text-brand-soft-foreground inline-flex items-center gap-1 cursor-pointer transition-[background-color,color,transform] duration-150"
             >
               <Edit3 size={12} />
               <span>Editar texto</span>
@@ -86,8 +86,8 @@ export default function ElementQuickBar({
               aria-label="Mudar cor de fundo"
               aria-expanded={colorsOpen}
               className={cn(
-                "h-7 w-7 rounded-lg flex items-center justify-center cursor-pointer transition-all active:scale-95",
-                colorsOpen ? "bg-indigo-600 text-white" : "hover:bg-zinc-700/80 text-zinc-200",
+                "h-7 w-7 rounded-[var(--radius-control)] flex items-center justify-center cursor-pointer transition-[background-color,color,transform] duration-150 active:scale-95",
+                colorsOpen ? "bg-brand text-brand-foreground" : "hover:bg-surface-hover text-foreground",
               )}
             >
               <Palette size={13} />
@@ -96,7 +96,7 @@ export default function ElementQuickBar({
             {colorsOpen && (
               <div
                 onMouseDown={(e) => e.stopPropagation()}
-                className="absolute top-9 left-0 z-50 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 shadow-2xl flex items-center gap-1.5"
+                className="absolute top-9 left-0 z-50 rounded-[var(--radius-card)] border border-border bg-surface p-2 shadow-[var(--shadow-overlay)] flex items-center gap-1.5"
               >
                 {PAINT_BG_SWATCHES.map((sw) => {
                   const isActive = currentBg === sw.value;
@@ -114,8 +114,8 @@ export default function ElementQuickBar({
                         "h-6 w-6 rounded-full border transition-transform hover:scale-110 cursor-pointer",
                         sw.previewCls,
                         isActive
-                          ? "ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-zinc-900 border-indigo-500"
-                          : "border-zinc-300 dark:border-zinc-600",
+                          ? "ring-2 ring-brand ring-offset-2 ring-offset-surface border-brand"
+                          : "border-border-strong",
                       )}
                     />
                   );
@@ -129,7 +129,7 @@ export default function ElementQuickBar({
             onClick={onBringToFront}
             title="Trazer para a frente"
             aria-label="Trazer para a frente"
-            className="h-7 w-7 rounded-lg hover:bg-zinc-700/80 active:scale-95 text-zinc-200 flex items-center justify-center cursor-pointer transition-all"
+            className="h-7 w-7 rounded-[var(--radius-control)] hover:bg-surface-hover active:scale-95 text-foreground flex items-center justify-center cursor-pointer transition-[background-color,color,transform] duration-150"
           >
             <ArrowUpToLine size={13} />
           </button>
@@ -139,7 +139,7 @@ export default function ElementQuickBar({
             onClick={onSendToBack}
             title="Enviar para trás"
             aria-label="Enviar para trás"
-            className="h-7 w-7 rounded-lg hover:bg-zinc-700/80 active:scale-95 text-zinc-200 flex items-center justify-center cursor-pointer transition-all"
+            className="h-7 w-7 rounded-[var(--radius-control)] hover:bg-surface-hover active:scale-95 text-foreground flex items-center justify-center cursor-pointer transition-[background-color,color,transform] duration-150"
           >
             <ArrowDownToLine size={13} />
           </button>
@@ -149,7 +149,7 @@ export default function ElementQuickBar({
             onClick={onDuplicate}
             title="Duplicar bloco"
             aria-label="Duplicar bloco"
-            className="h-7 w-7 rounded-lg hover:bg-zinc-700/80 active:scale-95 text-zinc-200 flex items-center justify-center cursor-pointer transition-all"
+            className="h-7 w-7 rounded-[var(--radius-control)] hover:bg-surface-hover active:scale-95 text-foreground flex items-center justify-center cursor-pointer transition-[background-color,color,transform] duration-150"
           >
             <Copy size={13} />
           </button>
@@ -159,7 +159,7 @@ export default function ElementQuickBar({
             onClick={onDelete}
             title="Apagar bloco"
             aria-label="Apagar bloco"
-            className="h-7 w-7 rounded-lg hover:bg-rose-600/90 active:scale-95 text-rose-400 hover:text-white flex items-center justify-center cursor-pointer transition-all"
+            className="h-7 w-7 rounded-[var(--radius-control)] hover:bg-danger-soft active:scale-95 text-danger flex items-center justify-center cursor-pointer transition-[background-color,color,transform] duration-150"
           >
             <Trash2 size={13} />
           </button>

@@ -988,12 +988,12 @@ function UIBuilderStudioCore() {
   const isDrawMode = activeTool === "draw" && Boolean(drawToolType) && !spacePressed;
   const artboardBgCls =
     config.background === "white"
-      ? "bg-white dark:bg-zinc-900"
+      ? "bg-surface"
       : config.background === "zinc"
-        ? "bg-zinc-100 dark:bg-zinc-950"
+        ? "bg-surface-muted"
         : config.background === "transparent"
           ? "bg-[repeating-conic-gradient(#e4e4e7_0%_25%,transparent_0%_50%)] bg-[length:20px_20px]"
-          : "bg-slate-50 dark:bg-zinc-950";
+          : "bg-background";
 
   return (
     <div
@@ -1001,7 +1001,7 @@ function UIBuilderStudioCore() {
         if (contextMenu) setContextMenu(null);
       }}
       className={cn(
-        "flex flex-col bg-zinc-100 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 overflow-hidden",
+        "flex flex-col bg-surface-muted text-foreground overflow-hidden",
         isFullscreen ? "fixed inset-0 z-[500]" : "h-[calc(100vh-4rem)] w-full",
       )}
     >
@@ -1130,14 +1130,14 @@ function UIBuilderStudioCore() {
                   ) : (
                     <div className="flex flex-col h-full">
                       {isEasyMode && showAllCatalogInEasy && (
-                        <div className="px-2.5 py-1.5 border-r border-b border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/80 dark:bg-indigo-950/40 flex items-center justify-between">
-                          <span className="text-[11px] font-semibold text-indigo-800 dark:text-indigo-200">
+                        <div className="px-2.5 py-1.5 border-r border-b border-brand-border bg-brand-soft flex items-center justify-between">
+                          <span className="text-[11px] font-semibold text-brand-soft-foreground">
                             Catálogo completo
                           </span>
                           <button
                             type="button"
                             onClick={() => setShowAllCatalogInEasy(false)}
-                            className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                            className="text-[11px] font-bold text-brand hover:underline cursor-pointer"
                           >
                             ← Voltar aos essenciais
                           </button>
@@ -1164,7 +1164,7 @@ function UIBuilderStudioCore() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-3 left-1/2 -translate-x-1/2 z-40 rounded-full bg-indigo-600 text-white px-4 py-1.5 shadow-lg flex items-center gap-2.5 text-xs font-semibold select-none"
+                    className="absolute top-3 left-1/2 -translate-x-1/2 z-40 rounded-full bg-brand text-brand-foreground px-4 py-1.5 shadow-[var(--shadow-floating)] flex items-center gap-2.5 text-xs font-semibold select-none"
                   >
                     <PenTool size={13} />
                     <span>
@@ -1177,7 +1177,7 @@ function UIBuilderStudioCore() {
                         setActiveTool("select");
                         setDrawToolType(null);
                       }}
-                      className="rounded-full bg-white/20 hover:bg-white/30 px-2 py-0.5 text-[11px] font-bold cursor-pointer transition-colors"
+                      className="rounded-full bg-brand-foreground/20 hover:bg-brand-foreground/30 px-2 py-0.5 text-[11px] font-bold cursor-pointer transition-colors duration-150"
                     >
                       Sair (Esc)
                     </button>
@@ -1333,17 +1333,17 @@ function UIBuilderStudioCore() {
                       {config.showShellChrome && (
                         <div
                           style={{ width: config.width }}
-                          className="mb-1 rounded-t-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-900 text-zinc-200 px-4 py-2 flex items-center justify-between text-xs pointer-events-none"
+                          className="dark mb-1 rounded-t-[var(--radius-card)] border border-border bg-surface text-foreground px-4 py-2 flex items-center justify-between text-xs pointer-events-none"
                         >
                           <div className="flex items-center gap-2">
                             <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
                             <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
                             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                            <span className="ml-2 font-semibold text-white">
+                            <span className="ml-2 font-semibold text-foreground">
                               Lopes UI — Workspace Corporativo
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] text-zinc-400">{config.route}</span>
+                          <span className="font-mono text-[11px] text-muted-foreground">{config.route}</span>
                         </div>
                       )}
 
@@ -1461,15 +1461,15 @@ function UIBuilderStudioCore() {
                           height: effectiveHeight,
                         }}
                         className={cn(
-                          "relative rounded-xl shadow-xl ring-1 ring-zinc-300/90 dark:ring-zinc-800 transition-shadow",
+                          "relative rounded-[var(--radius-card)] shadow-[var(--shadow-floating)] ring-1 ring-border transition-shadow",
                           isDrawMode && "cursor-crosshair",
                           artboardBgCls,
                         )}
                       >
                         {/* Artboard Dimension Label Above Top-Left */}
                         {!isEasyMode && (
-                          <div className="absolute -top-6 left-0 flex items-center gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 pointer-events-none select-none">
-                            <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+                          <div className="absolute -top-6 left-0 flex items-center gap-2 text-[11px] font-mono text-muted-foreground pointer-events-none select-none">
+                            <span className="font-semibold text-foreground">
                               {config.title}
                             </span>
                             <span>·</span>
@@ -1525,7 +1525,7 @@ function UIBuilderStudioCore() {
                             style={{ top: config.height }}
                             className="absolute inset-x-0 border-t border-dashed border-amber-400/80 pointer-events-none z-[3]"
                           >
-                            <span className="absolute right-2 -top-4 rounded bg-amber-100 dark:bg-amber-950 px-1.5 py-0.5 font-mono text-[9px] text-amber-700 dark:text-amber-300">
+                            <span className="absolute right-2 -top-4 rounded bg-warning-soft px-1.5 py-0.5 font-mono text-[9px] text-warning-soft-foreground">
                               Dobra inicial ({config.height}px)
                             </span>
                           </div>
@@ -1534,15 +1534,15 @@ function UIBuilderStudioCore() {
                         {/* Empty Artboard Onboarding Prompt */}
                         {config.elements.filter((e) => !e.hidden).length === 0 && (
                           <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center pointer-events-none">
-                            <div className="pointer-events-auto rounded-2xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 bg-white/85 dark:bg-zinc-900/80 backdrop-blur-xs px-8 py-8 max-w-lg space-y-4 shadow-sm">
-                              <div className="h-12 w-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+                            <div className="pointer-events-auto rounded-[var(--radius-overlay)] border-2 border-dashed border-border-strong bg-surface/90 backdrop-blur-xs px-8 py-8 max-w-lg space-y-4 shadow-[var(--shadow-card)]">
+                              <div className="h-12 w-12 rounded-[var(--radius-overlay)] bg-brand-soft text-brand-soft-foreground flex items-center justify-center mx-auto">
                                 <Sparkles size={24} />
                               </div>
                               <div className="space-y-1.5">
-                                <p className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                                <p className="text-base font-bold text-foreground">
                                   Sua tela está prontinha para começar!
                                 </p>
-                                <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                                <p className="text-xs text-muted-foreground leading-relaxed">
                                   <strong>Arraste</strong> qualquer bloco da esquerda para cá,{" "}
                                   <strong>escolha uma forma lá em cima e desenhe na tela</strong> (como no Paint), ou escolha um modelo pronto abaixo:
                                 </p>
@@ -1559,12 +1559,12 @@ function UIBuilderStudioCore() {
                                         setSelectedIds([]);
                                         toast.success(`Modelo "${preset.name}" carregado!`);
                                       }}
-                                      className="flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 p-2.5 text-left transition-colors cursor-pointer active:scale-95"
+                                      className="flex items-center gap-2 rounded-[var(--radius-card)] border border-border bg-surface hover:border-brand-border hover:bg-brand-soft/50 p-2.5 text-left transition-colors duration-150 cursor-pointer active:scale-95"
                                     >
-                                      <span className="h-7 w-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                      <span className="h-7 w-7 rounded-[var(--radius-control)] bg-brand-soft text-brand-soft-foreground flex items-center justify-center shrink-0">
                                         <PIcon size={14} />
                                       </span>
-                                      <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-100 truncate">
+                                      <span className="text-xs font-semibold text-foreground truncate">
                                         {preset.name}
                                       </span>
                                     </button>
@@ -1691,12 +1691,12 @@ function UIBuilderStudioCore() {
                                   : !isPanMode && (el.locked ? "cursor-default" : "cursor-move"),
                                 isSelected &&
                                   (el.locked
-                                    ? "ring-2 ring-amber-500"
-                                    : "ring-2 ring-indigo-500"),
-                                isHovered && !isDrawMode && "ring-1 ring-indigo-400/80",
+                                    ? "ring-2 ring-warning"
+                                    : "ring-2 ring-brand"),
+                                isHovered && !isDrawMode && "ring-1 ring-brand/80",
                                 showWireframe &&
                                   !isSelected &&
-                                  "outline-1 outline-dashed outline-indigo-400/60",
+                                  "outline-1 outline-dashed outline-brand/60",
                               )}
                             >
                               {/* Render Actual Lopes UI Component */}
@@ -1723,7 +1723,7 @@ function UIBuilderStudioCore() {
 
                               {/* X-Ray Wireframe RBAC Tag */}
                               {showWireframe && (
-                                <div className="absolute left-1 top-1 z-30 rounded bg-indigo-950/85 px-1.5 py-0.5 font-mono text-[9px] text-indigo-200 pointer-events-none">
+                                <div className="dark absolute left-1 top-1 z-30 rounded bg-surface/90 border border-brand-border px-1.5 py-0.5 font-mono text-[9px] text-brand-soft-foreground pointer-events-none">
                                   {el.componentId || el.type}
                                 </div>
                               )}
@@ -1758,8 +1758,10 @@ function UIBuilderStudioCore() {
                                   ) : (
                                     <div
                                       className={cn(
-                                        "absolute -top-6 left-0 z-40 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold text-white shadow-sm whitespace-nowrap pointer-events-none flex items-center gap-1.5",
-                                        el.locked ? "bg-amber-600" : "bg-indigo-600",
+                                        "absolute -top-6 left-0 z-40 rounded-[var(--radius-control)] px-2 py-0.5 font-mono text-[10px] font-semibold shadow-[var(--shadow-control)] whitespace-nowrap pointer-events-none flex items-center gap-1.5",
+                                        el.locked
+                                          ? "bg-warning text-warning-foreground"
+                                          : "bg-brand text-brand-foreground",
                                       )}
                                     >
                                       {el.locked && <Lock size={9} />}
@@ -1792,7 +1794,7 @@ function UIBuilderStudioCore() {
                                           };
                                         }}
                                         className={cn(
-                                          "absolute z-50 border-2 border-indigo-600 bg-white shadow-sm hover:scale-125 transition-transform touch-none select-none",
+                                          "absolute z-50 border-2 border-brand bg-surface shadow-[var(--shadow-control)] hover:scale-125 transition-transform touch-none select-none",
                                           isEasyMode
                                             ? "h-3.5 w-3.5 rounded-full"
                                             : "h-3 w-3 rounded-xs",
@@ -1922,7 +1924,7 @@ function UIBuilderStudioCore() {
                               width: dropPreview.width,
                               height: dropPreview.height,
                             }}
-                            className="absolute z-[980] rounded-xl border-2 border-dashed border-indigo-500 bg-indigo-500/10 flex items-center justify-center font-mono text-xs font-semibold text-indigo-700 dark:text-indigo-300 pointer-events-none"
+                            className="absolute z-[980] rounded-[var(--radius-card)] border-2 border-dashed border-brand bg-brand/10 flex items-center justify-center font-mono text-xs font-semibold text-brand pointer-events-none"
                           >
                             {dropPreview.label}
                           </div>
@@ -1937,9 +1939,9 @@ function UIBuilderStudioCore() {
                               width: drawRect.width,
                               height: drawRect.height,
                             }}
-                            className="absolute z-[985] rounded-xl border-2 border-indigo-600 bg-indigo-500/15 flex items-center justify-center pointer-events-none shadow-sm"
+                            className="absolute z-[985] rounded-[var(--radius-card)] border-2 border-brand bg-brand/15 flex items-center justify-center pointer-events-none shadow-[var(--shadow-control)]"
                           >
-                            <span className="rounded-lg bg-indigo-600 text-white px-2.5 py-1 text-xs font-semibold shadow-md">
+                            <span className="rounded-[var(--radius-control)] bg-brand text-brand-foreground px-2.5 py-1 text-xs font-semibold shadow-[var(--shadow-floating)]">
                               {getFriendlyTypeName(drawToolType)}
                             </span>
                           </div>
@@ -1954,7 +1956,7 @@ function UIBuilderStudioCore() {
                               width: marqueeRect.width,
                               height: marqueeRect.height,
                             }}
-                            className="absolute z-[990] border border-indigo-500 bg-indigo-500/15 pointer-events-none"
+                            className="absolute z-[990] border border-brand bg-brand/15 pointer-events-none"
                           />
                         )}
                       </div>
@@ -2102,15 +2104,15 @@ export default function UIBuilderStudio() {
 
   if (!isClient) {
     return (
-      <div className="h-[calc(100vh-4rem)] w-full flex flex-col bg-zinc-100 dark:bg-zinc-950 animate-pulse">
-        <div className="h-13 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900" />
-        <div className="h-10 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/80" />
+      <div className="h-[calc(100vh-4rem)] w-full flex flex-col bg-surface-muted animate-pulse">
+        <div className="h-13 border-b border-border bg-surface" />
+        <div className="h-10 border-b border-border bg-surface-muted/80" />
         <div className="flex-1 flex">
-          <div className="w-72 border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hidden md:block" />
+          <div className="w-72 border-r border-border bg-surface hidden md:block" />
           <div className="flex-1 p-8">
-            <div className="h-full w-full rounded-2xl bg-white/80 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800" />
+            <div className="h-full w-full rounded-[var(--radius-overlay)] bg-surface/80 border border-border" />
           </div>
-          <div className="w-80 border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hidden lg:block" />
+          <div className="w-80 border-l border-border bg-surface hidden lg:block" />
         </div>
       </div>
     );

@@ -854,9 +854,10 @@ function AreaLine3D({
 
   const hoveredAnchor = useMemo(() => {
     if (hoveredIndex === null) return { xPct: 50, yPct: 6 };
-    const [sx] = iso([getX(hoveredIndex), benchD / 2, BZ + maxZ * 0.7], proj);
+    const x = innerX0 + (hoveredIndex / (n - 1)) * (innerX1 - innerX0);
+    const [sx] = iso([x, benchD / 2, BZ + maxZ * 0.7], proj);
     return { xPct: (sx / vbW) * 100, yPct: 5 };
-  }, [hoveredIndex, benchD, proj, vbW]);
+  }, [hoveredIndex, innerX0, innerX1, n, benchD, maxZ, proj, vbW]);
 
   return (
     <div

@@ -20,7 +20,7 @@ export default function LayoutNavPropsEditors({
   return (
     <>
       {el.type === "container_panel" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <Switch
             size="sm"
             label="Exibir Cabeçalho da Seção"
@@ -65,7 +65,7 @@ export default function LayoutNavPropsEditors({
       )}
 
       {el.type === "card" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Título do Card"
@@ -162,7 +162,7 @@ export default function LayoutNavPropsEditors({
       )}
 
       {el.type === "typography" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Texto Principal"
@@ -232,7 +232,7 @@ export default function LayoutNavPropsEditors({
       )}
 
       {el.type === "separator" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <SelectField
             size="sm"
             label="Orientação"
@@ -264,7 +264,7 @@ export default function LayoutNavPropsEditors({
       )}
 
       {el.type === "page_header" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Título Principal"
@@ -312,7 +312,7 @@ export default function LayoutNavPropsEditors({
       )}
 
       {el.type === "breadcrumb" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="grid grid-cols-2 gap-2">
             <SelectField
               size="sm"
@@ -336,7 +336,7 @@ export default function LayoutNavPropsEditors({
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-zinc-700 dark:text-zinc-300">Níveis</span>
+              <span className="font-semibold text-foreground">Níveis</span>
               <Button
                 size="sm"
                 variant="ghost"
@@ -362,7 +362,7 @@ export default function LayoutNavPropsEditors({
                       next[idx] = { ...obj, label: e.target.value };
                       updateSingleProp("items", next);
                     }}
-                    className="flex-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-xs"
+                    className="flex-1 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                   {renderArrayRowControls(arr, idx, "items")}
                 </div>
@@ -373,7 +373,7 @@ export default function LayoutNavPropsEditors({
       )}
 
       {el.type === "tabs" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="grid grid-cols-2 gap-2">
             <SelectField
               size="sm"
@@ -408,7 +408,7 @@ export default function LayoutNavPropsEditors({
           />
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-zinc-700 dark:text-zinc-300">Abas</span>
+              <span className="font-semibold text-foreground">Abas</span>
               <Button
                 size="sm"
                 variant="ghost"
@@ -432,7 +432,7 @@ export default function LayoutNavPropsEditors({
               return (
                 <div
                   key={idx}
-                  className="rounded-lg border border-zinc-200 dark:border-zinc-800 p-2 space-y-1.5"
+                  className="rounded-[var(--radius-control)] border border-border bg-surface p-2 space-y-1.5"
                 >
                   <div className="flex items-center gap-1.5">
                     <input
@@ -444,7 +444,7 @@ export default function LayoutNavPropsEditors({
                         next[idx] = { ...obj, label: e.target.value };
                         updateSingleProp("items", next);
                       }}
-                      className="flex-1 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-xs"
+                      className="flex-1 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     <input
                       type="text"
@@ -455,7 +455,7 @@ export default function LayoutNavPropsEditors({
                         next[idx] = { ...obj, badge: e.target.value };
                         updateSingleProp("items", next);
                       }}
-                      className="w-14 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-1.5 py-1 text-xs text-center"
+                      className="w-14 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-1.5 py-1 text-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     {renderArrayRowControls(arr, idx, "items")}
                   </div>
@@ -468,7 +468,7 @@ export default function LayoutNavPropsEditors({
                       next[idx] = { ...obj, content: e.target.value };
                       updateSingleProp("items", next);
                     }}
-                    className="w-full rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-2 py-1 text-[11px]"
+                    className="w-full rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-2 py-1 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                 </div>
               );
@@ -478,7 +478,7 @@ export default function LayoutNavPropsEditors({
       )}
 
       {el.type === "segmented_control" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="grid grid-cols-2 gap-2">
             <SelectField
               size="sm"
@@ -537,7 +537,7 @@ export default function LayoutNavPropsEditors({
                       next[idx] = { ...obj, label: e.target.value };
                       updateSingleProp("items", next);
                     }}
-                    className="flex-1 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-xs"
+                    className="flex-1 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                   {renderArrayRowControls(arr, idx, "items")}
                 </div>
@@ -548,7 +548,7 @@ export default function LayoutNavPropsEditors({
       )}
 
       {el.type === "stepper" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="grid grid-cols-2 gap-2">
             <NumberField
               size="sm"
@@ -591,7 +591,7 @@ export default function LayoutNavPropsEditors({
               return (
                 <div
                   key={idx}
-                  className="rounded-lg border border-zinc-200 dark:border-zinc-800 p-2 space-y-1"
+                  className="rounded-[var(--radius-control)] border border-border bg-surface p-2 space-y-1"
                 >
                   <div className="flex items-center gap-1.5">
                     <input
@@ -602,7 +602,7 @@ export default function LayoutNavPropsEditors({
                         next[idx] = { ...obj, title: e.target.value };
                         updateSingleProp("steps", next);
                       }}
-                      className="flex-1 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-xs font-medium"
+                      className="flex-1 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-2 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     {renderArrayRowControls(arr, idx, "steps")}
                   </div>
@@ -615,7 +615,7 @@ export default function LayoutNavPropsEditors({
                       next[idx] = { ...obj, description: e.target.value };
                       updateSingleProp("steps", next);
                     }}
-                    className="w-full rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 px-2 py-1 text-[11px]"
+                    className="w-full rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground px-2 py-1 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   />
                 </div>
               );

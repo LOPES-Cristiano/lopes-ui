@@ -27,7 +27,7 @@ export default function FormFeedbackPropsEditors({
         el.type === "date_picker_field" ||
         el.type === "slider_field" ||
         el.type === "rating_field") && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Label do Campo"
@@ -125,7 +125,7 @@ export default function FormFeedbackPropsEditors({
                         next[idx] = { ...obj, label: e.target.value };
                         updateSingleProp("options", next);
                       }}
-                      className="flex-1 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-xs"
+                      className="flex-1 rounded-[var(--radius-control)] border border-input-border bg-input text-foreground px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     />
                     {renderArrayRowControls(arr, idx, "options")}
                   </div>
@@ -158,7 +158,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {(el.type === "switch_field" || el.type === "checkbox_field") && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Rótulo Principal"
@@ -181,7 +181,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "file_dropzone" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Título"
@@ -205,7 +205,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "button" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Rótulo do Botão"
@@ -260,7 +260,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {(el.type === "badge" || el.type === "status_badge") && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Texto da Etiqueta"
@@ -310,7 +310,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "avatar" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Nome Completo"
@@ -351,7 +351,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "barcode" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Código (EAN / SKU / Chave NF-e 44 dígitos)"
@@ -393,7 +393,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {(el.type === "alert" || el.type === "callout" || el.type === "empty_state") && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Título"
@@ -431,7 +431,7 @@ export default function FormFeedbackPropsEditors({
       {(el.type === "modal_trigger" ||
         el.type === "drawer_trigger" ||
         el.type === "confirm_dialog_trigger") && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Rótulo do Botão Gatilho"
@@ -485,7 +485,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {(el.type === "cascader_field" || el.type === "tree_select_field") && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Rótulo do Campo"
@@ -526,7 +526,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "tags_input" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Rótulo do Grupo de Tags"
@@ -569,7 +569,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "signature_pad" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Identificação do Signatário"
@@ -598,7 +598,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "code_editor" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Título / Nome do Arquivo"
@@ -643,7 +643,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "qrcode" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <TextField
             size="sm"
             label="Payload / URL / PIX Copia-e-Cola"
@@ -700,7 +700,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "result" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <SelectField
             size="sm"
             label="Status do Fluxo (AntD Result)"
@@ -747,7 +747,7 @@ export default function FormFeedbackPropsEditors({
       )}
 
       {el.type === "skeleton" && (
-        <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="grid grid-cols-2 gap-2">
             <SelectField
               size="sm"

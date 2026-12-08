@@ -72,8 +72,8 @@ export default function GenericPropsInspector({
   if (effectiveFields.length === 0) return null;
 
   return (
-    <div className="space-y-3 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-      <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+    <div className="space-y-3 border-t border-border pt-3">
+      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
         Propriedades do Componente
       </span>
 

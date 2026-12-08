@@ -57,7 +57,7 @@ export default function MultiSelectOverlay({
         {/* Floating Dark Quick-Action Toolbar Above Group */}
         <div
           onMouseDown={(e) => e.stopPropagation()}
-          className="pointer-events-auto absolute -top-10 left-0 flex items-center gap-1 rounded-xl bg-zinc-900 text-white px-2.5 py-1 shadow-xl border border-zinc-700 whitespace-nowrap"
+          className="dark pointer-events-auto absolute -top-10 left-0 flex items-center gap-1 rounded-[var(--radius-card)] bg-surface text-foreground px-2.5 py-1 shadow-[var(--shadow-floating)] border border-border whitespace-nowrap"
         >
           <span className="text-[10px] font-mono font-bold text-sky-400 pr-1">
             {selectedIds.length} itens · {selectionBounds.width}×{selectionBounds.height}
@@ -66,7 +66,7 @@ export default function MultiSelectOverlay({
             type="button"
             title="Alinhar Topo"
             onClick={() => handleAlign("top")}
-            className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
+            className="h-6 w-6 rounded-[var(--radius-control)] hover:bg-surface-hover flex items-center justify-center transition-colors duration-150 cursor-pointer"
           >
             <AlignStartHorizontal size={12} />
           </button>
@@ -74,7 +74,7 @@ export default function MultiSelectOverlay({
             type="button"
             title="Centralizar Vertical"
             onClick={() => handleAlign("middle")}
-            className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
+            className="h-6 w-6 rounded-[var(--radius-control)] hover:bg-surface-hover flex items-center justify-center transition-colors duration-150 cursor-pointer"
           >
             <AlignCenterHorizontal size={12} />
           </button>
@@ -82,7 +82,7 @@ export default function MultiSelectOverlay({
             type="button"
             title="Alinhar Base"
             onClick={() => handleAlign("bottom")}
-            className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
+            className="h-6 w-6 rounded-[var(--radius-control)] hover:bg-surface-hover flex items-center justify-center transition-colors duration-150 cursor-pointer"
           >
             <AlignEndHorizontal size={12} />
           </button>
@@ -90,16 +90,16 @@ export default function MultiSelectOverlay({
             type="button"
             title="Auto-Organizar em Linha (Gap 16px)"
             onClick={() => handleAutoArrange("row", 16, false)}
-            className="h-6 px-1.5 rounded hover:bg-zinc-800 text-[10px] font-semibold text-indigo-300 cursor-pointer"
+            className="h-6 px-1.5 rounded-[var(--radius-control)] hover:bg-surface-hover text-[10px] font-semibold text-brand-soft-foreground transition-colors duration-150 cursor-pointer"
           >
             Auto-Linha
           </button>
-          <div className="h-3.5 w-px bg-zinc-700 mx-0.5" />
+          <div className="h-3.5 w-px bg-border mx-0.5" />
           <button
             type="button"
             title="Agrupar (Ctrl+G)"
             onClick={handleGroup}
-            className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
+            className="h-6 w-6 rounded-[var(--radius-control)] hover:bg-surface-hover flex items-center justify-center transition-colors duration-150 cursor-pointer"
           >
             <Group size={12} />
           </button>
@@ -107,7 +107,7 @@ export default function MultiSelectOverlay({
             type="button"
             title="Desagrupar (Ctrl+Shift+G)"
             onClick={handleUngroup}
-            className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
+            className="h-6 w-6 rounded-[var(--radius-control)] hover:bg-surface-hover flex items-center justify-center transition-colors duration-150 cursor-pointer"
           >
             <Ungroup size={12} />
           </button>
@@ -115,7 +115,7 @@ export default function MultiSelectOverlay({
             type="button"
             title="Duplicar Lote"
             onClick={handleDuplicateSelected}
-            className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
+            className="h-6 w-6 rounded-[var(--radius-control)] hover:bg-surface-hover flex items-center justify-center transition-colors duration-150 cursor-pointer"
           >
             <Copy size={12} />
           </button>
@@ -123,7 +123,7 @@ export default function MultiSelectOverlay({
             type="button"
             title="Excluir Lote"
             onClick={handleDeleteSelected}
-            className="h-6 w-6 rounded hover:bg-rose-900/70 text-rose-400 flex items-center justify-center cursor-pointer"
+            className="h-6 w-6 rounded-[var(--radius-control)] hover:bg-danger-soft text-danger flex items-center justify-center transition-colors duration-150 cursor-pointer"
           >
             <Trash2 size={12} />
           </button>
@@ -165,7 +165,7 @@ export default function MultiSelectOverlay({
                 };
               }}
               className={cn(
-                "pointer-events-auto absolute h-3.5 w-3.5 rounded-full border-2 border-sky-600 bg-white shadow-sm",
+                "pointer-events-auto absolute h-3.5 w-3.5 rounded-full border-2 border-sky-600 bg-surface shadow-[var(--shadow-control)]",
                 posCls,
               )}
             />

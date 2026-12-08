@@ -49,7 +49,7 @@ export function createRenderArrayRowControls(
             [copy[index - 1], copy[index]] = [copy[index], copy[index - 1]];
             updateSingleProp(propKey, copy);
           }}
-          className="h-5 w-5 rounded flex items-center justify-center text-zinc-400 hover:text-zinc-700 disabled:opacity-30"
+          className="h-5 w-5 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <ArrowUp size={11} />
         </button>
@@ -61,7 +61,7 @@ export function createRenderArrayRowControls(
             [copy[index + 1], copy[index]] = [copy[index], copy[index + 1]];
             updateSingleProp(propKey, copy);
           }}
-          className="h-5 w-5 rounded flex items-center justify-center text-zinc-400 hover:text-zinc-700 disabled:opacity-30"
+          className="h-5 w-5 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <ArrowDown size={11} />
         </button>
@@ -73,7 +73,7 @@ export function createRenderArrayRowControls(
               arr.filter((_, i) => i !== index),
             );
           }}
-          className="h-5 w-5 rounded flex items-center justify-center text-zinc-400 hover:text-rose-500"
+          className="h-5 w-5 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-danger hover:bg-danger-soft cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <Trash2 size={11} />
         </button>

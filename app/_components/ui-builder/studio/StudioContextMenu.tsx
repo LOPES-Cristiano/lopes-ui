@@ -68,7 +68,7 @@ export default function StudioContextMenu({
             top: Math.min(contextMenu.clientY, window.innerHeight - 340),
           }}
           onMouseDown={(e) => e.stopPropagation()}
-          className="fixed z-[6600] w-60 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl p-1.5 text-xs select-none"
+          className="fixed z-[6600] w-60 rounded-[var(--radius-overlay)] border border-border bg-surface text-foreground shadow-[var(--shadow-overlay)] p-1.5 text-xs select-none"
         >
           {contextMenu.targetId ? (
             <>
@@ -78,7 +78,7 @@ export default function StudioContextMenu({
                 const canEditInline = Boolean(getEditablePrimaryPropKey(targetEl.type));
                 return (
                   <>
-                    <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 truncate border-b border-zinc-100 dark:border-zinc-800 mb-1">
+                    <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate border-b border-border mb-1">
                       {targetEl.name}
                     </div>
                     {canEditInline && !targetEl.locked && (
@@ -88,13 +88,13 @@ export default function StudioContextMenu({
                           setInlineEditId(targetEl.id);
                           setContextMenu(null);
                         }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                        className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center justify-between hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                       >
                         <span className="inline-flex items-center gap-2">
-                          <Edit3 size={13} className="text-indigo-500" />
+                          <Edit3 size={13} className="text-brand" />
                           Editar Texto Inline
                         </span>
-                        <span className="text-[10px] text-zinc-400">2×Clique</span>
+                        <span className="text-[10px] text-muted-foreground">2×Clique</span>
                       </button>
                     )}
                     <button
@@ -103,13 +103,13 @@ export default function StudioContextMenu({
                         handleDuplicateSelected();
                         setContextMenu(null);
                       }}
-                      className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                      className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center justify-between hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2">
                         <Copy size={13} />
                         Duplicar
                       </span>
-                      <span className="font-mono text-[10px] text-zinc-400">Ctrl+D</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">Ctrl+D</span>
                     </button>
                     <button
                       type="button"
@@ -119,13 +119,13 @@ export default function StudioContextMenu({
                         handleDeleteSelected();
                         setContextMenu(null);
                       }}
-                      className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                      className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center justify-between hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2">
                         <Scissors size={13} />
                         Recortar
                       </span>
-                      <span className="font-mono text-[10px] text-zinc-400">Ctrl+X</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">Ctrl+X</span>
                     </button>
 
                     {selectedIds.length >= 2 && (
@@ -135,13 +135,13 @@ export default function StudioContextMenu({
                           handleGroup();
                           setContextMenu(null);
                         }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                        className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center justify-between hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                       >
                         <span className="inline-flex items-center gap-2">
                           <Group size={13} />
                           Agrupar Seleção
                         </span>
-                        <span className="font-mono text-[10px] text-zinc-400">Ctrl+G</span>
+                        <span className="font-mono text-[10px] text-muted-foreground">Ctrl+G</span>
                       </button>
                     )}
                     {targetEl.groupId && (
@@ -151,17 +151,17 @@ export default function StudioContextMenu({
                           handleUngroup();
                           setContextMenu(null);
                         }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                        className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center justify-between hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                       >
                         <span className="inline-flex items-center gap-2">
                           <Ungroup size={13} />
                           Desagrupar
                         </span>
-                        <span className="font-mono text-[10px] text-zinc-400">Ctrl+⇧+G</span>
+                        <span className="font-mono text-[10px] text-muted-foreground">Ctrl+⇧+G</span>
                       </button>
                     )}
 
-                    <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
+                    <div className="my-1 border-t border-border" />
 
                     <button
                       type="button"
@@ -169,10 +169,10 @@ export default function StudioContextMenu({
                         handleMoveLayer("UP", true);
                         setContextMenu(null);
                       }}
-                      className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                      className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center justify-between hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                     >
                       <span>Trazer para a Frente</span>
-                      <span className="font-mono text-[10px] text-zinc-400">Ctrl+Alt+]</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">Ctrl+Alt+]</span>
                     </button>
                     <button
                       type="button"
@@ -180,13 +180,13 @@ export default function StudioContextMenu({
                         handleMoveLayer("DOWN", true);
                         setContextMenu(null);
                       }}
-                      className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                      className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center justify-between hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                     >
                       <span>Enviar para Trás</span>
-                      <span className="font-mono text-[10px] text-zinc-400">Ctrl+Alt+[</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">Ctrl+Alt+[</span>
                     </button>
 
-                    <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
+                    <div className="my-1 border-t border-border" />
 
                     <button
                       type="button"
@@ -199,7 +199,7 @@ export default function StudioContextMenu({
                         }));
                         setContextMenu(null);
                       }}
-                      className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                      className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center gap-2 hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                     >
                       {targetEl.locked ? <Unlock size={13} /> : <Lock size={13} />}
                       <span>{targetEl.locked ? "Desbloquear Camada" : "Bloquear Camada"}</span>
@@ -216,7 +216,7 @@ export default function StudioContextMenu({
                         setSelectedIds((prev) => prev.filter((id) => id !== targetEl.id));
                         setContextMenu(null);
                       }}
-                      className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                      className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center gap-2 hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                     >
                       <EyeOff size={13} />
                       <span>Ocultar Camada</span>
@@ -227,7 +227,7 @@ export default function StudioContextMenu({
                         handleDeleteSelected();
                         setContextMenu(null);
                       }}
-                      className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"
+                      className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center justify-between text-danger hover:bg-danger-soft transition-colors duration-150 cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2">
                         <Trash2 size={13} />
@@ -241,7 +241,7 @@ export default function StudioContextMenu({
             </>
           ) : (
             <>
-              <div className="px-2.5 py-1 text-[10px] font-mono text-zinc-400 border-b border-zinc-100 dark:border-zinc-800 mb-1">
+              <div className="px-2.5 py-1 text-[10px] font-mono text-muted-foreground border-b border-border mb-1">
                 Prancheta ({contextMenu.canvasX}, {contextMenu.canvasY} px)
               </div>
               {clipboard.length > 0 && (
@@ -251,7 +251,7 @@ export default function StudioContextMenu({
                     handlePasteAt(contextMenu.canvasX, contextMenu.canvasY);
                     setContextMenu(null);
                   }}
-                  className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer"
+                  className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center justify-between hover:bg-surface-hover font-semibold text-brand transition-colors duration-150 cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Check size={13} />
@@ -261,7 +261,7 @@ export default function StudioContextMenu({
                 </button>
               )}
 
-              <div className="px-2.5 pt-1.5 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              <div className="px-2.5 pt-1.5 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 Inserir nesta coordenada
               </div>
               {QUICK_PRIMITIVES.slice(0, 6).map((qp) => {
@@ -274,15 +274,15 @@ export default function StudioContextMenu({
                       handleAddComponentAt(qp.type, contextMenu.canvasX, contextMenu.canvasY);
                       setContextMenu(null);
                     }}
-                    className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center gap-2 hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
                   >
-                    <QIcon size={13} className="text-indigo-500" />
+                    <QIcon size={13} className="text-brand" />
                     <span>{CATALOG_BY_TYPE[qp.type].label}</span>
                   </button>
                 );
               })}
 
-              <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
+              <div className="my-1 border-t border-border" />
               <button
                 type="button"
                 onClick={() => {
@@ -295,7 +295,7 @@ export default function StudioContextMenu({
                   }));
                   setContextMenu(null);
                 }}
-                className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 text-cyan-600 dark:text-cyan-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center gap-2 text-info hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
               >
                 <span>+ Guia Vertical X = {contextMenu.canvasX}px</span>
               </button>
@@ -311,7 +311,7 @@ export default function StudioContextMenu({
                   }));
                   setContextMenu(null);
                 }}
-                className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 text-cyan-600 dark:text-cyan-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                className="w-full rounded-[var(--radius-control)] px-2.5 py-1.5 flex items-center gap-2 text-info hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
               >
                 <span>+ Guia Horizontal Y = {contextMenu.canvasY}px</span>
               </button>

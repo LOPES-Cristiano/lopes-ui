@@ -103,7 +103,7 @@ export default function StudioSubToolbar({
   return (
     <>
     {mode === "canvas" && isEasyMode && (
-      <div className="min-h-11 h-auto py-1 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-900/95 px-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar select-none">
+      <div className="min-h-11 h-auto py-1 shrink-0 border-b border-border bg-surface-muted/95 px-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar select-none">
         {/* Left: Undo/Redo + Select/Pan */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
@@ -112,7 +112,7 @@ export default function StudioSubToolbar({
             onClick={handleUndo}
             title="Desfazer (Ctrl+Z)"
             aria-label="Desfazer"
-            className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 disabled:opacity-35 cursor-pointer active:scale-95 transition-colors"
+            className="h-8 w-8 rounded-[var(--radius-control)] border border-border bg-surface flex items-center justify-center text-foreground hover:border-brand-border disabled:opacity-35 cursor-pointer active:scale-95 transition-colors duration-150"
           >
             <Undo2 size={14} />
           </button>
@@ -122,14 +122,14 @@ export default function StudioSubToolbar({
             onClick={handleRedo}
             title="Refazer (Ctrl+Y)"
             aria-label="Refazer"
-            className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 disabled:opacity-35 cursor-pointer active:scale-95 transition-colors"
+            className="h-8 w-8 rounded-[var(--radius-control)] border border-border bg-surface flex items-center justify-center text-foreground hover:border-brand-border disabled:opacity-35 cursor-pointer active:scale-95 transition-colors duration-150"
           >
             <Redo2 size={14} />
           </button>
 
-          <div className="h-5 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5" />
+          <div className="h-5 w-px bg-border mx-0.5" />
 
-          <div className="inline-flex rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0.5 gap-0.5">
+          <div className="inline-flex rounded-[var(--radius-card)] border border-border bg-surface p-0.5 gap-0.5">
             <button
               type="button"
               title="Selecionar e mover blocos (V)"
@@ -138,10 +138,10 @@ export default function StudioSubToolbar({
                 setDrawToolType(null);
               }}
               className={cn(
-                "h-7 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors active:scale-95",
+                "h-7 px-2.5 rounded-[var(--radius-control)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-150 active:scale-95",
                 activeTool === "select" && !spacePressed
-                  ? "bg-indigo-600 text-white shadow-xs"
-                  : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                  ? "bg-brand text-brand-foreground shadow-[var(--shadow-control)]"
+                  : "text-muted-foreground hover:text-foreground hover:bg-surface-hover",
               )}
             >
               <MousePointer2 size={13} />
@@ -155,10 +155,10 @@ export default function StudioSubToolbar({
                 setDrawToolType(null);
               }}
               className={cn(
-                "h-7 px-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors active:scale-95",
+                "h-7 px-2 rounded-[var(--radius-control)] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors duration-150 active:scale-95",
                 isPanMode
-                  ? "bg-indigo-600 text-white shadow-xs"
-                  : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                  ? "bg-brand text-brand-foreground shadow-[var(--shadow-control)]"
+                  : "text-muted-foreground hover:text-foreground hover:bg-surface-hover",
               )}
             >
               <Hand size={13} />
@@ -167,9 +167,9 @@ export default function StudioSubToolbar({
         </div>
 
         {/* Center: Paint-style Draw-to-Create Shape Tools */}
-        <div className="flex items-center gap-1 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-1.5 py-1 shadow-2xs shrink-0">
-          <span className="hidden 2xl:inline-flex items-center gap-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-            <PenTool size={11} className="text-indigo-500" />
+        <div className="flex items-center gap-1 rounded-[var(--radius-card)] border border-border bg-surface px-1.5 py-1 shadow-[var(--shadow-control)] shrink-0">
+          <span className="hidden 2xl:inline-flex items-center gap-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            <PenTool size={11} className="text-brand" />
             Desenhar:
           </span>
           {PAINT_DRAW_TOOLS.map((tool) => {
@@ -182,10 +182,10 @@ export default function StudioSubToolbar({
                 title={`${tool.hint} — clique e arraste na tela!`}
                 onClick={() => handleSelectDrawTool(tool.type)}
                 className={cn(
-                  "h-7 rounded-lg px-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors active:scale-95",
+                  "h-7 rounded-[var(--radius-control)] px-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-150 active:scale-95",
                   isActive
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-zinc-700 dark:text-zinc-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400",
+                    ? "bg-brand text-brand-foreground shadow-[var(--shadow-control)]"
+                    : "text-foreground hover:bg-brand-soft hover:text-brand-soft-foreground",
                 )}
               >
                 <ToolIcon size={13} />
@@ -196,7 +196,7 @@ export default function StudioSubToolbar({
 
           {isDrawMode && (
             <>
-              <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-700 mx-0.5" />
+              <div className="h-4 w-px bg-border mx-0.5" />
               <button
                 type="button"
                 onClick={() => setKeepDrawTool((v) => !v)}
@@ -206,10 +206,10 @@ export default function StudioSubToolbar({
                     : "Fixar ferramenta para desenhar vários seguidos"
                 }
                 className={cn(
-                  "h-7 px-2 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors",
+                  "h-7 px-2 rounded-[var(--radius-control)] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors duration-150",
                   keepDrawTool
-                    ? "bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300"
-                    : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                    ? "bg-warning-soft text-warning-soft-foreground"
+                    : "text-muted-foreground hover:bg-surface-hover",
                 )}
               >
                 <Pin size={12} />
@@ -221,13 +221,13 @@ export default function StudioSubToolbar({
 
         {/* Right: Simple Zoom + Clear */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <div className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+          <div className="inline-flex items-center rounded-[var(--radius-control)] border border-border bg-surface">
             <button
               type="button"
               title="Afastar zoom"
               aria-label="Afastar zoom"
               onClick={() => setZoom((z) => Math.max(0.25, Number((z - 0.1).toFixed(2))))}
-              className="h-8 w-7 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+              className="h-8 w-7 flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors duration-150"
             >
               <Minus size={13} />
             </button>
@@ -236,7 +236,7 @@ export default function StudioSubToolbar({
               title="Ajustar tela ao tamanho da janela"
               onClick={fitZoomToViewport}
               onDoubleClick={() => setZoom(1)}
-              className="h-8 px-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:text-indigo-600 cursor-pointer"
+              className="h-8 px-2 text-xs font-semibold text-foreground hover:text-brand cursor-pointer transition-colors duration-150"
             >
               {Math.round(zoom * 100)}%
             </button>
@@ -245,7 +245,7 @@ export default function StudioSubToolbar({
               title="Aproximar zoom"
               aria-label="Aproximar zoom"
               onClick={() => setZoom((z) => Math.min(3, Number((z + 0.1).toFixed(2))))}
-              className="h-8 w-7 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+              className="h-8 w-7 flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors duration-150"
             >
               <Plus size={13} />
             </button>
@@ -255,7 +255,7 @@ export default function StudioSubToolbar({
     )}
 
     {mode === "canvas" && !isEasyMode && (
-      <div className="h-10 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-900/95 px-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar select-none">
+      <div className="h-10 shrink-0 border-b border-border bg-surface-muted/95 px-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar select-none">
         {/* Left: History, Layers Panel, Tool Switcher & Quick Primitives */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
@@ -263,7 +263,7 @@ export default function StudioSubToolbar({
             disabled={history.past.length === 0}
             onClick={handleUndo}
             title={`Desfazer (Ctrl+Z) · ${history.past.length} ações`}
-            className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:border-indigo-400 disabled:opacity-35 cursor-pointer"
+            className="h-7 w-7 rounded-[var(--radius-control)] border border-border bg-surface flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-brand-border disabled:opacity-35 cursor-pointer transition-colors duration-150"
           >
             <Undo2 size={13} />
           </button>
@@ -272,24 +272,24 @@ export default function StudioSubToolbar({
             disabled={history.future.length === 0}
             onClick={handleRedo}
             title={`Refazer (Ctrl+Y) · ${history.future.length} ações`}
-            className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:border-indigo-400 disabled:opacity-35 cursor-pointer"
+            className="h-7 w-7 rounded-[var(--radius-control)] border border-border bg-surface flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-brand-border disabled:opacity-35 cursor-pointer transition-colors duration-150"
           >
             <Redo2 size={13} />
           </button>
 
-          <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5" />
+          <div className="h-4 w-px bg-border mx-0.5" />
 
           {/* Tool Switcher: Select (V) vs Hand Pan (H) */}
-          <div className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0.5">
+          <div className="inline-flex rounded-[var(--radius-control)] border border-border bg-surface p-0.5">
             <button
               type="button"
               title="Ferramenta Seleção e Laço (V)"
               onClick={() => setActiveTool("select")}
               className={cn(
-                "h-6 w-6 rounded flex items-center justify-center cursor-pointer",
+                "h-6 w-6 rounded-[calc(var(--radius-control)-2px)] flex items-center justify-center cursor-pointer transition-colors duration-150",
                 !isPanMode
-                  ? "bg-indigo-600 text-white"
-                  : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200",
+                  ? "bg-brand text-brand-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               <MousePointer2 size={12} />
@@ -299,10 +299,10 @@ export default function StudioSubToolbar({
               title="Ferramenta Mão / Panorâmica (H ou Espaço)"
               onClick={() => setActiveTool("pan")}
               className={cn(
-                "h-6 w-6 rounded flex items-center justify-center cursor-pointer",
+                "h-6 w-6 rounded-[calc(var(--radius-control)-2px)] flex items-center justify-center cursor-pointer transition-colors duration-150",
                 isPanMode
-                  ? "bg-indigo-600 text-white"
-                  : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200",
+                  ? "bg-brand text-brand-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               <Hand size={12} />
@@ -314,20 +314,20 @@ export default function StudioSubToolbar({
             type="button"
             onClick={() => setShowFloatingLayers((v) => !v)}
             className={cn(
-              "h-7 rounded-md border px-2 text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-150",
+              "h-7 rounded-[var(--radius-control)] border px-2 text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-150",
               showFloatingLayers
-                ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300"
-                : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-indigo-400",
+                ? "border-brand bg-brand-soft text-brand-soft-foreground"
+                : "border-border bg-surface text-foreground hover:border-brand-border",
             )}
           >
             <Layers size={12} />
             <span>Camadas</span>
-            <span className="rounded bg-zinc-100 dark:bg-zinc-800 px-1 text-[10px] font-mono">
+            <span className="rounded bg-surface-muted px-1 text-[10px] font-mono">
               {config.elements.length}
             </span>
           </button>
 
-          <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5 hidden xl:block" />
+          <div className="h-4 w-px bg-border mx-0.5 hidden xl:block" />
 
           {/* Quick-Add Primitives Strip */}
           <div className="hidden xl:flex items-center gap-1">
@@ -339,7 +339,7 @@ export default function StudioSubToolbar({
                   type="button"
                   title={`Inserir ${CATALOG_BY_TYPE[qp.type].label}`}
                   onClick={() => handleAddComponentAt(qp.type)}
-                  className="h-7 rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 px-2 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors duration-150"
+                  className="h-7 rounded-[var(--radius-control)] border border-border bg-surface text-foreground hover:border-brand-border hover:text-brand px-2 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors duration-150"
                 >
                   <QIcon size={11} />
                   <span>{qp.short}</span>
@@ -358,16 +358,16 @@ export default function StudioSubToolbar({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.12 }}
-                className="flex items-center gap-1 rounded-lg border border-sky-200 dark:border-sky-900/70 bg-sky-50/80 dark:bg-sky-950/40 px-2 py-0.5"
+                className="flex items-center gap-1 rounded-[var(--radius-control)] border border-info-border bg-info-soft px-2 py-0.5"
               >
-                <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 pr-1">
+                <span className="text-[10px] font-bold text-info-soft-foreground pr-1">
                   {selectedIds.length} sel.
                 </span>
                 <button
                   type="button"
                   title="Alinhar à Esquerda"
                   onClick={() => handleAlign("left")}
-                  className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
+                  className="h-6 w-6 rounded hover:bg-info/15 flex items-center justify-center text-info-soft-foreground cursor-pointer transition-colors duration-150"
                 >
                   <AlignStartVertical size={12} />
                 </button>
@@ -375,7 +375,7 @@ export default function StudioSubToolbar({
                   type="button"
                   title="Centralizar Horizontalmente"
                   onClick={() => handleAlign("center")}
-                  className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
+                  className="h-6 w-6 rounded hover:bg-info/15 flex items-center justify-center text-info-soft-foreground cursor-pointer transition-colors duration-150"
                 >
                   <AlignCenterVertical size={12} />
                 </button>
@@ -383,7 +383,7 @@ export default function StudioSubToolbar({
                   type="button"
                   title="Alinhar à Direita"
                   onClick={() => handleAlign("right")}
-                  className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
+                  className="h-6 w-6 rounded hover:bg-info/15 flex items-center justify-center text-info-soft-foreground cursor-pointer transition-colors duration-150"
                 >
                   <AlignEndVertical size={12} />
                 </button>
@@ -392,7 +392,7 @@ export default function StudioSubToolbar({
                     type="button"
                     title="Distribuir Espaçamento Horizontal"
                     onClick={() => handleDistribute("H")}
-                    className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
+                    className="h-6 w-6 rounded hover:bg-info/15 flex items-center justify-center text-info-soft-foreground cursor-pointer transition-colors duration-150"
                   >
                     <AlignHorizontalDistributeCenter size={12} />
                   </button>
@@ -402,7 +402,7 @@ export default function StudioSubToolbar({
                     type="button"
                     title="Agrupar (Ctrl+G)"
                     onClick={handleGroup}
-                    className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
+                    className="h-6 w-6 rounded hover:bg-info/15 flex items-center justify-center text-info-soft-foreground cursor-pointer transition-colors duration-150"
                   >
                     <Group size={12} />
                   </button>
@@ -411,7 +411,7 @@ export default function StudioSubToolbar({
                   type="button"
                   title="Duplicar (Ctrl+D)"
                   onClick={handleDuplicateSelected}
-                  className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
+                  className="h-6 w-6 rounded hover:bg-info/15 flex items-center justify-center text-info-soft-foreground cursor-pointer transition-colors duration-150"
                 >
                   <Copy size={12} />
                 </button>
@@ -419,7 +419,7 @@ export default function StudioSubToolbar({
                   type="button"
                   title="Remover (Delete)"
                   onClick={handleDeleteSelected}
-                  className="h-6 w-6 rounded hover:bg-rose-100 dark:hover:bg-rose-950 flex items-center justify-center text-rose-600 cursor-pointer"
+                  className="h-6 w-6 rounded hover:bg-danger-soft flex items-center justify-center text-danger cursor-pointer transition-colors duration-150"
                 >
                   <Trash2 size={12} />
                 </button>
@@ -433,10 +433,10 @@ export default function StudioSubToolbar({
             title="Modo Raio-X / Wireframe & IDs RBAC"
             onClick={() => setShowWireframe((v) => !v)}
             className={cn(
-              "h-7 rounded-md border px-2 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors duration-150",
+              "h-7 rounded-[var(--radius-control)] border px-2 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors duration-150",
               showWireframe
-                ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300"
-                : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300",
+                ? "border-brand bg-brand-soft text-brand-soft-foreground"
+                : "border-border bg-surface text-muted-foreground hover:text-foreground",
             )}
           >
             <Crosshair size={12} />
@@ -457,10 +457,10 @@ export default function StudioSubToolbar({
               )
             }
             className={cn(
-              "h-7 rounded-md border px-2 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors duration-150",
+              "h-7 rounded-[var(--radius-control)] border px-2 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors duration-150",
               config.layoutGrid.enabled
-                ? "border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300"
-                : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300",
+                ? "border-danger-border bg-danger-soft text-danger-soft-foreground"
+                : "border-border bg-surface text-muted-foreground hover:text-foreground",
             )}
           >
             <Columns3 size={12} />
@@ -476,19 +476,19 @@ export default function StudioSubToolbar({
               const next = cycle[(cycle.indexOf(config.snapGrid) + 1) % cycle.length] || 8;
               updateConfig((prev) => ({ ...prev, snapGrid: next }), false);
             }}
-            className="h-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2 text-[11px] font-mono text-zinc-700 dark:text-zinc-300 inline-flex items-center gap-1 cursor-pointer hover:border-indigo-400"
+            className="h-7 rounded-[var(--radius-control)] border border-border bg-surface px-2 text-[11px] font-mono text-foreground inline-flex items-center gap-1 cursor-pointer hover:border-brand-border transition-colors duration-150"
           >
-            <Grid3X3 size={12} className="text-indigo-500" />
+            <Grid3X3 size={12} className="text-brand" />
             <span>{config.snapGrid}px</span>
           </button>
 
           {/* Zoom Controls */}
-          <div className="inline-flex items-center rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+          <div className="inline-flex items-center rounded-[var(--radius-control)] border border-border bg-surface">
             <button
               type="button"
               title="Reduzir Zoom (Ctrl -)"
               onClick={() => setZoom((z) => Math.max(0.25, Number((z - 0.1).toFixed(2))))}
-              className="h-7 w-6 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+              className="h-7 w-6 flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors duration-150"
             >
               <Minus size={12} />
             </button>
@@ -497,7 +497,7 @@ export default function StudioSubToolbar({
               title="Clique para ajustar à janela (Ctrl+0) · Duplo-clique para 100%"
               onClick={fitZoomToViewport}
               onDoubleClick={() => setZoom(1)}
-              className="h-7 px-1.5 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-200 hover:text-indigo-600 cursor-pointer"
+              className="h-7 px-1.5 text-[11px] font-mono font-semibold text-foreground hover:text-brand cursor-pointer transition-colors duration-150"
             >
               {Math.round(zoom * 100)}%
             </button>
@@ -505,7 +505,7 @@ export default function StudioSubToolbar({
               type="button"
               title="Ampliar Zoom (Ctrl +)"
               onClick={() => setZoom((z) => Math.min(5, Number((z + 0.1).toFixed(2))))}
-              className="h-7 w-6 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+              className="h-7 w-6 flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors duration-150"
             >
               <Plus size={12} />
             </button>
@@ -516,7 +516,7 @@ export default function StudioSubToolbar({
             type="button"
             title="Atalhos de Teclado (? ou F1)"
             onClick={() => setShowShortcutsModal(true)}
-            className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-indigo-600 cursor-pointer"
+            className="h-7 w-7 rounded-[var(--radius-control)] border border-border bg-surface flex items-center justify-center text-muted-foreground hover:text-brand cursor-pointer transition-colors duration-150"
           >
             <HelpCircle size={13} />
           </button>

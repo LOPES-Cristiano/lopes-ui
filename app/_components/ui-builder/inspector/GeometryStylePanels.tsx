@@ -48,7 +48,7 @@ export function GeometryPanel({
   return (
     <>
       <div className="space-y-2.5">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
           Coordenadas & Dimensões (px)
         </span>
         <div className="grid grid-cols-2 gap-2">
@@ -102,8 +102,8 @@ export function GeometryPanel({
       </div>
 
       {/* 12-Column Responsive Width Presets */}
-      <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+      <div className="space-y-2 border-t border-border pt-3">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
           Largura em Grade de 12 Colunas ({usableWidth}px úteis)
         </span>
         <div className="grid grid-cols-3 gap-1.5">
@@ -129,7 +129,7 @@ export function GeometryPanel({
                     ...(cols === 12 ? { x: config.marginLeft } : {}),
                   })
                 }
-                className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 hover:border-indigo-400 hover:text-indigo-600 py-1.5 text-[11px] font-medium cursor-pointer transition-colors duration-150 disabled:opacity-40"
+                className="rounded-[var(--radius-control)] border border-border bg-surface-muted text-foreground hover:border-brand-border hover:text-brand py-1.5 text-[11px] font-medium cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {label}
               </button>
@@ -139,8 +139,8 @@ export function GeometryPanel({
       </div>
 
       {/* Align to Artboard */}
-      <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+      <div className="space-y-2 border-t border-border pt-3">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
           Alinhar às Margens da Prancheta
         </span>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-1">
@@ -160,7 +160,7 @@ export function GeometryPanel({
               title={title}
               disabled={el.locked}
               onClick={() => onAlign(mode, true)}
-              className="h-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 hover:border-indigo-400 hover:text-indigo-600 flex items-center justify-center cursor-pointer disabled:opacity-40"
+              className="h-8 rounded-[var(--radius-control)] border border-border bg-surface-muted text-foreground hover:border-brand-border hover:text-brand flex items-center justify-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Icon size={14} />
             </button>
@@ -169,8 +169,8 @@ export function GeometryPanel({
       </div>
 
       {/* Z-Index Ordering */}
-      <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+      <div className="space-y-2 border-t border-border pt-3">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
           Ordem de Camada (Z-Index)
         </span>
         <div className="grid grid-cols-2 gap-1.5">
@@ -209,7 +209,7 @@ export function GeometryPanel({
         </div>
       </div>
 
-      <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+      <div className="space-y-2 border-t border-border pt-3">
         <Switch
           size="sm"
           label="Travar Posição e Tamanho (Lock)"
@@ -249,7 +249,7 @@ export function StylePanel({
     <div className="space-y-5">
       {/* Paint Background Swatches */}
       <div className="space-y-2">
-        <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+        <span className="text-[11px] font-bold text-foreground">
           Cor de Fundo
         </span>
         <div className="flex flex-wrap gap-2">
@@ -263,11 +263,11 @@ export function StylePanel({
                 aria-label={`Cor de fundo: ${sw.label}`}
                 onClick={() => updateSingleStyle({ background: sw.value || undefined })}
                 className={cn(
-                  "h-8 w-8 rounded-full border transition-transform hover:scale-110 cursor-pointer",
+                  "h-8 w-8 rounded-full border transition-transform hover:scale-110 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                   sw.previewCls,
                   active
-                    ? "ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-zinc-900 border-indigo-500"
-                    : "border-zinc-300 dark:border-zinc-600",
+                    ? "ring-2 ring-brand ring-offset-2 ring-offset-surface border-brand"
+                    : "border-border-strong",
                 )}
               />
             );
@@ -277,7 +277,7 @@ export function StylePanel({
 
       {/* Paint Border Swatches */}
       <div className="space-y-2">
-        <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+        <span className="text-[11px] font-bold text-foreground">
           Cor da Borda
         </span>
         <div className="flex flex-wrap gap-2">
@@ -297,11 +297,11 @@ export function StylePanel({
                   })
                 }
                 className={cn(
-                  "h-7 w-7 rounded-full border transition-transform hover:scale-110 cursor-pointer",
+                  "h-7 w-7 rounded-full border transition-transform hover:scale-110 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                   sw.previewCls,
                   active
-                    ? "ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-zinc-900 border-indigo-500"
-                    : "border-zinc-300 dark:border-zinc-600",
+                    ? "ring-2 ring-brand ring-offset-2 ring-offset-surface border-brand"
+                    : "border-border-strong",
                 )}
               />
             );
@@ -311,7 +311,7 @@ export function StylePanel({
 
       {/* Rounded corners visual presets */}
       <div className="space-y-2">
-        <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+        <span className="text-[11px] font-bold text-foreground">
           Cantos Arredondados
         </span>
         <div className="grid grid-cols-4 gap-1.5">
@@ -326,10 +326,10 @@ export function StylePanel({
               type="button"
               onClick={() => updateSingleStyle({ borderRadius: opt.val })}
               className={cn(
-                "rounded-lg border py-1.5 text-[11px] font-semibold transition-colors cursor-pointer active:scale-95",
+                "rounded-[var(--radius-control)] border py-1.5 text-[11px] font-semibold transition-colors duration-150 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 (st.borderRadius ?? 0) === opt.val
-                  ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300"
-                  : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-300",
+                  ? "border-brand bg-brand-soft text-brand-soft-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground hover:border-brand-border",
               )}
             >
               {opt.label}
@@ -340,7 +340,7 @@ export function StylePanel({
 
       {/* Shadow visual presets */}
       <div className="space-y-2">
-        <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+        <span className="text-[11px] font-bold text-foreground">
           Sombra
         </span>
         <div className="grid grid-cols-4 gap-1.5">
@@ -357,10 +357,10 @@ export function StylePanel({
               type="button"
               onClick={() => updateSingleStyle({ shadow: opt.val })}
               className={cn(
-                "rounded-lg border py-1.5 text-[11px] font-semibold transition-colors cursor-pointer active:scale-95",
+                "rounded-[var(--radius-control)] border py-1.5 text-[11px] font-semibold transition-colors duration-150 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 (st.shadow || "none") === opt.val
-                  ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300"
-                  : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-300",
+                  ? "border-brand bg-brand-soft text-brand-soft-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground hover:border-brand-border",
               )}
             >
               {opt.label}
@@ -369,7 +369,7 @@ export function StylePanel({
         </div>
       </div>
 
-      <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+      <div className="pt-2 border-t border-border space-y-2">
         <Button
           size="sm"
           variant="ghost"
@@ -407,7 +407,7 @@ export function StylePanel({
   return (
     <>
       <div className="space-y-2">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
           Preenchimento do Container
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -425,10 +425,10 @@ export function StylePanel({
               type="button"
               onClick={() => updateSingleStyle({ background: sw.val })}
               className={cn(
-                "rounded-md border px-2 py-1 text-[10px] font-medium cursor-pointer",
+                "rounded-[var(--radius-control)] border px-2 py-1 text-[10px] font-medium cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 (st.background || "transparent") === sw.val
-                  ? "border-indigo-500 ring-1 ring-indigo-500 font-bold"
-                  : "border-zinc-200 dark:border-zinc-700",
+                  ? "border-brand ring-1 ring-brand font-bold"
+                  : "border-border-strong",
               )}
               style={sw.val !== "transparent" ? { backgroundColor: sw.val, color: "#18181b" } : undefined}
             >
@@ -438,7 +438,7 @@ export function StylePanel({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+      <div className="grid grid-cols-2 gap-2 border-t border-border pt-3">
         <NumberField
           size="sm"
           label="Padding Interno"
@@ -529,7 +529,7 @@ export function StylePanel({
       <TextField
         size="sm"
         label="Classes Tailwind Customizadas"
-        placeholder="Ex.: ring-2 ring-indigo-500/30"
+        placeholder="Ex.: ring-2 ring-brand/30"
         value={st.customClassName || ""}
         onChange={(e) => updateSingleStyle({ customClassName: e.target.value })}
       />

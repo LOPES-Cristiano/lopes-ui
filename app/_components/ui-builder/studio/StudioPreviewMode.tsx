@@ -25,9 +25,9 @@ export default function StudioPreviewMode({
   setZoom,
 }: StudioPreviewModeProps) {
   return (
-    <div className="flex-1 min-h-0 flex flex-col bg-zinc-100 dark:bg-zinc-950 overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col bg-surface-muted overflow-hidden">
       {/* Preview Sub-Toolbar */}
-      <div className="h-10 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 flex items-center justify-between gap-2 select-none">
+      <div className="h-10 shrink-0 border-b border-border bg-surface px-4 flex items-center justify-between gap-2 select-none">
         <div className="flex items-center gap-2 text-xs">
           <Badge
             label="Preview Interativo Ao Vivo"
@@ -36,7 +36,7 @@ export default function StudioPreviewMode({
             dot
             pulse
           />
-          <span className="hidden sm:inline text-zinc-500 dark:text-zinc-400">
+          <span className="hidden sm:inline text-muted-foreground">
             Todos os campos, abas, filtros, tabelas ordenáveis, modais e drawers respondem em tempo real.
           </span>
         </div>
@@ -44,7 +44,7 @@ export default function StudioPreviewMode({
           <button
             type="button"
             onClick={() => setZoom((z) => Math.max(0.25, Number((z - 0.1).toFixed(2))))}
-            className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+            className="h-7 w-7 rounded-[var(--radius-control)] border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
           >
             <ZoomOut size={13} />
           </button>
@@ -54,10 +54,10 @@ export default function StudioPreviewMode({
               type="button"
               onClick={() => setZoom(step)}
               className={cn(
-                "hidden md:inline-flex h-7 items-center rounded-md px-2 font-mono text-[11px] cursor-pointer",
+                "hidden md:inline-flex h-7 items-center rounded-[var(--radius-control)] px-2 font-mono text-[11px] transition-colors duration-150 cursor-pointer",
                 Math.abs(zoom - step) < 0.03
-                  ? "bg-indigo-600 text-white font-bold"
-                  : "border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                  ? "bg-brand text-brand-foreground font-bold"
+                  : "border border-border text-muted-foreground hover:text-foreground hover:bg-surface-hover",
               )}
             >
               {Math.round(step * 100)}%
@@ -66,7 +66,7 @@ export default function StudioPreviewMode({
           <button
             type="button"
             onClick={() => setZoom((z) => Math.min(3, Number((z + 0.1).toFixed(2))))}
-            className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+            className="h-7 w-7 rounded-[var(--radius-control)] border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
           >
             <ZoomIn size={13} />
           </button>
@@ -97,7 +97,7 @@ export default function StudioPreviewMode({
               transformOrigin: "top left",
             }}
             className={cn(
-              "relative rounded-2xl shadow-2xl ring-1 ring-zinc-200 dark:ring-zinc-800 overflow-hidden",
+              "relative rounded-[var(--radius-overlay)] shadow-[var(--shadow-overlay)] ring-1 ring-border overflow-hidden",
               artboardBgCls,
             )}
           >

@@ -156,12 +156,12 @@ export default function UIBuilderInspector({
   const renderArrayRowControls = createRenderArrayRowControls(updateSingleProp);
 
   return (
-    <aside className="w-[88vw] max-w-80 lg:w-80 shrink-0 border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col h-full select-none">
+    <aside className="w-[88vw] max-w-80 lg:w-80 shrink-0 border-l border-border bg-surface flex flex-col h-full select-none">
       {/* Element Header */}
-      <div className="p-2.5 border-b border-zinc-200 dark:border-zinc-800 space-y-2">
+      <div className="p-2.5 border-b border-border space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0 flex-1">
-            <span className="h-7 w-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <span className="h-7 w-7 rounded-[var(--radius-control)] bg-brand-soft text-brand flex items-center justify-center shrink-0">
               {React.createElement(resolveIcon(meta?.iconName), { size: 14 })}
             </span>
             <input
@@ -169,7 +169,7 @@ export default function UIBuilderInspector({
               value={el.name}
               onChange={(e) => updateSingleElement({ name: e.target.value }, false)}
               aria-label="Nome da camada"
-              className="min-w-0 flex-1 rounded-md border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700 focus:border-indigo-500 bg-transparent px-1.5 py-0.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 focus:outline-none"
+              className="min-w-0 flex-1 rounded-[var(--radius-control)] border border-transparent hover:border-border focus:border-brand bg-transparent px-1.5 py-0.5 text-xs font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             />
           </div>
 
@@ -178,7 +178,7 @@ export default function UIBuilderInspector({
               type="button"
               title="Duplicar (Ctrl+D)"
               onClick={onDuplicateSelected}
-              className="h-6 w-6 rounded flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="h-6 w-6 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <Copy size={12} />
             </button>
@@ -187,8 +187,8 @@ export default function UIBuilderInspector({
               title={el.locked ? "Desbloquear" : "Bloquear"}
               onClick={() => updateSingleElement({ locked: !el.locked })}
               className={cn(
-                "h-6 w-6 rounded flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800",
-                el.locked ? "text-amber-500" : "text-zinc-400 hover:text-zinc-700",
+                "h-6 w-6 rounded-[var(--radius-control)] flex items-center justify-center hover:bg-surface-hover cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                el.locked ? "text-warning" : "text-muted-foreground hover:text-foreground",
               )}
             >
               {el.locked ? <Lock size={12} /> : <Unlock size={12} />}
@@ -197,7 +197,7 @@ export default function UIBuilderInspector({
               type="button"
               title="Excluir (Del)"
               onClick={onDeleteSelected}
-              className="h-6 w-6 rounded flex items-center justify-center text-zinc-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+              className="h-6 w-6 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-danger hover:bg-danger-soft cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <Trash2 size={12} />
             </button>
@@ -207,7 +207,7 @@ export default function UIBuilderInspector({
         {/* Tabs: 2 friendly tabs in Easy Mode, 3 full tabs in Pro Mode */}
         <div
           className={cn(
-            "grid rounded-lg bg-zinc-100 dark:bg-zinc-800/80 p-0.5 text-[11px] font-semibold",
+            "grid rounded-[var(--radius-control)] bg-surface-muted p-0.5 text-[11px] font-semibold",
             isEasy ? "grid-cols-2" : "grid-cols-3",
           )}
         >
@@ -227,10 +227,10 @@ export default function UIBuilderInspector({
               type="button"
               onClick={() => setSingleTab(id)}
               className={cn(
-                "rounded-md py-1.5 flex items-center justify-center gap-1 transition-colors duration-150 cursor-pointer",
+                "rounded-[calc(var(--radius-control)-2px)] py-1.5 flex items-center justify-center gap-1 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 effectiveSingleTab === id
-                  ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs"
-                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
+                  ? "bg-surface text-foreground shadow-[var(--shadow-control)]"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               <Icon size={11} />
@@ -287,7 +287,7 @@ export default function UIBuilderInspector({
 
             {/* Collapsible Power-User Raw Props JSON Editor (Pro mode only) */}
             {!isEasy && (
-              <div className="border-t border-zinc-100 dark:border-zinc-800 pt-3">
+              <div className="border-t border-border pt-3">
                 <button
                   type="button"
                   onClick={() => {
@@ -297,7 +297,7 @@ export default function UIBuilderInspector({
                       setRawPropsDraft(JSON.stringify(el.props, null, 2));
                     }
                   }}
-                  className="w-full flex items-center justify-between text-[11px] font-semibold text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+                  className="w-full flex items-center justify-between rounded-[var(--radius-control)] text-[11px] font-semibold text-muted-foreground hover:text-brand cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 >
                   <span>Dados Estruturados JSON (props)</span>
                   <span>{rawPropsOpen ? "Ocultar" : "Editar JSON"}</span>
@@ -308,7 +308,7 @@ export default function UIBuilderInspector({
                       rows={8}
                       value={rawPropsDraft}
                       onChange={(e) => setRawPropsDraft(e.target.value)}
-                      className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-950 text-emerald-300 font-mono text-[11px] p-2.5 focus:outline-none focus:border-indigo-500"
+                      className="w-full rounded-[var(--radius-control)] border border-input-border bg-surface-muted text-foreground font-mono text-[11px] p-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-brand"
                     />
                     <Button
                       size="sm"

@@ -20,14 +20,15 @@ export default function GlobalError({ error, reset }: { error: Error; reset: () 
       actions={
         <div className="flex flex-wrap gap-3 justify-center">
           <button
+            type="button"
             onClick={() => reset()}
-            className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-rose-500 active:scale-95"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius-control)] bg-destructive px-5 py-2.5 text-sm font-medium text-destructive-foreground shadow-[var(--shadow-control)] transition-colors hover:bg-destructive-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             ↻ Tentar novamente
           </button>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-medium text-zinc-700 shadow-sm transition hover:bg-zinc-50 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground shadow-[var(--shadow-control)] transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             ← Início
           </Link>

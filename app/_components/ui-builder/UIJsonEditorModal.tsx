@@ -44,22 +44,22 @@ function JsonEditorBody({
 
   return (
     <div className="flex h-full flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 px-3.5 py-2 text-xs">
-        <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-card)] border border-border bg-surface-muted/80 px-3.5 py-2 text-xs">
+        <div className="flex items-center gap-2 text-muted-foreground">
           {diagnostic.isValid ? (
             <>
-              <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
+              <CheckCircle2 size={15} className="text-success shrink-0" />
               <span>
                 Estrutura AST JSON válida · Prancheta{" "}
-                <strong className="text-zinc-900 dark:text-zinc-100">
+                <strong className="text-foreground">
                   {config.width}×{config.height}px
                 </strong>
               </span>
             </>
           ) : (
             <>
-              <AlertCircle size={15} className="text-rose-500 shrink-0" />
-              <span className="text-rose-600 dark:text-rose-400 font-medium">
+              <AlertCircle size={15} className="text-danger shrink-0" />
+              <span className="text-danger font-medium">
                 Linha {diagnostic.line ?? 1}: {diagnostic.message}
               </span>
             </>
@@ -123,7 +123,7 @@ export default function UIJsonEditorModal({
       size="xl"
       title={
         <span className="inline-flex items-center gap-2">
-          <FileCode2 size={18} className="text-indigo-500" />
+          <FileCode2 size={18} className="text-brand" />
           <span>Editor AST JSON — Layout 2D da Prancheta</span>
         </span>
       }

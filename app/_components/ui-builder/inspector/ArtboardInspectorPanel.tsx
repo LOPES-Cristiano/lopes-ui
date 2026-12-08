@@ -56,17 +56,17 @@ export default function ArtboardInspectorPanel({
     } as const;
 
     return (
-      <aside className="w-[88vw] max-w-80 lg:w-80 shrink-0 border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col h-full select-none">
-        <div className="p-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+      <aside className="w-[88vw] max-w-80 lg:w-80 shrink-0 border-l border-border bg-surface flex flex-col h-full select-none">
+        <div className="p-3 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="h-6 w-6 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <span className="h-6 w-6 rounded-[var(--radius-control)] bg-brand-soft text-brand flex items-center justify-center">
               <Settings2 size={14} />
             </span>
             <div>
-              <h2 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 leading-none">
+              <h2 className="text-xs font-bold text-foreground leading-none">
                 Ajustes da Tela
               </h2>
-              <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+              <p className="text-[10px] text-muted-foreground mt-0.5">
                 Clique em um bloco para editá-lo
               </p>
             </div>
@@ -76,7 +76,7 @@ export default function ArtboardInspectorPanel({
               type="button"
               onClick={onClose}
               aria-label="Fechar painel de ajustes"
-              className="h-7 w-7 rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+              className="h-7 w-7 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <X size={14} />
             </button>
@@ -86,7 +86,7 @@ export default function ArtboardInspectorPanel({
         <div className="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-5 text-xs">
           {/* Device size visual cards */}
           <div className="space-y-2">
-            <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+            <span className="text-[11px] font-bold text-foreground">
               Tamanho da Tela
             </span>
             <div className="grid grid-cols-2 gap-2">
@@ -106,15 +106,15 @@ export default function ArtboardInspectorPanel({
                       }))
                     }
                     className={cn(
-                      "rounded-xl border p-2.5 flex flex-col items-center gap-1 text-center transition-colors cursor-pointer active:scale-95",
+                      "rounded-[var(--radius-card)] border p-2.5 flex flex-col items-center gap-1 text-center transition-colors duration-150 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                       active
-                        ? "border-indigo-500 bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-500/30"
-                        : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-indigo-300",
+                        ? "border-brand bg-brand-soft text-brand-soft-foreground ring-1 ring-brand/30"
+                        : "border-border bg-surface text-foreground hover:border-brand-border",
                     )}
                   >
                     <DevIcon size={18} />
                     <span className="text-xs font-semibold">{dev.label}</span>
-                    <span className="text-[10px] text-zinc-400">{dev.shortDesc}</span>
+                    <span className="text-[10px] text-muted-foreground">{dev.shortDesc}</span>
                   </button>
                 );
               })}
@@ -123,15 +123,15 @@ export default function ArtboardInspectorPanel({
 
           {/* Background color visual buttons */}
           <div className="space-y-2">
-            <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+            <span className="text-[11px] font-bold text-foreground">
               Cor do Fundo da Tela
             </span>
             <div className="grid grid-cols-3 gap-2">
               {(
                 [
-                  { id: "white", label: "Branco", dotCls: "bg-white border-zinc-300" },
-                  { id: "slate", label: "Cinza Suave", dotCls: "bg-slate-100 border-slate-300" },
-                  { id: "zinc", label: "Cinza Claro", dotCls: "bg-zinc-200 border-zinc-400" },
+                  { id: "white", label: "Branco", swatchColor: "#ffffff" },
+                  { id: "slate", label: "Cinza Suave", swatchColor: "#f1f5f9" },
+                  { id: "zinc", label: "Cinza Claro", swatchColor: "#e4e4e7" },
                 ] as const
               ).map((bg) => {
                 const active = config.background === bg.id;
@@ -143,13 +143,16 @@ export default function ArtboardInspectorPanel({
                       onUpdateConfig((prev) => ({ ...prev, background: bg.id }), false)
                     }
                     className={cn(
-                      "rounded-xl border p-2 flex flex-col items-center gap-1.5 transition-colors cursor-pointer active:scale-95",
+                      "rounded-[var(--radius-card)] border p-2 flex flex-col items-center gap-1.5 transition-colors duration-150 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                       active
-                        ? "border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-bold"
-                        : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-300",
+                        ? "border-brand bg-brand-soft text-brand-soft-foreground font-bold"
+                        : "border-border text-muted-foreground hover:text-foreground hover:border-brand-border",
                     )}
                   >
-                    <span className={cn("h-5 w-5 rounded-full border", bg.dotCls)} />
+                    <span
+                      className="h-5 w-5 rounded-full border border-border-strong"
+                      style={{ backgroundColor: bg.swatchColor }}
+                    />
                     <span className="text-[10px]">{bg.label}</span>
                   </button>
                 );
@@ -158,15 +161,15 @@ export default function ArtboardInspectorPanel({
           </div>
 
           {/* Friendly guide box */}
-          <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/60 p-3 space-y-1.5 text-[11px] text-zinc-600 dark:text-zinc-300">
-            <p className="font-bold text-zinc-800 dark:text-zinc-100">Como montar sua tela:</p>
+          <div className="rounded-[var(--radius-card)] bg-surface-muted border border-border p-3 space-y-1.5 text-[11px] text-muted-foreground">
+            <p className="font-bold text-foreground">Como montar sua tela:</p>
             <p>1. Arraste blocos da esquerda para a tela.</p>
             <p>2. Ou escolha uma forma na barra de cima e desenhe direto na tela.</p>
             <p>3. Clique em qualquer bloco para mudar cor, texto ou tamanho.</p>
           </div>
 
           {config.elements.length > 0 && (
-            <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
+            <div className="pt-2 border-t border-border">
               <Button
                 size="sm"
                 variant="outline"
@@ -188,13 +191,13 @@ export default function ArtboardInspectorPanel({
   const groupCount = new Set(config.elements.map((e) => e.groupId).filter(Boolean)).size;
 
   return (
-    <aside className="w-[88vw] max-w-80 lg:w-80 shrink-0 border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col h-full select-none">
+    <aside className="w-[88vw] max-w-80 lg:w-80 shrink-0 border-l border-border bg-surface flex flex-col h-full select-none">
       {/* Header */}
-      <div className="p-2.5 border-b border-zinc-200 dark:border-zinc-800 space-y-2">
+      <div className="p-2.5 border-b border-border space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Settings2 size={14} className="text-indigo-500" />
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+            <Settings2 size={14} className="text-brand" />
+            <span className="text-xs font-bold uppercase tracking-wider text-foreground">
               Inspetor da Prancheta
             </span>
           </div>
@@ -202,14 +205,14 @@ export default function ArtboardInspectorPanel({
             <button
               type="button"
               onClick={onClose}
-              className="h-6 w-6 rounded-md flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="h-6 w-6 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <X size={13} />
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-3 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 p-0.5 text-[11px] font-semibold">
+        <div className="grid grid-cols-3 rounded-[var(--radius-control)] bg-surface-muted p-0.5 text-[11px] font-semibold">
           {(
             [
               { id: "artboard", label: "Prancheta" },
@@ -222,10 +225,10 @@ export default function ArtboardInspectorPanel({
               type="button"
               onClick={() => setArtboardTab(t.id)}
               className={cn(
-                "rounded-md py-1.5 transition-colors duration-150 cursor-pointer",
+                "rounded-[calc(var(--radius-control)-2px)] py-1.5 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 artboardTab === t.id
-                  ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs"
-                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
+                  ? "bg-surface text-foreground shadow-[var(--shadow-control)]"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {t.label}
@@ -239,7 +242,7 @@ export default function ArtboardInspectorPanel({
         {artboardTab === "artboard" && (
           <>
             <div className="space-y-2.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 Formato & Viewport 2D
               </span>
               <SelectField
@@ -318,9 +321,9 @@ export default function ArtboardInspectorPanel({
               </Button>
             </div>
 
-            <div className="border-t border-zinc-100 dark:border-zinc-800 pt-3.5 space-y-2.5">
+            <div className="border-t border-border pt-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                   Margens Internas (Guias)
                 </span>
                 <div className="flex items-center gap-1">
@@ -338,10 +341,10 @@ export default function ArtboardInspectorPanel({
                         }))
                       }
                       className={cn(
-                        "rounded px-1.5 py-0.5 text-[10px] font-mono transition-colors cursor-pointer",
+                        "rounded-[var(--radius-control)] px-1.5 py-0.5 text-[10px] font-mono transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                         config.marginLeft === m && config.marginTop === m
-                          ? "bg-indigo-600 text-white"
-                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200",
+                          ? "bg-brand text-brand-foreground"
+                          : "bg-surface-muted text-muted-foreground hover:bg-surface-hover hover:text-foreground",
                       )}
                     >
                       {m}
@@ -407,8 +410,8 @@ export default function ArtboardInspectorPanel({
               />
             </div>
 
-            <div className="border-t border-zinc-100 dark:border-zinc-800 pt-3.5 space-y-2.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+            <div className="border-t border-border pt-3.5 space-y-2.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 Grade Magnética & 12 Colunas
               </span>
 
@@ -491,8 +494,8 @@ export default function ArtboardInspectorPanel({
               )}
             </div>
 
-            <div className="border-t border-zinc-100 dark:border-zinc-800 pt-3.5 space-y-2.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+            <div className="border-t border-border pt-3.5 space-y-2.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 Aparência & Moldura ERP
               </span>
               <SelectField
@@ -525,9 +528,9 @@ export default function ArtboardInspectorPanel({
             </div>
 
             {(config.guides.x.length > 0 || config.guides.y.length > 0) && (
-              <div className="border-t border-zinc-100 dark:border-zinc-800 pt-3.5 space-y-2">
+              <div className="border-t border-border pt-3.5 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-info">
                     Guias de Régua ({config.guides.x.length + config.guides.y.length})
                   </span>
                   <button
@@ -535,7 +538,7 @@ export default function ArtboardInspectorPanel({
                     onClick={() =>
                       onUpdateConfig((prev) => ({ ...prev, guides: { x: [], y: [] } }))
                     }
-                    className="text-[10px] text-rose-500 hover:underline cursor-pointer"
+                    className="rounded text-[10px] text-danger hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
                     Limpar todas
                   </button>
@@ -544,7 +547,7 @@ export default function ArtboardInspectorPanel({
                   {config.guides.x.map((gx, i) => (
                     <span
                       key={`gx_${i}`}
-                      className="inline-flex items-center gap-1 rounded-md bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800 px-2 py-0.5 text-[10px] font-mono text-cyan-700 dark:text-cyan-300"
+                      className="inline-flex items-center gap-1 rounded-[var(--radius-control)] bg-info-soft border border-info-border px-2 py-0.5 text-[10px] font-mono text-info-soft-foreground"
                     >
                       X: {gx}px
                       <button
@@ -558,6 +561,7 @@ export default function ArtboardInspectorPanel({
                             },
                           }))
                         }
+                        className="cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                       >
                         <X size={10} />
                       </button>
@@ -566,7 +570,7 @@ export default function ArtboardInspectorPanel({
                   {config.guides.y.map((gy, i) => (
                     <span
                       key={`gy_${i}`}
-                      className="inline-flex items-center gap-1 rounded-md bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800 px-2 py-0.5 text-[10px] font-mono text-cyan-700 dark:text-cyan-300"
+                      className="inline-flex items-center gap-1 rounded-[var(--radius-control)] bg-info-soft border border-info-border px-2 py-0.5 text-[10px] font-mono text-info-soft-foreground"
                     >
                       Y: {gy}px
                       <button
@@ -580,6 +584,7 @@ export default function ArtboardInspectorPanel({
                             },
                           }))
                         }
+                        className="cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                       >
                         <X size={10} />
                       </button>
@@ -642,17 +647,17 @@ export default function ArtboardInspectorPanel({
                     key={el.id}
                     onClick={() => onSelectIds([el.id])}
                     className={cn(
-                      "flex items-center justify-between gap-2 rounded-lg border border-zinc-200/70 dark:border-zinc-800 px-2.5 py-1.5 hover:border-indigo-400 cursor-pointer",
+                      "flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border px-2.5 py-1.5 hover:border-brand-border cursor-pointer transition-colors duration-150",
                       el.hidden && "opacity-45",
                     )}
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <IconComp size={13} className="text-indigo-500 shrink-0" />
+                      <IconComp size={13} className="text-brand shrink-0" />
                       <div className="min-w-0">
-                        <p className="font-medium text-zinc-800 dark:text-zinc-200 truncate">
+                        <p className="font-medium text-foreground truncate">
                           {el.name}
                         </p>
-                        <p className="text-[10px] font-mono text-zinc-400">
+                        <p className="text-[10px] font-mono text-muted-foreground">
                           {el.x},{el.y} · {el.width}×{el.height}
                         </p>
                       </div>
@@ -669,7 +674,7 @@ export default function ArtboardInspectorPanel({
                             ),
                           }));
                         }}
-                        className="p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                        className="p-1 rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground hover:bg-surface-hover cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                       >
                         {el.hidden ? <EyeOff size={12} /> : <Eye size={12} />}
                       </button>
@@ -685,8 +690,8 @@ export default function ArtboardInspectorPanel({
                           }));
                         }}
                         className={cn(
-                          "p-1",
-                          el.locked ? "text-amber-500" : "text-zinc-400 hover:text-zinc-700",
+                          "p-1 rounded-[var(--radius-control)] hover:bg-surface-hover cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                          el.locked ? "text-warning" : "text-muted-foreground hover:text-foreground",
                         )}
                       >
                         {el.locked ? <Lock size={12} /> : <Unlock size={12} />}
@@ -758,33 +763,33 @@ export default function ArtboardInspectorPanel({
               </Button>
             </div>
 
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 p-3 space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+            <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted p-3 space-y-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 Diagnóstico da Tela
               </span>
               <div className="grid grid-cols-2 gap-2 text-[11px]">
                 <div>
-                  <span className="text-zinc-500">Elementos:</span>{" "}
-                  <strong className="text-zinc-900 dark:text-zinc-100">
+                  <span className="text-muted-foreground">Elementos:</span>{" "}
+                  <strong className="text-foreground">
                     {config.elements.length}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-zinc-500">Grupos:</span>{" "}
-                  <strong className="text-zinc-900 dark:text-zinc-100">{groupCount}</strong>
+                  <span className="text-muted-foreground">Grupos:</span>{" "}
+                  <strong className="text-foreground">{groupCount}</strong>
                 </div>
                 <div>
-                  <span className="text-zinc-500">Largura Útil:</span>{" "}
-                  <strong className="text-zinc-900 dark:text-zinc-100">{usableWidth}px</strong>
+                  <span className="text-muted-foreground">Largura Útil:</span>{" "}
+                  <strong className="text-foreground">{usableWidth}px</strong>
                 </div>
                 <div>
-                  <span className="text-zinc-500">Bloqueados:</span>{" "}
-                  <strong className="text-zinc-900 dark:text-zinc-100">{lockedCount}</strong>
+                  <span className="text-muted-foreground">Bloqueados:</span>{" "}
+                  <strong className="text-foreground">{lockedCount}</strong>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
+            <div className="pt-2 border-t border-border">
               <Button
                 size="sm"
                 variant="destructive"

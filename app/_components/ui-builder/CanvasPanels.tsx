@@ -38,7 +38,7 @@ import type {
 export const DND_COMPONENT_MIME = "application/x-lopes-ui-component";
 
 const ACCENT_ICON_CLS: Record<string, string> = {
-  indigo: "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400 border-indigo-200/60 dark:border-indigo-900/50",
+  indigo: "bg-brand-soft text-brand-soft-foreground border-brand-border",
   emerald: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-900/50",
   amber: "bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400 border-amber-200/60 dark:border-amber-900/50",
   sky: "bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400 border-sky-200/60 dark:border-sky-900/50",
@@ -101,13 +101,13 @@ export function UICatalogSidebar({
   }, [normalizedQuery]);
 
   return (
-    <aside className="w-[85vw] max-w-72 lg:w-72 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col h-full select-none">
+    <aside className="w-[85vw] max-w-72 lg:w-72 shrink-0 border-r border-border bg-surface flex flex-col h-full select-none">
       {/* Header + Switcher */}
-      <div className="p-2.5 border-b border-zinc-200 dark:border-zinc-800 space-y-2">
+      <div className="p-2.5 border-b border-border space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Blocks size={14} className="text-indigo-500" />
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+            <Blocks size={14} className="text-brand" />
+            <span className="text-xs font-bold uppercase tracking-wider text-foreground">
               Biblioteca Lopes UI
             </span>
             <Badge label={String(COMPONENT_CATALOG.length)} variant="neutral" size="xs" />
@@ -117,22 +117,22 @@ export function UICatalogSidebar({
               type="button"
               onClick={onClose}
               title="Recolher catálogo"
-              className="h-6 w-6 rounded-md flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-150"
+              className="h-6 w-6 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
             >
               <X size={13} />
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-2 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 p-0.5 text-[11px] font-semibold">
+        <div className="grid grid-cols-2 rounded-[var(--radius-control)] bg-surface-muted p-0.5 text-[11px] font-semibold">
           <button
             type="button"
             onClick={() => setTab("components")}
             className={cn(
-              "rounded-md py-1.5 transition-colors duration-150 cursor-pointer",
+              "rounded-[var(--radius-control)] py-1.5 transition-colors duration-150 cursor-pointer",
               tab === "components"
-                ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs"
-                : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
+                ? "bg-surface text-foreground shadow-[var(--shadow-control)]"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             Componentes ({COMPONENT_CATALOG.length})
@@ -141,10 +141,10 @@ export function UICatalogSidebar({
             type="button"
             onClick={() => setTab("composite")}
             className={cn(
-              "rounded-md py-1.5 transition-colors duration-150 cursor-pointer flex items-center justify-center gap-1",
+              "rounded-[var(--radius-control)] py-1.5 transition-colors duration-150 cursor-pointer flex items-center justify-center gap-1",
               tab === "composite"
-                ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
-                : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
+                ? "bg-surface text-brand shadow-[var(--shadow-control)]"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             <Sparkles size={11} />
@@ -156,7 +156,7 @@ export function UICatalogSidebar({
         <div className="relative">
           <Search
             size={13}
-            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400"
+            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
           />
           <input
             type="text"
@@ -167,14 +167,14 @@ export function UICatalogSidebar({
                 ? "Buscar componente (Table, Chart, Input...)"
                 : "Buscar seção composta..."
             }
-            className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700/80 bg-zinc-50 dark:bg-zinc-800/60 pl-8 pr-7 py-1.5 text-xs text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500"
+            className="w-full rounded-[var(--radius-control)] border border-border bg-surface-muted/70 pl-8 pr-7 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-brand focus:ring-2 focus:ring-ring/40"
           />
           {search && (
             <button
               type="button"
               aria-label="Limpar busca"
               onClick={() => setSearch("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
             >
               <X size={12} />
             </button>
@@ -190,8 +190,8 @@ export function UICatalogSidebar({
               className={cn(
                 "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold transition-colors duration-150 cursor-pointer",
                 activeCategory === "ALL"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700",
+                  ? "bg-brand text-brand-foreground"
+                  : "bg-surface-muted text-muted-foreground hover:bg-surface-hover hover:text-foreground",
               )}
             >
               Todos
@@ -204,8 +204,8 @@ export function UICatalogSidebar({
                 className={cn(
                   "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold transition-colors duration-150 cursor-pointer",
                   activeCategory === cat
-                    ? "bg-indigo-600 text-white"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700",
+                    ? "bg-brand text-brand-foreground"
+                    : "bg-surface-muted text-muted-foreground hover:bg-surface-hover hover:text-foreground",
                 )}
               >
                 {cat.split(" ")[0]}
@@ -219,17 +219,17 @@ export function UICatalogSidebar({
       <div className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-4">
         {tab === "components" ? (
           groupedComponents.length === 0 ? (
-            <div className="py-10 text-center text-xs text-zinc-400">
+            <div className="py-10 text-center text-xs text-muted-foreground">
               Nenhum componente encontrado para &ldquo;{search}&rdquo;.
             </div>
           ) : (
             groupedComponents.map((grp) => (
               <div key={grp.category} className="space-y-1.5">
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                     {grp.category}
                   </span>
-                  <span className="text-[10px] text-zinc-400">{grp.items.length}</span>
+                  <span className="text-[10px] text-muted-foreground">{grp.items.length}</span>
                 </div>
                 <div className="space-y-1">
                   {grp.items.map((entry) => {
@@ -244,11 +244,11 @@ export function UICatalogSidebar({
                         }}
                         onClick={() => onAddComponent(entry.type)}
                         title={`Arraste para a prancheta 2D ou clique para inserir (${entry.defaultWidth}×${entry.defaultHeight}px)`}
-                        className="group flex items-center gap-2.5 rounded-xl border border-zinc-200/75 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-indigo-400 dark:hover:border-indigo-500/80 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/20 p-2 cursor-grab active:cursor-grabbing transition-colors duration-150"
+                        className="group flex items-center gap-2.5 rounded-[var(--radius-card)] border border-border bg-surface hover:border-brand-border hover:bg-brand-soft/40 p-2 cursor-grab active:cursor-grabbing transition-colors duration-150"
                       >
                         <div
                           className={cn(
-                            "h-8 w-8 rounded-lg border flex items-center justify-center shrink-0",
+                            "h-8 w-8 rounded-[var(--radius-control)] border flex items-center justify-center shrink-0",
                             ACCENT_ICON_CLS[entry.accent] || ACCENT_ICON_CLS.indigo,
                           )}
                         >
@@ -256,18 +256,18 @@ export function UICatalogSidebar({
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-100 truncate">
+                            <span className="text-xs font-semibold text-foreground truncate">
                               {entry.label}
                             </span>
-                            <span className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 shrink-0">
+                            <span className="text-[9px] font-mono text-muted-foreground shrink-0">
                               {entry.defaultWidth}×{entry.defaultHeight}
                             </span>
                           </div>
-                          <p className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">
+                          <p className="text-[10px] text-muted-foreground truncate">
                             {entry.description}
                           </p>
                         </div>
-                        <span className="h-6 w-6 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-150">
+                        <span className="h-6 w-6 rounded-[var(--radius-control)] bg-surface-muted text-muted-foreground group-hover:bg-brand group-hover:text-brand-foreground flex items-center justify-center shrink-0 transition-colors duration-150">
                           <Plus size={12} />
                         </span>
                       </div>
@@ -279,7 +279,7 @@ export function UICatalogSidebar({
           )
         ) : (
           <div className="space-y-2">
-            <div className="rounded-lg bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/50 p-2.5 text-[11px] text-indigo-900 dark:text-indigo-200 leading-relaxed">
+            <div className="rounded-[var(--radius-control)] bg-brand-soft border border-brand-border p-2.5 text-[11px] text-brand-soft-foreground leading-relaxed">
               <strong>Blocos Compostos (Pré-Agrupados):</strong> inserem múltiplos componentes já posicionados em 2D e agrupados (`Ctrl+Shift+G` para desagrupar).
             </div>
             {filteredBlocks.map((blk) => {
@@ -289,16 +289,16 @@ export function UICatalogSidebar({
                   key={blk.id}
                   type="button"
                   onClick={() => onAddCompositeBlock(blk)}
-                  className="w-full text-left rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-indigo-400 dark:hover:border-indigo-500 p-3 space-y-1 transition-colors duration-150 cursor-pointer group"
+                  className="w-full text-left rounded-[var(--radius-card)] border border-border bg-surface hover:border-brand-border p-3 space-y-1 transition-colors duration-150 cursor-pointer group"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
-                      <IconComp size={14} className="text-indigo-500 shrink-0" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground group-hover:text-brand transition-colors duration-150">
+                      <IconComp size={14} className="text-brand shrink-0" />
                       <span>{blk.name}</span>
                     </span>
                     <Badge label={blk.category.split(" ")[0]} variant="info" size="xs" />
                   </div>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">
+                  <p className="text-[11px] text-muted-foreground leading-snug">
                     {blk.description}
                   </p>
                 </button>
@@ -309,9 +309,9 @@ export function UICatalogSidebar({
       </div>
 
       {/* Tip Footer */}
-      <div className="px-3 py-2 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/50 text-[10px] text-zinc-500 dark:text-zinc-400 flex items-center justify-between">
+      <div className="px-3 py-2 border-t border-border bg-surface-muted/60 text-[10px] text-muted-foreground flex items-center justify-between">
         <span>Arraste para coordenadas (X, Y)</span>
-        <span className="font-mono text-zinc-400">Snap 2D</span>
+        <span className="font-mono text-muted-foreground">Snap 2D</span>
       </div>
     </aside>
   );
@@ -366,12 +366,12 @@ export function UILayersPanel({
   return (
     <div
       onMouseDown={(e) => e.stopPropagation()}
-      className="absolute left-4 right-4 sm:right-auto sm:left-8 top-4 sm:top-8 z-40 sm:w-80 max-w-[calc(100vw-2rem)] max-h-[calc(100%-2rem)] sm:max-h-[calc(100%-4rem)] rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md shadow-2xl flex flex-col overflow-hidden select-none"
+      className="absolute left-4 right-4 sm:right-auto sm:left-8 top-4 sm:top-8 z-40 sm:w-80 max-w-[calc(100vw-2rem)] max-h-[calc(100%-2rem)] sm:max-h-[calc(100%-4rem)] rounded-[var(--radius-overlay)] border border-border bg-surface/95 backdrop-blur-md shadow-[var(--shadow-overlay)] flex flex-col overflow-hidden select-none"
     >
-      <div className="px-3.5 py-2.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50/80 dark:bg-zinc-950/50">
+      <div className="px-3.5 py-2.5 border-b border-border flex items-center justify-between bg-surface-muted/80">
         <div className="flex items-center gap-2">
-          <Layers size={14} className="text-indigo-500" />
-          <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+          <Layers size={14} className="text-brand" />
+          <span className="text-xs font-bold text-foreground">
             Camadas (Z-Order)
           </span>
           <Badge label={String(elements.length)} variant="neutral" size="xs" />
@@ -379,31 +379,31 @@ export function UILayersPanel({
         <button
           type="button"
           onClick={onClose}
-          className="h-6 w-6 rounded-md flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
+          className="h-6 w-6 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
         >
           <X size={13} />
         </button>
       </div>
 
-      <div className="p-2 border-b border-zinc-100 dark:border-zinc-800">
+      <div className="p-2 border-b border-border">
         <div className="relative">
           <Search
             size={12}
-            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400"
+            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
           />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filtrar camadas..."
-            className="w-full rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/80 pl-7 pr-2 py-1 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-indigo-500"
+            className="w-full rounded-[var(--radius-control)] border border-border bg-surface-muted/60 pl-7 pr-2 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-brand focus:ring-2 focus:ring-ring/40"
           />
         </div>
       </div>
 
       <div className="flex-1 min-h-0 overflow-y-auto p-1.5 space-y-0.5">
         {reversed.length === 0 ? (
-          <div className="py-8 text-center text-xs text-zinc-400">
+          <div className="py-8 text-center text-xs text-muted-foreground">
             Nenhuma camada na prancheta.
           </div>
         ) : (
@@ -426,14 +426,14 @@ export function UILayersPanel({
                 }}
                 onClick={(e) => onSelect(el.id, e.shiftKey || e.ctrlKey || e.metaKey)}
                 className={cn(
-                  "group flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs transition-colors duration-150 cursor-pointer",
+                  "group flex items-center gap-1.5 rounded-[var(--radius-control)] px-2 py-1.5 text-xs transition-colors duration-150 cursor-pointer",
                   isSelected
-                    ? "bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-300/70 dark:ring-indigo-800"
-                    : "hover:bg-zinc-100 dark:hover:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300",
+                    ? "bg-brand-soft text-brand-soft-foreground ring-1 ring-brand-border"
+                    : "hover:bg-surface-hover text-foreground",
                   el.hidden && "opacity-45",
                 )}
               >
-                <GripVertical size={12} className="text-zinc-300 dark:text-zinc-600 shrink-0 cursor-grab" />
+                <GripVertical size={12} className="text-muted-foreground/50 shrink-0 cursor-grab" />
                 <div onClick={(e) => e.stopPropagation()} className="shrink-0">
                   <Checkbox
                     size="sm"
@@ -442,7 +442,7 @@ export function UILayersPanel({
                     ariaLabel={`Selecionar camada ${el.name}`}
                   />
                 </div>
-                <IconComp size={13} className="shrink-0 text-indigo-500" />
+                <IconComp size={13} className="shrink-0 text-brand" />
 
                 <div
                   className="min-w-0 flex-1"
@@ -469,13 +469,13 @@ export function UILayersPanel({
                         onRename(el.id, e.currentTarget.value.trim() || el.name);
                         setEditingId(null);
                       }}
-                      className="w-full rounded border border-indigo-400 bg-white dark:bg-zinc-950 px-1.5 py-0.5 text-xs focus:outline-none"
+                      className="w-full rounded border border-brand bg-background px-1.5 py-0.5 text-xs text-foreground focus:outline-none"
                     />
                   ) : (
                     <div className="flex items-center gap-1 min-w-0">
                       <span className="truncate font-medium">{el.name}</span>
                       {el.groupId && (
-                        <span className="shrink-0 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 px-1 text-[9px] font-mono">
+                        <span className="shrink-0 rounded bg-info-soft text-info-soft-foreground px-1 text-[9px] font-mono">
                           GRP
                         </span>
                       )}
@@ -483,7 +483,7 @@ export function UILayersPanel({
                   )}
                 </div>
 
-                <span className="text-[9px] font-mono text-zinc-400 shrink-0">
+                <span className="text-[9px] font-mono text-muted-foreground shrink-0">
                   #{realIndex + 1}
                 </span>
 
@@ -494,7 +494,7 @@ export function UILayersPanel({
                     e.stopPropagation();
                     onToggleHidden(el.id);
                   }}
-                  className="h-5 w-5 rounded flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-100"
+                  className="h-5 w-5 rounded flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer"
                 >
                   {el.hidden ? <EyeOff size={12} /> : <Eye size={12} />}
                 </button>
@@ -507,10 +507,10 @@ export function UILayersPanel({
                     onToggleLocked(el.id);
                   }}
                   className={cn(
-                    "h-5 w-5 rounded flex items-center justify-center",
+                    "h-5 w-5 rounded flex items-center justify-center cursor-pointer",
                     el.locked
-                      ? "text-amber-500"
-                      : "text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-100",
+                      ? "text-warning"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {el.locked ? <Lock size={12} /> : <Unlock size={12} />}
@@ -523,7 +523,7 @@ export function UILayersPanel({
                     e.stopPropagation();
                     onDelete(el.id);
                   }}
-                  className="h-5 w-5 rounded flex items-center justify-center text-zinc-400 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity duration-150"
+                  className="h-5 w-5 rounded flex items-center justify-center text-muted-foreground hover:text-danger opacity-0 group-hover:opacity-100 transition-opacity duration-150 cursor-pointer"
                 >
                   <Trash2 size={12} />
                 </button>
@@ -533,7 +533,7 @@ export function UILayersPanel({
         )}
       </div>
 
-      <div className="px-3 py-1.5 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50 text-[10px] text-zinc-400 flex justify-between">
+      <div className="px-3 py-1.5 border-t border-border bg-surface-muted/70 text-[10px] text-muted-foreground flex justify-between">
         <span>Duplo-clique para renomear</span>
         <span>Arraste para Z-Index</span>
       </div>
@@ -594,7 +594,7 @@ export function UIShortcutsModal({
       size="md"
       title={
         <span className="inline-flex items-center gap-2">
-          <Keyboard size={18} className="text-indigo-500" />
+          <Keyboard size={18} className="text-brand" />
           <span>Atalhos do Estúdio UI Builder 2D</span>
         </span>
       }
@@ -610,17 +610,17 @@ export function UIShortcutsModal({
       <div className="space-y-5">
         {UI_STUDIO_SHORTCUTS.map((section) => (
           <div key={section.group} className="space-y-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-brand">
               {section.group}
             </h4>
-            <div className="divide-y divide-zinc-100 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+            <div className="divide-y divide-border rounded-[var(--radius-card)] border border-border overflow-hidden">
               {section.items.map((item) => (
                 <div
                   key={item.keys}
-                  className="flex items-center justify-between gap-3 px-3.5 py-2 text-xs bg-white dark:bg-zinc-900"
+                  className="flex items-center justify-between gap-3 px-3.5 py-2 text-xs bg-surface"
                 >
-                  <span className="text-zinc-600 dark:text-zinc-300">{item.desc}</span>
-                  <kbd className="shrink-0 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-800 dark:text-zinc-200">
+                  <span className="text-muted-foreground">{item.desc}</span>
+                  <kbd className="shrink-0 rounded-[var(--radius-control)] border border-border-strong bg-surface-muted px-2 py-0.5 font-mono text-[11px] font-semibold text-foreground">
                     {item.keys}
                   </kbd>
                 </div>
