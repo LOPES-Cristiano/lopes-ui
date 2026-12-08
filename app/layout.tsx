@@ -7,9 +7,51 @@ import { ShellProvider } from "@/components/ShellContext";
 import { ThemeProvider, ThemeScript } from "@/components/ThemeContext";
 import { cookies } from "next/headers";
 
+import {
+  SITE_DEFAULT_TITLE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/app/_components/seo";
+
 export const metadata: Metadata = {
-  title: "Lopes UI",
-  description: "Biblioteca corporativa de componentes React, Next.js e Tailwind CSS v4",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_DEFAULT_TITLE,
+    template: `%s · ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "React",
+    "Next.js",
+    "Tailwind CSS v4",
+    "Design System",
+    "Componentes React",
+    "Radix UI",
+    "TypeScript",
+    "Lopes UI",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {
@@ -29,15 +71,13 @@ export default async function RootLayout({
       <head>
         <ThemeScript />
       </head>
-      <body className="min-h-full w-full flex flex-col bg-background text-foreground">
+      <body className="min-h-dvh w-full flex flex-col bg-background text-foreground antialiased">
         <ThemeProvider>
           <Toaster position="top-right" maxToasts={6} />
           <ShellProvider defaultCollapsed={sidebarCollapsed} defaultHasSidebar>
             <SiteHeader />
             <div className="flex flex-1 min-h-0 min-w-0">
-              <div className="contents md:block md:h-[calc(100vh-4rem)] md:sticky md:top-16 md:shrink-0">
-                <AppSidebar />
-              </div>
+              <AppSidebar />
               <div className="flex-1 min-w-0">
                 {children}
               </div>
