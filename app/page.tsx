@@ -1,32 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import {
-  FormInput,
-  Layers,
-  Zap,
-  BarChart2,
-  MessageCircle,
-  Navigation,
-  Play,
-  LayoutDashboard,
-  Briefcase,
-  Headphones,
-  Settings,
-  ShoppingBag,
-  Wrench,
-  Sparkles,
-  ShieldCheck,
-  ArrowRight,
-  Terminal,
-} from "lucide-react";
+import { ArrowRight, Check, Copy, Terminal } from "lucide-react";
 import CodeBlock from "@/components/CodeBlock";
-import Badge from "@/components/Badge";
-import Snippet from "@/components/Snippet";
-import BentoGrid, { BentoCard } from "@/components/BentoGrid";
 import Chart from "@/components/Chart";
-import Marquee from "@/components/Marquee";
+import Badge from "@/components/Badge";
+import Button from "@/components/Button";
+import Switch from "@/components/form/Switch";
+import TextField from "@/components/form/TextField";
+import { DOCS_PAGES } from "@/app/_components/docs-config";
+import { SORTED_REGISTRY } from "@/app/components/registry";
+import { cn } from "@/utils/cn";
 
 const INSTALL_CODE = `npm install github:LOPES-Cristiano/lopes-ui`;
 const INIT_CODE = `npx lopes-ui init
@@ -34,7 +19,6 @@ const INIT_CODE = `npx lopes-ui init
 # Para usar o RichTextEditor (Tiptap):
 npx lopes-ui init --tiptap`;
 const USAGE_CODE = `import { Button, Chart, DataTable, toast, Toaster } from "lopes-ui";
-import { useAsyncButton } from "lopes-ui/hooks";
 
 export default function MyPage() {
   return (
@@ -47,433 +31,354 @@ export default function MyPage() {
   );
 }`;
 
-const EXAMPLE_TEMPLATES = [
-  {
-    href: "/templates#dashboard",
-    icon: LayoutDashboard,
-    badge: "Analytics",
-    title: "Dashboard Executivo",
-    description: "KPIs com sparkline, gráficos de área/rosca, DataTable e feed em tempo real.",
-  },
-  {
-    href: "/templates#crm",
-    icon: Briefcase,
-    badge: "Comercial",
-    title: "CRM & Pipeline",
-    description: "Quadro Kanban drag-and-drop, FilterChips por etapa e Drawer de negociação.",
-  },
-  {
-    href: "/templates#helpdesk",
-    icon: Headphones,
-    badge: "Omnichannel",
-    title: "Central Helpdesk",
-    description: "InboxList de chamados, ChatWindow ao vivo, EmailComposer e ficha 360° do cliente.",
-  },
-  {
-    href: "/templates#settings",
-    icon: Settings,
-    badge: "RBAC Live",
-    title: "Configurações & RBAC",
-    description: "Simulador de controle de acesso ao vivo, TransferList, API Keys e 2FA.",
-  },
-  {
-    href: "/templates#catalog",
-    icon: ShoppingBag,
-    badge: "E-commerce",
-    title: "Vitrine & Checkout",
-    description: "HoverGallery, Countdown de oferta relâmpago, Marquee e Checkout com Stepper.",
-  },
-  {
-    href: "/ui-builder",
-    icon: Wrench,
-    badge: "Visual Studio",
-    title: "UI Builder Interativo",
-    description: "Monte páginas visualmente combinando blocos e exporte o código TSX limpo.",
-  },
+const PREVIEW_TABS = [
+  { id: "overview", label: "Visão Geral" },
+  { id: "forms", label: "Formulários" },
+  { id: "rbac", label: "RBAC & Segurança" },
 ] as const;
 
-const CATEGORIES = [
-  {
-    href: "/showcase/forms",
-    icon: FormInput,
-    title: "Formulários & Editores",
-    description: "RichTextEditor (/ e A4), CascaderField, TreeSelectField, MentionsField, TagsInput, SegmentedControl, FileDropzone, SignaturePad, InlineEdit e ZodForm.",
-    count: 35,
-  },
-  {
-    href: "/showcase/display",
-    icon: Layers,
-    title: "Display & Vitrine",
-    description: "StatCard (StatsSegmentsCard & StatsRingCard), Badge & BadgeRibbon, QRCode, Watermark, Skeleton Suite, Masonry, Alert, ImageLightbox e BentoGrid.",
-    count: 32,
-  },
-  {
-    href: "/showcase/actions",
-    icon: Zap,
-    title: "Ações & Feedback",
-    description: "Button (Dashed/Tonal/Round), Confirm, State, FloatButton & BackTop, Spin Overlay, SortableList, Modal e Toast.",
-    count: 20,
-  },
-  {
-    href: "/showcase/data",
-    icon: BarChart2,
-    title: "Dados, Tabelas & Gráficos",
-    description: "DescriptionList (Cards, Horizontal & Table), Chart, DataTable, Spreadsheet, JsonViewer, Barcode (Code-128), TransferList, TreeView e KanbanBoard.",
-    count: 13,
-  },
-  {
-    href: "/showcase/communication",
-    icon: MessageCircle,
-    title: "Comunicação",
-    description: "ChatWindow, ChatComposer (/ quick replies & emoji), EmailComposer (templates & fullscreen), NotificationBell e SmartObject.",
-    count: 6,
-  },
-  {
-    href: "/showcase/navigation",
-    icon: Navigation,
-    title: "Navegação & Layout",
-    description: "Tabs (Card & Editable-Card), Splitter (Colapso 1-clique), TableOfContents, Pagination, Dock, Sidebar, Header, Breadcrumb e CommandMenu.",
-    count: 15,
-  },
-  {
-    href: "/showcase/animation",
-    icon: Play,
-    title: "Animação, Código & Tour",
-    description: "CodeEditor (Syntax Highlight & Run), Stepper (Navigation & Dot), CodeBlock, Snippet, Marquee, Tour, TextRotate e Timeline.",
-    count: 9,
-  },
-] as const;
+type PreviewTabId = (typeof PREVIEW_TABS)[number]["id"];
+
+function CopyCommand({ command }: { command: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label="Copiar comando de instalação"
+      className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-border bg-muted/40 px-3 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+    >
+      <Terminal className="size-3.5 shrink-0" aria-hidden="true" />
+      <span>{command}</span>
+      {copied ? (
+        <Check className="size-3.5 shrink-0 text-success" aria-hidden="true" />
+      ) : (
+        <Copy className="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
+      )}
+    </button>
+  );
+}
 
 export default function Home() {
+  const [previewTab, setPreviewTab] = useState<PreviewTabId>("overview");
+  const [rbacEnabled, setRbacEnabled] = useState(true);
+  const [auditLogs, setAuditLogs] = useState(true);
+
   return (
-    <main className="flex-1 min-w-0 overflow-x-hidden bg-background">
+    <main className="flex-1 min-w-0 bg-background">
       {/* Hero */}
-      <section
-        id="overview"
-        className="relative overflow-hidden border-b border-border bg-card px-4 sm:px-10 py-14 sm:py-20"
-      >
-        <div className="max-w-4xl">
-          <div className="flex flex-wrap items-center gap-2 mb-5">
-            <Badge label="Lopes UI v1.5" variant="primary" size="sm" />
-            <Badge label="125+ Componentes & Primitivos" variant="success" size="sm" dot />
-            <Badge label="Tailwind CSS v4 + Radix UI + Tiptap v3" variant="default" size="sm" />
-            <Badge label="RBAC Nativo" variant="info" size="sm" />
+      <section className="mx-auto max-w-5xl px-4 pb-12 pt-16 text-center sm:px-8 sm:pt-24 sm:pb-16">
+        <Link
+          href="/showcase/animations"
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+        >
+          <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
+          <span>Lopes UI v1.5 — {SORTED_REGISTRY.length} componentes, Isometric & Variante Animated</span>
+          <ArrowRight className="size-3 text-muted-foreground" aria-hidden="true" />
+        </Link>
+
+        <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight text-foreground text-balance sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+          A base para seus produtos em React e Next.js
+        </h1>
+
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+          Componentes acessíveis, tipados e prontos para produção com Tailwind CSS v4, Radix UI,
+          controle de acesso RBAC nativo e tokens claro/escuro consistentes.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/components"
+            className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[var(--shadow-control)] transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          >
+            Explorar Componentes
+          </Link>
+          <Link
+            href="/templates"
+            className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground shadow-2xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          >
+            Ver Templates
+          </Link>
+          <CopyCommand command="npx lopes-ui init" />
+        </div>
+      </section>
+
+      {/* Live Preview Window (shadcn-style) */}
+      <section className="mx-auto max-w-[90rem] px-4 pb-16 sm:px-8">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-1">
+            {PREVIEW_TABS.map((tab) => {
+              const active = previewTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setPreviewTab(tab.id)}
+                  className={cn(
+                    "cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                    active
+                      ? "bg-background text-foreground shadow-2xs"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+          <Link
+            href="/ui-builder"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <span>Abrir no UI Builder</span>
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-background shadow-[var(--shadow-card)]">
+          {previewTab === "overview" && (
+            <div className="grid grid-cols-1 divide-y divide-border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+              <div className="p-6 lg:col-span-2">
+                <div className="mb-4 flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground">Receita consolidada</p>
+                    <p className="mt-0.5 text-2xl font-semibold tracking-tight tabular-nums text-foreground">
+                      R$ 740.000
+                    </p>
+                  </div>
+                  <Badge label="+18,4% este mês" variant="success" size="sm" />
+                </div>
+                <Chart
+                  type="area"
+                  height={200}
+                  bordered={false}
+                  showLegend={false}
+                  data={[
+                    { label: "Jan", valor: 320 },
+                    { label: "Fev", valor: 410 },
+                    { label: "Mar", valor: 390 },
+                    { label: "Abr", valor: 520 },
+                    { label: "Mai", valor: 610 },
+                    { label: "Jun", valor: 740 },
+                  ]}
+                  series={[{ key: "valor", label: "Receita", color: "indigo" }]}
+                  valueFormatter={(v) => `R$ ${v}k`}
+                />
+              </div>
+
+              <div className="flex flex-col justify-between gap-6 p-6">
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground">Controles do Sistema</h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      Configurações rápidas com componentes de formulário.
+                    </p>
+                  </div>
+
+                  <div className="space-y-3 rounded-lg border border-border p-3.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-medium text-foreground">RBAC Automático</p>
+                        <p className="text-[11px] text-muted-foreground">Ocultar ações sem permissão</p>
+                      </div>
+                      <Switch checked={rbacEnabled} onChange={setRbacEnabled} aria-label="RBAC Automático" />
+                    </div>
+                    <div className="border-t border-border pt-3 flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-medium text-foreground">Auditoria em tempo real</p>
+                        <p className="text-[11px] text-muted-foreground">Registrar eventos críticos</p>
+                      </div>
+                      <Switch checked={auditLogs} onChange={setAuditLogs} aria-label="Auditoria em tempo real" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 border-t border-border pt-4">
+                  <span className="font-mono text-[11px] text-muted-foreground">v1.5.0</span>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href="/showcase/data"
+                      className="inline-flex h-8 items-center rounded-md border border-border px-2.5 text-xs font-medium text-foreground hover:bg-muted"
+                    >
+                      Ver Dados & Gráficos
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {previewTab === "forms" && (
+            <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground">Cadastro de Unidade</h3>
+                  <p className="text-xs text-muted-foreground">
+                    Validação, máscaras brasileiras e estados acessíveis prontos para uso.
+                  </p>
+                </div>
+                <TextField label="Nome da filial" defaultValue="Unidade Centro — Porto Velho (RO)" />
+                <TextField label="Telefone comercial" defaultValue="(69) 3214-8800" />
+                <div className="flex items-center gap-2 pt-1">
+                  <Button variant="primary" size="sm">
+                    Salvar unidade
+                  </Button>
+                  <Link
+                    href="/showcase/forms"
+                    className="inline-flex h-8 items-center rounded-md px-3 text-xs font-medium text-muted-foreground hover:text-foreground"
+                  >
+                    Ver todos os campos →
+                  </Link>
+                </div>
+              </div>
+              <div className="rounded-lg border border-border bg-muted/30 p-4">
+                <CodeBlock
+                  filename="UnidadeForm.tsx"
+                  language="tsx"
+                  code={`<TextField\n  label="Nome da filial"\n  defaultValue="Unidade Centro — Porto Velho (RO)"\n/>\n<TextField\n  label="Telefone comercial"\n  defaultValue="(69) 3214-8800"\n/>`}
+                />
+              </div>
+            </div>
+          )}
+
+          {previewTab === "rbac" && (
+            <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
+              <div className="space-y-3">
+                <Badge label="AccessControlProvider" variant="info" size="xs" />
+                <h3 className="text-base font-semibold text-foreground">
+                  Controle de acesso nativo via <code className="font-mono text-sm">componentId</code>
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Passe <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">componentId</code>{" "}
+                  diretamente em botões, abas, campos ou modais para ocultar ou desabilitar ações sem lógica repetida nas telas.
+                </p>
+                <div className="pt-1">
+                  <Link
+                    href="/showcase/enterprise"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium text-foreground hover:bg-muted"
+                  >
+                    Explorar Padrões Corporativos
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+              <div className="rounded-lg border border-border bg-muted/30 p-4">
+                <CodeBlock
+                  filename="ExportButton.tsx"
+                  language="tsx"
+                  code={`<Button componentId="erp.vendas.exportar">\n  Exportar relatório\n</Button>`}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Documentation Index Grid */}
+      <section className="border-t border-border bg-muted/20 py-16">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+                Documentação por Categoria
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Navegue por fundações, categorias de componentes e laboratórios interativos.
+              </p>
+            </div>
+            <Link
+              href="/components"
+              className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:underline"
+            >
+              Índice completo A–Z ({SORTED_REGISTRY.length})
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-foreground leading-[1.12] text-balance mb-4">
-            Design System Corporativo{" "}
-            <span className="text-brand">pronto para produção</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed text-pretty mb-8 max-w-2xl">
-            Biblioteca React 19 + Next.js com Tailwind CSS v4. Acessível, tipada, com controle de acesso RBAC integrado em todos os componentes, gráficos interativos, planilhas analíticas e páginas exemplo completas.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/templates"
-              className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-brand text-brand-foreground px-5 py-2.5 text-sm font-semibold hover:bg-brand-hover transition-colors shadow-[var(--shadow-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-            >
-              <Sparkles size={16} />
-              Ver Páginas Exemplo
-            </Link>
-            <Link
-              href="/ui-builder"
-              className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-primary text-primary-foreground px-4 py-2.5 text-sm font-semibold hover:bg-primary-hover transition-colors shadow-[var(--shadow-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-            >
-              <Wrench size={15} />
-              Abrir UI Builder
-            </Link>
-            <Link
-              href="/showcase/display"
-              className="inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card text-foreground px-4 py-2.5 text-sm font-medium hover:bg-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-            >
-              Explorar Componentes
-            </Link>
-            <Snippet code="npx lopes-ui init" size="sm" className="hidden sm:inline-flex" />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {DOCS_PAGES.map((doc) => (
+              <Link
+                key={doc.href}
+                href={doc.href}
+                className="group flex flex-col justify-between gap-2 rounded-[var(--radius-card)] border border-border bg-background p-5 transition-colors hover:border-foreground/25 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-foreground">{doc.title}</h3>
+                    {doc.label && (
+                      <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-medium text-brand">
+                        {doc.label}
+                      </span>
+                    )}
+                  </div>
+                  {doc.description && (
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      {doc.description}
+                    </p>
+                  )}
+                </div>
+                <span className="inline-flex items-center gap-1 pt-2 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+                  Abrir
+                  <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <div className="px-4 sm:px-6 lg:px-10 pt-10 sm:pt-14 pb-20 space-y-14">
-        {/* Live Bento Highlights */}
-        <section>
-          <div className="mb-6">
-            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-brand mb-1.5">
-              Destaques da Versão
+      {/* Installation */}
+      <section id="instalacao" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16 sm:px-8 sm:py-20">
+        <div className="mb-10">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Instalação
+          </h2>
+          <p className="mt-2 text-base text-muted-foreground">
+            Instale via GitHub, execute o comando <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">init</code> para configurar Tailwind CSS v4 e peer dependencies, e comece a importar.
+          </p>
+        </div>
+
+        <div className="space-y-8 border-l border-border pl-6">
+          <div className="relative space-y-2">
+            <span className="absolute -left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
+              1
             </span>
-            <h2 className="text-2xl font-black text-foreground text-balance">
-              Tudo o que aplicações modernas precisam
-            </h2>
+            <h3 className="text-sm font-semibold text-foreground">Instale o pacote</h3>
+            <CodeBlock filename="terminal" language="bash" code={INSTALL_CODE} />
           </div>
 
-          <BentoGrid columns={3}>
-            <BentoCard
-              colSpan={2}
-              featured
-              icon={BarChart2}
-              badge={<Badge label="Zero Dependências Pesadas" variant="primary" size="xs" />}
-              title="Gráficos Interativos & Analytics"
-              description="Componentes Chart (Bar, Area, Line e Donut), StatCard com sparklines e Spreadsheet virtualizada prontos para dashboards executivos."
-              header={
-                <div className="pt-1">
-                  <Chart
-                    type="area"
-                    height={145}
-                    bordered={false}
-                    showLegend={false}
-                    data={[
-                      { label: "Jan", valor: 320 },
-                      { label: "Fev", valor: 410 },
-                      { label: "Mar", valor: 390 },
-                      { label: "Abr", valor: 520 },
-                      { label: "Mai", valor: 610 },
-                      { label: "Jun", valor: 740 },
-                    ]}
-                    series={[{ key: "valor", label: "Receita", color: "indigo" }]}
-                    valueFormatter={(v) => `R$ ${v}k`}
-                  />
-                </div>
-              }
-              cta="Ver gráficos em Dados & Tabelas"
-              href="/showcase/data#charts"
-            />
-
-            <BentoCard
-              icon={ShieldCheck}
-              badge={<Badge label="useAccessControl" variant="success" size="xs" />}
-              title="RBAC Nativo em Todos os Componentes"
-              description="Passe componentId diretamente nos componentes para ocultar ou desabilitar automaticamente via AccessControlProvider."
-              cta="Testar Simulador RBAC"
-              href="/templates#settings"
-            >
-              <div className="pt-2">
-                <Snippet
-                  code={`<Button componentId="erp.vendas.exportar">Exportar</Button>`}
-                  symbol={false}
-                  size="sm"
-                  className="w-full"
-                />
-              </div>
-            </BentoCard>
-
-            <BentoCard
-              colSpan={3}
-              icon={Terminal}
-              badge={<Badge label="Ecossistema Completo" variant="info" size="xs" />}
-              title="Componentes inspirados no melhor do Ant Design, Mantine UI, shadcn/ui e Radix UI"
-              description="De seletores corporativos (CascaderField, TreeSelectField, MentionsField, QRCode ISO 18004, Watermark, Confirm, State) e editores avançados (RichTextEditor com Slash Commands & Documento A4, CodeEditor) até SegmentedControl, FileDropzone e Kanban."
-            >
-              <Marquee duration={34} className="mt-2">
-                {[
-                  "CascaderField",
-                  "TreeSelectField",
-                  "MentionsField",
-                  "TagsInput & CheckableTag",
-                  "QRCode (ISO 18004)",
-                  "Watermark",
-                  "Confirm",
-                  "State",
-                  "Skeleton Suite",
-                  "FloatButton & BackTop",
-                  "Masonry & BadgeRibbon",
-                  "RichTextEditor (/ & A4)",
-                  "CodeEditor",
-                  "SegmentedControl",
-                  "FileDropzone",
-                  "SignaturePad",
-                  "InlineEdit",
-                  "StatsSegmentsCard",
-                  "Barcode (Code-128)",
-                  "DataTable",
-                  "Spreadsheet",
-                ].map((name) => (
-                  <span
-                    key={name}
-                    className="rounded-[var(--radius-control)] border border-border bg-muted/60 px-3 py-1 text-xs font-mono font-medium text-foreground/85"
-                  >
-                    {`<${name} />`}
-                  </span>
-                ))}
-              </Marquee>
-            </BentoCard>
-          </BentoGrid>
-        </section>
-
-        <hr className="border-border" />
-
-        {/* Example Templates Section */}
-        <section id="templates">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <div>
-              <span className="inline-block text-xs font-semibold uppercase tracking-widest text-brand mb-1.5">
-                Páginas Exemplo
-              </span>
-              <h2 className="text-2xl font-black text-foreground text-balance">
-                Templates Completos & UI Builder
-              </h2>
-              <p className="text-sm text-muted-foreground mt-1 text-pretty">
-                Aplicações reais interativas com código TSX pronto para copiar.
-              </p>
-            </div>
-            <Link
-              href="/templates"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
-            >
-              <span>Abrir central de templates</span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {EXAMPLE_TEMPLATES.map((tpl) => {
-              const Icon = tpl.icon;
-              return (
-                <Link
-                  key={tpl.href}
-                  href={tpl.href}
-                  className="group flex flex-col justify-between gap-3 p-5 rounded-[var(--radius-card)] border border-border bg-card shadow-[var(--shadow-card)] hover:border-brand-border hover:shadow-[var(--shadow-floating)] transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="w-9 h-9 rounded-xl bg-brand-soft flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-brand-foreground transition-colors">
-                        <Icon size={18} />
-                      </div>
-                      <Badge label={tpl.badge} variant="default" size="xs" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-foreground group-hover:text-brand transition-colors">
-                        {tpl.title}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed text-pretty">
-                        {tpl.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="inline-flex items-center gap-1 text-xs font-semibold text-brand pt-1">
-                    <span>Explorar página</span>
-                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-
-        <hr className="border-border" />
-
-        {/* Category grid */}
-        <section>
-          <div className="mb-6">
-            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-brand mb-1.5">
-              Documentação Interativa
+          <div className="relative space-y-2">
+            <span className="absolute -left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
+              2
             </span>
-            <h2 className="text-2xl font-black text-foreground text-balance mb-1">
-              Categorias de Componentes
-            </h2>
-            <p className="text-sm text-muted-foreground text-pretty">
-              Navegue pelos componentes por categoria com exemplos ao vivo e tabelas de propriedades.
+            <h3 className="text-sm font-semibold text-foreground">Configure com a CLI</h3>
+            <p className="text-xs text-muted-foreground">
+              Adiciona o <code className="rounded bg-muted px-1 font-mono text-foreground">@source</code> no{" "}
+              <code className="rounded bg-muted px-1 font-mono text-foreground">globals.css</code> e instala dependências faltantes.
             </p>
+            <CodeBlock filename="terminal" language="bash" code={INIT_CODE} />
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
-              return (
-                <Link
-                  key={cat.href}
-                  href={cat.href}
-                  className="group flex flex-col gap-3 p-5 rounded-[var(--radius-card)] border border-border bg-card shadow-[var(--shadow-card)] hover:border-brand-border hover:shadow-[var(--shadow-floating)] transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-lg bg-brand-soft flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-brand-foreground transition-colors">
-                      <Icon size={18} />
-                    </div>
-                    <span className="text-xs font-medium tabular-nums text-muted-foreground">
-                      {cat.count} componentes
-                    </span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground group-hover:text-brand transition-colors">
-                      {cat.title}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed text-pretty">
-                      {cat.description}
-                    </p>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
 
-        <hr className="border-border" />
-
-        {/* Install */}
-        <section id="install">
-          <div className="mb-8">
-            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-brand mb-2">
-              Instalação
+          <div className="relative space-y-2">
+            <span className="absolute -left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
+              3
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-foreground text-balance mb-3">
-              Comece em 3 passos
-            </h2>
-            <p className="text-muted-foreground leading-relaxed text-pretty max-w-2xl">
-              Instale direto do GitHub, rode o{" "}
-              <code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono text-foreground">
-                init
-              </code>{" "}
-              para configurar dependências e o Tailwind automaticamente, e comece a importar.
-            </p>
+            <h3 className="text-sm font-semibold text-foreground">Importe e use</h3>
+            <CodeBlock filename="MyPage.tsx" language="tsx" code={USAGE_CODE} />
           </div>
-
-          <div className="space-y-6">
-            <div className="flex gap-4">
-              <div className="flex-none w-7 h-7 mt-0.5 rounded-full bg-brand-soft text-brand flex items-center justify-center text-xs font-bold tabular-nums">
-                1
-              </div>
-              <div className="flex-1 min-w-0 space-y-2">
-                <p className="text-sm font-semibold text-foreground">
-                  Instale a biblioteca
-                </p>
-                <CodeBlock filename="terminal" language="bash" code={INSTALL_CODE} />
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="flex-none w-7 h-7 mt-0.5 rounded-full bg-brand-soft text-brand flex items-center justify-center text-xs font-bold tabular-nums">
-                2
-              </div>
-              <div className="flex-1 min-w-0 space-y-2">
-                <p className="text-sm font-semibold text-foreground">
-                  Configure o projeto com a CLI
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Instala as dependências peer que estiverem faltando e adiciona o{" "}
-                  <code className="bg-muted px-1 rounded font-mono text-foreground">@source</code>{" "}
-                  no seu{" "}
-                  <code className="bg-muted px-1 rounded font-mono text-foreground">
-                    globals.css
-                  </code>{" "}
-                  automaticamente.
-                </p>
-                <CodeBlock filename="terminal" language="bash" code={INIT_CODE} />
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="flex-none w-7 h-7 mt-0.5 rounded-full bg-brand-soft text-brand flex items-center justify-center text-xs font-bold tabular-nums">
-                3
-              </div>
-              <div className="flex-1 min-w-0 space-y-2">
-                <p className="text-sm font-semibold text-foreground">
-                  Importe e use
-                </p>
-                <CodeBlock filename="MyPage.tsx" language="tsx" code={USAGE_CODE} />
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }
