@@ -1,79 +1,130 @@
-# Lopes UI — Design System & Biblioteca de Componentes (`v1.2.0`)
+<div align="center">
 
-> Biblioteca corporativa de componentes React construída com **Next.js 16.4**, **React 19.2**, **Tailwind CSS v4**, **Radix UI Primitives** e **TypeScript** — empacotada via `tsup` (ESM + CJS + `.d.ts`) com CLI de configuração automática, suporte mobile-first / WebView Super App e playground interativo integrado.
+<img src="public/logo.svg" alt="Lopes UI" width="64" />
 
-Atualizado em `2026-11-25`.
+# Lopes UI
 
----
+**Design System & biblioteca de componentes para React 19 e Next.js com Tailwind CSS v4.**  
+158 componentes acessíveis, controle de acesso RBAC nativo, tokens claro/escuro e UI Builder visual.
 
-## Sumário
+[![Versão](https://img.shields.io/badge/versão-1.5.0-18181b?style=flat-square)](https://github.com/LOPES-Cristiano/lopes-ui)
+[![React](https://img.shields.io/badge/React-19-18181b?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
+[![Next.js](https://img.shields.io/badge/Next.js-16-18181b?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-18181b?style=flat-square&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-18181b?style=flat-square&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org)
+[![Licença MIT](https://img.shields.io/badge/licença-MIT-18181b?style=flat-square)](./LICENSE)
 
-1. [Visão Geral e Arquitetura Dual](#1-visão-geral-e-arquitetura-dual)
-2. [Stack Tecnológica Real](#2-stack-tecnológica-real)
-3. [Instalação e CLI (`npx lopes-ui init`)](#3-instalação-e-cli-npx-lopes-ui-init)
-4. [Subpath Exports e Tree-Shaking](#4-subpath-exports-e-tree-shaking)
-5. [Executando o Playground Local (`:3002`)](#5-executando-o-playground-local-3002)
-6. [Estrutura Real de Diretórios](#6-estrutura-real-de-diretórios)
-7. [Catálogo Completo de Componentes](#7-catálogo-completo-de-componentes)
-8. [Exemplos Práticos de Uso](#8-exemplos-práticos-de-uso)
-9. [Controle de Acesso Declarativo (RBAC)](#9-controle-de-acesso-declarativo-rbac)
-10. [Hooks (`lopes-ui/hooks`)](#10-hooks-lopes-uihooks)
-11. [Utilitários (`lopes-ui/utils`)](#11-utilitários-lopes-uiutils)
-12. [Governança do Registry e Documentação Técnica](#12-governança-do-registry-e-documentação-técnica)
+[Documentação](https://ui.lopessoftware.com.br/showcase/tokens) ·
+[Componentes (A–Z)](https://ui.lopessoftware.com.br/components) ·
+[Templates](https://ui.lopessoftware.com.br/templates) ·
+[UI Builder](https://ui.lopessoftware.com.br/ui-builder)
 
----
-
-## 1. Visão Geral e Arquitetura Dual
-
-O repositório **`lopes-ui`** opera simultaneamente em duas frentes complementares dentro do ecossistema **Lopes**:
-
-1. **Biblioteca Empacotada (`dist/`)**: compilada com `tsup` em `ESM` e `CJS` com declarações TypeScript (`.d.ts` / `.d.mts`), diretiva `"use client"` injetada automaticamente para compatibilidade nativa com React Server Components (RSC), folha de tokens `lopes-ui/styles.css` e **8 subpaths modulares** que isolam dependências opcionais pesadas (Tiptap, TanStack Table/Virtual, Shiki e MapLibre GL).
-2. **Showcase Interativo & UI Builder (`app/`)**: aplicação Next.js 16 executada na porta **`3002`** com catálogo vivo de **156 entradas auditadas** em `app/components/registry.ts`, vitrines temáticas (`/showcase/*`), templates corporativos (`/templates`) e construtor visual (`/ui-builder`).
+</div>
 
 ---
 
-## 2. Stack Tecnológica Real
-
-| Camada / Pacote | Versão (`package.json`) | Papel Arquitetural |
-| :--- | :--- | :--- |
-| **Next.js (App Router)** | `^16.4.3` | Showcase interativo, páginas de demonstração e compatibilidade RSC |
-| **React / React DOM** | `19.2.4` | Renderização concorrente, `useSyncExternalStore`, `flushSync` para temas e Compound Components |
-| **Tailwind CSS** | `^4.2.2` | Tokens semânticos CSS-first (`@theme`), dark mode e diretiva `@source` |
-| **TypeScript** | `^5` | Tipagem estrita ponta a ponta e geração de `.d.ts` (`tsconfig.build.json`) |
-| **Radix UI Primitives** | `^1.x` / `^2.x` | Acessibilidade WAI-ARIA (`Dialog`, `AlertDialog`, `Popover`, `Select`, `DropdownMenu`, `Switch`, `Tooltip`, `Slot`) |
-| **Class Variance Authority** | `^0.7.1` + `tailwind-merge ^3.6.0` | Variantes tipadas de componentes e resolução determinística de classes |
-| **Lucide React** | `^1.29.0` | Biblioteca oficial de ícones vetoriais |
-| **Motion** | `^12.40.0` | Micro-interações, física de mola (`AnimatedNumber`, `KpiCarousel`, `LeaderboardPodium`), colapsos e listas escalonadas |
-| **Zod** | `^4.4.3` | Validação de schemas em `<ZodForm />` e contratos de formulários |
-| **Tiptap v3** *(opcional)* | `^3.31.3` | Editor rich-text completo em `lopes-ui/rich-text` |
-| **TanStack Table & Virtual** *(opcional)* | `^8.21.3` / `^3.14.15` | Planilha virtualizada de alta densidade em `lopes-ui/spreadsheet` |
-| **Shiki** *(opcional)* | `^4.4.2` | Syntax highlighting em `lopes-ui/code-block` |
-| **MapLibre GL** *(opcional)* | `>=4.0.0` (`^6.18.0` dev) | Mapas vetoriais WebGL interativos em `<Map />` / `<MapView />` |
-| **tsup** | `8.5.1` | Empacotador da biblioteca (`dist/`) e do binário CLI (`dist/cli.js`) |
-
----
-
-## 3. Instalação e CLI (`npx lopes-ui init`)
-
-Em um projeto consumidor Next.js / React com Tailwind CSS v4, instale o pacote e execute o assistente CLI:
+## Início rápido
 
 ```bash
-# Instalação básica (core: lucide-react, motion, zod + configuração automática do globals.css)
+npm install github:LOPES-Cristiano/lopes-ui
 npx lopes-ui init
-
-# Incluindo grupos opcionais conforme a necessidade da aplicação
-npx lopes-ui init --tiptap        # Instala extensões @tiptap/* para RichTextEditor e EmailComposer
-npx lopes-ui init --spreadsheet   # Instala @tanstack/react-table e @tanstack/react-virtual
-npx lopes-ui init --code          # Instala shiki para CodeBlock
-npx lopes-ui init --all           # Instala todos os grupos opcionais acima
 ```
 
-> Caso a aplicação utilize o componente `<Map />` / `<MapView />`, adicione também a peer dependency opcional `maplibre-gl` (`npm install maplibre-gl`).
+```tsx
+import { Button, Toaster, toast } from "lopes-ui";
 
-### O que o comando `init` realiza automaticamente:
-1. Detecta o gerenciador de pacotes ativo (`npm`, `pnpm`, `yarn` ou `bun`) a partir do lockfile.
-2. Instala apenas as `peerDependencies` ausentes no `package.json` do projeto consumidor.
-3. Localiza o `globals.css` (`app/globals.css`, `src/app/globals.css`, etc.) e injeta logo após `@import "tailwindcss";`:
+export default function App() {
+  return (
+    <>
+      <Toaster position="top-right" />
+      <Button variant="primary" onClick={() => toast.success("Salvo com sucesso!")}>
+        Salvar alterações
+      </Button>
+    </>
+  );
+}
+```
+
+<details>
+<summary><strong>Sumário completo da documentação técnica</strong></summary>
+
+1. [Visão geral e arquitetura dual](#1-visão-geral-e-arquitetura-dual)
+2. [Stack e versões](#2-stack-e-versões)
+3. [Instalação no projeto consumidor (CLI)](#3-instalação-no-projeto-consumidor-cli)
+4. [Subpath exports e tree-shaking](#4-subpath-exports-e-tree-shaking)
+5. [Como rodar localmente (playground `:3002`)](#5-como-rodar-localmente-playground-3002)
+6. [Estrutura de pastas](#6-estrutura-de-pastas)
+7. [Design tokens e identidade visual](#7-design-tokens-e-identidade-visual)
+8. [Sistema de tema (light / dark / system)](#8-sistema-de-tema-light--dark--system)
+9. [Arquitetura do Shell (Header ↔ Sidebar)](#9-arquitetura-do-shell-header--sidebar)
+10. [Sidebar](#10-sidebar)
+11. [Catálogo de componentes](#11-catálogo-de-componentes)
+12. [Exemplos de uso](#12-exemplos-de-uso)
+13. [Controle de acesso (RBAC)](#13-controle-de-acesso-rbac)
+14. [Hooks (`lopes-ui/hooks`)](#14-hooks-lopes-uihooks)
+15. [Utilitários (`lopes-ui/utils`)](#15-utilitários-lopes-uiutils)
+16. [Convenções e guia de contribuição](#16-convenções-e-guia-de-contribuição)
+17. [Testes e qualidade](#17-testes-e-qualidade)
+18. [Build e publicação](#18-build-e-publicação)
+19. [Roadmap e pendências](#19-roadmap-e-pendências)
+
+</details>
+
+---
+
+## 1. Visão geral e arquitetura dual
+
+O repositório opera em duas frentes:
+
+1. **Biblioteca empacotada (`dist/`)** — compilada com `tsup` em ESM e CJS com declarações TypeScript, diretiva `"use client"` injetada automaticamente nos bundles de componentes/hooks (compatibilidade com React Server Components), folha de tokens `lopes-ui/styles.css` e **9 subpaths** que isolam dependências opcionais pesadas (Tiptap, TanStack, Shiki, MapLibre, cenas isométricas). O pacote publica apenas `dist/` (`"files": ["dist"]`) e expõe o binário `lopes-ui` (`dist/cli.js`).
+2. **Showcase interativo & UI Builder (`app/`)** — aplicação Next.js na porta **3002** com catálogo vivo de **158 entradas** em `app/components/registry.ts`, vitrines temáticas (`/showcase/*`), templates corporativos (`/templates`) e construtor visual (`/ui-builder`).
+
+---
+
+## 2. Stack e versões
+
+| Camada / pacote | Versão (`package.json`) | Papel |
+| :--- | :--- | :--- |
+| Next.js (App Router) | `^16.4.6` | Showcase e compatibilidade RSC (peer `>=14`) |
+| React / React DOM | `19.2.4` | `useSyncExternalStore`, `flushSync`, compound components (peer `>=18`) |
+| Tailwind CSS | `^4.2.2` | Tokens CSS-first (`@theme inline`), dark mode, `@source` |
+| TypeScript | `^5` | Tipagem estrita e `.d.ts` (`tsconfig.build.json`) |
+| Radix UI | `^1.x` / `^2.x` | `Dialog`, `AlertDialog`, `Popover`, `Select`, `DropdownMenu`, `Switch`, `Tooltip`, `Slot` |
+| CVA + `tailwind-merge` + `clsx` | `^0.7.1` / `^3.6.0` / `^2.1.1` | Variantes tipadas e merge determinístico de classes |
+| `react-hot-toast` | `^2.6.0` | Base do `Toast` |
+| Lucide React | `^1.29.0` (peer `>=0.400.0`) | Ícones oficiais |
+| Motion | `^12.40.0` (peer `>=11`) | Micro-interações e física de mola |
+| Zod *(opcional)* | `^4.4.3` | Validação em `<ZodForm />` |
+| Tiptap v3 *(opcional)* | `^3.31.3` | `lopes-ui/rich-text` |
+| TanStack Table / Virtual *(opcional)* | `^8.21.3` / `^3.14.15` | `lopes-ui/spreadsheet` |
+| Shiki *(opcional)* | `^4.4.2` | `lopes-ui/code-block` |
+| MapLibre GL *(opcional)* | `^6.18.0` (peer `>=4.0.0`) | `<Map />` / `<MapView />` |
+| tsup | `8.5.1` | Bundles da biblioteca, utils e CLI |
+| Vitest + Testing Library + jsdom | `^5.1.2` / `^16.3.3` / `^31.0.1` | Testes unitários |
+| ESLint | `^9` + `eslint-config-next` | Lint |
+
+---
+
+## 3. Instalação no projeto consumidor (CLI)
+
+Em um projeto Next.js/React com Tailwind CSS v4:
+
+```bash
+npx lopes-ui init                 # core: lucide-react, motion, zod + configuração do globals.css
+npx lopes-ui init --tiptap        # + extensões @tiptap/* (RichTextEditor, EmailComposer)
+npx lopes-ui init --spreadsheet   # + @tanstack/react-table e @tanstack/react-virtual
+npx lopes-ui init --code          # + shiki (CodeBlock)
+npx lopes-ui init --all           # todos os grupos opcionais
+npx lopes-ui init --help
+```
+
+> Para `<Map />` / `<MapView />`, instale também `maplibre-gl`.
+
+O `init` (fonte em `cli/index.ts`):
+
+1. Detecta o gerenciador de pacotes (`npm`, `pnpm`, `yarn`, `bun`) pelo lockfile.
+2. Instala apenas as peer dependencies ausentes.
+3. Localiza o `globals.css` (`app/globals.css`, `src/app/globals.css`, …) e injeta após `@import "tailwindcss";`:
 
 ```css
 @import "tailwindcss";
@@ -83,324 +134,398 @@ npx lopes-ui init --all           # Instala todos os grupos opcionais acima
 
 ---
 
-## 4. Subpath Exports e Tree-Shaking
+## 4. Subpath exports e tree-shaking
 
-Para evitar que projetos consumidores precisem instalar editores ou motores gráficos que não utilizam, o `package.json` expõe **8 entrypoints independentes**:
+| Subpath | Fonte | Conteúdo | Peers extras |
+| :--- | :--- | :--- | :--- |
+| `lopes-ui` | `components/index.ts` | Componentes de produto, formulários (`form/*`), header, `FormModal`, mapas, códigos de barras/QR, RBAC (`Can`, `AccessGuard`, `Controllable`, `useAccessControl`), `ThemeContext`, `ShellContext` | `lucide-react`, `motion`, `zod` (opcional), `maplibre-gl` (só `<Map>`) |
+| `lopes-ui/primitives` | `components/primitives/index.ts` | 18 primitivas Radix + CVA: `Button`, `Badge`, `Input`, `Textarea`, `Skeleton`, `Dialog`, `AlertDialog`, `Sheet`, `Table`, `Popover`, `Tooltip`, `Switch`, `DropdownMenu`, `Select`, `Tabs`, `HoverCard`, `Separator`, `ScrollArea` | — |
+| `lopes-ui/rich-text` | `components/rich-text/index.ts` | `RichTextEditor`, `RichTextField`, `RichTextViewer`, `EmailComposer` | `@tiptap/*` |
+| `lopes-ui/spreadsheet` | `components/spreadsheet/index.ts` | `Spreadsheet` e tipos | `@tanstack/*` |
+| `lopes-ui/code-block` | `components/CodeBlock.tsx` | `CodeBlock` multi-tema | `shiki` |
+| `lopes-ui/isometric` | `components/isometric/index.ts` | Kit de cenas isométricas (`iso-kit`, `live`, `scene`, `presets`, `IsometricBench`, `IsometricShowcase`) | — |
+| `lopes-ui/hooks` | `hooks/index.ts` | Hooks utilitários (ver [§14](#14-hooks-lopes-uihooks)) | — |
+| `lopes-ui/utils` | `utils/index.ts` | Utilitários puros, bundle **isomórfico** sem `"use client"` (ver [§15](#15-utilitários-lopes-uiutils)) | — |
+| `lopes-ui/styles.css` | `styles/lopes-ui.css` | Tokens, `@theme inline`, animações, safe-areas, scrollbars | Tailwind v4 |
 
-| Subpath Import | Conteúdo Principal | Peer Dependencies Extras |
-| :--- | :--- | :--- |
-| `lopes-ui` | Todos os componentes core, mobile/analytics (`KpiCarousel`, `ExpandableDataCard`, `TouchChartCard`, `AnimatedNumber`, `LeaderboardPodium`), formulários (`form/*`), header (`header/*`), `FormModal`, RBAC (`Can`, `AccessGuard`, `useAccessControl`), `ThemeContext`, `ShellContext` | `lucide-react`, `motion`, `zod` *(opcional)*, `maplibre-gl` *(apenas se usar `<Map>`)* |
-| `lopes-ui/primitives` | 18 primitivas headless/estilizadas Radix + CVA (`Button`, `Badge`, `Input`, `Textarea`, `Skeleton`, `Dialog`, `AlertDialog`, `Sheet`, `Table`, `Popover`, `Tooltip`, `Switch`, `DropdownMenu`, `Select`, `Tabs`, `HoverCard`, `Separator`, `ScrollArea`) | Nenhuma extra |
-| `lopes-ui/rich-text` | `RichTextEditor`, `RichTextField`, `RichTextViewer`, `EmailComposer` | `@tiptap/*` (`--tiptap`) |
-| `lopes-ui/spreadsheet` | `Spreadsheet` e tipos associados | `@tanstack/react-table`, `@tanstack/react-virtual` (`--spreadsheet`) |
-| `lopes-ui/code-block` | `CodeBlock` com realce sintático multi-tema | `shiki` (`--code`) |
-| `lopes-ui/hooks` | 9 módulos de hooks utilitários (interface, responsividade/Super App mobile, atalhos, posicionamento e áudio) | Nenhuma extra |
-| `lopes-ui/utils` | 12 módulos utilitários (moeda BRL, datas, CPF/CNPJ alfanumérico, extenso, exportação CSV/JSON, sync entre abas) | Nenhuma extra |
-| `lopes-ui/styles.css` | Tokens CSS, variáveis semânticas light/dark, animações, safe-areas mobile e scrollbars | Tailwind CSS v4 |
+**Fronteira `lopes-ui` × `lopes-ui/primitives`:** para os 8 pares sobrepostos (`Button`, `Badge`, `HoverCard`, `ScrollArea`, `Separator`, `Skeleton`, `Table`, `Tabs`), prefira os exports de `lopes-ui` nas telas de produto (já trazem `componentId`, tooltip, confirm, loading, `FieldWrapper`). Use `primitives` apenas para construir novos componentes compostos ou quando precisar de API puramente Radix/CVA.
 
 ---
 
-## 5. Executando o Playground Local (`:3002`)
+## 5. Como rodar localmente (playground `:3002`)
+
+Pré-requisitos: Node.js 18+ (o CLI é compilado para `node18`) e npm. Não há variáveis de ambiente obrigatórias.
 
 ```bash
 cd lopes-ui
-npm install
-npm run dev
+npm install      # também executa `prepare` → tsup (gera dist/)
+npm run dev      # http://localhost:3002
 ```
 
-Acesse **`http://localhost:3002`** para explorar o catálogo interativo de componentes.
-
-### Scripts Disponíveis (`package.json`)
-
-| Comando | Descrição |
+| Script | Descrição |
 | :--- | :--- |
-| `npm run dev` | Inicia o servidor Next.js de desenvolvimento em `0.0.0.0:3002` |
-| `npm run build` | Compila a aplicação Next.js do showcase para produção (Turbopack + TypeScript check) |
-| `npm run build:lib` | Empacota a biblioteca e a CLI em `dist/` via `tsup` (ESM, CJS e `.d.ts`; executado também em `prepare`) |
-| `npm run start` | Inicia o servidor Next.js compilado |
-| `npm run lint` | Executa análise estática com ESLint 9 |
-| `npm run typecheck` | Validação completa de tipos TypeScript (`tsc --noEmit`) |
-| `npm run check:registry` | Audita integridade entre os componentes exportados e as **156 entradas** de `app/components/registry.ts` |
+| `npm run dev` | Next.js dev em `0.0.0.0:3002` |
+| `npm run build` / `npm run start` | Build e execução do showcase |
+| `npm run build:lib` | Empacota biblioteca + CLI em `dist/` via `tsup` (também em `prepare`) |
+| `npm run lint` | ESLint 9 |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm test` / `npm run test:watch` | Vitest (jsdom) |
+| `npm run check:registry` | Garante que todo arquivo de `components/` e `components/form/` está em `app/components/registry.ts` |
+
+### Rotas do showcase
+
+- `/` — visão geral e atalhos.
+- `/components` e `/components/[slug]` — catálogo pesquisável (página corrida A–Z, demos ao vivo).
+- `/showcase/{actions, animation, animations, communication, data, display, enterprise, forms, isometric, navigation, primitives, tokens}` — vitrines por domínio.
+- `/templates` — layouts corporativos prontos; `/ui-builder` — construtor visual.
+- `/access-denied` — demonstração de bloqueio RBAC 403; `/cause-error` — teste de `ErrorBoundary`.
 
 ---
 
-## 6. Estrutura Real de Diretórios
+## 6. Estrutura de pastas
 
 ```text
 lopes-ui/
-├── app/                          # Aplicação Next.js 16 (Showcase & Playground na porta 3002)
-│   ├── _components/              # Componentes exclusivos da casca do showcase (AppSidebar, SiteHeader, UIBuilder)
-│   ├── components/               # Catálogo pesquisável (/components), demos isoladas e registry.ts (156 itens)
-│   ├── showcase/                 # Vitrines por domínio: actions, animation, communication, data,
-│   │                             #   display, enterprise, forms e navigation
-│   ├── templates/                # Layouts corporativos prontos (/templates)
-│   ├── ui-builder/               # Construtor visual interativo (/ui-builder)
-│   ├── access-denied/            # Demonstração de bloqueio RBAC 403 (/access-denied)
-│   └── cause-error/              # Teste interativo de ErrorBoundary (/cause-error)
-│
-├── cli/
-│   └── index.ts                  # Fonte do binário `npx lopes-ui init`
-│
-├── components/                   # Código-fonte da biblioteca exportada
-│   ├── primitives/               # 18 primitivas base Radix UI + CVA (`lopes-ui/primitives`)
-│   ├── form/                     # 31 componentes de formulário, seletores e `<ZodForm />`
-│   ├── header/                   # Subcomponentes de cabeçalho (`Brand`, `Nav`, `SearchInput`, `ProfileMenu`, `ProfileActions`, `ProfileTrigger`)
-│   ├── patterns/form-modal/      # Padrão composto `CompoundFormModal` / `FormDialog`
-│   ├── data-table/               # Submódulos internos do `<DataTable />` e `DataTableMobileCard`
-│   ├── sidebar/                  # Submódulos internos do `<Sidebar />` (pins, grupos, submenus, storage e UserPopover)
-│   ├── rich-text/                # Entrypoint `lopes-ui/rich-text` (Tiptap v3)
-│   ├── spreadsheet/              # Entrypoint `lopes-ui/spreadsheet` (TanStack Virtual)
-│   ├── schemas/                  # Schemas compartilhados de validação
-│   └── *.tsx                     # Componentes corporativos, mobile/KPIs, feedbacks, gráficos, mapas e RBAC
-│
-├── hooks/                        # 9 módulos de hooks reutilizáveis (`lopes-ui/hooks`)
-├── utils/                        # 12 módulos utilitários puros (`lopes-ui/utils`)
-├── styles/
-│   └── lopes-ui.css              # Design tokens copiados para `dist/styles.css` no build
-├── scripts/
-│   └── check-registry.mjs        # Validador automatizado do catálogo de componentes
-├── docs/                         # Wiki técnica interna (arquitetura, temas, sidebar, RBAC, contribuição)
-└── tsup.config.ts                # Pipeline dual-bundle (biblioteca ESM/CJS + CLI Node 18+)
+├── app/                      # Showcase Next.js (porta 3002)
+│   ├── _components/          # Casca exclusiva do showcase (AppSidebar, SiteHeader, ui-builder)
+│   ├── components/           # Catálogo: registry.ts, ComponentsFeed.tsx, demos/<categoria>.tsx, [slug]/
+│   ├── showcase/             # Vitrines por domínio (cascas finas sobre app/components/demos)
+│   ├── templates/  ui-builder/  access-denied/  cause-error/
+├── cli/index.ts              # Binário `npx lopes-ui init`
+├── components/               # Código-fonte da biblioteca (~135 componentes .tsx na raiz)
+│   ├── primitives/           # 18 primitivas Radix + CVA
+│   ├── form/                 # ~32 arquivos: campos, seletores e <ZodForm />
+│   ├── header/               # Brand, Nav, SearchInput, ProfileMenu, ProfileActions, ProfileTrigger
+│   ├── sidebar/              # Submódulos do <Sidebar /> (pins, grupos, submenus, storage, UserPopover)
+│   ├── data-table/           # Submódulos do <DataTable /> e DataTableMobileCard
+│   ├── chart/  isometric/  rich-text/  spreadsheet/  schemas/
+│   └── patterns/form-modal/  # CompoundFormModal / FormDialog
+├── hooks/                    # Hooks reutilizáveis (lopes-ui/hooks)
+├── utils/                    # Utilitários puros (lopes-ui/utils)
+├── styles/lopes-ui.css       # Fonte da verdade dos tokens → copiado para dist/styles.css
+├── scripts/check-registry.mjs
+├── tests/                    # Vitest + Testing Library
+├── index.ts                  # Re-export raiz (+ Map/MapView/MapMarker/MapControls/useMap)
+└── tsup.config.ts            # 3 bundles: biblioteca ("use client"), utils (isomórfico), CLI (node18)
 ```
 
-> [!NOTE]
-> `AppSidebar`, `SiteHeader` e `UIBuilder` residem em `app/_components/` por serem exclusivos da aplicação de demonstração. Aplicações consumidoras utilizam `<Sidebar />`, `<Header />` e `<HeaderWrapper />` exportados pela raiz `lopes-ui`.
+> `AppSidebar`, `SiteHeader` e o UI Builder ficam em `app/_components/` por serem exclusivos do showcase. Aplicações consumidoras usam `<Sidebar />`, `<Header />` e `<HeaderWrapper />` exportados por `lopes-ui`.
 
 ---
 
-## 7. Catálogo Completo de Componentes
+## 7. Design tokens e identidade visual
 
-### 7.1. Formulários e Entrada de Dados (`components/form/*` & Raiz)
-- **Texto, Números e Moeda**: `TextField`, `TextareaField`, `NumberField`, `PriceInput` / `CurrencyField`, `InputGroup`, `OTPInput`, `PasswordStrength`, `InlineEdit`, `MentionsField` (`Mentions`).
-- **Seleção e Listas**: `SelectField`, `NativeSelect` (`Select`), `AutocompleteField`, `MultiSelectField`, `CascaderField` (`Cascader`), `TreeSelectField` (`TreeSelect`), `RadioGroupField`, `Checkbox`, `CheckboxGroup`, `Switch`, `SegmentedControl`, `ToggleGroup`, `TransferList`, `ScopeSelector`.
-- **Datas e Horários**: `DateField`, `DatePickerField`, `DateRangePickerField`, `MonthPickerField`, `TimeField`, `TimePickerField`.
-- **Tags, Cores, Avaliação e Upload**: `TagInputField`, `TagsInput` (`CheckableTag`, `CheckableTagGroup`), `FilterChips`, `ColorPickerField`, `SliderField`, `RatingField`, `FileField`, `FileDropzone`, `SignaturePad` (`SignatureField`).
-- **Estrutura e Validação**: `FieldWrapper` (`FormField`), `Form`, `ZodForm` (`useFormContext`).
+Fonte da verdade: [`styles/lopes-ui.css`](styles/lopes-ui.css). Tokens declarados em `:root` (light), sobrescritos em `.dark` e expostos ao Tailwind via `@theme inline`.
 
-### 7.2. Tabelas, Dados, Mobile Analytics e Códigos Fiscais/Logísticos
-- **Tabelas e Grade de Dados**: `DataTable` (ordenação, seleção, paginação, ações em lote, expansão, exportação e `DataTableMobileCard`), `ExpandableDataCard` (card analítico/operacional expansível para mobile), `Table`, `Spreadsheet` (`lopes-ui/spreadsheet`), `FilterBar`, `Pagination`.
-- **Métricas, KPIs e Gráficos**: `StatCard` (`StatsSegmentsCard`, `StatsRingCard`), `KpiCarousel` (carrossel mobile com snap horizontal e grid automático no desktop), `AnimatedNumber` (interpolação numérica por mola em moeda BRL, percentual, decimal e inteiro), `LeaderboardPodium` (pódio gamificado Top-3 para rankings comerciais), `Chart`, `TouchChartCard` (moldura mobile para gráficos com inspeção por toque).
-- **Listas, Estruturas e Código**: `DescriptionList`, `DetailLayout`, `TreeView`, `KanbanBoard`, `SortableList`, `Timeline`, `ActivityFeed`, `Agenda`, `Calendar`, `SmartObject`, `JsonViewer`, `Diff`, `CodeBlock` (`lopes-ui/code-block`), `CodeEditor`.
-- **Identificação Comercial, Mapas e Destaque**: `Barcode` (EAN-13/Code128 para etiquetas de móveis e eletrodomésticos), `QRCode` (PIX / autenticação / etiquetas), `Map` (`MapView`, `MapMarker`, `MapControls`, `useMap` via MapLibre GL), `HighlightText`.
+### Princípios
 
-### 7.3. Navegação, Shell Corporativo e Layout
-- **Casca da Aplicação**: `ShellProvider` / `useShell` (`ShellContext`), `Sidebar` (com pins, submenus e persistência isolada por aplicação/usuário), `Header`, `HeaderWrapper`, `Footer`, `PageHeader`, `Breadcrumb`, `AppLauncher`, `TenantSwitcherModal` (`TenantSwitcherTrigger` — seletor multi-filial RO/AM).
-- **Menus e Comandos**: `CommandMenu` (`Ctrl+K` / `⌘K`), `ContextMenu`, `Tabs`, `Stepper`, `TableOfContents`, `Dock`, `SpeedDial`, `FloatButton` (`FloatButtonGroup`, `BackTop`), `QuickActions`, `ActionGridCard` (`SwitchesCard`).
-- **Containers, Transições e Divisores**: `Card`, `BentoGrid` (`BentoCard`), `SplitPane`, `Accordion`, `Collapsible`, `MotionCollapse` (expansão fluida de altura/opacidade), `StaggerList` (`StaggerItem` — entrada escalonada), `ScrollArea`, `Separator`, `Stack`, `AspectRatio`, `Masonry`, `Carousel`, `Watermark`.
+1. **Neutro corporativo + destaque controlado** — superfícies neutras de alto contraste; `--primary` em preto/zinc; `--brand` índigo reservado para marca, abas ativas, links e CTAs estratégicos.
+2. **Densidade sem poluição** — espaçamento compacto, bordas sutis, elevação em camadas, alinhamento óptico texto/ícone (`.lopes-trim-cap`).
+3. **Zero stagger na troca de tema** — ver [§8](#8-sistema-de-tema-light--dark--system).
+4. **Acessibilidade por padrão** — contraste WCAG AA, foco visível, `prefers-reduced-motion` e `forced-colors: active`.
+5. **Performance** — nunca `transition-all`; animar apenas `colors`, `opacity`, `transform`, `box-shadow`.
 
-### 7.4. Modais, Confirmações, Estados e Feedback
-- **Modais e Painéis**: `Modal`, `FormModal` (`FormSection`, `FormSectionHeader`, `FormEmptyLine`, `FormModalSkeleton`), `CompoundFormModal` / `FormDialog` (`FormModalHeader`, `FormModalBody`, `FormModalActions`, `useFormModal`), `Drawer`, `CnpjLookupModal` (consulta cadastral CNPJ), `CameraCaptureModal` (captura de câmera para ponto/cadastro).
-- **Confirmação Unificada**: `Confirm` (`mode="dialog" | "popover" | "password"` — consolida diálogos de confirmação, popconfirm e autorização por senha).
-- **Estados e Alertas**: `State` (`kind="empty" | "result" | "page"` para estados vazios, retorno de operação e páginas HTTP 401/403/404/500), `Alert`, `Toast` (`toast` + `ToastProvider`), `ErrorBoundary`, `CookieBanner`.
-- **Indicadores e Carregamento**: `Badge` (com suporte a `dot` e `pulse`), `Indicator`, `SplitCounterBadge`, `Progress`, `Loading`, `Skeleton` (`SkeletonAvatar`, `SkeletonButton`, `SkeletonInput`, `SkeletonImage`, `SkeletonCard`, `SkeletonTable`), `ServiceStatusCard`, `Countdown`, `ActiveTimerWidget`, `PullToRefresh`, `Tour`.
+### Superfícies e ações
 
-### 7.5. Comunicação, Mídia, Temas e Utilitários Visuais
-- **Chat, E-mail e Notificações**: `ChatWindow`, `ChatMessage`, `ChatComposer`, `ChatConversationItem`, `InboxList`, `EmailComposer` (`lopes-ui/rich-text`), `RichTextEditor` / `RichTextField` / `RichTextViewer`, `NotificationBell`, `EmojiPicker`.
-- **Mídia, Tipografia e Tema**: `Avatar`, `HoverCard`, `HoverGallery`, `ImageLightbox`, `Snippet` (`CopyButton`), `Kbd`, `ShortcutHint`, `Spoiler`, `Swap`, `TextRotate`, `Marquee`, `Mask`, `Mockup`, `ThemeProvider` / `ThemeScript` / `useTheme` (`light`, `dark`, `system` + sincronização por cookie cross-subdomain e `BroadcastChannel`), `ThemeToggle`, `LoginForm`.
+| Token | Utilitário | Light | Dark | Uso |
+| :--- | :--- | :--- | :--- | :--- |
+| `--background` | `bg-background` | `#ffffff` | `#09090b` | Canvas |
+| `--foreground` | `text-foreground` | `#09090b` | `#fafafa` | Texto principal |
+| `--surface` | `bg-surface` / `bg-card` | `#ffffff` | `#09090b` | Cards, modais, popovers |
+| `--surface-muted` | `bg-surface-muted` / `bg-muted` | `#f4f4f5` | `#18181b` | Fundos sutis, cabeçalhos de tabela |
+| `--surface-muted-foreground` | `text-muted-foreground` | `#71717a` | `#a1a1aa` | Texto secundário |
+| `--primary` | `bg-primary` | `#18181b` | `#fafafa` | Ação primária |
+| `--brand` | `bg-brand` | `#4f46e5` | `#6366f1` | Destaque de marca, `accent-color` |
+| `--border` / `--border-strong` | `border-border` | `#e4e4e7` / `#d4d4d8` | `#27272a` / `#3f3f46` | Divisores, contornos |
+| `--ring` | `ring-ring` | `#18181b` | `#fafafa` | Anel de foco |
+
+`--brand` possui a família completa `-hover`, `-foreground`, `-soft`, `-soft-foreground`, `-border`.
+
+### Status semânticos
+
+Cada família expõe base, `-foreground`, `-hover`, `-soft`, `-soft-foreground` e `-border`:
+
+| Família | Light | Dark | Uso |
+| :--- | :--- | :--- | :--- |
+| `danger` | `#dc2626` | `#f87171` | Erros, alertas críticos |
+| `destructive` | `var(--danger)` | `#dc2626` (texto `#fff`) | Botões destrutivos |
+| `success` | `#047857` | `#10b981` | Confirmações, concluído |
+| `warning` | `#b45309` | `#f59e0b` | Avisos, pendências |
+| `info` | `#0369a1` | `#38bdf8` | Informações, dicas |
+
+### Geometria, elevação, tipografia e shell
+
+- **Raios:** `--radius-control: 0.5rem` (botões, inputs, chips) · `--radius-card: 0.875rem` · `--radius-overlay: 1rem` (modais, drawers, popovers).
+- **Sombras:** `--shadow-control` → `--shadow-card` → `--shadow-floating` → `--shadow-overlay` (calibradas por tema).
+- **Fontes:** sans `var(--font-geist-sans), ui-sans-serif, system-ui`; mono `var(--font-geist-mono), ui-monospace`. Chrome (Header/Sidebar): `--app-chrome-font-size: 0.875rem` (450) e `--app-chrome-muted-font-size: 0.75rem` (400).
+- **Shell:** `--header-height: 4rem`, `--sidebar-width: 16rem`, `--sidebar-collapsed-width: 4rem`.
+
+### Recursos nativos da plataforma
+
+- `color-scheme` e `accent-color` declarados em `:root` / `.dark` (e `viewport.colorScheme = "light dark"` no layout) para tematizar controles nativos e scrollbars.
+- `.lopes-trim-cap` — `text-box: trim-both cap alphabetic` em `Button` e `Badge`.
+- `.lopes-scroll-shadow-x` — `container-type: scroll-state` + `@container scroll-state(scrollable: …)` sinaliza rolagem horizontal sem JS.
+- `@media (prefers-reduced-motion: reduce)` inibe deslocamentos (spinners giram em 6s) e `@media (forced-colors: active)` é suportado.
 
 ---
 
-## 8. Exemplos Práticos de Uso
+## 8. Sistema de tema (light / dark / system)
 
-### Campos Numéricos e Monetários (Varejo de Móveis & Eletrodomésticos)
+Arquivo: `components/ThemeContext.tsx`. Store externo simples integrado via `useSyncExternalStore` (sem Redux/Zustand).
+
+- **API:** `ThemeProvider`, `ThemeScript` (script inline anti-FOUC no `<head>`), `useTheme()`, `ThemeToggle`. Modos: `light`, `dark`, `system` (`ThemeMode`); tema resolvido `light | dark`.
+- **Dark mode Tailwind v4:** variante `@custom-variant dark (&:where(.dark, .dark *))` — ativada pela classe `.dark` no `<html>`, não por media query. Use `suppressHydrationWarning` no `<html>`.
+- **Persistência:** `localStorage["theme"]` + cookie `lopes_theme` gravado no **domínio compartilhado** (sincroniza entre subdomínios dos apps), com cookies auxiliares `lopes_theme_uid` / `lopes_theme_pending_sync`. Sem preferência, segue `prefers-color-scheme`.
+- **Sincronização entre abas:** `BroadcastChannel` + evento `storage`; evento DOM `lopes:theme-user-change` em trocas iniciadas pelo usuário.
+- **Troca sem stagger:** `applyTheme` adiciona `.no-transition` ao `<html>`, alterna `.dark`, força reflow (`void el.offsetHeight`), persiste, notifica listeners dentro de `flushSync` (React commita no mesmo frame do CSS) e remove `.no-transition`. `setTimeout`/`requestAnimationFrame` não garantem o commit — por isso `flushSync`, que só deve ser chamado fora de render (ex.: event handler).
+
+---
+
+## 9. Arquitetura do Shell (Header ↔ Sidebar)
+
+Arquivo: `components/ShellContext.tsx`. `ShellProvider` é o único estado global de layout e coordena `Header`, `Sidebar` e conteúdo sem acoplamento direto.
+
+| Campo | Descrição |
+| :--- | :--- |
+| `sidebarCollapsed` / `toggleSidebar` | Estado recolhido; persiste em cookie `shell_sidebar_collapsed` + `localStorage` |
+| `mobileSidebarOpen` / `setMobileSidebarOpen` | Gaveta mobile |
+| `hasSidebar` / `sidebarMounted` | Há sidebar na rota (hint SSR via `defaultHasSidebar`) / montada no DOM |
+| `_registerSidebar` | Uso interno: o `<Sidebar>` registra-se ao montar; contador com debounce de 300 ms evita flash em navegações client-side |
+
+Também exporta `triggerShellBack()` / `useOnShellBack()` (evento `lopes-ui:back`, configurável por `backEventName`) para integração com o botão voltar (ex.: WebView do Super App).
+
+**SSR sem flash:** leia o cookie no layout raiz e passe `defaultCollapsed`:
 
 ```tsx
-import { useState } from "react";
-import { NumberField, PriceInput } from "lopes-ui";
-
-export function PrecificacaoProdutoFilial() {
-  const [precoVista, setPrecoVista] = useState<number | null>(2899.9);
-  const [garantiaMeses, setGarantiaMeses] = useState<number | undefined>(12);
-
-  return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <PriceInput
-        label="Preço à Vista — Roupeiro Casal 6 Portas (Filial Porto Velho - RO)"
-        value={precoVista}
-        onChange={setPrecoVista}
-        currency="BRL"
-        locale="pt-BR"
-      />
-      <NumberField
-        label="Garantia de Fábrica"
-        value={garantiaMeses ?? ""}
-        onValueChange={setGarantiaMeses}
-        suffix="meses"
-        min={3}
-        max={60}
-        step={3}
-      />
-    </div>
-  );
-}
+// app/layout.tsx
+const collapsed = (await cookies()).get("shell_sidebar_collapsed")?.value === "true";
+<ThemeProvider>
+  <ShellProvider defaultCollapsed={collapsed} defaultHasSidebar>
+    <SiteHeader />
+    <div className="flex flex-1"><AppSidebar /><main className="flex-1 overflow-auto">{children}</main></div>
+  </ShellProvider>
+</ThemeProvider>
 ```
 
-### KPIs Mobile-First com Interpolação por Mola (`<KpiCarousel />` & `<ExpandableDataCard />`)
+**Header** (`components/Header.tsx`) tem dois modos automáticos:
+- **fused** (`hasSidebar`): header em largura total; no mobile (< md) só brand + hambúrguer, navegação na gaveta.
+- **standalone**: brand à esquerda, nav desktop e hambúrguer local no mobile.
+
+Props principais: `brand`, `nav`, `search`, `extra`, `profile`, `navDropdown` (padrão `false`), `sticky` (padrão `true`), `componentId`.
+
+---
+
+## 10. Sidebar
+
+Arquivo: `components/Sidebar.tsx` (+ submódulos em `components/sidebar/`). Navegação colapsável com itens aninhados, pins, badges, anúncios, perfil e modo mobile.
+
+| Grupo | Props |
+| :--- | :--- |
+| Identidade | `title`, `subtitle`, `logo`, `headerExtra`, `className`, `isolated` (não registra no Shell — para previews) |
+| Collapse | `collapsible`, `defaultCollapsed`, `collapsed` / `onCollapsedChange` (controlado); sincroniza com o Shell quando não isolada |
+| Mobile | `mobileOpen` / `onMobileOpenChange` (normalmente gerenciado pelo Shell) |
+| Navegação | `groups: SidebarNavGroup[]`, `onNavigate` |
+| Persistência | `pinnable` + `pinsStorageKey` (padrão `sidebar-pins`), `groupsStorageKey` (padrão `sidebar-groups`), `submenusStorageKey` (padrão `${groupsStorageKey}-submenus`) — use chaves por aplicação/usuário para isolar o estado |
+| Perfil | `user: SidebarUser` (`name`, `email`, `avatar`, `initials`, `status`, `role`), `footerItems`, `footerExtra` |
+| Avisos | `announcements: SidebarAnnouncement[]` (`variant`, `dismissible`, `action`) |
+
+- **`SidebarNavItem`:** `id`, `componentId`, `label`, `href`, `icon`, `badge`, `badgeVariant`, `description`, `disabled`, `active`, `divider`, `children`, `onClick`. Itens são filtrados por permissão (`canAccess`) e busca via `filterNavItems`.
+- **Recolhida:** só ícones; tooltips renderizados via `createPortal` no `document.body` (para não serem cortados pelo `overflow`); `UserPopover` mostra só o avatar.
+- **Pins:** seção "Fixados" no topo; identificador do pin = `item.id` → `item.href` → `item.label`.
+- **UserPopover:** com `user`, o rodapé abre um popover para cima com dados do usuário e os `footerItems`; sem `user`, os `footerItems` aparecem como botões.
+
+---
+
+## 11. Catálogo de componentes
+
+O catálogo canônico é `app/components/registry.ts` (158 entradas). Resumo por família:
+
+- **Formulários** — `TextField`, `TextareaField`, `NumberField`, `PriceInput`/`CurrencyField`, `InputGroup`, `OTPInput`, `PasswordStrength`, `InlineEdit`, `MentionsField`; `SelectField`, `NativeSelect`, `AutocompleteField`, `MultiSelectField`, `CascaderField`, `TreeSelectField`, `RadioGroupField`, `Checkbox`, `CheckboxGroup`, `Switch`, `SegmentedControl`, `ToggleGroup`, `TransferList`, `ScopeSelector`; `DateField`, `DatePickerField`, `DateRangePickerField`, `MonthPickerField`, `TimeField`, `TimePickerField`; `TagInputField`, `TagsInput`, `FilterChips`, `ColorPickerField`, `SliderField`, `RatingField`, `FileField`, `FileDropzone`, `SignaturePad`; `FieldWrapper`, `Form`, `ZodForm`.
+- **Dados e analytics** — `DataTable` (ordenação, seleção, paginação, ações em lote, expansão, exportação, `DataTableMobileCard`), `ExpandableDataCard`, `Table`, `Spreadsheet`, `FilterBar`, `Pagination`; `StatCard`, `KpiCarousel`, `AnimatedNumber`, `LeaderboardPodium`, `Chart`, `TouchChartCard`; `DescriptionList`, `DetailLayout`, `TreeView`, `KanbanBoard`, `SortableList`, `Timeline`, `ActivityFeed`, `Agenda`, `Calendar`, `SmartObject`, `JsonViewer`, `Diff`, `CodeBlock`, `CodeEditor`; `Barcode` (EAN-13/Code128), `QRCode` (PIX/etiquetas), `Map`, `HighlightText`.
+- **Navegação e layout** — `ShellProvider`, `Sidebar`, `Header`, `HeaderWrapper`, `Footer`, `PageHeader`, `Breadcrumb`, `AppLauncher`, `TenantSwitcherModal` (seletor multi-filial RO/AM); `CommandMenu` (`Ctrl+K`), `ContextMenu`, `Tabs`, `Stepper`, `TableOfContents`, `Dock`, `SpeedDial`, `FloatButton`, `QuickActions`, `ActionGridCard`; `Card`, `BentoGrid`, `SplitPane`, `Accordion`, `Collapsible`, `MotionCollapse`, `StaggerList`, `ScrollArea`, `Separator`, `Stack`, `AspectRatio`, `Masonry`, `Carousel`, `Watermark`.
+- **Modais e feedback** — `Modal`, `FormModal`, `CompoundFormModal`/`FormDialog`, `Drawer`, `CnpjLookupModal`, `CameraCaptureModal`; `Confirm` (`mode="dialog" | "popover" | "password"`); `State` (`kind="empty" | "result" | "page"`, inclui páginas 401/403/404/500), `Alert`, `Toast`, `ErrorBoundary`, `CookieBanner`; `Badge` (`dot`, `pulse`), `Indicator`, `SplitCounterBadge`, `Progress`, `Loading`, `Skeleton*`, `ServiceStatusCard`, `Countdown`, `ActiveTimerWidget`, `PullToRefresh`, `Tour`.
+- **Comunicação, mídia e tema** — `ChatWindow`, `ChatMessage`, `ChatComposer`, `ChatConversationItem`, `InboxList`, `EmailComposer`, `RichTextEditor`/`RichTextField`/`RichTextViewer`, `NotificationBell`, `EmojiPicker`; `Avatar`, `HoverCard`, `HoverGallery`, `ImageLightbox`, `Snippet`, `Kbd`, `ShortcutHint`, `Spoiler`, `Swap`, `TextRotate`, `Marquee`, `Mask`, `Mockup`, `ThemeProvider`/`ThemeScript`/`useTheme`, `ThemeToggle`, `LoginForm`.
+- **Isométrico** (`lopes-ui/isometric`) — `IsometricBench`, `IsometricShowcase`, presets e primitivas de cena.
+
+---
+
+## 12. Exemplos de uso
+
+### Campos monetários (móveis & eletro)
+
+```tsx
+import { NumberField, PriceInput } from "lopes-ui";
+
+<PriceInput label="Preço à vista — Roupeiro Casal 6 Portas (Porto Velho - RO)"
+  value={preco} onChange={setPreco} currency="BRL" locale="pt-BR" />
+<NumberField label="Garantia de fábrica" value={meses ?? ""} onValueChange={setMeses}
+  suffix="meses" min={3} max={60} step={3} />
+```
+
+### KPIs mobile-first
 
 ```tsx
 import { KpiCarousel, ExpandableDataCard } from "lopes-ui";
 
-export function PainelComercialRegionais() {
-  return (
-    <div className="space-y-4">
-      <KpiCarousel
-        desktopColumns={3}
-        items={[
-          {
-            id: "faturamento-ro",
-            title: "Faturamento Rondônia (RO)",
-            numericValue: 1485200.5,
-            numberFormat: "currency",
-            trend: { value: 12.4, label: "vs. mês anterior" },
-          },
-          {
-            id: "faturamento-am",
-            title: "Faturamento Amazonas (AM)",
-            numericValue: 1920450.0,
-            numberFormat: "currency",
-            trend: { value: 15.8, label: "vs. mês anterior" },
-          },
-          {
-            id: "conversao-crediario",
-            title: "Aprovação Crediário Próprio",
-            numericValue: 84.6,
-            numberFormat: "percent",
-          },
-        ]}
-      />
+<KpiCarousel desktopColumns={3} items={[
+  { id: "fat-ro", title: "Faturamento Rondônia (RO)", numericValue: 1485200.5, numberFormat: "currency",
+    trend: { value: 12.4, label: "vs. mês anterior" } },
+  { id: "fat-am", title: "Faturamento Amazonas (AM)", numericValue: 1920450, numberFormat: "currency" },
+  { id: "crediario", title: "Aprovação Crediário Próprio", numericValue: 84.6, numberFormat: "percent" },
+]} />
 
-      <ExpandableDataCard
-        code="FIL-01"
-        tone="brand"
-        title="Loja 01 — Porto Velho Centro (RO)"
-        subtitle="Móveis, Estofados, Colchões e Eletrodomésticos · (69) 3221-0000"
-        primaryLabel="Meta Mensal Atingida"
-        primaryValue={{ value: 96.4, format: "percent" }}
-        metrics={[
-          { label: "Linha Sala & Estofados", value: "R$ 540.200,00" },
-          { label: "Eletro & Lavanderia", value: "R$ 612.800,00" },
-        ]}
-      />
-    </div>
-  );
-}
+<ExpandableDataCard code="FIL-01" tone="brand" title="Loja 01 — Porto Velho Centro (RO)"
+  subtitle="Móveis, Estofados, Colchões e Eletrodomésticos · (69) 3221-0000"
+  primaryLabel="Meta mensal atingida" primaryValue={{ value: 96.4, format: "percent" }}
+  metrics={[{ label: "Sala & Estofados", value: "R$ 540.200,00" }, { label: "Eletro & Lavanderia", value: "R$ 612.800,00" }]} />
 ```
 
-### Confirmação Unificada (`<Confirm />`) e Estado Unificado (`<State />`)
+### Confirmação e estado unificados
 
 ```tsx
 import { Confirm, State, Button } from "lopes-ui";
 
-// Modo Popover (ancorado no gatilho), Dialog ou Revalidação de Senha (`mode="password"`)
-<Confirm
-  mode="popover"
-  tone="warning"
-  title="Liberar romaneio de entrega?"
+<Confirm mode="popover" tone="warning" title="Liberar romaneio de entrega?"
   description="O caminhão da filial Manaus (AM) será confirmado para expedição."
-  confirmLabel="Confirmar Expedição"
-  onConfirm={confirmarExpedicao}
->
-  <Button variant="primary">Liberar Expedição</Button>
+  confirmLabel="Confirmar expedição" onConfirm={confirmarExpedicao}>
+  <Button variant="primary">Liberar expedição</Button>
 </Confirm>
 
-// Estado Vazio (`kind="empty"`), Resultado (`kind="result"`) ou Página (`kind="page"`)
-<State
-  kind="empty"
-  title="Nenhuma entrega programada para Manaus (AM)"
-  description="Selecione outra praça ou crie um novo romaneio de expedição."
-/>
+<State kind="empty" title="Nenhuma entrega programada para Manaus (AM)"
+  description="Selecione outra praça ou crie um novo romaneio." />
 ```
 
-### Modal de Formulário (`<FormModal />`)
+### Modal de formulário
 
 ```tsx
 import { FormModal, FormSection, TextField, SelectField } from "lopes-ui";
 
-<FormModal
-  open={open}
-  onClose={() => setOpen(false)}
-  title="Cadastrar Depósito / Loja"
-  subtitle="Unidades operacionais de Rondônia (69) e Amazonas (92)"
-  onSave={salvarFilial}
-  saveLabel="Salvar Filial"
->
-  <FormSection title="Identificação da Unidade">
-    <TextField label="Nome da Filial" placeholder="Ex.: Loja 04 — Ji-Paraná (RO)" required />
-    <TextField label="Telefone Comercial" placeholder="(69) 3421-0000" />
-    <SelectField
-      label="UF de Atuação"
-      options={[
-        { label: "Rondônia (RO)", value: "RO" },
-        { label: "Amazonas (AM)", value: "AM" },
-      ]}
-    />
+<FormModal open={open} onClose={() => setOpen(false)} title="Cadastrar loja / depósito"
+  subtitle="Unidades de Rondônia (69) e Amazonas (92)" onSave={salvar} saveLabel="Salvar filial">
+  <FormSection title="Identificação">
+    <TextField label="Nome da filial" placeholder="Ex.: Loja 04 — Ji-Paraná (RO)" required />
+    <TextField label="Telefone comercial" placeholder="(69) 3421-0000" />
+    <SelectField label="UF" options={[{ label: "Rondônia (RO)", value: "RO" }, { label: "Amazonas (AM)", value: "AM" }]} />
   </FormSection>
 </FormModal>
 ```
 
----
-
-## 9. Controle de Acesso Declarativo (RBAC)
-
-A biblioteca fornece primitivas nativas de governança de permissões alinhadas ao catálogo de tarefas do `lopes-api`:
-
-- **`<AccessControlProvider>` & `useAccessControl()`**: injeta tarefas autorizadas (`tasks`), flag `isAdmin` e helpers `hasTask(task)`, `hasAnyTask(tasks)`, `hasAllTasks(tasks)` e `canAccess(componentIdOrTask)`.
-- **`<Can task="ERP.VENDA.APROVAR">`**: renderiza condicionalmente botões, abas ou ações conforme a tarefa ou `componentId` autorizado.
-- **`<AccessGuard>` & `<AccessDeniedState>`**: protege páginas inteiras exibindo bloqueio padronizado (`403`) quando o usuário não detém a permissão exigida.
-- **`<Controllable>`**: acopla `componentId` para inspeção e governança granular de componentes.
-
-Consulte [docs/ACCESS_CONTROL.md](./docs/ACCESS_CONTROL.md) para detalhes completos.
+Para formulários com fechamento protegido, combine com `useUnsavedChangesGuard` / `useDirtySnapshot` (ver [§14](#14-hooks-lopes-uihooks)).
 
 ---
 
-## 10. Hooks (`lopes-ui/hooks`)
+## 13. Controle de acesso (RBAC)
 
-| Hook / Função | Descrição |
+Primitivas alinhadas ao catálogo de tarefas do backend (`@RequireTask`):
+
+- **`<AccessControlProvider initialTasks initialIsAdmin>`** + **`useAccessControl()`** (alias `usePermission`) — expõe `tasks`, `isAdmin`, `hasTask(task)`, `hasAnyTask(tasks)`, `hasAllTasks(tasks)` e `canAccess(componentIdOrTask)`.
+- **`<Can task="ERP.VENDA.APROVAR">`** / **`<Can componentId="…">`** — renderização condicional com `fallback`.
+- **`<AccessGuard>`** + **`<AccessDeniedState>`** — protege páginas inteiras com bloqueio padronizado 403 (ver `/access-denied`).
+- **`<Controllable componentId>`** — acopla `componentId` para governança granular.
+- Componentes interativos aceitam `componentId?: string` e emitem `data-component-id`; a `Sidebar` filtra itens por `componentId`.
+
+**Convenção de `componentId`:** `<produto>.<modulo>.<acao>` ou `<dominio>.<recurso>.<acao>` (ex.: `erp.produto.cadastrar`, `pdv.venda.finalizar`, `chat.mensagem.enviar`). O frontend apenas oculta/desabilita; a autorização efetiva é sempre do backend.
+
+---
+
+## 14. Hooks (`lopes-ui/hooks`)
+
+| Hook / função | Descrição |
 | :--- | :--- |
-| `useAsyncButton` | Gerencia estados de `loading`, bloqueio contra duplo clique e tratamento de erro em ações assíncronas |
-| `useAsyncAutocomplete` | Busca assíncrona com debounce, cache de opções, cancelamento (`AbortController`) e estado de carregamento |
-| `useMediaQuery` / `useIsMobile` / `useIsCompactViewport` | Media queries reativas SSR-safe via `useSyncExternalStore` (`< 768px` para mobile e `< 640px` para viewport compacta) |
-| `useIsLopesMobileApp` / `getLopesMobileBridge` | Detecta execução embarcada na WebView do Super App **Lopes Mobile** (`ios` / `android`) e expõe a ponte nativa (`scanBarcode`, `openFilialPicker`, `openApp`) |
-| `useModal` | Controle tipado de abertura, fechamento e payload (`ModalState<T>`) para modais e drawers |
-| `useToast` | Hook reativo para disparo de notificações empilhadas |
-| `useGlobalKeyShortcuts` | Registro declarativo de atalhos globais de teclado (ignorando inputs focados quando configurado) |
-| `useBodyScrollLock` | Bloqueia o scroll do `document.body` preservando compensação de largura da scrollbar |
-| `useSmartPosition` | Cálculo geométrico anti-colisão na viewport (`calcCursorPos`, `calcSmartPos`, `calcSubMenuPos`) |
-| `useSoundNotification` | Alerta sonoro sintetizado via Web Audio API (`playNotificationChime`) para chat e fila de atendimento |
+| `useAsyncButton` | Loading, bloqueio de duplo clique e erro em ações assíncronas |
+| `useAsyncAutocomplete` | Busca com debounce, cache, `AbortController` e loading |
+| `useMediaQuery` / `useIsMobile` / `useIsCompactViewport` | Media queries SSR-safe (`< 768px` mobile, `< 640px` compacto) |
+| `useIsLopesMobileApp` / `getLopesMobileBridge` | Detecta a WebView do Super App mobile e expõe a ponte nativa (`scanBarcode`, `openFilialPicker`, `openApp`) |
+| `useModal` | Abertura/fechamento/payload tipado (`ModalState<T>`) |
+| `useToast` | Disparo de notificações |
+| `useGlobalKeyShortcuts` | Atalhos globais de teclado (opcionalmente ignorando inputs) |
+| `useBodyScrollLock` | Bloqueio de scroll com compensação da scrollbar |
+| `calcCursorPos` / `calcSmartPos` / `calcSubMenuPos` | Posicionamento anti-colisão na viewport |
+| `useSoundNotification` / `playNotificationChime` | Alerta sonoro via Web Audio API |
+| `useUnsavedChangesGuard` / `useDirtySnapshot` | Intercepta fechamento de `Drawer`/`FormModal` com alterações não salvas ("Salvar e fechar", "Continuar editando", "Descartar alterações"); `useDirtySnapshot` detecta divergência do estado inicial |
+
+`useTheme` (ThemeContext) e `useShell` (ShellContext) são exportados pela raiz `lopes-ui`.
 
 ---
 
-## 11. Utilitários (`lopes-ui/utils`)
+## 15. Utilitários (`lopes-ui/utils`)
 
-| Módulo | Principais Funções / Responsabilidade |
+| Módulo | Responsabilidade |
 | :--- | :--- |
-| `cn` | Combinação inteligente de classes condicionais (`clsx` + `tailwind-merge`) |
-| `currency` | Formatação e parsing monetário em Real (`BRL`) e moedas ISO 4217 |
-| `date` | Formatação, parsing ISO e datas relativas em `pt-BR` |
-| `document` | Validação e máscara de **CPF** e **CNPJ numérico e alfanumérico** (compatível com o padrão RFB) |
-| `extenso` | Escrita de valores monetários e numéricos por extenso em português (contratos, promissórias e recibos) |
-| `exporters` | Exportação client-side estruturada de coleções para CSV/TSV/JSON com BOM UTF-8 |
-| `crossTabSync` | Canal tipado (`BroadcastChannel` + fallback `storage`) para sincronização instantânea entre abas |
-| `filterNavItems` | Filtragem recursiva de árvores de navegação do `<Sidebar>` por busca textual e permissões RBAC |
-| `file` | Formatação de bytes, extração de extensão, leitura Base64 e validação de MIME types |
-| `overlay` | Pilha global de overlays abertos para coordenação da tecla `Escape` e foco |
-| `sanitize` | Sanitização defensiva de HTML e strings contra injeção XSS em visualizadores ricos |
-| `string` | Normalização sem acentos (`slugify`), iniciais de nomes, truncamento e capitalização |
+| `cn` | `clsx` + `tailwind-merge` |
+| `currency` | Formatação/parsing BRL e ISO 4217 |
+| `date` | Formatação, parsing ISO e datas relativas pt-BR |
+| `document` | Validação/máscara de CPF e CNPJ numérico e **alfanumérico** (padrão RFB) |
+| `extenso` | Valores por extenso (contratos, promissórias, recibos) |
+| `exporters` | Exportação CSV/TSV/JSON com BOM UTF-8 |
+| `crossTabSync` | Canal tipado `BroadcastChannel` + fallback `storage` |
+| `filterNavItems` | Filtro recursivo de árvores de navegação por texto e RBAC |
+| `file` | Bytes, extensão, Base64, MIME |
+| `overlay` | Pilha global de overlays (coordenação de `Escape` e foco) |
+| `sanitize` | Sanitização defensiva de HTML contra XSS |
+| `string` | `slugify`, iniciais, truncamento, capitalização |
 
 ---
 
-## 12. Governança do Registry e Documentação Técnica
+## 16. Convenções e guia de contribuição
 
-Sempre que um novo componente público for adicionado em `components/index.ts`, registre sua entrada correspondente em `app/components/registry.ts` e execute:
+### Restrições de stack
+- `"use client"` apenas quando necessário (os bundles da lib já recebem o banner).
+- Tailwind v4 apenas — sem CSS modules/styled-components; `cn`/`twMerge` para condicionais. Use os **tokens semânticos** (`bg-surface`, `text-muted-foreground`, `border-border`, `bg-brand`…) em vez de cores cruas.
+- TypeScript estrito, sem `any`; exporte os tipos das props.
+- Ícones só `lucide-react`; animações só `motion/react`. Novas dependências exigem aprovação (e, se pesadas, devem ir para subpath com peer opcional).
 
-```bash
-npm run check:registry && npm run typecheck && npm run build:lib
-```
+### Checklist de novo componente
+- [ ] Arquivo em `components/<Nome>.tsx` (ou subpasta), props tipadas e exportadas.
+- [ ] Funciona em light/dark (tokens ou classes `dark:`).
+- [ ] Aceita `className` aplicado via `twMerge`.
+- [ ] Elementos interativos aceitam `componentId` e emitem `data-component-id`.
+- [ ] Exportado em `components/index.ts` (ou no `index.ts` do subpath; novos subpaths exigem entrada em `tsup.config.ts` e `exports` do `package.json`).
+- [ ] Entrada em `app/components/registry.ts` + demo em `app/components/demos/<categoria>.tsx`.
+- [ ] `npm run check:registry && npm run typecheck && npm test && npm run build:lib`.
 
-### Documentação Aprofundada (`docs/`)
-- **[Índice da Wiki (`docs/README.md`)](./docs/README.md)**
-- **[Arquitetura do Shell (`docs/architecture.md`)](./docs/architecture.md)** — `ShellContext`, coordenação `Header` ↔ `Sidebar` e estrutura de páginas
-- **[Sistema de Temas (`docs/theme-system.md`)](./docs/theme-system.md)** — Dark/Light/System sem flash (`ThemeScript`), sincronização cross-subdomain, `flushSync` e `no-transition`
-- **[API do Sidebar (`docs/sidebar.md`)](./docs/sidebar.md)** — Navegação multinível, submenus, itens fixados (pins), tooltips em portal e `UserPopover`
-- **[Controle de Acesso (`docs/ACCESS_CONTROL.md`)](./docs/ACCESS_CONTROL.md)** — RBAC declarativo, `componentId` e manifesto de componentes
-- **[Guia de Contribuição (`docs/contributing.md`)](./docs/contributing.md)** — Padrões de criação, consolidação de componentes, acessibilidade, tipagem e registro no showcase
+### Acessibilidade e movimento (obrigatórios)
+1. Nunca remover `outline` sem `focus-visible:ring-2 focus-visible:ring-ring/40` (ou `focus-within` no container).
+2. Botões só com ícone têm `aria-label`; ícones decorativos `aria-hidden="true"`.
+3. Inputs inválidos: `aria-invalid={Boolean(error) || undefined}` + `aria-describedby` para erro/ajuda.
+4. Loading: `aria-busy={loading || undefined}` e spinner `aria-hidden`.
+5. Proibido `transition-all`; use `transition-colors`, `-opacity`, `-transform` ou listas explícitas. Duração padrão `duration-150` (≥ 300 ms causa stagger na troca de tema).
+6. Componentes com `motion/react` consultam `useReducedMotion()` e desativam deslocamentos.
+
+### Segurança contra hidratação
+- Nunca use `Date.now()` / `new Date()` em nível de módulo nem como valor inicial de `useState` em arquivos client.
+- Em dados de demo, use âncora ISO fixa: `const REF = new Date("2026-04-05T14:00:00.000Z").getTime();`.
+- Timestamps relativos ("há 5 min") recebem `suppressHydrationWarning`.
+
+### Catálogo `/components`
+- `/components` é uma página única A–Z com demos renderizadas direto (sem iframe), montadas por `app/components/ComponentsFeed.tsx` apenas quando próximas da tela.
+- Demos ficam em `app/components/demos/<categoria>.tsx`, que exporta `use<Categoria>Sections()` → `{ [idDaSeção]: <section id="…"> }`. As páginas `app/showcase/<categoria>/page.tsx` são cascas finas que reutilizam essas seções — edite sempre o arquivo de demos.
+- Entrada no registro: `e("Nome", "Categoria", "página", "id-da-seção", "descrição")`; o `id-da-seção` deve existir em `demos/<página>.tsx`. Componentes que compartilham seção mostram a demo só no primeiro (A–Z).
+- Como o feed desmonta demos fora da tela, estado que precise sobreviver fica no corpo do hook da categoria.
+- Para aparecer na navegação do showcase, adicione o item em `app/_components/AppSidebar.tsx` com `href` no padrão `/showcase/{categoria}#{ancora}`.
+
+---
+
+## 17. Testes e qualidade
+
+- **Vitest** (`vitest.config.mts`): ambiente `jsdom`, `globals`, setup em `tests/setup.ts`, padrão `tests/**/*.test.{ts,tsx}`, alias `@` → raiz.
+- Suítes atuais: `Chart`, `ui-builder-coverage` e, em `tests/components/`, `AccessControl`, `Button`, `DateField`, `FormFields`, `Isometric`, `ModalAndDrawer`, `OTPInput`, `Primitives`, `Tabs`, `TagsInput`.
+- Gates antes de publicar: `npm run lint`, `npm run typecheck`, `npm test`, `npm run check:registry`, `npm run build:lib`.
+
+---
+
+## 18. Build e publicação
+
+`tsup.config.ts` gera três bundles em `dist/`:
+
+1. **Biblioteca** (`index`, `primitives`, `rich-text`, `spreadsheet`, `code-block`, `isometric`, `hooks`) — ESM + CJS + `.d.ts`, sourcemaps, splitting, banner `"use client"`; React, Next, Radix, TanStack, Tiptap, Shiki, MapLibre, Motion, Zod etc. são externos. Ao final copia `styles/lopes-ui.css` → `dist/styles.css`.
+2. **Utils** — ESM + CJS isomórfico (sem `"use client"`), utilizável no servidor.
+3. **CLI** — CJS para `node18` → `dist/cli.js` (bin `lopes-ui`).
+
+O build roda automaticamente em `prepare` (instalação via git/`npm install`). Apenas `dist/` é publicado. `sideEffects` restringe-se a `**/*.css`.
+
+---
+
+## 19. Roadmap e pendências
+
+- **Inventário automatizado de `componentId` (não implementado):** extrator estático (`ts-morph`/Babel) gerando `manifest.json` em CI, sincronização com o banco (diff New/Removed/Changed) e tela administrativa para aprovar e atribuir permissões, com cache e auditoria. Hoje a governança é manual via `componentId` + `AccessControlProvider`.
