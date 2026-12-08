@@ -16,8 +16,8 @@ export type ItemProps = React.HTMLAttributes<HTMLDivElement> & {
 
 const VARIANT_CLS: Record<ItemVariant, string> = {
   default: "bg-transparent",
-  outline: "border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 rounded-xl",
-  muted: "bg-zinc-50 dark:bg-zinc-800/50 border border-transparent rounded-xl",
+  outline: "border border-border bg-surface rounded-[var(--radius-card)]",
+  muted: "bg-surface-muted border border-transparent rounded-[var(--radius-card)]",
 };
 
 const SIZE_CLS: Record<ItemSize, string> = {
@@ -44,7 +44,7 @@ export function Item({
         VARIANT_CLS[variant],
         SIZE_CLS[size],
         (interactive || props.onClick) &&
-          "cursor-pointer hover:bg-zinc-50/90 dark:hover:bg-zinc-800/60",
+          "cursor-pointer hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         className,
       )}
       {...props}
@@ -83,8 +83,8 @@ export function ItemMedia({
       className={cn(
         "flex shrink-0 items-center justify-center",
         variant === "icon" &&
-          "h-10 w-10 rounded-xl border border-zinc-200/80 dark:border-zinc-700/80 bg-zinc-50 dark:bg-zinc-800/90 text-zinc-600 dark:text-zinc-300 shadow-2xs",
-        variant === "image" && "h-10 w-10 overflow-hidden rounded-xl",
+          "h-10 w-10 rounded-[var(--radius-control)] border border-border bg-surface-muted text-muted-foreground shadow-[var(--shadow-control)]",
+        variant === "image" && "h-10 w-10 overflow-hidden rounded-[var(--radius-control)]",
         className,
       )}
       {...props}
@@ -119,7 +119,7 @@ export function ItemTitle({
     <div
       data-slot="item-title"
       className={cn(
-        "flex flex-wrap items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-100 leading-snug",
+        "flex flex-wrap items-center gap-2 font-semibold text-foreground leading-snug",
         className,
       )}
       {...props}
@@ -137,7 +137,7 @@ export function ItemDescription({
   return (
     <p
       data-slot="item-description"
-      className={cn("line-clamp-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400", className)}
+      className={cn("line-clamp-2 text-xs leading-relaxed text-muted-foreground", className)}
       {...props}
     >
       {children}
@@ -169,7 +169,7 @@ export function ItemSeparator({
     <div
       role="separator"
       data-slot="item-separator"
-      className={cn("my-1 h-px w-full bg-zinc-200/80 dark:bg-zinc-800", className)}
+      className={cn("my-1 h-px w-full bg-border", className)}
       {...props}
     />
   );

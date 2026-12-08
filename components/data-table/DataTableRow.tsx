@@ -49,7 +49,7 @@ function resolveActionToneClass<T>(action: DataTableAction<T>, row: T): string {
     return 'text-violet-600 dark:text-violet-400 hover:bg-violet-500/10';
   }
   if (action.variant === 'edit') {
-    return 'text-slate-600 dark:text-slate-300 hover:bg-slate-500/10';
+    return 'text-muted-foreground hover:text-foreground hover:bg-surface-hover';
   }
   if (tone === 'primary') {
     return 'text-primary hover:bg-primary/10';
@@ -80,7 +80,7 @@ function resolveActionIconClass<T>(action: DataTableAction<T>, row: T): string {
     return 'text-violet-600 dark:text-violet-400';
   }
   if (action.variant === 'edit') {
-    return 'text-slate-600 dark:text-slate-300';
+    return 'text-muted-foreground';
   }
   if (tone === 'primary') {
     return 'text-primary';

@@ -189,8 +189,8 @@ export function CameraCaptureModal({
         {/* Cabeçalho do Modal */}
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-border bg-card">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <Camera size={18} />
+            <div className="w-9 h-9 rounded-[var(--radius-control)] bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <Camera size={18} aria-hidden="true" />
             </div>
             <div>
               <h3 id={titleId} className="font-bold text-sm sm:text-base text-foreground tracking-tight">
@@ -202,21 +202,22 @@ export function CameraCaptureModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
+            aria-label="Fechar câmera"
+            className="p-1.5 rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             title="Fechar Câmera"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {/* Viewport da Câmera */}
-        <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-zinc-950 overflow-hidden flex items-center justify-center">
+        <div className="dark relative w-full aspect-[4/3] sm:aspect-[16/10] bg-background overflow-hidden flex items-center justify-center">
           {erroCamera ? (
             <div className="p-6 text-center max-w-sm flex flex-col items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center">
-                <Camera size={22} />
+              <div className="w-12 h-12 rounded-full bg-danger-soft text-danger flex items-center justify-center">
+                <Camera size={22} aria-hidden="true" />
               </div>
-              <p className="text-xs text-zinc-300 leading-relaxed">{erroCamera}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">{erroCamera}</p>
               <Button
                 type="button"
                 variant="secondary"
