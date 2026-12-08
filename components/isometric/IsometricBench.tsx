@@ -61,26 +61,112 @@ const keyOf = (def: PartDef, p: Pose, P: Projection) =>
 
 const topCenter = (p: Pose, P: Projection) => iso([p.x + p.w / 2, p.y + p.d / 2, p.z + p.h], P);
 
-/* Bancada estática: tampo, pés, sulco, parafusos, régua e plaqueta. */
+/** Ordenação topológica exata de AABBs 3D (algoritmo do pintor sem falhas de oclusão). */
+function sortPartIds(
+  visible: Array<{ id: string; p: Pose; k: number }>,
+): string[] {
+  const n = visible.length;
+  if (n <= 1) return visible.map((v) => v.id);
+
+  const EPS = 0.35;
+  const adj: number[][] = Array.from({ length: n }, () => []);
+  const indeg = new Int32Array(n);
+
+  for (let i = 0; i < n; i++) {
+    const a = visible[i]!.p;
+    const aMaxX = a.x + a.w;
+    const aMaxY = a.y + a.d;
+    const aMaxZ = a.z + a.h;
+    for (let j = i + 1; j < n; j++) {
+      const b = visible[j]!.p;
+      const bMaxX = b.x + b.w;
+      const bMaxY = b.y + b.d;
+      const bMaxZ = b.z + b.h;
+
+      const aBehindB = aMaxX <= b.x + EPS || aMaxY <= b.y + EPS || aMaxZ <= b.z + EPS;
+      const bBehindA = bMaxX <= a.x + EPS || bMaxY <= a.y + EPS || bMaxZ <= a.z + EPS;
+
+      if (aBehindB && !bBehindA) {
+        adj[i]!.push(j);
+        indeg[j]++;
+      } else if (bBehindA && !aBehindB) {
+        adj[j]!.push(i);
+        indeg[i]++;
+      }
+    }
+  }
+
+  const done = new Uint8Array(n);
+  const out: string[] = [];
+
+  for (let step = 0; step < n; step++) {
+    let pick = -1;
+    for (let i = 0; i < n; i++) {
+      if (done[i] || indeg[i] !== 0) continue;
+      if (pick === -1 || visible[i]!.k < visible[pick]!.k) pick = i;
+    }
+    // Fallback em caso de ciclo transitório durante voo de mola
+    if (pick === -1) {
+      for (let i = 0; i < n; i++) {
+        if (done[i]) continue;
+        if (pick === -1 || visible[i]!.k < visible[pick]!.k) pick = i;
+      }
+    }
+    done[pick] = 1;
+    out.push(visible[pick]!.id);
+    for (const next of adj[pick]!) {
+      indeg[next]--;
+    }
+  }
+
+  return out;
+}
+
+/** Sombra de contato projetada no tampo da bancada para ancorar peças ao solo. */
+function shadowPathOf(def: PartDef, p: Pose, bz: number, P: Projection): string {
+  if (p.o < 0.05 || p.w < 4 || p.d < 4 || p.h < 3) return "";
+  const lift = p.z - bz;
+  if (lift < -1 || lift > 28) return "";
+  const spread = 1.6 + Math.max(0, lift) * 0.1;
+  const shift = 2.2 + Math.max(0, lift) * 0.14;
+  if (def.kind === "cyl") {
+    const r = Math.min(p.w, p.d) / 2 + spread;
+    return cylinder(p.x + p.w / 2 + shift, p.y + p.d / 2 + shift, r, bz + 0.05, 0, P, 24).top;
+  }
+  const r = Math.max(0, Math.min((def.r ?? 0) + 1, p.w / 2, p.d / 2));
+  return planOutline(
+    { x: p.x + shift - spread, y: p.y + shift - spread, w: p.w + spread * 2, d: p.d + spread * 2, r },
+    bz + 0.05,
+    P,
+    6,
+  );
+}
+
+/* Bancada estática: tampo, pés, grade técnica sutil, sulco, pinos de canto e régua. */
 function benchArt(scene: Scene) {
   const { BENCH, BZ, PROJ: P } = scene;
-  const top = slabOf(BENCH, 0, BZ, P, 10, 1.2);
-  const feet = corners(BENCH, 16).map(([x, y]) => cylinder(x, y, 6, -8, 8, P, 24));
-  const groove = planOutline(insetPlan(BENCH, 5), BZ, P, 10);
+  const top = slabOf(BENCH, 0, BZ, P, 10, 1.4);
+  const feet = corners(BENCH, 18).map(([x, y]) => cylinder(x, y, 5.5, -7, 7, P, 20));
+  const groove = planOutline(insetPlan(BENCH, 6), BZ, P, 10);
   const screws = pointsAt(
-    corners(BENCH, 9).map(([x, y]) => [x, y, BZ]),
+    corners(BENCH, 10).map(([x, y]) => [x, y, BZ]),
     P,
   );
-  const ticks = topTicks(20, BENCH.w - 20, 5, 5, BENCH.d - 9, BZ, [2.6, 5], P, "x");
-  const label = slabOf({ x: BENCH.w - 86, y: BENCH.d - 42, w: 60, d: 22, r: 2 }, BZ, 0.8, P, 3, 0.4);
-  const rules = [0, 1, 2].map((k) =>
-    pathOf([
-      iso([BENCH.w - 80, BENCH.d - 37 + k * 5, BZ + 0.8], P),
-      iso([k === 2 ? BENCH.w - 52 : BENCH.w - 34, BENCH.d - 37 + k * 5, BZ + 0.8], P),
-    ]),
-  );
+  const ticks = topTicks(24, BENCH.w - 24, 6, 5, BENCH.d - 10, BZ, [2.2, 4.4], P, "x");
+
+  // Grade técnica isométrica discreta dentro do sulco
+  const gridLines: string[] = [];
+  const step = 28;
+  const m = 12;
+  for (let gx = BENCH.x + step; gx <= BENCH.x + BENCH.w - m; gx += step) {
+    gridLines.push(pathOf([iso([gx, BENCH.y + m, BZ], P), iso([gx, BENCH.y + BENCH.d - m, BZ], P)]));
+  }
+  for (let gy = BENCH.y + step; gy <= BENCH.y + BENCH.d - m; gy += step) {
+    gridLines.push(pathOf([iso([BENCH.x + m, gy, BZ], P), iso([BENCH.x + BENCH.w - m, gy, BZ], P)]));
+  }
+
   const halo = slabOf(BENCH, -8, 8, P).fill;
-  return { top, feet, groove, screws, ticks, label, rules, halo };
+  return { top, feet, groove, screws, ticks, grid: gridLines.join(""), halo };
 }
 
 /* ------------------------------------------------------------------ */
@@ -180,7 +266,9 @@ export function IsometricBench({
   const hatchId = `isx-hatch-${uid}`;
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const benchRef = useRef<SVGGElement>(null);
   const layerRef = useRef<SVGGElement>(null);
+  const shadowRefs = useRef(new Map<string, SVGPathElement>());
   const wireRefs = useRef(new Map<string, SVGGElement>());
   const pillRefs = useRef(new Map<string, HTMLDivElement>());
   const parts = useRef(new Map<string, PartRefs>());
@@ -251,6 +339,10 @@ export function IsometricBench({
   }, [label]);
 
   useEffect(() => {
+    if (benchRef.current) benchRef.current.style.display = showBench ? "" : "none";
+  }, [showBench]);
+
+  useEffect(() => {
     for (const [id, refs] of parts.current) {
       if (activePart === id) refs.g.setAttribute("data-active", "");
       else refs.g.removeAttribute("data-active");
@@ -266,9 +358,11 @@ export function IsometricBench({
     const refs = parts.current.get(def.id);
     if (!refs) return;
     const solid = solidOf(def, p, P);
+    const sh = shadowRefs.current.get(def.id);
     if (!solid) {
       if (st.shown) {
         refs.g.style.display = "none";
+        if (sh) sh.style.display = "none";
         st.shown = false;
       }
       return;
@@ -276,6 +370,18 @@ export function IsometricBench({
     if (!st.shown) {
       refs.g.style.display = "";
       st.shown = true;
+    }
+    if (sh) {
+      const sd = shadowPathOf(def, p, live.current.BZ, P);
+      if (sd) {
+        const lift = Math.max(0, p.z - live.current.BZ);
+        const so = Math.min(1, p.o) * Math.max(0, 1 - lift / 28);
+        sh.style.display = so > 0.02 ? "" : "none";
+        sh.setAttribute("d", sd);
+        sh.setAttribute("opacity", so.toFixed(3));
+      } else {
+        sh.style.display = "none";
+      }
     }
     refs.g.setAttribute("opacity", Math.min(1, p.o).toFixed(3));
     const r = refs.paths;
@@ -310,10 +416,11 @@ export function IsometricBench({
   function sortParts() {
     const layer = layerRef.current;
     if (!layer) return;
-    const ids = PARTS.filter((d) => state.current.get(d.id)!.shown)
-      .map((d) => ({ id: d.id, k: keyOf(d, current(d.id), P) }))
-      .sort((a, b) => a.k - b.k)
-      .map((e) => e.id);
+    const vis = PARTS.filter((d) => state.current.get(d.id)!.shown).map((d) => {
+      const p = current(d.id);
+      return { id: d.id, p, k: keyOf(d, p, P) };
+    });
+    const ids = sortPartIds(vis);
     const prev = order.current;
     if (ids.length === prev.length && ids.every((id, i) => id === prev[i])) return;
     order.current = ids;
@@ -521,28 +628,44 @@ export function IsometricBench({
           </pattern>
         </defs>
 
-        {showBench ? (
-          <>
-            <path className="isx-halo" d={art.halo} />
-            {art.feet.map((f, i) => (
-              <StaticSolid key={i} paths={f} tone="base" />
-            ))}
-            <StaticSolid paths={art.top} tone="base" />
-            <path className="isx-ln isx-faint" d={art.groove} />
-            <path className="isx-ln isx-faint" d={art.ticks.minor} />
-            <path className="isx-ln isx-mid" d={art.ticks.major} />
-            <StaticSolid paths={art.label} tone="mid" />
-            {art.rules.map((d, i) => (
-              <path key={i} className="isx-ln isx-faint" d={d} />
-            ))}
-            {art.screws.map(([x, y], i) => (
-              <g key={i}>
-                <circle className="isx-screw-ring" cx={x} cy={y} r={2.6} />
-                <circle className="isx-screw" cx={x} cy={y} r={0.9} />
-              </g>
-            ))}
-          </>
-        ) : null}
+        <g ref={benchRef} style={{ display: showBench ? undefined : "none" }}>
+          <path className="isx-halo" d={art.halo} />
+          {art.feet.map((f, i) => (
+            <StaticSolid key={i} paths={f} tone="base" />
+          ))}
+          <StaticSolid paths={art.top} tone="base" />
+          <path className="isx-ln isx-grid" d={art.grid} />
+          <path className="isx-ln isx-faint" d={art.groove} />
+          <path className="isx-ln isx-faint" d={art.ticks.minor} />
+          <path className="isx-ln isx-mid" d={art.ticks.major} />
+          {art.screws.map(([x, y], i) => (
+            <g key={i}>
+              <circle className="isx-screw-ring" cx={x} cy={y} r={2.2} />
+              <circle className="isx-screw" cx={x} cy={y} r={0.75} />
+            </g>
+          ))}
+          <g className="isx-shadows">
+            {PARTS.map((def) => {
+              const p = initialPose(scene, def, step);
+              const sd = shadowPathOf(def, p, scene.BZ, P);
+              const lift = Math.max(0, p.z - scene.BZ);
+              const so = Math.min(1, p.o) * Math.max(0, 1 - lift / 28);
+              return (
+                <path
+                  key={def.id}
+                  ref={(el) => {
+                    if (el) shadowRefs.current.set(def.id, el);
+                    else shadowRefs.current.delete(def.id);
+                  }}
+                  className="isx-contact-shadow"
+                  d={sd}
+                  opacity={so}
+                  style={{ display: sd && so > 0.02 ? undefined : "none" }}
+                />
+              );
+            })}
+          </g>
+        </g>
 
         {renderedWires.map((w) => (
           <g
@@ -659,7 +782,7 @@ export function IsometricBench({
             top: `${(sy / H) * 100}%`,
             opacity: on ? 1 : 0,
             visibility: on ? "visible" : "hidden",
-            "--stem": `${c.stem ?? 26}px`,
+            "--stem": `${c.stem ?? 30}px`,
           } as React.CSSProperties
         }
       >
