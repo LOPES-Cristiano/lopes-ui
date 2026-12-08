@@ -737,7 +737,7 @@ function CrmTemplate() {
       </div>
 
       {/* Filter chips bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
         <FilterChips
           options={[
             { value: "all", label: "Todas as etapas", count: 6 },
@@ -894,9 +894,9 @@ function HelpdeskTemplate() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Column 1: Ticket Inbox */}
-        <div className="lg:col-span-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
-          <div className="border-b border-zinc-100 dark:border-zinc-800 px-4 py-3 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+        <div className="lg:col-span-4 rounded-[var(--radius-card)] border border-border bg-surface overflow-hidden">
+          <div className="border-b border-border px-4 py-3 flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Fila de Chamados (3)
             </span>
             <Badge label="2 novos" variant="primary" size="xs" />
@@ -909,7 +909,7 @@ function HelpdeskTemplate() {
         </div>
 
         {/* Column 2: Chat / Email Responder */}
-        <div className="lg:col-span-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
+        <div className="lg:col-span-5 rounded-[var(--radius-card)] border border-border bg-surface p-4">
           <Tabs defaultValue="chat" variant="pills">
             <TabsList className="mb-4">
               <TabsTrigger value="chat">Chat em Tempo Real</TabsTrigger>
@@ -1074,7 +1074,7 @@ function SettingsTemplate() {
                   <CardBody>
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium text-zinc-500">Modo de Acesso:</span>
+                        <span className="text-xs font-medium text-muted-foreground">Modo de Acesso:</span>
                         <ToggleGroup
                           type="single"
                           size="sm"
@@ -1092,10 +1092,10 @@ function SettingsTemplate() {
                         initialTasks={activeRole === "admin" ? grantedTaskIds : ["reports.export"]}
                         defaultAllow={false}
                       >
-                        <div className="space-y-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                        <div className="space-y-3 pt-2 border-t border-border">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs text-zinc-600 dark:text-zinc-400">
-                              Requer <code className="font-mono text-indigo-600">users.write</code>:
+                            <span className="text-xs text-muted-foreground">
+                              Requer <code className="font-mono text-brand">users.write</code>:
                             </span>
                             <Button
                               componentId="users.write"
@@ -1109,8 +1109,8 @@ function SettingsTemplate() {
                           </div>
 
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs text-zinc-600 dark:text-zinc-400">
-                              Requer <code className="font-mono text-indigo-600">api.keys</code>:
+                            <span className="text-xs text-muted-foreground">
+                              Requer <code className="font-mono text-brand">api.keys</code>:
                             </span>
                             <Button
                               componentId="api.keys"
@@ -1124,8 +1124,8 @@ function SettingsTemplate() {
                           </div>
 
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs text-zinc-600 dark:text-zinc-400">
-                              Requer <code className="font-mono text-indigo-600">reports.export</code>:
+                            <span className="text-xs text-muted-foreground">
+                              Requer <code className="font-mono text-brand">reports.export</code>:
                             </span>
                             <Button
                               componentId="reports.export"
@@ -1158,7 +1158,7 @@ function SettingsTemplate() {
               <CardBody>
                 <div className="space-y-4">
                   <div>
-                    <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
+                    <p className="text-xs font-medium text-muted-foreground mb-1.5">
                       Chave Secreta Principal (Live)
                     </p>
                     <Snippet
@@ -1169,7 +1169,7 @@ function SettingsTemplate() {
                     />
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
+                    <p className="text-xs font-medium text-muted-foreground mb-1.5">
                       Webhook CLI Listener
                     </p>
                     <Snippet
@@ -1197,7 +1197,7 @@ function SettingsTemplate() {
                   />
                   <PasswordStrength password={newPass} />
                   <div className="pt-2">
-                    <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-2">
+                    <p className="text-xs font-medium text-foreground mb-2">
                       Código do Autenticador (6 dígitos)
                     </p>
                     <OTPInput length={6} value={otpCode} onChange={setOtpCode} />
@@ -1266,19 +1266,19 @@ function CatalogTemplate() {
   return (
     <div id="catalog" className="space-y-6">
       {/* Flash Sale Banner with Countdown */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-gradient-to-r from-indigo-50 via-white to-indigo-50/40 dark:from-indigo-950/40 dark:via-zinc-900 dark:to-zinc-900 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border border-brand-border bg-gradient-to-r from-brand-soft via-surface to-brand-soft/40 p-5">
         <div className="space-y-1">
           <Badge label="Oferta Corporativa Relâmpago" variant="primary" size="xs" />
-          <h2 className="text-xl font-black text-zinc-900 dark:text-zinc-50">
+          <h2 className="text-xl font-black text-foreground">
             Equipamentos para Equipes de Alta Performance
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             Faturamento faturado em até 12x sem juros ou 10% OFF no PIX Corporativo.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Encerra em:
           </span>
           <Countdown seconds={20539} size="sm" variant="boxed" showDays={false} />
@@ -1286,7 +1286,7 @@ function CatalogTemplate() {
       </div>
 
       {/* Marquee benefits */}
-      <Marquee duration={24} className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-2.5">
+      <Marquee duration={24} className="rounded-[var(--radius-card)] border border-border bg-surface py-2.5">
         {[
           "Frete Expresso Segurado para todo o Brasil",
           "Garantia Corporativa On-Site de 36 meses",
@@ -1294,8 +1294,8 @@ function CatalogTemplate() {
           "Suporte Técnico 24/7 Dedicado",
           "Nota Fiscal Eletrônica Instantânea",
         ].map((item) => (
-          <div key={item} className="inline-flex items-center gap-2 px-3 text-xs font-medium text-zinc-600 dark:text-zinc-300">
-            <Sparkles size={13} className="text-indigo-500" />
+          <div key={item} className="inline-flex items-center gap-2 px-3 text-xs font-medium text-muted-foreground">
+            <Sparkles size={13} className="text-brand" />
             <span>{item}</span>
           </div>
         ))}
@@ -1306,7 +1306,7 @@ function CatalogTemplate() {
         {CATALOG_PRODUCTS.map((prod) => (
           <div
             key={prod.id}
-            className="flex flex-col justify-between rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 transition-shadow hover:shadow-md"
+            className="flex flex-col justify-between rounded-[var(--radius-card)] border border-border bg-surface p-4 transition-shadow hover:shadow-md"
           >
             <div>
               <div className="relative mb-3">
@@ -1315,20 +1315,20 @@ function CatalogTemplate() {
                   <Badge label={prod.badge} variant="primary" solid size="xs" />
                 </div>
               </div>
-              <span className="text-[11px] font-medium text-zinc-400">{prod.category}</span>
-              <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mt-0.5">
+              <span className="text-[11px] font-medium text-muted-foreground">{prod.category}</span>
+              <h3 className="text-base font-bold text-foreground mt-0.5">
                 {prod.name}
               </h3>
               <div className="flex items-center gap-2 mt-1.5">
                 <RatingField value={prod.rating} allowHalf readOnly size="sm" />
-                <span className="text-xs text-zinc-400">({prod.reviews} avaliações)</span>
+                <span className="text-xs text-muted-foreground">({prod.reviews} avaliações)</span>
               </div>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+            <div className="mt-5 pt-3 border-t border-border flex items-center justify-between">
               <div>
-                <span className="text-[11px] text-zinc-400 block">Valor unitário</span>
-                <span className="text-lg font-black text-zinc-900 dark:text-zinc-50">
+                <span className="text-[11px] text-muted-foreground block">Valor unitário</span>
+                <span className="text-lg font-black text-foreground">
                   R$ {prod.price.toLocaleString("pt-BR")}
                 </span>
               </div>
@@ -1388,7 +1388,7 @@ function CatalogTemplate() {
               ]}
             />
 
-            <div className="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800">
+            <div className="flex items-center justify-between pt-2 border-t border-border">
               <Button
                 variant="outline"
                 size="sm"

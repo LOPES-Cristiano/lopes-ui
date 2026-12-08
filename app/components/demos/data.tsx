@@ -206,7 +206,7 @@ const EMPLOYEE_COLS: DataTableColumn<Employee>[] = [
     sortable: true,
     required: true,
     render: (v) => (
-      <span className="font-medium text-zinc-800 dark:text-zinc-200">
+      <span className="font-medium text-foreground">
         {v as string}
       </span>
     ),
@@ -235,7 +235,7 @@ const EMPLOYEE_COLS: DataTableColumn<Employee>[] = [
           ? "text-emerald-600"
           : n >= 80
             ? "text-amber-600"
-            : "text-zinc-500";
+            : "text-muted-foreground";
       return <span className={`font-semibold ${color}`}>{n}</span>;
     },
     summary: "avg",
@@ -442,7 +442,7 @@ function InboxListDemo() {
   const [items, setItems] = React.useState<InboxItem[]>(DEMO_INBOX);
   const [selected, setSelected] = React.useState<string>("1");
   return (
-    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-w-xl">
+    <div className="rounded-[var(--radius-card)] border border-border overflow-hidden max-w-xl">
       <InboxList
         items={items}
         selectedId={selected}
@@ -609,10 +609,10 @@ function DataTableFullDemo() {
     <div className="space-y-14">
       {/* Full-featured */}
       <div id="datatable-full">
-        <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-1">
+        <h3 className="text-base font-semibold text-foreground mb-1">
           Completo
         </h3>
-        <p className="text-xs text-zinc-500 mb-4">
+        <p className="text-xs text-muted-foreground mb-4">
           Ordenação + busca global + filtros + toggle de colunas + sumário +
           paginação + ações.
         </p>
@@ -632,8 +632,9 @@ function DataTableFullDemo() {
           description="Lista completa com todas as funcionalidades ativas"
           toolbarSlot={
             <button
+              type="button"
               onClick={() => toast("Exportado!")}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-border bg-surface text-sm font-medium text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <ExternalLink size={13} />
               Exportar
@@ -644,10 +645,10 @@ function DataTableFullDemo() {
 
       {/* Simple — no toolbar */}
       <div id="datatable-simple">
-        <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-1">
+        <h3 className="text-base font-semibold text-foreground mb-1">
           Simples (sem toolbar)
         </h3>
-        <p className="text-xs text-zinc-500 mb-4">
+        <p className="text-xs text-muted-foreground mb-4">
           Apenas ordenação ativa, sem busca ou filtros.
         </p>
         <DataTable<Employee>
@@ -661,7 +662,7 @@ function DataTableFullDemo() {
 
       {/* Striped + actions + no pagination */}
       <div id="datatable-striped">
-        <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-1">
+        <h3 className="text-base font-semibold text-foreground mb-1">
           Striped com ações
         </h3>
         <DataTable<Employee>
@@ -677,16 +678,16 @@ function DataTableFullDemo() {
 
       {/* Tabs by status */}
       <div id="datatable-tabs">
-        <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-1">
+        <h3 className="text-base font-semibold text-foreground mb-1">
           Abas por situação
         </h3>
-        <p className="text-xs text-zinc-500 mb-4">
+        <p className="text-xs text-muted-foreground mb-4">
           Tab bar que pré-filtra os dados por categoria — usando{" "}
-          <code className="font-mono bg-zinc-100 px-1 rounded">
+          <code className="font-mono bg-muted text-foreground px-1 py-0.5 rounded">
             field + value
           </code>{" "}
           ou uma função{" "}
-          <code className="font-mono bg-zinc-100 px-1 rounded">filter</code>{" "}
+          <code className="font-mono bg-muted text-foreground px-1 py-0.5 rounded">filter</code>{" "}
           personalizada.
         </p>
         <DataTable<Employee>
@@ -726,16 +727,16 @@ function DataTableFullDemo() {
 
       {/* Inline actions */}
       <div id="datatable-inline-actions">
-        <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-6">
+        <h3 className="text-base font-semibold text-foreground mb-6">
           Modos de ações
         </h3>
         <div className="space-y-10">
           {/* 1. Tudo no menu */}
           <div id="datatable-actions-menu">
-            <p className="text-sm font-medium text-zinc-700 mb-1">
+            <p className="text-sm font-medium text-foreground mb-1">
               Menu dropdown (padrão)
             </p>
-            <p className="text-xs text-zinc-400 mb-3">
+            <p className="text-xs text-muted-foreground mb-3">
               Todas as ações ficam ocultadas no botão ⋯ — aparece ao passar o
               mouse sobre a linha.
             </p>
@@ -751,11 +752,11 @@ function DataTableFullDemo() {
 
           {/* 2. Tudo inline */}
           <div id="datatable-actions-inline">
-            <p className="text-sm font-medium text-zinc-700 mb-1">
+            <p className="text-sm font-medium text-foreground mb-1">
               Todos inline
             </p>
-            <p className="text-xs text-zinc-400 mb-3">
-              <code className="font-mono bg-zinc-100 px-1 rounded">
+            <p className="text-xs text-muted-foreground mb-3">
+              <code className="font-mono bg-muted text-foreground px-1 py-0.5 rounded">
                 actionsDisplay=&quot;inline&quot;
               </code>{" "}
               força todos os botões sempre visíveis na linha, sem menu.
@@ -772,12 +773,12 @@ function DataTableFullDemo() {
 
           {/* 3. Misto por ação */}
           <div id="datatable-actions-mixed">
-            <p className="text-sm font-medium text-zinc-700 mb-1">
+            <p className="text-sm font-medium text-foreground mb-1">
               Misto (inline + menu na mesma linha)
             </p>
-            <p className="text-xs text-zinc-400 mb-3">
+            <p className="text-xs text-muted-foreground mb-3">
               Marque{" "}
-              <code className="font-mono bg-zinc-100 px-1 rounded">
+              <code className="font-mono bg-muted text-foreground px-1 py-0.5 rounded">
                 inline: true
               </code>{" "}
               por ação para exibi-la como botão direto na linha. As demais
@@ -798,7 +799,7 @@ function DataTableFullDemo() {
 
       {/* Props table */}
       <div id="datatable-props">
-        <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">
+        <h3 className="text-base font-semibold text-foreground mb-4">
           Props — DataTable
         </h3>
         <PropsTable
@@ -937,7 +938,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
           </DemoCard>
 
           <div id="activity-feed-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -969,9 +970,9 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 ],
               ]}
             />
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               <strong>ActivityEvent:</strong>{" "}
-              <code className="text-xs bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded">
+              <code className="text-xs bg-muted text-foreground px-1 py-0.5 rounded">
                 {
                   "{ id, title, description?, icon?, color?, actor?: { name, initials?, avatarUrl? }, timestamp }"
                 }
@@ -1000,7 +1001,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
           </DemoCard>
 
           <div id="filter-bar-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1028,10 +1029,10 @@ export function useDataSections(): Record<string, React.ReactNode> {
     "datatable": (
 <section id="datatable" className="space-y-10 pb-10 sm:pb-14">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 mb-1">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-1">
               DataTable
             </h2>
-            <p className="text-zinc-500 text-sm">
+            <p className="text-muted-foreground text-sm">
               Tabela completa com ordenação, busca global, filtros em dialog,
               visibilidade de colunas, sumário, paginação e menu de ações por
               linha.
@@ -1054,19 +1055,19 @@ export function useDataSections(): Record<string, React.ReactNode> {
           </DemoCard>
 
           <DemoCard id="inbox-list-skeleton" title="Skeleton">
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-w-xl">
+            <div className="rounded-[var(--radius-card)] border border-border overflow-hidden max-w-xl">
               <InboxList items={[]} loading skeletonCount={5} />
             </div>
           </DemoCard>
 
           <DemoCard id="inbox-list-empty" title="Estado vazio">
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden max-w-xl">
+            <div className="rounded-[var(--radius-card)] border border-border overflow-hidden max-w-xl">
               <InboxList items={[]} />
             </div>
           </DemoCard>
 
           <div id="inbox-list-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1107,7 +1108,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
           </DemoCard>
 
           <div id="kanban-board-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1144,10 +1145,10 @@ export function useDataSections(): Record<string, React.ReactNode> {
     "tables": (
 <section id="tables" className="space-y-10 pb-10 sm:pb-14">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 mb-1">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-1">
               Table
             </h2>
-            <p className="text-zinc-500 text-sm">
+            <p className="text-muted-foreground text-sm">
               Tabela simples e altamente configurável, sem estado interno —
               ideal para listas estáticas ou controladas externamente.
             </p>
@@ -1155,7 +1156,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
           {/* Variants */}
           <div id="table-variants">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">
+            <h3 className="text-base font-semibold text-foreground mb-4">
               Variantes
             </h3>
             <div className="space-y-6">
@@ -1168,7 +1169,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 ] as const
               ).map(({ variant }) => (
                 <div key={variant}>
-                  <p className="text-xs font-mono font-medium text-zinc-500 mb-2">{`variant="${variant}"`}</p>
+                  <p className="text-xs font-mono font-medium text-muted-foreground mb-2">{`variant="${variant}"`}</p>
                   <Table
                     variant={variant}
                     size="sm"
@@ -1177,7 +1178,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
                         key: "name",
                         label: "Nome",
                         render: (v) => (
-                          <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                          <span className="font-medium text-foreground">
                             {v as string}
                           </span>
                         ),
@@ -1237,13 +1238,13 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
           {/* Sizes */}
           <div id="table-sizes">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">
+            <h3 className="text-base font-semibold text-foreground mb-4">
               Tamanhos
             </h3>
             <div className="space-y-6">
               {(["xs", "sm", "md", "lg"] as const).map((size) => (
                 <div key={size}>
-                  <p className="text-xs font-mono font-medium text-zinc-500 mb-2">{`size="${size}"`}</p>
+                  <p className="text-xs font-mono font-medium text-muted-foreground mb-2">{`size="${size}"`}</p>
                   <Table
                     size={size}
                     columns={[
@@ -1280,7 +1281,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
           {/* Empty state */}
           <div id="table-empty">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">
+            <h3 className="text-base font-semibold text-foreground mb-4">
               Estado vazio
             </h3>
             <Table
@@ -1292,8 +1293,8 @@ export function useDataSections(): Record<string, React.ReactNode> {
               rows={[]}
               emptySlot={
                 <div className="flex flex-col items-center gap-2 py-4">
-                  <FileSearch size={28} className="text-zinc-300" />
-                  <p className="text-zinc-400 text-sm">
+                  <FileSearch size={28} className="text-muted-foreground/50" />
+                  <p className="text-muted-foreground text-sm">
                     Nenhum usuário encontrado
                   </p>
                 </div>
@@ -1305,10 +1306,10 @@ export function useDataSections(): Record<string, React.ReactNode> {
     "treeview": (
 <section id="treeview" className="space-y-10 pb-10 sm:pb-14">
           <div>
-            <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+            <h2 className="text-2xl font-bold text-foreground">
               Tree View
             </h2>
-            <p className="mt-1 text-zinc-500">
+            <p className="mt-1 text-muted-foreground">
               Visualização hierárquica de dados com suporte a expand/collapse,
               seleção, linhas conectoras e drag-and-drop.
             </p>
@@ -1316,10 +1317,10 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
           {/* Simple sm */}
           <div id="treeview-simple-sm" className="space-y-4">
-            <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-lg font-semibold text-foreground">
               Simple — sm
             </h3>
-            <div className="rounded-xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 max-w-xs">
+            <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 max-w-xs">
               <TreeView
                 size="sm"
                 items={[
@@ -1368,10 +1369,10 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
           {/* Simple md */}
           <div id="treeview-simple-md" className="space-y-4">
-            <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-lg font-semibold text-foreground">
               Simple — md
             </h3>
-            <div className="rounded-xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 max-w-xs">
+            <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 max-w-xs">
               <TreeView
                 size="md"
                 showLines
@@ -1409,14 +1410,14 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
           {/* Multi-select */}
           <div id="treeview-multiselect" className="space-y-4">
-            <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-lg font-semibold text-foreground">
               Seleção múltipla
             </h3>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-muted-foreground">
               Clique em itens para selecionar. Suporta seleção múltipla
               independente.
             </p>
-            <div className="rounded-xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 max-w-xs">
+            <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 max-w-xs">
               <TreeView
                 size="sm"
                 selectionMode="multiple"
@@ -1457,14 +1458,14 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
           {/* DnD */}
           <div id="treeview-dnd" className="space-y-4">
-            <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-lg font-semibold text-foreground">
               Drag & Drop
             </h3>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-muted-foreground">
               Arraste itens para reordenar. Não é possível arrastar um item para
               dentro de seu próprio descendente.
             </p>
-            <div className="rounded-xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 max-w-xs">
+            <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 max-w-xs">
               <TreeView
                 size="sm"
                 draggable
@@ -1541,9 +1542,9 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 ["className", "string", "—", "Classes CSS adicionais"],
               ]}
             />
-            <p className="text-xs text-zinc-400 mt-2">
+            <p className="text-xs text-muted-foreground mt-2">
               TreeNode:{" "}
-              <code className="font-mono text-indigo-600">
+              <code className="font-mono text-brand">
                 {"{ id, label, icon?, children?, defaultExpanded?, badge? }"}
               </code>
             </p>
@@ -2692,9 +2693,9 @@ function TouchChartCardShowcaseDemo() {
         </div>
       }
       footer={
-        <div className="flex flex-wrap items-center justify-between gap-2 text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-muted-foreground">
           <span>Base consolidada: Soluções Corporativas & Operações</span>
-          <span className="font-mono font-semibold text-zinc-700 dark:text-zinc-300">
+          <span className="font-mono font-semibold text-foreground">
             RO (11) · AM (41)
           </span>
         </div>

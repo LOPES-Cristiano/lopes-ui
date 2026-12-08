@@ -306,7 +306,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <DemoCard id="chat-types" title="Tipos de mensagem">
               <div className="space-y-3">
-                <p className="text-xs font-medium text-zinc-400 uppercase">Arquivo anexado</p>
+                <p className="text-xs font-medium text-muted-foreground uppercase">Arquivo anexado</p>
                 <ChatMessage
                   type="attachment"
                   senderName="Bruno Lima"
@@ -323,7 +323,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                   status="read"
                   showAvatar={false}
                 />
-                <p className="text-xs font-medium text-zinc-400 uppercase mt-4">Áudio</p>
+                <p className="text-xs font-medium text-muted-foreground uppercase mt-4">Áudio</p>
                 <ChatMessage
                   type="audio"
                   senderName="Ana Souza"
@@ -339,7 +339,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                   status="delivered"
                   showAvatar={false}
                 />
-                <p className="text-xs font-medium text-zinc-400 uppercase mt-4">Imagem</p>
+                <p className="text-xs font-medium text-muted-foreground uppercase mt-4">Imagem</p>
                 <ChatMessage
                   type="image"
                   senderName="Ana Souza"
@@ -403,7 +403,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
               </DemoCard>
 
               <DemoCard id="chat-composer" title="Composer — toolbar">
-                <div className="rounded-xl border border-zinc-200 dark:border-zinc-700 overflow-hidden">
+                <div className="rounded-[var(--radius-card)] border border-border overflow-hidden">
                   <ChatComposer
                     onSend={() => {}}
                     onAttach={() => toast("Anexar arquivo")}
@@ -414,7 +414,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
               </DemoCard>
 
               <DemoCard id="chat-composer-minimal" title="Composer — minimal">
-                <div className="rounded-xl border border-zinc-200 dark:border-zinc-700 overflow-hidden">
+                <div className="rounded-[var(--radius-card)] border border-border overflow-hidden">
                   <ChatComposer
                     variant="minimal"
                     placeholder="Mensagem rápida…"
@@ -428,7 +428,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             {/* Row 4: Reply composer + Conversation list */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <DemoCard id="chat-composer-reply" title="Composer com reply">
-                <div className="rounded-xl border border-zinc-200 dark:border-zinc-700 overflow-hidden">
+                <div className="rounded-[var(--radius-card)] border border-border overflow-hidden">
                   <ChatComposer
                     onSend={() => {}}
                     onAttach={() => {}}
@@ -478,22 +478,22 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
 
             {/* ChatWindow */}
             <DemoCard id="chat-window" title="Chat Window — flutuante e minimizável">
-              <p className="text-xs text-zinc-400 mb-4">
+              <p className="text-xs text-muted-foreground mb-4">
                 Clique no botão azul para abrir. Navegue entre conversas, envie mensagens e minimize a janela.
               </p>
-              <div className="relative bg-zinc-50 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 flex items-end justify-end min-h-[480px]">
+              <div className="relative bg-surface-muted rounded-[var(--radius-card)] border border-border flex items-end justify-end min-h-[480px]">
                 {/* Faux app content — below the window via z-0 */}
                 <div className="absolute inset-0 p-2 space-y-4 pointer-events-none z-0" aria-hidden>
                   <div className="space-y-2">
-                    <div className="h-4 bg-zinc-200 dark:bg-zinc-700 rounded w-1/3" />
-                    <div className="h-3 bg-zinc-100 dark:bg-zinc-800 rounded w-2/3" />
-                    <div className="h-3 bg-zinc-100 dark:bg-zinc-800 rounded w-1/2" />
+                    <div className="h-4 bg-border-strong rounded w-1/3" />
+                    <div className="h-3 bg-border rounded w-2/3" />
+                    <div className="h-3 bg-border rounded w-1/2" />
                   </div>
                   <div className="space-y-2">
-                    <div className="h-4 bg-zinc-200 dark:bg-zinc-700 rounded w-1/4" />
-                    <div className="h-3 bg-zinc-100 dark:bg-zinc-800 rounded w-3/4" />
-                    <div className="h-3 bg-zinc-100 dark:bg-zinc-800 rounded w-1/2" />
-                    <div className="h-3 bg-zinc-100 dark:bg-zinc-800 rounded w-2/3" />
+                    <div className="h-4 bg-border-strong rounded w-1/4" />
+                    <div className="h-3 bg-border rounded w-3/4" />
+                    <div className="h-3 bg-border rounded w-1/2" />
+                    <div className="h-3 bg-border rounded w-2/3" />
                   </div>
                 </div>
                 {/* ChatWindow — explicit z-10 to always render above faux content */}
@@ -509,20 +509,20 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
 
             {/* Smart Object chat */}
             <DemoCard id="smart-chat" title="Smart Object — objetos vivos no chat">
-              <p className="text-xs text-zinc-400 mb-4">
-                Digite <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px]">@</kbd> no composer para ver sugestões de entidades. Clique num chip <span className="font-semibold text-indigo-500">@VENDA123</span> para abrir o painel de detalhes com ações assíncronas.
+              <p className="text-xs text-muted-foreground mb-4">
+                Digite <kbd className="px-1.5 py-0.5 rounded bg-muted text-foreground font-mono text-[11px]">@</kbd> no composer para ver sugestões de entidades. Clique num chip <span className="font-semibold text-brand">@VENDA123</span> para abrir o painel de detalhes com ações assíncronas.
               </p>
-              <div className="relative bg-zinc-50 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 flex items-end justify-end min-h-[480px]">
+              <div className="relative bg-surface-muted rounded-[var(--radius-card)] border border-border flex items-end justify-end min-h-[480px]">
                 <div className="absolute inset-0 p-2 space-y-4 pointer-events-none z-0" aria-hidden>
                   <div className="space-y-2">
-                    <div className="h-4 bg-zinc-200 dark:bg-zinc-700 rounded w-1/4" />
-                    <div className="h-3 bg-zinc-100 dark:bg-zinc-800 rounded w-3/5" />
-                    <div className="h-3 bg-zinc-100 dark:bg-zinc-800 rounded w-2/5" />
+                    <div className="h-4 bg-border-strong rounded w-1/4" />
+                    <div className="h-3 bg-border rounded w-3/5" />
+                    <div className="h-3 bg-border rounded w-2/5" />
                   </div>
                   <div className="space-y-2">
-                    <div className="h-4 bg-zinc-200 dark:bg-zinc-700 rounded w-1/3" />
-                    <div className="h-3 bg-zinc-100 dark:bg-zinc-800 rounded w-4/5" />
-                    <div className="h-3 bg-zinc-100 dark:bg-zinc-800 rounded w-1/2" />
+                    <div className="h-4 bg-border-strong rounded w-1/3" />
+                    <div className="h-3 bg-border rounded w-4/5" />
+                    <div className="h-3 bg-border rounded w-1/2" />
                   </div>
                 </div>
                 <div className="relative z-10 p-4">
@@ -540,8 +540,8 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
 
             {/* SmartObject card standalone */}
             <DemoCard id="smart-object-card" title="SmartObject — cartão autônomo">
-              <p className="text-xs text-zinc-400 mb-4">
-                Variante <code className="text-indigo-500">mode=&quot;card&quot;</code> com campos, status e ações assíncronas.
+              <p className="text-xs text-muted-foreground mb-4">
+                Variante <code className="text-brand">mode=&quot;card&quot;</code> com campos, status e ações assíncronas.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
                 <SmartObject
@@ -562,7 +562,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             {/* Props */}
             <div id="chat-props" className="space-y-6">
               <div>
-                <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-3">ChatMessage</h3>
+                <h3 className="text-base font-semibold text-foreground mb-3">ChatMessage</h3>
                 <PropsTable rows={[
                   ["content",       "string",                                              "—",           "Texto da mensagem"],
                   ["senderName",    "string",                                              "—",           "Nome do remetente"],
@@ -583,7 +583,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                 ]} />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-3">ChatComposer</h3>
+                <h3 className="text-base font-semibold text-foreground mb-3">ChatComposer</h3>
                 <PropsTable rows={[
                   ["onSend",            "(value: string) => void",   "—",          "Callback ao enviar mensagem"],
                   ["onAttach",          "() => void",                 "—",          "Callback ao clicar em anexar"],
@@ -597,7 +597,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                 ]} />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-3">ChatConversationItem</h3>
+                <h3 className="text-base font-semibold text-foreground mb-3">ChatConversationItem</h3>
                 <PropsTable rows={[
                   ["name",        "string",      "—",     "Nome do contato ou grupo"],
                   ["lastMessage", "string",      "—",     "Prévia da última mensagem"],
@@ -611,7 +611,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                 ]} />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-3">ChatWindow</h3>
+                <h3 className="text-base font-semibold text-foreground mb-3">ChatWindow</h3>
                 <PropsTable rows={[
                   ["conversations",   "ChatConversation[]",            "—",           "Lista de conversas com mensagens"],
                   ["title",           "string",                         "'Mensagens'", "Título no header da janela"],
@@ -623,7 +623,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                 ]} />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-3">SmartObject</h3>
+                <h3 className="text-base font-semibold text-foreground mb-3">SmartObject</h3>
                 <PropsTable rows={[
                   ["kind",    "EntityKind",          "—",      "VENDA | CLIENTE | DOCUMENTO | PEDIDO | CHAMADO"],
                   ["ref_id",  "string",              "—",      "Código de referência exibido na badge @"],
@@ -666,7 +666,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             </DemoCard>
 
             <div id="email-composer-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["defaultTo",          "EmailRecipient[]",        "[]",           "Destinatários iniciais"],
                 ["defaultCc",          "EmailRecipient[]",        "[]",           "CC inicial"],
@@ -703,7 +703,7 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                   onMarkAllRead={() => setDemoNotifs((p) => p.map((n) => ({ ...n, read: true })))}
                   onDismiss={(id) => setDemoNotifs((p) => p.filter((n) => n.id !== id))}
                 />
-                <span className="text-sm text-zinc-400">← clique para abrir o painel</span>
+                <span className="text-sm text-muted-foreground">← clique para abrir o painel</span>
               </div>
             </DemoCard>
 
@@ -752,9 +752,9 @@ const [notifs, setNotifs] = useState<NotificationItem[]>([
                 ["onNotificationClick",  "(n: NotificationItem) => void",   "—",   "Chamado ao clicar em qualquer notificação"],
                 ["componentId",          "string",                          "—",   "Identificador para controle de acesso"],
               ]} />
-              <p className="text-xs text-zinc-400 mt-2">
+              <p className="text-xs text-muted-foreground mt-2">
                 NotificationItem:{" "}
-                <code className="font-mono text-indigo-600">
+                <code className="font-mono text-brand">
                   {"{ id, title, timestamp, type?, description?, href?, reference?, avatar?, avatarFallback?, read?, onClick? }"}
                 </code>
               </p>
@@ -847,7 +847,7 @@ const [notifs, setNotifs] = useState<NotificationItem[]>([
                     { divider: true, label: "Excluir", danger: true, shortcut: "⌫", onClick: () => {} },
                   ]}
                 >
-                  <div className="flex h-24 w-48 cursor-context-menu items-center justify-center rounded-xl border-2 border-dashed border-zinc-300 text-sm text-zinc-400 hover:border-zinc-400 hover:text-zinc-600 transition-colors select-none">
+                  <div className="flex h-24 w-48 cursor-context-menu items-center justify-center rounded-[var(--radius-card)] border-2 border-dashed border-border-strong text-sm text-muted-foreground hover:border-foreground/40 hover:text-foreground transition-colors select-none">
                     Clique direito aqui
                   </div>
                 </ContextMenu>
@@ -860,7 +860,7 @@ const [notifs, setNotifs] = useState<NotificationItem[]>([
                     { divider: true, label: "Reportar", danger: true },
                   ]}
                 >
-                  <div className="flex h-24 w-48 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-indigo-300 text-sm text-indigo-400 hover:border-indigo-400 hover:text-indigo-600 transition-colors select-none">
+                  <div className="flex h-24 w-48 cursor-pointer items-center justify-center rounded-[var(--radius-card)] border-2 border-dashed border-brand-border text-sm text-brand hover:border-brand hover:bg-brand-soft transition-colors select-none">
                     Clique simples aqui
                   </div>
                 </ContextMenu>
@@ -882,12 +882,12 @@ const [notifs, setNotifs] = useState<NotificationItem[]>([
                   { divider: true, label: "Mover para lixeira", danger: true, shortcut: "⌫" },
                 ]}
               >
-                <div className="relative overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 p-4">
-                  <p className="text-sm text-zinc-500 mb-3">Lista de arquivos — clique direito em um item</p>
+                <div className="relative overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-muted p-4">
+                  <p className="text-sm text-muted-foreground mb-3">Lista de arquivos — clique direito em um item</p>
                   <div className="space-y-1">
                     {["Relatório Q1.pdf", "Apresentação.pptx", "Dados.xlsx"].map((name) => (
-                      <div key={name} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 cursor-context-menu hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors">
-                        <span className="h-2 w-2 rounded-full bg-zinc-300 shrink-0" />
+                      <div key={name} className="flex items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2 text-sm text-foreground bg-surface border border-border cursor-context-menu hover:bg-surface-hover transition-colors">
+                        <span className="h-2 w-2 rounded-full bg-border-strong shrink-0" />
                         {name}
                       </div>
                     ))}

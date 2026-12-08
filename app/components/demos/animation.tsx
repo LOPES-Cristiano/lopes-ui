@@ -161,23 +161,23 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
 
           <DemoCard id="text-rotate-inline" title="Inline numa frase & Stagger do centro">
             <div className="space-y-8">
-              <p className="text-2xl font-semibold text-zinc-800 dark:text-zinc-200">
+              <p className="text-2xl font-semibold text-foreground">
                 Conforto e qualidade para{" "}
                 <TextRotate
                   inline
                   staggerDuration={0.04}
                   items={[
-                    { content: "sua Sala", className: "bg-teal-100 text-teal-700 px-2 rounded" },
-                    { content: "seu Quarto", className: "bg-indigo-100 text-indigo-700 px-2 rounded" },
-                    { content: "sua Cozinha", className: "bg-amber-100 text-amber-700 px-2 rounded" },
-                    { content: "seu Lar", className: "bg-rose-100 text-rose-700 px-2 rounded" },
+                    { content: "sua Sala", className: "bg-success-soft text-success-soft-foreground px-2 rounded-[var(--radius-control)]" },
+                    { content: "seu Quarto", className: "bg-brand-soft text-brand-soft-foreground px-2 rounded-[var(--radius-control)]" },
+                    { content: "sua Cozinha", className: "bg-warning-soft text-warning-soft-foreground px-2 rounded-[var(--radius-control)]" },
+                    { content: "seu Lar", className: "bg-danger-soft text-danger-soft-foreground px-2 rounded-[var(--radius-control)]" },
                   ] satisfies TextRotateItem[]}
                 />
               </p>
 
-              <div id="text-rotate-standalone" className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <div id="text-rotate-standalone" className="pt-4 border-t border-border">
                 <TextRotate
-                  className="text-4xl sm:text-5xl font-black text-zinc-900 dark:text-zinc-50 tracking-tight"
+                  className="text-4xl sm:text-5xl font-black text-foreground tracking-tight"
                   align="center"
                   duration={2200}
                   staggerFrom="center"
@@ -215,9 +215,9 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
               ].map((tag) => (
                 <div
                   key={tag}
-                  className="flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 shadow-2xs"
+                  className="flex items-center gap-2 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground shadow-2xs"
                 >
-                  <CheckCircle2 size={14} className="text-emerald-500" />
+                  <CheckCircle2 size={14} className="text-success" />
                   <span>{tag}</span>
                 </div>
               ))}
@@ -316,28 +316,28 @@ function AnimatedNumberShowcaseDemo() {
         ))}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
-          <span className="block text-xs text-zinc-500">Faturamento Salão</span>
+        <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+          <span className="block text-xs text-muted-foreground">Faturamento Salão</span>
           <AnimatedNumber
             value={current.receita}
             format="currency"
-            className="text-xl font-extrabold font-mono text-zinc-900 dark:text-zinc-100"
+            className="text-xl font-extrabold font-mono text-foreground"
           />
         </div>
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
-          <span className="block text-xs text-zinc-500">Atingimento da Meta</span>
+        <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+          <span className="block text-xs text-muted-foreground">Atingimento da Meta</span>
           <AnimatedNumber
             value={current.pct}
             format="percent"
-            className="text-xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400"
+            className="text-xl font-extrabold font-mono text-success"
           />
         </div>
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
-          <span className="block text-xs text-zinc-500">Entregas Produtos & Serviços</span>
+        <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+          <span className="block text-xs text-muted-foreground">Entregas Produtos & Serviços</span>
           <AnimatedNumber
             value={current.pedidos}
             format="integer"
-            className="text-xl font-extrabold font-mono text-zinc-900 dark:text-zinc-100"
+            className="text-xl font-extrabold font-mono text-foreground"
           />
         </div>
       </div>
@@ -405,9 +405,9 @@ function StepperShowcaseDemo() {
     <div className="space-y-8">
       <Stepper activeStep={active} onStepClick={setActive} steps={steps} />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-border">
         <div>
-          <p className="text-xs font-mono text-zinc-400 mb-3">variant=&quot;outlined&quot;</p>
+          <p className="text-xs font-mono text-muted-foreground mb-3">variant=&quot;outlined&quot;</p>
           <Stepper
             variant="outlined"
             activeStep={active}
@@ -416,7 +416,7 @@ function StepperShowcaseDemo() {
           />
         </div>
         <div>
-          <p className="text-xs font-mono text-zinc-400 mb-3">variant=&quot;minimal&quot; (Barra Segmentada)</p>
+          <p className="text-xs font-mono text-muted-foreground mb-3">variant=&quot;minimal&quot; (Barra Segmentada)</p>
           <Stepper
             variant="minimal"
             activeStep={active}
@@ -426,9 +426,9 @@ function StepperShowcaseDemo() {
         </div>
       </div>
 
-      <div className="space-y-6 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+      <div className="space-y-6 pt-4 border-t border-border">
         <div>
-          <p className="text-xs font-mono text-zinc-400 mb-3">
+          <p className="text-xs font-mono text-muted-foreground mb-3">
             variant=&quot;navigation&quot; (Ant Design Steps Navigation Bar)
           </p>
           <Stepper
@@ -440,7 +440,7 @@ function StepperShowcaseDemo() {
         </div>
 
         <div>
-          <p className="text-xs font-mono text-zinc-400 mb-3">
+          <p className="text-xs font-mono text-muted-foreground mb-3">
             variant=&quot;dot&quot; (Ant Design Progress Dot)
           </p>
           <Stepper
@@ -515,7 +515,7 @@ function TextRotateManualDemo() {
         <TextRotate
           ref={rotateRef}
           auto={false}
-          className="text-3xl font-bold text-zinc-800 dark:text-zinc-200"
+          className="text-3xl font-bold text-foreground"
           align="center"
           staggerFrom="center"
           staggerDuration={0.05}
@@ -562,7 +562,7 @@ function CodeEditorDemo() {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-2 text-xs text-zinc-500">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Terminal size={14} />
           <span>Experimente trocar a linguagem ou pressionar Ctrl+Enter para executar</span>
         </div>
@@ -602,58 +602,58 @@ function MotionCollapseShowcaseDemo() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface overflow-hidden">
         <button
           type="button"
           onClick={() => setOpenSpecs((v) => !v)}
-          className="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-semibold text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <span>Especificações — Sofá Retrátil Imperial 3 Lugares</span>
           <ChevronDown
             size={16}
-            className={`text-zinc-500 transition-transform duration-200 ${openSpecs ? "rotate-180" : ""}`}
+            className={`text-muted-foreground transition-transform duration-200 ${openSpecs ? "rotate-180" : ""}`}
           />
         </button>
-        <MotionCollapse open={openSpecs} innerClassName="px-4 pb-4 pt-1 border-t border-zinc-100 dark:border-zinc-800">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-zinc-600 dark:text-zinc-400 pt-2">
+        <MotionCollapse open={openSpecs} innerClassName="px-4 pb-4 pt-1 border-t border-border">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-muted-foreground pt-2">
             <div>
-              <span className="block font-semibold text-zinc-800 dark:text-zinc-200">Dimensões</span>
+              <span className="block font-semibold text-foreground">Dimensões</span>
               2,30m × 1,15m (aberto 1,75m)
             </div>
             <div>
-              <span className="block font-semibold text-zinc-800 dark:text-zinc-200">Revestimento</span>
+              <span className="block font-semibold text-foreground">Revestimento</span>
               Veludo Suede Cinza Chumbo · Molas Ensacadas
             </div>
             <div>
-              <span className="block font-semibold text-zinc-800 dark:text-zinc-200">Disponibilidade</span>
+              <span className="block font-semibold text-foreground">Disponibilidade</span>
               CD São Paulo (SP) e CD Curitiba (PR)
             </div>
           </div>
         </MotionCollapse>
       </div>
 
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface overflow-hidden">
         <button
           type="button"
           onClick={() => setOpenDelivery((v) => !v)}
-          className="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-semibold text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <span>Política de Entrega & Montagem (keepMounted)</span>
           <ChevronDown
             size={16}
-            className={`text-zinc-500 transition-transform duration-200 ${openDelivery ? "rotate-180" : ""}`}
+            className={`text-muted-foreground transition-transform duration-200 ${openDelivery ? "rotate-180" : ""}`}
           />
         </button>
         <MotionCollapse
           open={openDelivery}
           keepMounted
           duration={0.28}
-          innerClassName="px-4 pb-4 pt-2 border-t border-zinc-100 dark:border-zinc-800"
+          innerClassName="px-4 pb-4 pt-2 border-t border-border"
         >
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p className="text-xs text-muted-foreground leading-relaxed">
             Entrega própria com caminhão baú e montagem especializada inclusa nas praças de{" "}
-            <strong>São Paulo — DDD (11)</strong> e <strong>Paraná — DDD (41)</strong>. O modo{" "}
-            <code className="font-mono bg-zinc-100 dark:bg-zinc-800 px-1 rounded">keepMounted</code>{" "}
+            <strong className="text-foreground">São Paulo — DDD (11)</strong> e <strong className="text-foreground">Paraná — DDD (41)</strong>. O modo{" "}
+            <code className="font-mono bg-surface-muted text-foreground px-1 rounded-[var(--radius-control)]">keepMounted</code>{" "}
             mantém o DOM montado para preservar foco e estado de formulários internos.
           </p>
         </MotionCollapse>
@@ -719,17 +719,17 @@ function StaggerListShowcaseDemo() {
             key={item.sku}
             as="li"
             animateLayout
-            className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3"
+            className="flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-3"
           >
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+              <p className="text-sm font-semibold text-foreground truncate">
                 {item.name}
               </p>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-muted-foreground">
                 SKU <span className="font-mono">{item.sku}</span> · {item.branch}
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+            <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-0.5 text-[11px] font-semibold text-success-soft-foreground">
               Em estoque
             </span>
           </StaggerItem>
