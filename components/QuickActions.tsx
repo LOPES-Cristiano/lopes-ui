@@ -231,7 +231,7 @@ export default function QuickActions({
               {/* Label / Badge sempre legível e limpo */}
               <span
                 className={clsx(
-                  'whitespace-nowrap rounded-xl bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-100 text-xs font-semibold px-3 py-1.5 shadow-xl border border-slate-200 dark:border-zinc-700 transition-transform active:scale-95',
+                  'whitespace-nowrap rounded-[var(--radius-control)] bg-surface text-foreground text-xs font-semibold px-3 py-1.5 shadow-[var(--shadow-floating)] border border-border transition-transform active:scale-95',
                   action.disabled && 'opacity-50'
                 )}
               >
@@ -245,14 +245,15 @@ export default function QuickActions({
                 aria-label={action.label}
                 disabled={action.disabled}
                 className={clsx(
-                  'w-11 h-11 rounded-full shadow-xl shrink-0',
+                  'w-11 h-11 rounded-full shadow-[var(--shadow-floating)] shrink-0',
                   'flex items-center justify-center',
-                  'bg-white dark:bg-zinc-900',
-                  'border border-slate-200 dark:border-zinc-700',
-                  'text-slate-700 dark:text-zinc-200',
-                  'hover:bg-slate-50 dark:hover:bg-zinc-800',
-                  'transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95 cursor-pointer',
-                  action.disabled && 'opacity-50 cursor-not-allowed pointer-events-none'
+                  'bg-surface',
+                  'border border-border',
+                  'text-foreground',
+                  'hover:bg-surface-hover',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
+                  'transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95 cursor-pointer disabled:cursor-not-allowed',
+                  action.disabled && 'opacity-50 pointer-events-none'
                 )}
               >
                 <span className="flex items-center justify-center">{action.icon}</span>
@@ -273,10 +274,10 @@ export default function QuickActions({
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
           className={twMerge(
-            'w-14 h-14 rounded-full shadow-2xl flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-none ring-4 ring-white/40 dark:ring-zinc-900/50',
+            'w-14 h-14 rounded-full shadow-[var(--shadow-overlay)] flex items-center justify-center cursor-grab active:cursor-grabbing disabled:cursor-not-allowed select-none touch-none ring-4 ring-surface/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
             'transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 ease-out',
-            mainButtonClassName ?? 'bg-blue-600 hover:bg-blue-700 text-white',
-            open ? 'rotate-45 shadow-blue-500/30' : 'active:scale-95'
+            mainButtonClassName ?? 'bg-brand hover:bg-brand-hover text-brand-foreground',
+            open ? 'rotate-45' : 'active:scale-95'
           )}
         >
           {/* + icon */}

@@ -25,11 +25,11 @@ const SIZE_CLASSES: Record<KbdSize, string> = {
 
 const VARIANT_CLASSES: Record<KbdVariant, string> = {
   default:
-    "rounded border border-b-2 border-zinc-300 dark:border-zinc-600 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 shadow-2xs",
+    "rounded border border-b-2 border-border-strong bg-surface-muted text-muted-foreground shadow-[var(--shadow-control)]",
   outline:
-    "rounded border border-zinc-300 dark:border-zinc-700 bg-transparent text-zinc-600 dark:text-zinc-300",
+    "rounded border border-border-strong bg-transparent text-muted-foreground",
   ghost:
-    "rounded bg-zinc-100/70 dark:bg-zinc-800/70 text-zinc-500 dark:text-zinc-400",
+    "rounded bg-surface-muted/70 text-muted-foreground",
 };
 
 export function resolveShortcutKeyLabel(key: string): string {
@@ -87,7 +87,7 @@ export const KbdGroup = React.forwardRef<HTMLSpanElement, KbdGroupProps>(functio
           {separator !== undefined && separator !== false && idx > 0 && (
             <span
               aria-hidden="true"
-              className="text-zinc-400 dark:text-zinc-500 text-[10px] select-none"
+              className="text-muted-foreground text-[10px] select-none"
             >
               {separator}
             </span>

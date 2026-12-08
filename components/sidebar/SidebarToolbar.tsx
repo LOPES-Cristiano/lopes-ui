@@ -184,7 +184,7 @@ export function SidebarToolbar({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full h-7 pl-7 pr-7 text-xs rounded-md bg-[var(--sidebar-item-hover-background)] text-[var(--sidebar-foreground)] placeholder:text-[var(--sidebar-group-foreground)] border border-[var(--sidebar-border)] focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-[color,background-color,border-color,box-shadow,opacity]"
+            className="w-full h-7 pl-7 pr-7 text-xs rounded-[var(--radius-control)] bg-[var(--sidebar-item-hover-background)] text-[var(--sidebar-foreground)] placeholder:text-[var(--sidebar-group-foreground)] border border-[var(--sidebar-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-primary transition-[color,background-color,border-color,box-shadow,opacity]"
           />
           <Search
             size={12}
@@ -197,7 +197,7 @@ export function SidebarToolbar({
               onClick={handleClearSearch}
               title="Limpar busca"
               aria-label="Limpar busca"
-              className="absolute right-2 p-0.5 rounded text-[var(--sidebar-icon-foreground)] hover:text-[var(--sidebar-foreground)] cursor-pointer"
+              className="absolute right-2 p-0.5 rounded text-[var(--sidebar-icon-foreground)] hover:text-[var(--sidebar-foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             >
               <X size={12} />
             </button>

@@ -105,8 +105,8 @@ export default function Dock({
 
   const surfaceCls =
     variant === "floating"
-      ? "rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md shadow-xl"
-      : "w-full justify-around border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md shadow-sm";
+      ? "rounded-[var(--radius-overlay)] border border-border bg-surface/90 backdrop-blur-md shadow-[var(--shadow-floating)]"
+      : "w-full justify-around border-t border-border bg-surface/95 backdrop-blur-md shadow-[var(--shadow-control)]";
 
   return (
     <nav
@@ -150,18 +150,18 @@ export default function Dock({
             }}
             style={scaleStyle}
             className={cn(
-              "group relative flex flex-col items-center justify-center rounded-xl origin-bottom will-change-transform transition-[transform,background-color,color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+              "group relative flex flex-col items-center justify-center rounded-[var(--radius-control)] origin-bottom will-change-transform transition-[transform,background-color,color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer disabled:cursor-not-allowed",
               s.btn,
               isActive
-                ? "bg-indigo-50/90 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300 font-semibold"
-                : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 hover:text-zinc-900 dark:hover:text-zinc-100",
+                ? "bg-brand-soft text-brand-soft-foreground font-semibold"
+                : "text-muted-foreground hover:bg-surface-hover hover:text-foreground",
               isDisabled && "opacity-40 cursor-not-allowed hover:bg-transparent"
             )}
           >
             <span className="relative inline-flex items-center justify-center">
               {renderDockIcon(item.icon, s.icon)}
               {item.badge !== undefined && item.badge !== null && (
-                <span className="absolute -top-2 -right-3 flex min-w-[18px] h-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold text-white shadow-xs">
+                <span className="absolute -top-2 -right-3 flex min-w-[18px] h-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground shadow-[var(--shadow-control)]">
                   {item.badge}
                 </span>
               )}
@@ -172,7 +172,7 @@ export default function Dock({
                 {item.label}
               </span>
             ) : (
-              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-0.5 text-[11px] font-medium text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100 dark:bg-zinc-100 dark:text-zinc-900">
+              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[var(--radius-control)] bg-primary px-2 py-0.5 text-[11px] font-medium text-primary-foreground opacity-0 shadow-[var(--shadow-control)] transition-opacity group-hover:opacity-100">
                 {item.label}
               </span>
             )}
@@ -181,7 +181,7 @@ export default function Dock({
             {isActive && (
               <span
                 aria-hidden="true"
-                className="absolute bottom-1 h-1 w-5 rounded-full bg-indigo-600 dark:bg-indigo-400"
+                className="absolute bottom-1 h-1 w-5 rounded-full bg-brand"
               />
             )}
           </button>

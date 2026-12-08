@@ -37,7 +37,7 @@ export default function Brand({
         href={href}
         aria-disabled={!hasPermission || undefined}
         onClick={!hasPermission ? (e) => e.preventDefault() : undefined}
-        className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex items-center gap-3 rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring"
       >
         {logo ?? (
           <div className="relative h-7 w-7 shrink-0">

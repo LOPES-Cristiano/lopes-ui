@@ -184,27 +184,26 @@ export function SidebarTooltip({
           <div
             role="tooltip"
             aria-hidden="true"
-            className="pointer-events-none fixed flex flex-col gap-0.5 whitespace-nowrap select-none rounded-lg bg-white text-zinc-900 border border-zinc-200/90 px-3 py-1.5 text-xs font-semibold shadow-2xl z-[9999] animate-in fade-in zoom-in-95 duration-150"
+            className="pointer-events-none fixed flex flex-col gap-0.5 whitespace-nowrap select-none rounded-[var(--radius-control)] bg-surface text-foreground border border-border px-3 py-1.5 text-xs font-semibold shadow-[var(--shadow-floating)] z-[9999] animate-in fade-in zoom-in-95 duration-150"
             style={{
               top: pos.top,
               left: pos.left,
               transform: 'translateY(-50%)',
-              boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.18), 0 8px 10px -6px rgba(0, 0, 0, 0.08)',
             }}
           >
             <div className="flex items-center gap-1.5">
-              <span className="text-zinc-900 font-semibold tracking-tight">{label}</span>
+              <span className="text-foreground font-semibold tracking-tight">{label}</span>
               {badge !== undefined && (
-                <span className="rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200 px-1.5 py-px text-[9px] font-bold leading-none">
+                <span className="rounded-full bg-surface-muted text-muted-foreground border border-border px-1.5 py-px text-[9px] font-bold leading-none">
                   {badge}
                 </span>
               )}
             </div>
             {description && (
-              <span className="text-[10px] text-zinc-500 font-normal">{description}</span>
+              <span className="text-[10px] text-muted-foreground font-normal">{description}</span>
             )}
-            {/* Charmoso balãozinho com ponta branca para a esquerda */}
-            <span className="absolute right-full top-1/2 -translate-y-1/2 w-0 h-0 border-y-[5px] border-y-transparent border-r-[6px] border-r-white drop-shadow-[-1px_0_1px_rgba(0,0,0,0.06)]" />
+            {/* Balãozinho com ponta para a esquerda */}
+            <span className="absolute right-full top-1/2 -translate-y-1/2 w-0 h-0 border-y-[5px] border-y-transparent border-r-[6px] border-r-[var(--surface)] drop-shadow-[-1px_0_1px_rgba(0,0,0,0.06)]" />
           </div>,
           document.body,
         )}

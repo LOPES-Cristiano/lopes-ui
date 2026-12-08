@@ -11,7 +11,7 @@ const statusDot: Record<NonNullable<SidebarUser['status']>, string> = {
   online: 'bg-emerald-500',
   away: 'bg-amber-400',
   busy: 'bg-red-500',
-  offline: 'bg-zinc-400',
+  offline: 'bg-muted-foreground/50',
 };
 
 const statusLabel: Record<NonNullable<SidebarUser['status']>, string> = {
@@ -99,7 +99,7 @@ export function SidebarUserMenu({
       role="menu"
       ref={containerRef}
       className={[
-        'rounded-xl bg-[var(--sidebar-popover-background)] text-[var(--sidebar-popover-foreground)] shadow-xl ring-1 ring-[var(--sidebar-popover-border)] overflow-hidden z-[120]',
+        'rounded-[var(--radius-overlay)] bg-[var(--sidebar-popover-background)] text-[var(--sidebar-popover-foreground)] shadow-[var(--shadow-floating)] ring-1 ring-[var(--sidebar-popover-border)] overflow-hidden z-[120]',
         effectiveCollapsed
           ? 'fixed min-w-56 animate-in fade-in zoom-in-95 duration-150'
           : 'absolute bottom-full left-0 right-0 mb-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ease-out origin-bottom z-[90]',
@@ -127,7 +127,7 @@ export function SidebarUserMenu({
           {footerItems.map((fi, i) => {
             const Icon = fi.icon;
             const cls = [
-              'group flex w-full items-center gap-2.5 px-3 py-2 text-sm transition-colors duration-100',
+              'group flex w-full items-center gap-2.5 px-3 py-2 text-sm transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40',
               fi.danger
                 ? 'text-[var(--sidebar-danger-foreground)] hover:bg-[var(--sidebar-danger-hover-background)] cursor-pointer'
                 : 'text-[var(--sidebar-popover-foreground)] hover:bg-[var(--sidebar-popover-hover-background)] cursor-pointer',
@@ -200,7 +200,7 @@ export function SidebarUserMenu({
             aria-expanded={open}
             aria-haspopup="menu"
             onClick={toggleOpen}
-            className="flex w-full justify-center py-1 cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex w-full justify-center py-1 cursor-pointer rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             {avatarEl}
           </button>
@@ -220,7 +220,7 @@ export function SidebarUserMenu({
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={toggleOpen}
-        className="flex w-full items-center gap-2.5 rounded-xl bg-[var(--sidebar-user-background)] px-3 py-2.5 ring-1 ring-[var(--sidebar-user-border)] hover:bg-[var(--sidebar-user-hover-background)] transition-colors cursor-pointer"
+        className="flex w-full items-center gap-2.5 rounded-[var(--radius-card)] bg-[var(--sidebar-user-background)] px-3 py-2.5 ring-1 ring-[var(--sidebar-user-border)] hover:bg-[var(--sidebar-user-hover-background)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
       >
         {avatarEl}
         <div className="flex-1 min-w-0 text-left">

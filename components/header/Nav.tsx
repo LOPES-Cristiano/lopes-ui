@@ -65,7 +65,7 @@ function L2Item({
   );
 
   const baseClass = [
-    "group/item relative flex items-center w-full px-3 py-2 rounded-md transition-colors duration-100",
+    "group/item relative flex items-center w-full px-3 py-2 rounded-[var(--radius-control)] transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring",
     item.disabled
       ? "cursor-not-allowed opacity-40 pointer-events-none"
       : "cursor-pointer hover:bg-header-nav-dropdown-hover",
@@ -93,7 +93,7 @@ function L2Item({
 
         {/* Level 3 */}
         <div
-          className="absolute left-full top-0 -ml-1 hidden group-hover/l2:block bg-header-nav-dropdown rounded-xl shadow-xl ring-1 ring-header-nav-dropdown-border z-30 min-w-[11rem] p-1"
+          className="absolute left-full top-0 -ml-1 hidden group-hover/l2:block bg-header-nav-dropdown rounded-[var(--radius-overlay)] shadow-[var(--shadow-floating)] ring-1 ring-header-nav-dropdown-border z-30 min-w-[11rem] p-1"
           role="menu"
         >
           {item.children!.map((g, gi) => (
@@ -162,7 +162,7 @@ export default function Nav({
                 data-component-id={`erp.nav.group-${n.label}`}
                 type="button"
                 className={[
-                  "app-chrome-text inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors duration-150",
+                  "app-chrome-text inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-3 py-1.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring",
                   n.disabled
                     ? "cursor-not-allowed opacity-40"
                     : "text-header-nav-foreground hover:text-header-nav-hover-foreground hover:bg-header-nav-hover cursor-pointer",
@@ -191,7 +191,7 @@ export default function Nav({
                 role="menu"
                 aria-label={`${n.label} submenu`}
               >
-                <div className="bg-header-nav-dropdown rounded-xl shadow-xl ring-1 ring-header-nav-dropdown-border min-w-[12rem] p-1">
+                <div className="bg-header-nav-dropdown rounded-[var(--radius-overlay)] shadow-[var(--shadow-floating)] ring-1 ring-header-nav-dropdown-border min-w-[12rem] p-1">
                   {n.children.map((c, ci) => (
                     <React.Fragment key={`${c.href ?? "#"}-${ci}`}>
                       {c.divider && <div className="my-1 border-t border-header-nav-dropdown-border" role="separator" />}
@@ -223,7 +223,7 @@ export default function Nav({
               }
             }}
             className={[
-              "app-chrome-text inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors duration-150",
+              "app-chrome-text inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-3 py-1.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring",
               n.disabled
                 ? "cursor-not-allowed opacity-40"
                 : "text-header-nav-foreground hover:text-header-nav-hover-foreground hover:bg-header-nav-hover",

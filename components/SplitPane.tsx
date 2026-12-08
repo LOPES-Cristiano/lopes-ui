@@ -231,10 +231,10 @@ export default function SplitPane({
         onDoubleClick={handleDoubleClick}
         onKeyDown={onKeyDown}
         className={clsx(
-          "group/handle relative shrink-0 z-10 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
-          "bg-zinc-200 dark:bg-zinc-800",
-          "hover:bg-indigo-400 dark:hover:bg-indigo-600",
-          "active:bg-indigo-500 dark:active:bg-indigo-500",
+          "group/handle relative shrink-0 z-10 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+          "bg-border",
+          "hover:bg-brand/70",
+          "active:bg-brand",
           "transition-colors",
           isH ? "max-md:h-1 max-md:w-full md:w-1 cursor-col-resize" : "h-1 cursor-row-resize"
         )}
@@ -254,7 +254,7 @@ export default function SplitPane({
                 aria-label={isSecondCollapsed ? "Restaurar divisão" : "Recolher primeiro painel"}
                 title={isSecondCollapsed ? "Restaurar divisão" : "Recolher primeiro painel"}
                 className={clsx(
-                  "flex items-center justify-center rounded-sm border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 shadow-xs hover:border-indigo-500 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 transition-colors cursor-pointer",
+                  "flex items-center justify-center rounded-sm border border-border-strong bg-surface text-muted-foreground shadow-[var(--shadow-control)] hover:border-brand-border hover:bg-brand-soft hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer",
                   isH ? "h-5 w-4" : "h-4 w-5"
                 )}
               >
@@ -265,7 +265,7 @@ export default function SplitPane({
             {withHandle && !isFirstCollapsed && !isSecondCollapsed && (
               <div
                 className={clsx(
-                  "flex items-center justify-center rounded-sm border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shadow-2xs pointer-events-none",
+                  "flex items-center justify-center rounded-sm border border-border-strong bg-surface-muted text-muted-foreground shadow-[var(--shadow-control)] pointer-events-none",
                   isH ? "h-5 w-3.5" : "h-3.5 w-5"
                 )}
               >
@@ -280,7 +280,7 @@ export default function SplitPane({
                 aria-label={isFirstCollapsed ? "Restaurar divisão" : "Recolher segundo painel"}
                 title={isFirstCollapsed ? "Restaurar divisão" : "Recolher segundo painel"}
                 className={clsx(
-                  "flex items-center justify-center rounded-sm border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 shadow-xs hover:border-indigo-500 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 transition-colors cursor-pointer",
+                  "flex items-center justify-center rounded-sm border border-border-strong bg-surface text-muted-foreground shadow-[var(--shadow-control)] hover:border-brand-border hover:bg-brand-soft hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer",
                   isH ? "h-5 w-4" : "h-4 w-5"
                 )}
               >
@@ -292,7 +292,7 @@ export default function SplitPane({
           withHandle && (
             <div
               className={clsx(
-                "z-10 flex items-center justify-center rounded-sm border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shadow-2xs transition-colors group-hover/handle:border-indigo-400 group-hover/handle:text-indigo-600 dark:group-hover/handle:text-indigo-300",
+                "z-10 flex items-center justify-center rounded-sm border border-border-strong bg-surface-muted text-muted-foreground shadow-[var(--shadow-control)] transition-colors group-hover/handle:border-brand-border group-hover/handle:text-brand",
                 isH ? "h-6 w-3.5" : "h-3.5 w-6"
               )}
             >

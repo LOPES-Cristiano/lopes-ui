@@ -159,40 +159,40 @@ function MenuItem({
   }
 
   const itemCls = twMerge(
-    "group/mi relative flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-sm select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring/30 transition-colors duration-100",
+    "group/mi relative flex w-full items-center gap-2 rounded-[var(--radius-control)] px-2.5 py-1.5 text-sm select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors duration-100",
     item.disabled
-      ? "cursor-not-allowed opacity-40 pointer-events-none"
+      ? "cursor-not-allowed opacity-40"
       : item.danger
-        ? "cursor-pointer text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 focus:bg-red-50 dark:focus:bg-red-950/40"
-        : "cursor-pointer text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:bg-zinc-100 dark:focus:bg-zinc-800",
+        ? "cursor-pointer text-danger hover:bg-danger-soft hover:text-danger-soft-foreground focus:bg-danger-soft focus:text-danger-soft-foreground"
+        : "cursor-pointer text-popover-foreground hover:bg-surface-hover focus:bg-surface-hover",
   );
 
   const inner = (
     <>
       {itemType === "checkbox" ? (
-        <span className="flex h-4 w-4 shrink-0 items-center justify-center text-indigo-600 dark:text-indigo-400">
+        <span className="flex h-4 w-4 shrink-0 items-center justify-center text-brand">
           {item.checked ? <Check size={14} strokeWidth={2.5} /> : null}
         </span>
       ) : itemType === "radio" ? (
-        <span className="flex h-4 w-4 shrink-0 items-center justify-center text-indigo-600 dark:text-indigo-400">
+        <span className="flex h-4 w-4 shrink-0 items-center justify-center text-brand">
           {item.checked ? <Circle size={8} className="fill-current" /> : null}
         </span>
       ) : Icon ? (
-        <span className={twMerge("shrink-0", item.danger ? "text-red-400 dark:text-red-500" : "text-zinc-400 dark:text-zinc-500 group-hover/mi:text-zinc-600 dark:group-hover/mi:text-zinc-300")}>
+        <span className={twMerge("shrink-0", item.danger ? "text-danger" : "text-muted-foreground group-hover/mi:text-foreground")}>
           <Icon size={14} strokeWidth={1.75} />
         </span>
       ) : null}
       <span className="flex flex-1 flex-col min-w-0 text-left">
         <span className="truncate leading-snug font-medium">{item.label}</span>
         {item.description && (
-          <span className="truncate text-[11px] text-zinc-400 dark:text-zinc-500 leading-snug mt-0.5">{item.description}</span>
+          <span className="truncate text-[11px] text-muted-foreground leading-snug mt-0.5">{item.description}</span>
         )}
       </span>
       {item.shortcut && !hasChildren && (
-        <span className="ml-auto shrink-0 text-[11px] text-zinc-400 dark:text-zinc-500 font-mono">{item.shortcut}</span>
+        <span className="ml-auto shrink-0 text-[11px] text-muted-foreground font-mono">{item.shortcut}</span>
       )}
       {hasChildren && (
-        <ChevronRight size={12} className="ml-auto shrink-0 text-zinc-400" />
+        <ChevronRight size={12} className="ml-auto shrink-0 text-muted-foreground" />
       )}
     </>
   );
@@ -244,14 +244,14 @@ function MenuItem({
                 ? { left: "100%", marginLeft: 2 }
                 : { right: "100%", marginRight: 2 }),
             }}
-            className="absolute z-[120] min-w-[180px] rounded-xl bg-white dark:bg-zinc-900 p-1 shadow-xl ring-1 ring-black/[0.06] dark:ring-white/[0.08]"
+            className="absolute z-[120] min-w-[180px] rounded-[var(--radius-overlay)] border border-border bg-popover text-popover-foreground p-1 shadow-[var(--shadow-floating)]"
             role="menu"
           >
             {item.children!.map((child, ci) => (
               <React.Fragment key={child.id ?? `${child.label}-${ci}`}>
-                {child.divider && <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" role="separator" />}
+                {child.divider && <div className="my-1 border-t border-border" role="separator" />}
                 {child.sectionTitle && (
-                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {child.sectionTitle}
                   </div>
                 )}
@@ -347,19 +347,19 @@ function MenuPanel({
       data-floating-open="true"
       aria-label="Context menu"
       style={{ top: pos.y, left: pos.x, minWidth: MENU_W }}
-      className="pointer-events-auto fixed z-[9999] rounded-xl bg-white dark:bg-zinc-900 p-1 shadow-xl ring-1 ring-black/[0.06] dark:ring-white/[0.08] focus:outline-none"
+      className="pointer-events-auto fixed z-[9999] rounded-[var(--radius-overlay)] border border-border bg-popover text-popover-foreground p-1 shadow-[var(--shadow-floating)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
       onContextMenu={(e) => e.preventDefault()}
     >
       {header && (
-        <div className="px-1 py-1 border-b border-zinc-100 dark:border-zinc-800/80 mb-1">
+        <div className="px-1 py-1 border-b border-border mb-1">
           {header}
         </div>
       )}
       {items.map((item, i) => (
         <React.Fragment key={item.id ?? `${item.label}-${i}`}>
-          {item.divider && <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" role="separator" />}
+          {item.divider && <div className="my-1 border-t border-border" role="separator" />}
           {item.sectionTitle && (
-            <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+            <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               {item.sectionTitle}
             </div>
           )}

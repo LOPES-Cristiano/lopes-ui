@@ -20,7 +20,7 @@ export default function ThemeToggle({ className, size = 19, componentId }: Theme
       onClick={toggle}
       aria-label={theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
       className={cn(
-        'group relative flex h-9 w-9 items-center justify-center rounded-xl transition-colors duration-150 cursor-pointer',
+        'group relative flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
         'bg-header-theme text-header-theme-foreground hover:bg-header-theme-hover hover:text-header-theme-hover-foreground',
         className
       )}

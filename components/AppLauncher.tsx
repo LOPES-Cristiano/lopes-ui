@@ -97,7 +97,7 @@ export type AppLauncherProps = {
 // ── Color palettes ────────────────────────────────────────────────────────────
 
 const COLOR_BG: Record<string, string> = {
-  indigo: "bg-indigo-50 dark:bg-indigo-950/40",
+  indigo: "bg-brand-soft",
   blue: "bg-blue-50 dark:bg-blue-950/40",
   emerald: "bg-emerald-50 dark:bg-emerald-950/40",
   amber: "bg-amber-50 dark:bg-amber-950/40",
@@ -106,11 +106,11 @@ const COLOR_BG: Record<string, string> = {
   pink: "bg-pink-50 dark:bg-pink-950/40",
   teal: "bg-teal-50 dark:bg-teal-950/40",
   orange: "bg-orange-50 dark:bg-orange-950/40",
-  zinc: "bg-zinc-100 dark:bg-zinc-800",
+  zinc: "bg-surface-muted",
 };
 
 const COLOR_ICON: Record<string, string> = {
-  indigo: "text-indigo-600 dark:text-indigo-400",
+  indigo: "text-brand-soft-foreground",
   blue: "text-blue-600 dark:text-blue-400",
   emerald: "text-emerald-600 dark:text-emerald-400",
   amber: "text-amber-600 dark:text-amber-400",
@@ -119,14 +119,14 @@ const COLOR_ICON: Record<string, string> = {
   pink: "text-pink-600 dark:text-pink-400",
   teal: "text-teal-600 dark:text-teal-400",
   orange: "text-orange-600 dark:text-orange-400",
-  zinc: "text-zinc-600 dark:text-zinc-400",
+  zinc: "text-muted-foreground",
 };
 
 const BADGE_COLOR: Record<AppBadgeColor, string> = {
   primary: "bg-primary text-primary-foreground",
-  zinc: "bg-zinc-700 text-white dark:bg-zinc-200 dark:text-zinc-900",
+  zinc: "bg-secondary text-secondary-foreground",
   blue: "bg-blue-600 text-white",
-  indigo: "bg-indigo-600 text-white",
+  indigo: "bg-brand text-brand-foreground",
   emerald: "bg-emerald-600 text-white",
   amber: "bg-amber-500 text-white",
   red: "bg-red-600 text-white",
@@ -217,12 +217,12 @@ function AppCard({
   const cardSurfaceCls = twMerge(
     "relative flex w-full flex-col items-center text-center",
     SIZE_PAD[size],
-    "rounded-2xl border border-border",
+    "rounded-[var(--radius-card)] border border-border",
     "bg-surface text-surface-foreground",
-    "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
     app.disabled
       ? "opacity-55 cursor-not-allowed"
-      : "cursor-pointer hover:border-border-strong hover:bg-surface-hover hover:shadow-md hover:shadow-zinc-900/5 dark:hover:shadow-black/20 hover:-translate-y-0.5 active:translate-y-0 active:shadow-none",
+      : "cursor-pointer hover:border-border-strong hover:bg-surface-hover hover:shadow-[var(--shadow-card)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-none",
   );
 
   const bodyContent = (
@@ -304,7 +304,7 @@ function AppCard({
             onToggleFavorite?.(app.id, !app.favorite);
           }}
           className={twMerge(
-            "absolute top-2 left-2 z-10 inline-flex h-6 w-6 items-center justify-center rounded-full transition-[color,background-color,border-color,box-shadow,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "absolute top-2 left-2 z-10 inline-flex h-6 w-6 items-center justify-center rounded-full transition-[color,background-color,border-color,box-shadow,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
             app.favorite
               ? "text-amber-500 opacity-100"
               : "text-muted-foreground opacity-0 group-hover/card:opacity-80 focus-visible:opacity-100 hover:text-amber-500",
@@ -489,7 +489,7 @@ export function AppLauncher({
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                className="w-full rounded-lg border border-input-border bg-input pl-8 pr-3 py-2 text-sm text-input-foreground placeholder-input-placeholder focus:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+                className="w-full rounded-[var(--radius-control)] border border-input-border bg-input pl-8 pr-3 py-2 text-sm text-input-foreground placeholder-input-placeholder focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors"
               />
             </div>
           )}
@@ -499,7 +499,7 @@ export function AppLauncher({
               type="button"
               aria-label="Fechar"
               onClick={handleClose}
-              className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-surface-hover hover:text-surface-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+              className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-surface-hover hover:text-surface-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
             >
               <X size={16} />
             </button>
@@ -566,7 +566,7 @@ export function AppLauncher({
           role="dialog"
           aria-modal="true"
           aria-label={title || "Aplicativos"}
-          className="w-full max-w-3xl max-h-[88dvh] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface p-4 sm:p-6 text-surface-foreground shadow-2xl"
+          className="w-full max-w-3xl max-h-[88dvh] overflow-y-auto overscroll-contain rounded-[var(--radius-overlay)] border border-border bg-surface p-4 sm:p-6 text-surface-foreground shadow-[var(--shadow-overlay)]"
         >
           {launcherContent}
         </div>

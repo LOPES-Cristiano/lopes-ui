@@ -83,23 +83,23 @@ const SIZE = {
 
 const VARIANT_WRAP: Record<AccordionVariant, string> = {
   default:
-    "divide-y divide-zinc-100 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden",
-  bordered: "divide-y divide-zinc-200 dark:divide-zinc-700",
+    "divide-y divide-border rounded-[var(--radius-card)] border border-border overflow-hidden",
+  bordered: "divide-y divide-border",
   separated: "flex flex-col gap-2",
   splitted: "flex flex-col gap-2.5",
-  flush: "divide-y divide-zinc-200 dark:divide-zinc-800 border-b border-zinc-200 dark:border-zinc-800",
+  flush: "divide-y divide-border border-b border-border",
   minimal: "flex flex-col gap-1 border-0 bg-transparent divide-y-0",
 };
 
 const VARIANT_ITEM: Record<AccordionVariant, string> = {
-  default: "bg-white dark:bg-zinc-900",
-  bordered: "bg-white dark:bg-zinc-900",
+  default: "bg-surface",
+  bordered: "bg-surface",
   separated:
-    "rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-white dark:bg-zinc-900",
+    "rounded-[var(--radius-card)] border border-border overflow-hidden bg-surface",
   splitted:
-    "rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-white dark:bg-zinc-900 shadow-2xs",
+    "rounded-[var(--radius-card)] border border-border overflow-hidden bg-surface shadow-[var(--shadow-control)]",
   flush: "bg-transparent",
-  minimal: "bg-transparent border-0 rounded-lg hover:bg-zinc-50/50 dark:hover:bg-zinc-800/30 transition-colors",
+  minimal: "bg-transparent border-0 rounded-[var(--radius-control)] hover:bg-surface-hover/50 transition-colors",
 };
 
 // ── Panel ─────────────────────────────────────────────────────────────────────
@@ -144,7 +144,7 @@ function Panel({
           ? { duration: 0.01 }
           : { type: "spring", stiffness: 420, damping: 28 }
       }
-      className="inline-flex shrink-0 text-zinc-400"
+      className="inline-flex shrink-0 text-muted-foreground"
       aria-hidden="true"
     >
       <ChevronDown size={s.chevron} />
@@ -173,7 +173,7 @@ function Panel({
             onClick={item.disabled ? undefined : onToggle}
             onKeyDown={onTriggerKeyDown}
             className={twMerge(
-              "flex flex-1 min-w-0 items-center gap-2.5 text-left transition-colors duration-150 select-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+              "flex flex-1 min-w-0 items-center gap-2.5 text-left transition-colors duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset",
               s.trigger,
               open ? "text-foreground" : "text-foreground/85",
               item.disabled ? "cursor-not-allowed opacity-40" : "cursor-pointer",
@@ -224,23 +224,23 @@ function Panel({
           onClick={onToggle}
           onKeyDown={onTriggerKeyDown}
           className={twMerge(
-            "flex w-full items-center text-left transition-colors duration-150 select-none outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 focus-visible:ring-inset",
+            "flex w-full items-center text-left transition-colors duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset",
             s.trigger,
             open
-              ? "text-zinc-900 dark:text-zinc-50"
-              : "text-zinc-700 dark:text-zinc-200",
+              ? "text-foreground"
+              : "text-foreground/85",
             item.disabled
               ? "cursor-not-allowed opacity-40"
               : variant === "flush"
                 ? "cursor-pointer hover:underline"
-                : "cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800",
+                : "cursor-pointer hover:bg-surface-hover",
           )}
         >
           {isLeftChevron && chevronEl}
           {Icon && (
             <span
               className={twMerge(
-                "shrink-0 text-zinc-400 dark:text-zinc-500",
+                "shrink-0 text-muted-foreground",
                 item.iconClassName,
               )}
             >
@@ -251,7 +251,7 @@ function Panel({
           {item.badge !== undefined && (
             <span
               className={twMerge(
-                "ml-auto shrink-0 rounded-full bg-zinc-100 dark:bg-zinc-800 px-1.5 py-px text-[10px] font-semibold text-zinc-600 dark:text-zinc-400 leading-none",
+                "ml-auto shrink-0 rounded-full bg-surface-muted px-1.5 py-px text-[10px] font-semibold text-muted-foreground leading-none",
                 item.badgeClassName,
               )}
             >
@@ -259,7 +259,7 @@ function Panel({
             </span>
           )}
           {item.subtitle && !open && (
-            <span className="ml-2 shrink-0 text-xs text-zinc-400 truncate max-w-[12rem]">
+            <span className="ml-2 shrink-0 text-xs text-muted-foreground truncate max-w-[12rem]">
               {item.subtitle}
             </span>
           )}
@@ -273,7 +273,7 @@ function Panel({
                   : { type: "spring", stiffness: 420, damping: 28 }
               }
               className={twMerge(
-                "inline-flex shrink-0 text-zinc-400",
+                "inline-flex shrink-0 text-muted-foreground",
                 item.badge !== undefined ? "ml-2" : "ml-auto",
               )}
               aria-hidden="true"
@@ -301,7 +301,7 @@ function Panel({
           {shouldMountContent && (
             <div
               className={twMerge(
-                "text-zinc-600 dark:text-zinc-400 leading-relaxed transition-transform duration-280 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                "text-muted-foreground leading-relaxed transition-transform duration-280 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 open ? "translate-y-0" : "-translate-y-1.5",
                 item.contentClassName ?? s.content,
               )}
@@ -496,7 +496,7 @@ export function MinimizavelGroup({
         disabled={!hasPermission}
         onClick={handleToggle}
         className={twMerge(
-          "flex w-full items-center justify-between py-1.5 px-2 text-xs font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 select-none transition-colors",
+          "flex w-full items-center justify-between py-1.5 px-2 text-xs font-semibold rounded-[var(--radius-control)] hover:bg-surface-hover text-foreground select-none transition-colors cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           triggerClassName
         )}
       >
@@ -504,14 +504,14 @@ export function MinimizavelGroup({
           <ChevronDown
             size={14}
             className={twMerge(
-              "shrink-0 text-slate-400 transition-transform duration-200",
+              "shrink-0 text-muted-foreground transition-transform duration-200",
               isOpen ? "rotate-0" : "-rotate-90"
             )}
           />
           <span className="truncate">{title}</span>
           {badge}
         </div>
-        {subtitle && <span className="text-[11px] text-slate-400 font-normal">{subtitle}</span>}
+        {subtitle && <span className="text-[11px] text-muted-foreground font-normal">{subtitle}</span>}
       </button>
       <div
         className={twMerge(

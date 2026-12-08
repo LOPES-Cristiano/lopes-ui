@@ -102,16 +102,16 @@ export default function Pagination({
       role="navigation"
       aria-label="Paginação"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-600 dark:text-zinc-400",
+        "flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground",
         className,
       )}
     >
       <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3 w-full sm:w-auto">
         {showSummary && totalItems !== undefined && (
           <span className="tabular-nums">
-            Mostrando <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{startItem}</strong>–
-            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{endItem}</strong> de{" "}
-            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{totalItems}</strong>
+            Mostrando <strong className="font-semibold text-foreground">{startItem}</strong>–
+            <strong className="font-semibold text-foreground">{endItem}</strong> de{" "}
+            <strong className="font-semibold text-foreground">{totalItems}</strong>
           </span>
         )}
 
@@ -122,7 +122,7 @@ export default function Pagination({
               value={pageSize}
               disabled={disabled}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
-              className="h-8 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 text-xs font-medium text-zinc-800 dark:text-zinc-200 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30 transition-[border-color,box-shadow]"
+              className="h-8 rounded-[var(--radius-control)] border border-border bg-surface px-2 text-xs font-medium text-foreground cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/40 transition-[border-color,box-shadow]"
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -142,7 +142,7 @@ export default function Pagination({
             disabled={disabled || safePage <= 1}
             onClick={() => onPageChange(1)}
             className={cn(
-              "inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:pointer-events-none disabled:opacity-40 cursor-pointer",
+              "inline-flex items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
               btnSizeCls,
             )}
           >
@@ -156,7 +156,7 @@ export default function Pagination({
           disabled={disabled || safePage <= 1}
           onClick={() => onPageChange(safePage - 1)}
           className={cn(
-            "inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:pointer-events-none disabled:opacity-40 cursor-pointer",
+            "inline-flex items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
             btnSizeCls,
           )}
         >
@@ -164,8 +164,8 @@ export default function Pagination({
         </button>
 
         {/* Compact mobile indicator (< 640px) */}
-        <span className="sm:hidden inline-flex items-center justify-center px-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 tabular-nums">
-          {safePage} <span className="mx-1 text-zinc-400 font-normal">/</span> {totalPages}
+        <span className="sm:hidden inline-flex items-center justify-center px-2.5 text-xs font-semibold text-foreground tabular-nums">
+          {safePage} <span className="mx-1 text-muted-foreground font-normal">/</span> {totalPages}
         </span>
 
         {pages.map((item, idx) =>
@@ -173,7 +173,7 @@ export default function Pagination({
             <span
               key={`ellipsis-${idx}`}
               aria-hidden="true"
-              className={cn("hidden sm:inline-flex items-center justify-center text-zinc-400", btnSizeCls)}
+              className={cn("hidden sm:inline-flex items-center justify-center text-muted-foreground", btnSizeCls)}
             >
               <MoreHorizontal size={14} />
             </span>
@@ -185,11 +185,11 @@ export default function Pagination({
               disabled={disabled}
               onClick={() => onPageChange(item)}
               className={cn(
-                "relative hidden sm:inline-flex items-center justify-center rounded-lg font-medium tabular-nums transition-[color,background-color,border-color,transform] duration-150 active:scale-95 cursor-pointer",
+                "relative hidden sm:inline-flex items-center justify-center rounded-[var(--radius-control)] font-medium tabular-nums transition-[color,background-color,border-color,transform] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
                 btnSizeCls,
                 item === safePage
                   ? "text-primary-foreground"
-                  : "border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                  : "border border-border bg-surface text-foreground hover:bg-surface-hover",
               )}
             >
               {item === safePage && (
@@ -200,7 +200,7 @@ export default function Pagination({
                       ? { duration: 0 }
                       : { type: "spring", stiffness: 460, damping: 32, mass: 0.7 }
                   }
-                  className="absolute inset-0 rounded-lg bg-primary shadow-xs"
+                  className="absolute inset-0 rounded-[var(--radius-control)] bg-primary shadow-[var(--shadow-control)]"
                   aria-hidden="true"
                 />
               )}
@@ -215,7 +215,7 @@ export default function Pagination({
           disabled={disabled || safePage >= totalPages}
           onClick={() => onPageChange(safePage + 1)}
           className={cn(
-            "inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:pointer-events-none disabled:opacity-40 cursor-pointer",
+            "inline-flex items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
             btnSizeCls,
           )}
         >
@@ -229,7 +229,7 @@ export default function Pagination({
             disabled={disabled || safePage >= totalPages}
             onClick={() => onPageChange(totalPages)}
             className={cn(
-              "inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:pointer-events-none disabled:opacity-40 cursor-pointer",
+              "inline-flex items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
               btnSizeCls,
             )}
           >

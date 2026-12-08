@@ -17,14 +17,14 @@ type AnnouncementVariantClasses = {
 
 const variantClasses: Record<string, AnnouncementVariantClasses> = {
   neutral: {
-    container: 'bg-zinc-900/[0.04] dark:bg-white/[0.07] border-zinc-200 dark:border-white/[0.12]',
-    accent: 'bg-zinc-500 dark:bg-zinc-300',
-    title: 'text-zinc-900 dark:text-zinc-50',
-    body: 'text-zinc-700 dark:text-zinc-200',
-    time: 'text-zinc-500 dark:text-zinc-400',
-    action: 'text-zinc-900 dark:text-white',
-    close: 'text-zinc-500 hover:text-zinc-800 hover:bg-zinc-900/10 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-white/10',
-    icon: 'bg-zinc-900/[0.07] text-zinc-700 border-zinc-300/70 dark:bg-white/10 dark:text-zinc-100 dark:border-white/10',
+    container: 'bg-surface-muted/70 border-border',
+    accent: 'bg-muted-foreground',
+    title: 'text-foreground',
+    body: 'text-foreground/85',
+    time: 'text-muted-foreground',
+    action: 'text-foreground',
+    close: 'text-muted-foreground hover:text-foreground hover:bg-surface-hover',
+    icon: 'bg-surface-hover text-foreground/80 border-border',
   },
   info: {
     container: 'bg-sky-500/10 dark:bg-sky-500/15 border-sky-500/25 dark:border-sky-400/25',
@@ -37,14 +37,14 @@ const variantClasses: Record<string, AnnouncementVariantClasses> = {
     icon: 'bg-sky-500/15 text-sky-700 border-sky-500/20 dark:bg-sky-400/15 dark:text-sky-200 dark:border-sky-300/15',
   },
   tip: {
-    container: 'bg-indigo-500/10 dark:bg-indigo-500/15 border-indigo-500/25 dark:border-indigo-400/25',
-    accent: 'bg-indigo-500 dark:bg-indigo-400',
-    title: 'text-indigo-950 dark:text-indigo-100',
-    body: 'text-indigo-900/90 dark:text-indigo-100/90',
-    time: 'text-indigo-700/80 dark:text-indigo-200/65',
-    action: 'text-indigo-800 dark:text-indigo-200',
-    close: 'text-indigo-700/70 hover:text-indigo-950 hover:bg-indigo-500/15 dark:text-indigo-200/60 dark:hover:text-indigo-100 dark:hover:bg-indigo-400/15',
-    icon: 'bg-indigo-500/15 text-indigo-700 border-indigo-500/20 dark:bg-indigo-400/15 dark:text-indigo-200 dark:border-indigo-300/15',
+    container: 'bg-brand-soft border-brand-border',
+    accent: 'bg-brand',
+    title: 'text-brand-soft-foreground',
+    body: 'text-brand-soft-foreground/90',
+    time: 'text-brand-soft-foreground/75',
+    action: 'text-brand-soft-foreground',
+    close: 'text-brand-soft-foreground/75 hover:text-brand-soft-foreground hover:bg-brand/15',
+    icon: 'bg-brand/15 text-brand-soft-foreground border-brand-border',
   },
   warning: {
     container: 'bg-amber-500/10 dark:bg-amber-500/15 border-amber-500/30 dark:border-amber-400/25',
@@ -109,7 +109,7 @@ export function SidebarAnnouncementCard({
 
   return (
     <div
-      className={`group relative overflow-hidden border shadow-xs dark:shadow-[0_12px_28px_rgba(0,0,0,0.28)] ${v.container}`}
+      className={`group relative overflow-hidden border shadow-[var(--shadow-control)] ${v.container}`}
       style={{
         ...(p?.background ? { background: p.background } : {}),
         ...(p?.border ? { borderColor: p.border } : {}),
@@ -185,7 +185,7 @@ export function SidebarAnnouncementCard({
                   data-component-id="erp.sidebar.announcement.action"
                   type="button"
                   onClick={item.action.onClick}
-                  className={`mt-2 inline-flex items-center gap-1 transition-colors hover:opacity-80 cursor-pointer ${v.action}`}
+                  className={`mt-2 inline-flex items-center gap-1 rounded-sm transition-colors hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer ${v.action}`}
                   style={{
                     ...(p?.action ? { color: p.action } : {}),
                     fontSize: '10.5px',
@@ -203,7 +203,7 @@ export function SidebarAnnouncementCard({
               type="button"
               aria-label="Dispensar"
               onClick={handleDismiss}
-              className={`mt-0.5 shrink-0 rounded-full p-0.5 transition-colors cursor-pointer ${v.close} ${p?.iconBackground ? 'hover:bg-[var(--close-hover)]' : ''}`}
+              className={`mt-0.5 shrink-0 rounded-full p-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer ${v.close} ${p?.iconBackground ? 'hover:bg-[var(--close-hover)]' : ''}`}
               style={
                 p?.close || p?.iconBackground
                   ? ({

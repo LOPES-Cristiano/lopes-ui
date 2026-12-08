@@ -29,18 +29,18 @@ export default function Separator({
         {...props}
       >
         {labelAlign !== "start" && (
-          <div className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+          <div className="h-px flex-1 bg-border" />
         )}
         <span
           className={cn(
-            "shrink-0 text-xs font-medium text-zinc-500 dark:text-zinc-400 select-none",
+            "shrink-0 text-xs font-medium text-muted-foreground select-none",
             labelAlign === "start" ? "pr-3" : labelAlign === "end" ? "pl-3" : "px-3",
           )}
         >
           {label}
         </span>
         {labelAlign !== "end" && (
-          <div className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+          <div className="h-px flex-1 bg-border" />
         )}
       </div>
     );

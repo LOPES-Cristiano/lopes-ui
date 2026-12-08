@@ -67,7 +67,7 @@ function Crumbs({ items }: { items: PageHeaderCrumb[] }) {
             ) : (
               <a
                 href={item.href}
-                className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 {item.label}
               </a>
@@ -104,7 +104,7 @@ export default function PageHeader({
   const wrapCls = twMerge(
     "w-full",
     variant === "bordered" && "border-b border-border pb-5",
-    variant === "muted" && "bg-muted/60 rounded-xl px-5 py-4",
+    variant === "muted" && "bg-muted/60 rounded-[var(--radius-card)] px-5 py-4",
     !noPadding && variant === "default" && "py-1",
     className,
   );
@@ -126,7 +126,7 @@ export default function PageHeader({
         <div className="flex items-start sm:items-center justify-between gap-2.5 sm:gap-3 min-w-0 w-full sm:w-auto">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             {Icon && (
-              <div className="shrink-0 flex items-center justify-center h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-muted text-muted-foreground">
+              <div className="shrink-0 flex items-center justify-center h-8 w-8 sm:h-9 sm:w-9 rounded-[var(--radius-control)] bg-muted text-muted-foreground">
                 <Icon size={18} />
               </div>
             )}

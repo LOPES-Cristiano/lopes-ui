@@ -77,7 +77,7 @@ export function ProfileTrigger({
   const ref = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const cfg = sizeConfig[size];
-  const shapeClass = shape === 'circle' ? 'rounded-full' : 'rounded-lg';
+  const shapeClass = shape === 'circle' ? 'rounded-full' : 'rounded-[var(--radius-control)]';
 
   const directSrc = avatarUrl || fotoUrl || avatar || null;
   const userIdKey =
@@ -130,8 +130,8 @@ export function ProfileTrigger({
     <span className={`inline-flex items-center ${cfg.gap}`}>
       {/* Avatar elegante */}
       <span
-        className={`${cfg.avatar} ${shapeClass} overflow-hidden flex items-center justify-center bg-primary text-primary-foreground font-bold shrink-0 shadow-xs ${
-          avatarClassName || 'ring-2 ring-white/40 md:ring-slate-300 md:dark:ring-zinc-600'
+        className={`${cfg.avatar} ${shapeClass} overflow-hidden flex items-center justify-center bg-primary text-primary-foreground font-bold shrink-0 shadow-[var(--shadow-control)] ${
+          avatarClassName || 'ring-2 ring-header-profile-avatar-ring'
         }`}
       >
         {showImg && imgSrc ? (
@@ -152,14 +152,14 @@ export function ProfileTrigger({
       {(name || subtitle) && (
         <span className="hidden sm:flex flex-col text-left justify-center leading-none pr-0.5">
           {name && (
-            <span className="text-xs font-bold text-slate-800 dark:text-white leading-tight">
+            <span className="text-xs font-bold text-header-profile-trigger-foreground leading-tight">
               {name}
             </span>
           )}
           {subtitle && (
             <span
               suppressHydrationWarning
-              className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-white mt-0.5 truncate max-w-[150px]"
+              className="text-[10px] font-medium uppercase tracking-wider text-header-muted-foreground mt-0.5 truncate max-w-[150px]"
             >
               {subtitle}
             </span>
@@ -190,7 +190,7 @@ export function ProfileTrigger({
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((s) => !s)}
-        className={`inline-flex items-center ${cfg.gap} rounded-full bg-header-profile-trigger px-1.5 py-1 text-header-profile-trigger-foreground hover:bg-header-profile-trigger-hover transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-header-ring cursor-pointer`}
+        className={`inline-flex items-center ${cfg.gap} rounded-full bg-header-profile-trigger px-1.5 py-1 text-header-profile-trigger-foreground hover:bg-header-profile-trigger-hover transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring cursor-pointer`}
       >
         {trigger ?? defaultTrigger}
       </button>

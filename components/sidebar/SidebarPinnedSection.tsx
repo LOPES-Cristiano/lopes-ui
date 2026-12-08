@@ -35,7 +35,7 @@ export function SidebarPinnedSection({
           </span>
         </div>
       )}
-      <div className={effectiveCollapsed ? 'space-y-1' : 'space-y-1 bg-[var(--sidebar-user-background)] p-1 rounded-xl border border-[var(--sidebar-border)]'}>
+      <div className={effectiveCollapsed ? 'space-y-1' : 'space-y-1 bg-[var(--sidebar-user-background)] p-1 rounded-[var(--radius-card)] border border-[var(--sidebar-border)]'}>
         {pinned.map((item) => (
           <SidebarNavItem
             key={`pinned-${getItemPinId(item)}`}

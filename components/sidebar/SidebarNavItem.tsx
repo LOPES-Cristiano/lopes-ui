@@ -29,8 +29,8 @@ function SidebarBadge({
         return 'bg-info-soft text-info-soft-foreground border border-info-border';
       default:
         return active
-          ? 'bg-zinc-900/10 text-[var(--sidebar-item-active-foreground)] border border-zinc-500/20 dark:bg-white/15 dark:border-white/20'
-          : 'bg-zinc-500/10 text-[var(--sidebar-item-foreground)] dark:bg-white/10 border border-[var(--sidebar-border)]';
+          ? 'bg-[var(--sidebar-item-active-foreground)]/15 text-[var(--sidebar-item-active-foreground)] border border-[var(--sidebar-item-active-foreground)]/20'
+          : 'bg-surface-muted text-[var(--sidebar-item-foreground)] border border-[var(--sidebar-border)]';
     }
   };
 

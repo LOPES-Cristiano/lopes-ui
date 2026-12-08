@@ -60,7 +60,7 @@ export default function SearchInput({
             }
           }}
           className={twMerge(
-            "rounded-lg border border-header-command-border bg-header-command pl-8 pr-8 py-1.5 text-sm text-header-command-foreground placeholder-header-command-placeholder focus:outline-none focus:ring-1 focus:ring-header-ring transition-colors",
+            "rounded-[var(--radius-control)] border border-header-command-border bg-header-command pl-8 pr-8 py-1.5 text-sm text-header-command-foreground placeholder-header-command-placeholder focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring transition-colors",
             shortcutHint && !current && "pr-14",
             inputClassName
           )}
@@ -70,7 +70,7 @@ export default function SearchInput({
             type="button"
             aria-label="Limpar busca"
             onClick={() => update("")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-header-command-placeholder hover:text-header-command-foreground cursor-pointer"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-header-command-placeholder hover:text-header-command-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring cursor-pointer"
           >
             <X size={13} />
           </button>

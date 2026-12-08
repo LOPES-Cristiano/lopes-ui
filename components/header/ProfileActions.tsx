@@ -87,7 +87,7 @@ export function ProfileMenuHeader({
   return (
     <div className="flex flex-col gap-2.5 px-4 py-3.5 border-b border-border bg-muted/40">
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white ring-2 ring-border shadow-sm">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand text-sm font-bold text-brand-foreground ring-2 ring-border shadow-[var(--shadow-control)]">
           {showImg && imgSrc ? (
             <img
               src={imgSrc}
@@ -198,8 +198,8 @@ export function ProfileMenuItem({
 
   const base = [
     "group flex min-h-[var(--header-profile-menu-item-height)] w-full items-center gap-2.5",
-    "mx-1 w-[calc(100%-8px)] px-3 py-2 rounded-lg text-sm transition-colors duration-100",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    "mx-1 w-[calc(100%-8px)] px-3 py-2 rounded-[var(--radius-control)] text-sm transition-colors duration-100",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
     effectiveDisabled
       ? "cursor-not-allowed opacity-40"
       : danger
@@ -211,7 +211,7 @@ export function ProfileMenuItem({
     <>
       {Icon && (
         <span
-          className={`shrink-0 flex h-7 w-7 items-center justify-center rounded-md transition-colors group-hover:bg-muted ${
+          className={`shrink-0 flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] transition-colors group-hover:bg-muted ${
             danger
               ? "text-destructive"
               : "text-muted-foreground group-hover:text-foreground"

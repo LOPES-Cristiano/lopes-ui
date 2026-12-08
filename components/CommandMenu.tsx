@@ -260,12 +260,12 @@ export function Command({
     <div
       data-component-id={componentId}
       className={twMerge(
-        'flex flex-col overflow-hidden rounded-xl border border-border bg-surface text-foreground',
+        'flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface text-foreground',
         !hasRootPermission && 'opacity-50 pointer-events-none',
         className,
       )}
     >
-      <div className="flex items-center gap-2 border-b border-border px-3">
+      <div className="flex items-center gap-2 border-b border-border px-3 focus-within:ring-2 focus-within:ring-ring/40 focus-within:ring-inset">
         {pageStack.length > 0 ? (
           <button
             type="button"
@@ -273,7 +273,7 @@ export function Command({
               setPageStack((prev) => prev.slice(0, -1));
               setActiveIndex(0);
             }}
-            className="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             aria-label="Voltar"
           >
             <ArrowLeft size={14} />
@@ -295,7 +295,7 @@ export function Command({
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          className="flex-1 bg-transparent py-2.5 text-sm outline-none placeholder:text-muted-foreground"
+          className="flex-1 bg-transparent py-2.5 text-sm focus-visible:outline-none placeholder:text-muted-foreground"
         />
       </div>
       <div ref={listRef} className="max-h-64 overflow-y-auto overscroll-contain py-1.5">
@@ -322,7 +322,7 @@ export function Command({
                     onClick={() => handleSelect(item)}
                     onMouseEnter={() => setActiveIndex(idx)}
                     className={twMerge(
-                      'mx-1.5 flex w-[calc(100%-0.75rem)] items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors cursor-pointer',
+                      'mx-1.5 flex w-[calc(100%-0.75rem)] items-center gap-2.5 rounded-[var(--radius-control)] px-2.5 py-2 text-left text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
                       active
                         ? 'bg-primary/10 text-primary'
                         : 'text-foreground hover:bg-surface-hover',
@@ -578,8 +578,8 @@ export default function CommandMenu({
         disabled={!hasRootPermission}
         onClick={() => hasRootPermission && openMenu()}
         className={twMerge(
-          'flex items-center gap-2.5 rounded-lg border border-header-command-border bg-header-command px-3 py-1.5 text-xs text-header-command-placeholder shadow-2xs',
-          'hover:bg-header-command-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer disabled:opacity-50 disabled:pointer-events-none',
+          'flex items-center gap-2.5 rounded-[var(--radius-control)] border border-header-command-border bg-header-command px-3 py-1.5 text-xs text-header-command-placeholder shadow-[var(--shadow-control)]',
+          'hover:bg-header-command-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
           className,
         )}
         aria-label="Abrir menu de comandos"
@@ -628,7 +628,7 @@ export default function CommandMenu({
                       ? { duration: 0.01 }
                       : { type: 'spring', stiffness: 460, damping: 32, mass: 0.75 }
                   }
-                  className="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border border-header-command-panel-border bg-header-command-panel text-header-command-panel-foreground shadow-2xl"
+                  className="relative z-10 w-full max-w-lg overflow-hidden rounded-[var(--radius-overlay)] border border-header-command-panel-border bg-header-command-panel text-header-command-panel-foreground shadow-[var(--shadow-overlay)]"
                 >
               {/* ── Breadcrumb for nested sub-pages ────────────────────────── */}
               {pageStack.length > 0 && (
@@ -662,7 +662,7 @@ export default function CommandMenu({
               )}
 
               {/* ── Input row ──────────────────────────────────────────────── */}
-              <div className="flex items-center gap-3 border-b border-header-command-panel-border px-4">
+              <div className="flex items-center gap-3 border-b border-header-command-panel-border px-4 focus-within:ring-2 focus-within:ring-ring/40 focus-within:ring-inset">
                 <Search size={16} className="shrink-0 text-header-command-panel-muted" />
                 <input
                   data-component-id="erp.command-menu.input"
@@ -678,13 +678,13 @@ export default function CommandMenu({
                   autoCorrect="off"
                   autoCapitalize="off"
                   spellCheck={false}
-                  className="flex-1 bg-transparent py-4 text-sm text-header-command-panel-foreground placeholder-header-command-panel-muted outline-none"
+                  className="flex-1 bg-transparent py-4 text-sm text-header-command-panel-foreground placeholder-header-command-panel-muted focus-visible:outline-none"
                 />
                 <button
                   type="button"
                   aria-label="Fechar menu de comandos"
                   onClick={close}
-                  className="inline-flex h-6 cursor-pointer items-center rounded border border-header-command-panel-border bg-header-command-panel-hover px-1.5 py-0.5 text-[10px] font-medium text-header-command-panel-muted hover:bg-header-command-panel-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring select-none"
+                  className="inline-flex h-6 cursor-pointer items-center rounded border border-header-command-panel-border bg-header-command-panel-hover px-1.5 py-0.5 text-[10px] font-medium text-header-command-panel-muted hover:bg-header-command-panel-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 select-none"
                 >
                   Esc
                 </button>
@@ -722,7 +722,7 @@ export default function CommandMenu({
                             onClick={() => select(item)}
                             onMouseEnter={() => setActiveIndex(idx)}
                             className={twMerge(
-                              'relative mx-2 flex w-[calc(100%-1rem)] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors cursor-pointer',
+                              'relative mx-2 flex w-[calc(100%-1rem)] items-center gap-3 rounded-[var(--radius-control)] px-3 py-2.5 text-left text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
                               active
                                 ? 'text-header-command-panel-active-foreground'
                                 : 'text-header-command-panel-foreground hover:bg-header-command-panel-hover',
@@ -737,7 +737,7 @@ export default function CommandMenu({
                                     : { type: 'spring', stiffness: 500, damping: 36 }
                                 }
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 z-0 rounded-lg bg-header-command-panel-active"
+                                className="pointer-events-none absolute inset-0 z-0 rounded-[var(--radius-control)] bg-header-command-panel-active"
                               />
                             )}
                             {Icon && (

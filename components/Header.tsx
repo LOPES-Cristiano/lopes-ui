@@ -139,7 +139,7 @@ export default function Header({
                 aria-label="Abrir menu"
                 aria-expanded={mobileOpen}
                 onClick={toggleMobile}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] border border-header-control-border bg-header-control text-header-control-foreground transition-colors hover:bg-header-control-hover hover:text-header-control-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring md:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] border border-header-control-border bg-header-control text-header-control-foreground transition-colors hover:bg-header-control-hover hover:text-header-control-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring cursor-pointer md:hidden"
               >
                 {mobileOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
@@ -162,9 +162,9 @@ export default function Header({
                 n.children && n.children.length > 0 ? (
                   <details
                     key={`${n.href ?? "#"}-${n.label}-${idx}`}
-                    className="group rounded-md"
+                    className="group rounded-[var(--radius-control)]"
                   >
-                    <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium text-header-nav-foreground hover:bg-header-mobile-item-hover hover:text-header-nav-hover-foreground [&::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between rounded-[var(--radius-control)] px-3 py-2.5 text-sm font-medium text-header-nav-foreground hover:bg-header-mobile-item-hover hover:text-header-nav-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring [&::-webkit-details-marker]:hidden">
                       <span>{n.label}</span>
                       <ChevronDown
                         size={15}
@@ -186,7 +186,7 @@ export default function Header({
                             else router.push(n.href!);
                             setMobileOpen(false);
                           }}
-                          className="block rounded-md px-3 py-2 text-sm font-medium text-header-nav-foreground/90 hover:bg-header-mobile-item-hover hover:text-header-nav-hover-foreground"
+                          className="block rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium text-header-nav-foreground/90 hover:bg-header-mobile-item-hover hover:text-header-nav-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring"
                         >
                           {n.label}
                         </a>
@@ -207,7 +207,7 @@ export default function Header({
                             }
                             setMobileOpen(false);
                           }}
-                          className="block rounded-md px-3 py-2 text-sm text-header-nav-foreground/85 hover:bg-header-mobile-item-hover hover:text-header-nav-hover-foreground"
+                          className="block rounded-[var(--radius-control)] px-3 py-2 text-sm text-header-nav-foreground/85 hover:bg-header-mobile-item-hover hover:text-header-nav-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring"
                         >
                           {child.label}
                         </a>
@@ -230,7 +230,7 @@ export default function Header({
                       }
                       setMobileOpen(false);
                     }}
-                    className="block rounded-md px-3 py-2.5 text-sm font-medium text-header-nav-foreground hover:bg-header-mobile-item-hover hover:text-header-nav-hover-foreground"
+                    className="block rounded-[var(--radius-control)] px-3 py-2.5 text-sm font-medium text-header-nav-foreground hover:bg-header-mobile-item-hover hover:text-header-nav-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-ring"
                   >
                     {n.label}
                   </a>

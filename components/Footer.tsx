@@ -54,14 +54,14 @@ export default function Footer({
     return (
       <footer
         className={twMerge(
-          "border-t border-zinc-200 dark:border-zinc-800 py-4 px-4 sm:px-6",
+          "border-t border-border py-4 px-4 sm:px-6",
           "flex flex-wrap items-center justify-between gap-3",
-          "bg-white dark:bg-zinc-900",
+          "bg-surface",
           className,
         )}
       >
-        <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">{brand}</span>
-        <span className="text-xs text-zinc-400">{copyrightText}</span>
+        <span className="text-sm font-semibold text-foreground">{brand}</span>
+        <span className="text-xs text-muted-foreground">{copyrightText}</span>
       </footer>
     );
   }
@@ -69,18 +69,18 @@ export default function Footer({
   return (
     <footer
       className={twMerge(
-        "bg-white dark:bg-zinc-900",
-        variant === "default" && "border-t border-zinc-200 dark:border-zinc-800",
-        variant === "bordered" && "border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden",
+        "bg-surface",
+        variant === "default" && "border-t border-border",
+        variant === "bordered" && "border border-border rounded-[var(--radius-card)] overflow-hidden",
         className,
       )}
     >
       <div className="px-4 sm:px-8 pt-7 sm:pt-10 pb-6 sm:pb-8 flex flex-wrap gap-6 sm:gap-10">
         {/* Brand / tagline */}
         <div className="flex-1 min-w-[160px]">
-          <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">{brand}</span>
+          <span className="text-sm font-bold text-foreground">{brand}</span>
           {tagline && (
-            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-xs">
+            <p className="mt-2 text-xs text-muted-foreground leading-relaxed max-w-xs">
               {tagline}
             </p>
           )}
@@ -90,7 +90,7 @@ export default function Footer({
         <div className="flex flex-wrap gap-6 sm:gap-10">
           {columns.map((col) => (
             <div key={col.title}>
-              <p className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-3">
+              <p className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">
                 {col.title}
               </p>
               <ul className="space-y-2">
@@ -98,7 +98,7 @@ export default function Footer({
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                      className="rounded-sm text-xs text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     >
                       {link.label}
                     </a>
@@ -110,8 +110,8 @@ export default function Footer({
         </div>
       </div>
 
-      <div className="px-4 sm:px-8 py-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
-        <span className="text-xs text-zinc-400">{copyrightText}</span>
+      <div className="px-4 sm:px-8 py-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+        <span className="text-xs text-muted-foreground">{copyrightText}</span>
       </div>
     </footer>
   );

@@ -82,7 +82,7 @@ function BreadcrumbLink({
     return (
       <span
         aria-current="page"
-        className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-semibold cursor-default select-none"
+        className="flex items-center gap-1.5 text-header-breadcrumb-foreground font-semibold cursor-default select-none"
       >
         {content}
       </span>
@@ -94,7 +94,7 @@ function BreadcrumbLink({
       <Link
         href={item.href}
         onClick={item.onClick}
-        className="flex items-center gap-1.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+        className="flex items-center gap-1.5 text-header-breadcrumb-muted hover:text-header-breadcrumb-hover transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-breadcrumb-focus-ring rounded-[var(--radius-control)]"
         aria-label={homeOnly ? item.label : undefined}
       >
         {content}
@@ -107,7 +107,7 @@ function BreadcrumbLink({
       <button
         type="button"
         onClick={item.onClick}
-        className="flex items-center gap-1.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded cursor-pointer"
+        className="flex items-center gap-1.5 text-header-breadcrumb-muted hover:text-header-breadcrumb-hover transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-header-breadcrumb-focus-ring rounded-[var(--radius-control)] cursor-pointer"
         aria-label={homeOnly ? item.label : undefined}
       >
         {content}
@@ -116,7 +116,7 @@ function BreadcrumbLink({
   }
 
   return (
-    <span className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 cursor-default font-normal">
+    <span className="flex items-center gap-1.5 text-header-breadcrumb-muted cursor-default font-normal">
       {content}
     </span>
   );
