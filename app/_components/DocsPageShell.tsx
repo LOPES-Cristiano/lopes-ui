@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, List } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { getDocsPage } from "./docs-config";
 
@@ -80,6 +80,52 @@ function TableOfContents({ items }: { items: TocItem[] }) {
   );
 }
 
+function MobileTableOfContents({ items }: { items: TocItem[] }) {
+  const [open, setOpen] = useState(false);
+
+  if (items.length === 0) return null;
+
+  return (
+    <div className="mb-6 rounded-[var(--radius-card)] border border-border bg-muted/30 xl:hidden">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+      >
+        <span className="inline-flex items-center gap-2">
+          <List className="size-4 text-muted-foreground" aria-hidden="true" />
+          <span>Nesta página</span>
+          <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] tabular-nums text-muted-foreground">
+            {items.length}
+          </span>
+        </span>
+        <ChevronDown
+          className={cn("size-4 text-muted-foreground transition-transform duration-150", open && "rotate-180")}
+          aria-hidden="true"
+        />
+      </button>
+      {open && (
+        <nav aria-label="Nesta página (mobile)" className="border-t border-border px-2 py-2">
+          <ul className="flex max-h-64 flex-col gap-0.5 overflow-y-auto">
+            {items.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-9 items-center rounded-md px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  );
+}
+
 /**
  * Moldura das páginas de documentação: breadcrumb, título, descrição, conteúdo,
  * paginação anterior/próximo e sumário lateral ("Nesta página").
@@ -116,19 +162,19 @@ export default function DocsPageShell({ children }: { children: ReactNode }) {
   }, [contentEl, pathname]);
 
   return (
-    <div className="flex w-full gap-8 px-4 sm:px-6 lg:px-10">
-      <main className="min-w-0 flex-1 py-6 sm:py-8 lg:py-10">
+    <div className="flex w-full gap-8 px-3.5 sm:px-6 lg:px-10">
+      <main className="min-w-0 flex-1 py-5 sm:py-8 lg:py-10">
         <div className="w-full">
           {meta && (
-            <header className="mb-8 border-b border-border pb-6">
-              <div className="mb-2.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <header className="mb-6 border-b border-border pb-5 sm:mb-8 sm:pb-6">
+              <div className="mb-2 flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Link href="/" className="hover:text-foreground">
                   Docs
                 </Link>
-                <ChevronRight className="size-3.5" aria-hidden="true" />
-                <span className="text-foreground">{meta.page.title}</span>
+                <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate text-foreground">{meta.page.title}</span>
               </div>
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              <h1 className="text-2xl font-semibold tracking-tight text-foreground text-balance sm:text-3xl">
                 {meta.page.title}
               </h1>
               {meta.page.description && (
@@ -139,19 +185,27 @@ export default function DocsPageShell({ children }: { children: ReactNode }) {
             </header>
           )}
 
+          <MobileTableOfContents items={toc} />
+
           <div ref={setContentEl} data-docs-content className="docs-content">
             {children}
           </div>
 
           {meta && (meta.prev || meta.next) && (
-            <nav aria-label="Paginação" className="mt-16 flex items-center justify-between gap-4 border-t border-border pt-6">
+            <nav
+              aria-label="Paginação"
+              className="mt-12 flex items-center justify-between gap-4 border-t border-border pt-6 sm:mt-16"
+            >
               {meta.prev ? (
                 <Link
                   href={meta.prev.href}
-                  className="group inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-sm font-medium text-foreground shadow-[var(--shadow-control)] hover:bg-muted"
+                  className="group inline-flex max-w-[48%] items-center gap-2 rounded-md border border-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground shadow-[var(--shadow-control)] transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 >
-                  <ChevronLeft className="size-4 text-muted-foreground" aria-hidden="true" />
-                  {meta.prev.title}
+                  <ChevronLeft
+                    className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-0.5 group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{meta.prev.title}</span>
                 </Link>
               ) : (
                 <span />
@@ -159,10 +213,13 @@ export default function DocsPageShell({ children }: { children: ReactNode }) {
               {meta.next && (
                 <Link
                   href={meta.next.href}
-                  className="group inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-sm font-medium text-foreground shadow-[var(--shadow-control)] hover:bg-muted"
+                  className="group inline-flex max-w-[48%] items-center gap-2 rounded-md border border-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground shadow-[var(--shadow-control)] transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 >
-                  {meta.next.title}
-                  <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />
+                  <span className="truncate">{meta.next.title}</span>
+                  <ChevronRight
+                    className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
                 </Link>
               )}
             </nav>
@@ -170,11 +227,13 @@ export default function DocsPageShell({ children }: { children: ReactNode }) {
         </div>
       </main>
 
-      <aside className="hidden w-56 shrink-0 xl:block">
-        <div className="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto py-8 lg:py-10 [scrollbar-width:thin]">
-          <TableOfContents items={toc} />
-        </div>
-      </aside>
+      {toc.length > 0 && (
+        <aside className="hidden w-56 shrink-0 xl:block">
+          <div className="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain py-8 pr-1 lg:py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <TableOfContents items={toc} />
+          </div>
+        </aside>
+      )}
     </div>
   );
 }

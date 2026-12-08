@@ -999,8 +999,8 @@ export default function CodeEditor({
           ? 'fixed inset-0 z-[12000] w-screen h-screen rounded-none border-0 shadow-none m-0 p-0'
           : cn(
               variant === 'minimal'
-                ? 'rounded-[var(--radius-card)] border border-border/70'
-                : 'rounded-[var(--radius-card)] border shadow-[var(--shadow-card)]',
+                ? 'rounded-md border border-border/70'
+                : 'rounded-md border shadow-[var(--shadow-card)]',
               className
             ),
         effectiveDisabled && 'opacity-60 pointer-events-none'

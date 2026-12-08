@@ -23,6 +23,7 @@ import {
   Wand2,
 } from "lucide-react";
 import Badge from "@/components/Badge";
+import { SORTED_REGISTRY } from "@/app/components/registry";
 import Button from "@/components/Button";
 import toast from "@/components/Toast";
 import { cn } from "@/utils/cn";
@@ -118,7 +119,11 @@ export default function StudioTopBar({
           onClick={() => {
             const rect = presetsBtnRef.current?.getBoundingClientRect();
             if (rect) {
-              setPresetsPos({ top: rect.bottom + 6, left: Math.max(12, rect.left) });
+              const clampedLeft = Math.max(
+                12,
+                Math.min(rect.left, window.innerWidth - Math.min(384, window.innerWidth - 24) - 12),
+              );
+              setPresetsPos({ top: rect.bottom + 6, left: clampedLeft });
             }
             setPresetsOpen((v) => !v);
           }}
@@ -203,7 +208,7 @@ export default function StudioTopBar({
           <button
             type="button"
             onClick={() => setExperienceMode("pro")}
-            title="Modo Avançado: réguas, código TSX, JSON, camadas e 160+ componentes"
+            title={`Modo Avançado: réguas, código TSX, JSON, camadas e ${SORTED_REGISTRY.length} componentes`}
             className={cn(
               "rounded-[var(--radius-control)] px-2 py-1 inline-flex items-center gap-1 transition-colors duration-150 cursor-pointer",
               !isEasyMode
@@ -248,10 +253,10 @@ export default function StudioTopBar({
           </>
         )}
 
-        <div className="h-5 w-px bg-border mx-0.5" />
+        <div className="hidden lg:block h-5 w-px bg-border mx-0.5" />
 
         {mode === "canvas" && (
-          <>
+          <div className="hidden lg:flex items-center gap-1.5">
             <button
               type="button"
               title={showLeftCatalog ? "Ocultar Blocos" : "Mostrar Blocos"}
@@ -278,7 +283,7 @@ export default function StudioTopBar({
             >
               <PanelRight size={14} />
             </button>
-          </>
+          </div>
         )}
 
         <button

@@ -24,18 +24,18 @@ export default function StudioCodeMode({
   handleDownloadTsx,
 }: StudioCodeModeProps) {
   return (
-    <div className="flex-1 min-h-0 flex flex-col bg-background p-4 gap-3 overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface shadow-[var(--shadow-card)] px-4 py-2.5">
-        <div className="flex items-center gap-2">
+    <div className="flex-1 min-h-0 flex flex-col bg-background p-3 sm:p-4 gap-3 overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface shadow-[var(--shadow-card)] px-3 sm:px-4 py-2.5">
+        <div className="flex w-full sm:w-auto flex-col sm:flex-row sm:items-center gap-2">
           <span className="text-xs font-bold text-foreground">
             Estratégia de Layout TSX:
           </span>
-          <div className="inline-flex rounded-[var(--radius-control)] bg-surface-muted p-0.5 text-xs font-semibold">
+          <div className="grid grid-cols-1 sm:inline-flex rounded-[var(--radius-control)] bg-surface-muted p-0.5 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setCodeExportMode("responsive")}
               className={cn(
-                "rounded-[var(--radius-control)] px-3 py-1 transition-colors duration-150 cursor-pointer",
+                "rounded-[var(--radius-control)] px-3 py-1.5 sm:py-1 text-left sm:text-center transition-colors duration-150 cursor-pointer",
                 codeExportMode === "responsive"
                   ? "bg-surface text-brand shadow-[var(--shadow-control)]"
                   : "text-muted-foreground hover:text-foreground",
@@ -47,7 +47,7 @@ export default function StudioCodeMode({
               type="button"
               onClick={() => setCodeExportMode("canvas2d")}
               className={cn(
-                "rounded-[var(--radius-control)] px-3 py-1 transition-colors duration-150 cursor-pointer",
+                "rounded-[var(--radius-control)] px-3 py-1.5 sm:py-1 text-left sm:text-center transition-colors duration-150 cursor-pointer",
                 codeExportMode === "canvas2d"
                   ? "bg-surface text-brand shadow-[var(--shadow-control)]"
                   : "text-muted-foreground hover:text-foreground",
@@ -58,7 +58,7 @@ export default function StudioCodeMode({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex w-full sm:w-auto flex-wrap items-center gap-2">
           <Button
             size="sm"
             variant="outline"

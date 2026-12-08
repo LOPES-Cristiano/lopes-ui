@@ -14,9 +14,13 @@ import { COMPONENT_LINKS, DOCS_PAGES, MAIN_NAV } from "./docs-config";
 const GITHUB_URL = "https://github.com/LOPES-Cristiano/lopes-ui";
 
 function isNavActive(href: string, pathname: string) {
-  if (href === "/showcase/tokens") {
-    // "Docs" cobre todas as páginas de documentação, exceto as que têm link próprio.
-    return pathname.startsWith("/showcase") && pathname !== "/showcase/animations";
+  if (href === "/docs") {
+    // "Docs" cobre /docs e as páginas de documentação, exceto /showcase/animations.
+    return (
+      pathname === "/docs" ||
+      pathname.startsWith("/docs/") ||
+      (pathname.startsWith("/showcase") && pathname !== "/showcase/animations")
+    );
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -72,15 +76,22 @@ export default function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
-      <div className="flex h-14 items-center gap-2 px-4 sm:px-6">
+    <header
+      className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
+      style={{
+        paddingTop: "env(safe-area-inset-top, 0px)",
+        paddingLeft: "env(safe-area-inset-left, 0px)",
+        paddingRight: "env(safe-area-inset-right, 0px)",
+      }}
+    >
+      <div className="flex h-14 items-center gap-1.5 px-3 sm:gap-2 sm:px-6">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Abrir navegação"
-          className="-ml-1.5 inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 md:hidden"
+          className="-ml-1 inline-flex size-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 md:hidden"
         >
-          <Menu className="size-[18px]" aria-hidden="true" />
+          <Menu className="size-5" aria-hidden="true" />
         </button>
 
         <Logo />
@@ -110,20 +121,20 @@ export default function SiteHeader() {
             triggerLabel="Buscar na documentação…"
             placeholder="Buscar componentes, páginas e categorias…"
             recentStorageKey="lopes-docs-recent"
-            className="h-8 border-border bg-muted/50 text-muted-foreground shadow-none hover:bg-muted sm:w-64 lg:w-72 [&>span]:flex-1"
+            className="h-10 w-10 justify-center px-0 border-border bg-muted/50 text-muted-foreground shadow-none hover:bg-muted sm:h-8 sm:w-64 sm:justify-start sm:px-3 lg:w-72 [&>span]:flex-1"
           />
           <a
             href={GITHUB_URL}
             target="_blank"
             rel="noreferrer"
             aria-label="Repositório no GitHub"
-            className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="inline-flex size-10 sm:size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <GithubMark className="size-4" />
           </a>
           <ThemeToggle
             size={17}
-            className="size-8 rounded-md bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="size-10 sm:size-8 rounded-md bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
           />
         </div>
       </div>
@@ -133,16 +144,17 @@ export default function SiteHeader() {
         onClose={() => setMobileOpen(false)}
         side="left"
         size="sm"
+        resizable={false}
         title={<Logo />}
       >
-        <nav aria-label="Principal (mobile)" className="mb-6 flex flex-col gap-0.5 border-b border-border pb-6">
+        <nav aria-label="Principal (mobile)" className="mb-6 flex flex-col gap-1 border-b border-border pb-6">
           {MAIN_NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                "rounded-md px-2 py-1.5 text-sm",
+                "flex min-h-10 items-center rounded-md px-2.5 py-2 text-sm",
                 isNavActive(item.href, pathname) ? "bg-muted font-medium text-foreground" : "text-muted-foreground",
               )}
             >

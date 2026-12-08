@@ -27,7 +27,7 @@ export default function StudioPreviewMode({
   return (
     <div className="flex-1 min-h-0 flex flex-col bg-surface-muted overflow-hidden">
       {/* Preview Sub-Toolbar */}
-      <div className="h-10 shrink-0 border-b border-border bg-surface px-4 flex items-center justify-between gap-2 select-none">
+      <div className="min-h-10 py-1.5 sm:py-0 shrink-0 border-b border-border bg-surface px-3 sm:px-4 flex flex-wrap items-center justify-between gap-2 select-none">
         <div className="flex items-center gap-2 text-xs">
           <Badge
             label="Preview Interativo Ao Vivo"
@@ -81,7 +81,7 @@ export default function StudioPreviewMode({
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-auto p-6 flex justify-center">
+      <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-6 flex justify-center">
         <div
           style={{
             width: config.width * zoom,

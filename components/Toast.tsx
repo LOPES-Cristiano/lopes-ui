@@ -23,7 +23,13 @@ import {
 } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
-export type ToastType = "default" | "success" | "error" | "loading" | "warning" | "info";
+export type ToastType =
+  | "default"
+  | "success"
+  | "error"
+  | "loading"
+  | "warning"
+  | "info";
 export type ToastVariant = "default" | "animated";
 
 export type ToastOptions = Omit<HotToastOptions, "duration" | "icon"> & {
@@ -56,7 +62,11 @@ export type ToastFn = {
   info: (m: React.ReactNode, o?: ToastOptions) => string;
   dismiss: (id?: string) => void;
   remove: (id?: string) => void;
-  promise: <T>(p: Promise<T>, msgs: PromiseMsgs<T>, opts?: ToastOptions) => Promise<T>;
+  promise: <T>(
+    p: Promise<T>,
+    msgs: PromiseMsgs<T>,
+    opts?: ToastOptions,
+  ) => Promise<T>;
 };
 
 const DEFAULT_DURATION = 4_000;
@@ -66,7 +76,12 @@ const toastTimers = new Map<string, ReturnType<typeof setTimeout>>();
 const interactiveToastIds = new Set<string>();
 const toastMeta = new Map<
   string,
-  { type: ToastType; duration: number; variant?: ToastVariant; hasCustomIcon?: boolean }
+  {
+    type: ToastType;
+    duration: number;
+    variant?: ToastVariant;
+    hasCustomIcon?: boolean;
+  }
 >();
 
 function clearToastTimer(id?: string) {
@@ -154,7 +169,13 @@ function AnimatedToastIcon({
   if (type === "loading") {
     return (
       <span className="flex h-5 w-5 shrink-0 items-center justify-center text-foreground">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
           <circle
             cx="12"
             cy="12"
@@ -180,7 +201,10 @@ function AnimatedToastIcon({
     );
   }
 
-  const circleFill: Record<Exclude<ToastType, "default" | "loading">, string> = {
+  const circleFill: Record<
+    Exclude<ToastType, "default" | "loading">,
+    string
+  > = {
     success: "fill-success",
     error: "fill-danger",
     warning: "fill-warning",
@@ -194,7 +218,13 @@ function AnimatedToastIcon({
       transition={{ type: "spring", stiffness: 520, damping: 22 }}
       className="flex h-5 w-5 shrink-0 items-center justify-center"
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
         <circle cx="12" cy="12" r="11" className={circleFill[type]} />
 
         {type === "success" && (
@@ -206,7 +236,11 @@ function AnimatedToastIcon({
             strokeLinejoin="round"
             initial={reducedMotion ? false : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 0.28, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.28,
+              delay: 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           />
         )}
 
@@ -219,7 +253,11 @@ function AnimatedToastIcon({
               strokeLinecap="round"
               initial={reducedMotion ? false : { pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.2, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: 0.2,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             />
             <motion.path
               d="M15.5 8.5L8.5 15.5"
@@ -228,7 +266,11 @@ function AnimatedToastIcon({
               strokeLinecap="round"
               initial={reducedMotion ? false : { pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.2, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: 0.2,
+                delay: 0.16,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             />
           </>
         )}
@@ -242,7 +284,11 @@ function AnimatedToastIcon({
               strokeLinecap="round"
               initial={reducedMotion ? false : { pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.22, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: 0.22,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             />
             <motion.circle
               cx="12"
@@ -251,7 +297,12 @@ function AnimatedToastIcon({
               fill="#ffffff"
               initial={reducedMotion ? false : { scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 520, damping: 20, delay: 0.18 }}
+              transition={{
+                type: "spring",
+                stiffness: 520,
+                damping: 20,
+                delay: 0.18,
+              }}
               style={{ transformOrigin: "12px 16.6px" }}
             />
           </>
@@ -266,7 +317,12 @@ function AnimatedToastIcon({
               fill="#ffffff"
               initial={reducedMotion ? false : { scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 520, damping: 20, delay: 0.08 }}
+              transition={{
+                type: "spring",
+                stiffness: 520,
+                damping: 20,
+                delay: 0.08,
+              }}
               style={{ transformOrigin: "12px 7.6px" }}
             />
             <motion.path
@@ -276,7 +332,11 @@ function AnimatedToastIcon({
               strokeLinecap="round"
               initial={reducedMotion ? false : { pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.22, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: 0.22,
+                delay: 0.14,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             />
           </>
         )}
@@ -291,7 +351,11 @@ function normalizeDuration(duration?: number, fallback = DEFAULT_DURATION) {
 }
 
 function asRenderable(value: React.ReactNode): Renderable {
-  if (value == null || typeof value === "string" || React.isValidElement(value)) {
+  if (
+    value == null ||
+    typeof value === "string" ||
+    React.isValidElement(value)
+  ) {
     return value as Renderable;
   }
 
@@ -317,11 +381,16 @@ function buildToastContent(
   return (
     <span className="flex min-w-0 flex-1 items-start gap-3">
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className={twMerge("min-w-0 break-words text-sm leading-snug text-pretty", description ? "font-semibold" : "")}>
+        <span
+          className={twMerge(
+            "min-w-0 break-words text-sm leading-5 text-pretty",
+            description ? "font-semibold" : "",
+          )}
+        >
           {message}
         </span>
         {description && (
-          <span className="min-w-0 break-words text-xs text-muted-foreground leading-relaxed text-pretty">
+          <span className="min-w-0 break-words text-xs text-muted-foreground leading-4 text-pretty">
             {description}
           </span>
         )}
@@ -358,7 +427,10 @@ function buildToastContent(
   );
 }
 
-function toHotOptions(opts: ToastOptions = {}, fallbackDuration?: number): HotToastOptions {
+function toHotOptions(
+  opts: ToastOptions = {},
+  fallbackDuration?: number,
+): HotToastOptions {
   const hotOptions = { ...opts } as Partial<ToastOptions>;
   const duration = hotOptions.duration;
   const icon = hotOptions.icon;
@@ -425,8 +497,11 @@ function show(
   opts: ToastOptions = {},
   fallbackDuration = DEFAULT_DURATION,
 ): string {
-  const needsGeneratedId = (opts.action || opts.closeButton || opts.description) && !opts.id;
-  const toastOptions = needsGeneratedId ? { ...opts, id: Math.random().toString(36).slice(2, 10) } : opts;
+  const needsGeneratedId =
+    (opts.action || opts.closeButton || opts.description) && !opts.id;
+  const toastOptions = needsGeneratedId
+    ? { ...opts, id: Math.random().toString(36).slice(2, 10) }
+    : opts;
   const hotOptions = toHotOptions(toastOptions, fallbackDuration);
   const content = buildToastContent(message, toastOptions, toastOptions.id);
 
@@ -442,10 +517,16 @@ function show(
       toastId = hotToast.loading(content, toHotOptions(toastOptions, Infinity));
       break;
     case "warning":
-      toastId = hotToast(content, { ...hotOptions, icon: hotOptions.icon ?? warningIcon });
+      toastId = hotToast(content, {
+        ...hotOptions,
+        icon: hotOptions.icon ?? warningIcon,
+      });
       break;
     case "info":
-      toastId = hotToast(content, { ...hotOptions, icon: hotOptions.icon ?? infoIcon });
+      toastId = hotToast(content, {
+        ...hotOptions,
+        icon: hotOptions.icon ?? infoIcon,
+      });
       break;
     default:
       toastId = hotToast(content, hotOptions);
@@ -469,7 +550,11 @@ function show(
 
   clearToastTimer(toastId);
 
-  if (type !== "loading" && hotOptions.duration && hotOptions.duration !== Infinity) {
+  if (
+    type !== "loading" &&
+    hotOptions.duration &&
+    hotOptions.duration !== Infinity
+  ) {
     const timer = setTimeout(() => {
       toastTimers.delete(toastId);
       interactiveToastIds.delete(toastId);
@@ -489,16 +574,26 @@ function rememberAndReturn(id: string) {
 }
 
 const toast: ToastFn = Object.assign(
-  (message: React.ReactNode, opts?: ToastOptions) => show("default", message, opts),
+  (message: React.ReactNode, opts?: ToastOptions) =>
+    show("default", message, opts),
   {
-    success: (message: React.ReactNode, opts?: ToastOptions) => show("success", message, opts),
-    error: (message: React.ReactNode, opts?: ToastOptions) => show("error", message, opts),
-    loading: (message: React.ReactNode, opts?: ToastOptions) => show("loading", message, opts),
-    warning: (message: React.ReactNode, opts?: ToastOptions) => show("warning", message, opts),
-    info: (message: React.ReactNode, opts?: ToastOptions) => show("info", message, opts),
+    success: (message: React.ReactNode, opts?: ToastOptions) =>
+      show("success", message, opts),
+    error: (message: React.ReactNode, opts?: ToastOptions) =>
+      show("error", message, opts),
+    loading: (message: React.ReactNode, opts?: ToastOptions) =>
+      show("loading", message, opts),
+    warning: (message: React.ReactNode, opts?: ToastOptions) =>
+      show("warning", message, opts),
+    info: (message: React.ReactNode, opts?: ToastOptions) =>
+      show("info", message, opts),
     dismiss: dismissToast,
     remove: removeToast,
-    promise: <T,>(promise: Promise<T>, msgs: PromiseMsgs<T>, opts?: ToastOptions): Promise<T> => {
+    promise: <T,>(
+      promise: Promise<T>,
+      msgs: PromiseMsgs<T>,
+      opts?: ToastOptions,
+    ): Promise<T> => {
       const id = show("loading", msgs.loading, { ...opts, duration: 0 });
 
       promise
@@ -565,7 +660,7 @@ export function Toaster({
       gutter={8}
       containerClassName="lopes-ui-toaster"
       containerStyle={{
-        top: isMobile ? 16 : 56,
+        top: isMobile ? 16 : 70,
         bottom: isMobile ? 24 : 32,
         zIndex: 99999,
         pointerEvents: "none",
@@ -581,11 +676,11 @@ export function Toaster({
           boxShadow: "var(--shadow-floating)",
           fontSize: 14,
           lineHeight: "20px",
-          maxWidth: "min(450px, 92vw)",
-          padding: "11px 14px",
+          width: "min(380px, calc(100vw - 32px))",
+          maxWidth: "min(380px, calc(100vw - 32px))",
+          padding: "12px 14px",
           position: "relative",
           overflow: "hidden",
-          WebkitFontSmoothing: "antialiased",
         },
       }}
     >
@@ -593,7 +688,10 @@ export function Toaster({
         const isInteractive = interactiveToastIds.has(t.id);
         const meta = toastMeta.get(t.id);
         const type: ToastType =
-          meta?.type ?? (t.type === "success" || t.type === "error" || t.type === "loading" ? t.type : "default");
+          meta?.type ??
+          (t.type === "success" || t.type === "error" || t.type === "loading"
+            ? t.type
+            : "default");
         const resolvedVariant: ToastVariant = meta?.variant ?? variant;
         const isAnimated = resolvedVariant === "animated";
         const toastPos: ToastPosition = t.position ?? activePosition;
@@ -627,49 +725,32 @@ export function Toaster({
             onDragEnd={
               isAnimated
                 ? (_e, info) => {
-                    if (Math.abs(info.offset.x) > 80 || Math.abs(info.velocity.x) > 350) {
+                    if (
+                      Math.abs(info.offset.x) > 80 ||
+                      Math.abs(info.velocity.x) > 350
+                    ) {
                       dismissToast(t.id);
                     }
                   }
                 : undefined
             }
-            whileHover={
-              isAnimated && t.visible && !shouldReduceMotion
-                ? { y: -2 }
-                : undefined
-            }
-            whileTap={
-              isAnimated && !isInteractive && !shouldReduceMotion
-                ? { scale: 0.985 }
-                : undefined
-            }
+            whileHover={undefined}
+            whileTap={undefined}
             initial={
               shouldReduceMotion
                 ? { opacity: 0 }
-                : isAnimated
-                  ? {
-                      opacity: 0,
-                      y: toastIsTop ? -20 : 20,
-                      scale: 0.94,
-                    }
-                  : {
-                      opacity: 0,
-                      y: toastIsTop ? -16 : 16,
-                    }
+                : {
+                    opacity: 0,
+                    y: toastIsTop ? -16 : 16,
+                  }
             }
             animate={
               shouldReduceMotion
                 ? { opacity: t.visible ? 1 : 0 }
-                : isAnimated
-                  ? {
-                      opacity: t.visible ? 1 : 0,
-                      y: t.visible ? 0 : toastIsTop ? -12 : 12,
-                      scale: t.visible ? 1 : 0.95,
-                    }
-                  : {
-                      opacity: t.visible ? 1 : 0,
-                      y: t.visible ? 0 : toastIsTop ? -12 : 12,
-                    }
+                : {
+                    opacity: t.visible ? 1 : 0,
+                    y: t.visible ? 0 : toastIsTop ? -12 : 12,
+                  }
             }
             transition={
               shouldReduceMotion
@@ -689,14 +770,19 @@ export function Toaster({
             transformTemplate={({ x, y, scale }) => {
               const nx = typeof x === "string" ? parseFloat(x) : Number(x ?? 0);
               const ny = typeof y === "string" ? parseFloat(y) : Number(y ?? 0);
-              const ns = typeof scale === "string" ? parseFloat(scale) : Number(scale ?? 1);
+              const ns =
+                typeof scale === "string"
+                  ? parseFloat(scale)
+                  : Number(scale ?? 1);
               const xDone = !nx || Math.abs(nx) < 0.05;
               const yDone = !ny || Math.abs(ny) < 0.05;
               const sDone = Math.abs(ns - 1) < 0.002;
               if (xDone && yDone && sDone) return "none";
               const parts: string[] = [];
               if (!xDone || !yDone) {
-                parts.push(`translate3d(${Math.round(nx)}px, ${Math.round(ny)}px, 0)`);
+                parts.push(
+                  `translate3d(${Math.round(nx)}px, ${Math.round(ny)}px, 0)`,
+                );
               }
               if (!sDone) {
                 parts.push(`scale(${ns})`);
@@ -726,7 +812,7 @@ export function Toaster({
                   ? {
                       border: "1px solid var(--border-strong, var(--border))",
                       borderRadius: "var(--radius-card)",
-                      padding: "11px 14px",
+                      padding: "12px 14px",
                       boxShadow: "var(--shadow-floating)",
                       overflow: "hidden",
                     }
@@ -736,7 +822,8 @@ export function Toaster({
               }}
             >
               {({ icon, message }) => {
-                const useUnifiedAnimatedIcon = isAnimated && !meta?.hasCustomIcon;
+                const useUnifiedAnimatedIcon =
+                  isAnimated && !meta?.hasCustomIcon;
                 const resolvedIcon = useUnifiedAnimatedIcon ? (
                   <span className="shrink-0">
                     <AnimatedToastIcon
@@ -755,7 +842,7 @@ export function Toaster({
                   <>
                     <div className="flex w-full items-center gap-2.5">
                       {resolvedIcon}
-                      <div className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-foreground [&>div]:!m-0 [&>div]:!p-0 [&>div]:!justify-start">
+                      <div className="min-w-0 flex-1 text-sm font-medium leading-5 text-foreground [&>div]:!m-0 [&>div]:!p-0 [&>div]:!justify-start">
                         {message}
                       </div>
                     </div>
@@ -772,7 +859,10 @@ export function Toaster({
                           key={`${t.id}-${type}`}
                           initial={{ scaleX: 1 }}
                           animate={{ scaleX: 0 }}
-                          transition={{ duration: duration / 1000, ease: "linear" }}
+                          transition={{
+                            duration: duration / 1000,
+                            ease: "linear",
+                          }}
                           style={{ transformOrigin: "left" }}
                           className={twMerge("h-full w-full", progressColor)}
                         />
@@ -802,14 +892,15 @@ export type ToastPreviewProps = {
   className?: string;
 };
 
-const previewConfig: Record<ToastType, { icon: React.ReactNode; bar: string }> = {
-  default: { icon: defaultIcon, bar: "bg-foreground/30" },
-  success: { icon: successIcon, bar: "bg-success" },
-  error: { icon: errorIcon, bar: "bg-danger" },
-  loading: { icon: loadingIcon, bar: "bg-brand" },
-  warning: { icon: warningIcon, bar: "bg-warning" },
-  info: { icon: infoIcon, bar: "bg-info" },
-};
+const previewConfig: Record<ToastType, { icon: React.ReactNode; bar: string }> =
+  {
+    default: { icon: defaultIcon, bar: "bg-foreground/30" },
+    success: { icon: successIcon, bar: "bg-success" },
+    error: { icon: errorIcon, bar: "bg-danger" },
+    loading: { icon: loadingIcon, bar: "bg-brand" },
+    warning: { icon: warningIcon, bar: "bg-warning" },
+    info: { icon: infoIcon, bar: "bg-info" },
+  };
 
 export function ToastPreview({
   type = "default",
@@ -842,13 +933,18 @@ export function ToastPreview({
           className={twMerge(
             "absolute inset-x-0 bottom-0",
             isAnimated ? "h-[3px]" : "h-[2.5px]",
-            isAnimated ? toastAnimatedProgressColors[type] : toastProgressColors[type],
+            isAnimated
+              ? toastAnimatedProgressColors[type]
+              : toastProgressColors[type],
           )}
         />
       )}
       {isAnimated && icon === undefined && type !== "default" ? (
         <span className="mt-0.5 shrink-0">
-          <AnimatedToastIcon type={type} reducedMotion={Boolean(shouldReduceMotion)} />
+          <AnimatedToastIcon
+            type={type}
+            reducedMotion={Boolean(shouldReduceMotion)}
+          />
         </span>
       ) : iconNode ? (
         <span className="mt-0.5 shrink-0">{iconNode}</span>
@@ -905,5 +1001,7 @@ export function ToastPreview({
     );
   }
 
-  return <div className={twMerge("w-full max-w-sm", className)}>{cardContent}</div>;
+  return (
+    <div className={twMerge("w-full max-w-sm", className)}>{cardContent}</div>
+  );
 }

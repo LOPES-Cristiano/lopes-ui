@@ -1315,184 +1315,178 @@ export function useDataSections(): Record<string, React.ReactNode> {
             </p>
           </div>
 
-          {/* Simple sm */}
-          <div id="treeview-simple-sm" className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">
-              Simple — sm
-            </h3>
-            <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 max-w-xs">
-              <TreeView
-                size="sm"
-                items={[
-                  {
-                    id: "src",
-                    label: "src",
-                    defaultExpanded: true,
-                    children: [
-                      {
-                        id: "components",
-                        label: "components",
-                        defaultExpanded: true,
-                        children: [
-                          { id: "button", label: "Button.tsx" },
-                          { id: "input", label: "Input.tsx" },
-                          { id: "modal", label: "Modal.tsx", badge: 4 },
-                        ],
-                      },
-                      {
-                        id: "hooks",
-                        label: "hooks",
-                        children: [
-                          { id: "useForm", label: "useForm.ts" },
-                          { id: "useAuth", label: "useAuth.ts" },
-                        ],
-                      },
-                      {
-                        id: "types",
-                        label: "types",
-                        children: [{ id: "api-ts", label: "api.ts" }],
-                      },
-                    ],
-                  },
-                  {
-                    id: "public",
-                    label: "public",
-                    children: [{ id: "logo", label: "logo.svg" }],
-                  },
-                  { id: "pkg", label: "package.json" },
-                  { id: "tsconfig", label: "tsconfig.json" },
-                  { id: "readme", label: "README.md" },
-                ]}
-              />
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
+            {/* Simple sm */}
+            <div id="treeview-simple-sm" className="space-y-2">
+              <h3 className="text-sm font-semibold text-foreground">
+                Simple — sm
+              </h3>
+              <div className="rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
+                <TreeView
+                  size="sm"
+                  items={[
+                    {
+                      id: "src",
+                      label: "src",
+                      defaultExpanded: true,
+                      children: [
+                        {
+                          id: "components",
+                          label: "components",
+                          defaultExpanded: true,
+                          children: [
+                            { id: "button", label: "Button.tsx" },
+                            { id: "input", label: "Input.tsx" },
+                            { id: "modal", label: "Modal.tsx", badge: 4 },
+                          ],
+                        },
+                        {
+                          id: "hooks",
+                          label: "hooks",
+                          children: [
+                            { id: "useForm", label: "useForm.ts" },
+                            { id: "useAuth", label: "useAuth.ts" },
+                          ],
+                        },
+                        {
+                          id: "types",
+                          label: "types",
+                          children: [{ id: "api-ts", label: "api.ts" }],
+                        },
+                      ],
+                    },
+                    {
+                      id: "public",
+                      label: "public",
+                      children: [{ id: "logo", label: "logo.svg" }],
+                    },
+                    { id: "pkg", label: "package.json" },
+                    { id: "tsconfig", label: "tsconfig.json" },
+                    { id: "readme", label: "README.md" },
+                  ]}
+                />
+              </div>
             </div>
-          </div>
 
-          {/* Simple md */}
-          <div id="treeview-simple-md" className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">
-              Simple — md
-            </h3>
-            <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 max-w-xs">
-              <TreeView
-                size="md"
-                showLines
-                items={[
-                  {
-                    id: "md-src",
-                    label: "src",
-                    defaultExpanded: true,
-                    children: [
-                      {
-                        id: "md-app",
-                        label: "app",
-                        defaultExpanded: true,
-                        children: [
-                          { id: "md-page", label: "page.tsx" },
-                          { id: "md-layout", label: "layout.tsx" },
-                        ],
-                      },
-                      {
-                        id: "md-comp",
-                        label: "components",
-                        children: [
-                          { id: "md-btn", label: "Button.tsx" },
-                          { id: "md-card", label: "Card.tsx" },
-                        ],
-                      },
-                    ],
-                  },
-                  { id: "md-env", label: ".env.local" },
-                  { id: "md-pkg", label: "package.json" },
-                ]}
-              />
+            {/* Simple md */}
+            <div id="treeview-simple-md" className="space-y-2">
+              <h3 className="text-sm font-semibold text-foreground">
+                Simple — md (com linhas)
+              </h3>
+              <div className="rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
+                <TreeView
+                  size="md"
+                  showLines
+                  items={[
+                    {
+                      id: "md-src",
+                      label: "src",
+                      defaultExpanded: true,
+                      children: [
+                        {
+                          id: "md-app",
+                          label: "app",
+                          defaultExpanded: true,
+                          children: [
+                            { id: "md-page", label: "page.tsx" },
+                            { id: "md-layout", label: "layout.tsx" },
+                          ],
+                        },
+                        {
+                          id: "md-comp",
+                          label: "components",
+                          children: [
+                            { id: "md-btn", label: "Button.tsx" },
+                            { id: "md-card", label: "Card.tsx" },
+                          ],
+                        },
+                      ],
+                    },
+                    { id: "md-env", label: ".env.local" },
+                    { id: "md-pkg", label: "package.json" },
+                  ]}
+                />
+              </div>
             </div>
-          </div>
 
-          {/* Multi-select */}
-          <div id="treeview-multiselect" className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">
-              Seleção múltipla
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              Clique em itens para selecionar. Suporta seleção múltipla
-              independente.
-            </p>
-            <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 max-w-xs">
-              <TreeView
-                size="sm"
-                selectionMode="multiple"
-                showLines
-                defaultSelectedKeys={new Set(["ms-btn", "ms-auth"])}
-                items={[
-                  {
-                    id: "ms-src",
-                    label: "src",
-                    defaultExpanded: true,
-                    children: [
-                      {
-                        id: "ms-comp",
-                        label: "components",
-                        defaultExpanded: true,
-                        children: [
-                          { id: "ms-btn", label: "Button.tsx" },
-                          { id: "ms-input", label: "Input.tsx" },
-                          { id: "ms-sidebar", label: "Sidebar.tsx" },
-                        ],
-                      },
-                      {
-                        id: "ms-hooks",
-                        label: "hooks",
-                        defaultExpanded: true,
-                        children: [
-                          { id: "ms-form", label: "useForm.ts" },
-                          { id: "ms-auth", label: "useAuth.ts" },
-                        ],
-                      },
-                    ],
-                  },
-                  { id: "ms-pkg", label: "package.json" },
-                ]}
-              />
+            {/* Multi-select */}
+            <div id="treeview-multiselect" className="space-y-2">
+              <h3 className="text-sm font-semibold text-foreground">
+                Seleção múltipla
+              </h3>
+              <div className="rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
+                <TreeView
+                  size="sm"
+                  selectionMode="multiple"
+                  showLines
+                  defaultSelectedKeys={new Set(["ms-btn", "ms-auth"])}
+                  items={[
+                    {
+                      id: "ms-src",
+                      label: "src",
+                      defaultExpanded: true,
+                      children: [
+                        {
+                          id: "ms-comp",
+                          label: "components",
+                          defaultExpanded: true,
+                          children: [
+                            { id: "ms-btn", label: "Button.tsx" },
+                            { id: "ms-input", label: "Input.tsx" },
+                            { id: "ms-sidebar", label: "Sidebar.tsx" },
+                          ],
+                        },
+                        {
+                          id: "ms-hooks",
+                          label: "hooks",
+                          defaultExpanded: true,
+                          children: [
+                            { id: "ms-form", label: "useForm.ts" },
+                            { id: "ms-auth", label: "useAuth.ts" },
+                          ],
+                        },
+                      ],
+                    },
+                    { id: "ms-pkg", label: "package.json" },
+                  ]}
+                />
+              </div>
             </div>
-          </div>
 
-          {/* DnD */}
-          <div id="treeview-dnd" className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">
-              Drag & Drop
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              Arraste itens para reordenar. Não é possível arrastar um item para
-              dentro de seu próprio descendente.
-            </p>
-            <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 max-w-xs">
-              <TreeView
-                size="sm"
-                draggable
-                defaultSelectedKeys={new Set()}
-                items={[
-                  {
-                    id: "dnd-pages",
-                    label: "pages",
-                    defaultExpanded: true,
-                    children: [
-                      { id: "dnd-home", label: "index.tsx" },
-                      { id: "dnd-about", label: "about.tsx" },
-                      { id: "dnd-contact", label: "contact.tsx" },
-                      { id: "dnd-blog", label: "blog.tsx", badge: "new" },
-                    ],
-                  },
-                  {
-                    id: "dnd-api",
-                    label: "api",
-                    children: [
-                      { id: "dnd-users", label: "users.ts" },
-                      { id: "dnd-posts", label: "posts.ts" },
-                    ],
-                  },
-                  { id: "dnd-config", label: "next.config.ts" },
-                ]}
-              />
+            {/* DnD */}
+            <div id="treeview-dnd" className="space-y-2">
+              <h3 className="text-sm font-semibold text-foreground">
+                Drag &amp; Drop
+              </h3>
+              <div className="rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
+                <TreeView
+                  size="sm"
+                  draggable
+                  defaultSelectedKeys={new Set()}
+                  items={[
+                    {
+                      id: "dnd-pages",
+                      label: "pages",
+                      defaultExpanded: true,
+                      children: [
+                        { id: "dnd-home", label: "index.tsx" },
+                        { id: "dnd-about", label: "about.tsx" },
+                        { id: "dnd-contact", label: "contact.tsx" },
+                        { id: "dnd-blog", label: "blog.tsx", badge: "new" },
+                      ],
+                    },
+                    {
+                      id: "dnd-api",
+                      label: "api",
+                      children: [
+                        { id: "dnd-users", label: "users.ts" },
+                        { id: "dnd-posts", label: "posts.ts" },
+                      ],
+                    },
+                    { id: "dnd-config", label: "next.config.ts" },
+                  ]}
+                />
+              </div>
             </div>
           </div>
 
@@ -1562,17 +1556,15 @@ export function useDataSections(): Record<string, React.ReactNode> {
             description="Planilha interativa de alta densidade com virtualização, colunas fixadas (pinned), grupos de cabeçalho, filtros por operadores (>, <, intervalo), edição inline, agregação de rodapé e exportação."
           />
 
-          <DemoCard
-            id="spreadsheet-demo"
-            title="Alocação e Custos por Região Cloud"
-          >
-            <div className="-m-4 sm:-m-8">
-              <Spreadsheet
+          <div id="spreadsheet-demo" className="space-y-3">
+            <h3 className="text-sm font-semibold text-foreground">
+              Alocação e Custos por Região Cloud
+            </h3>
+            <Spreadsheet
                 title="Capacidade de Recursos — Clusters & Serviços"
                 description="Duplo clique em células editáveis ou filtre usando operadores numéricos (ex: >10)"
-                height={540}
+                height={620}
                 rowHeight={28}
-                className="rounded-none border-0"
                 showFooter
                 showRowNumbers
                 rowKey={(r) => r.sku}
@@ -1581,14 +1573,14 @@ export function useDataSections(): Record<string, React.ReactNode> {
                     {
                       key: "sku",
                       header: "SKU",
-                      width: 100,
+                      width: 84,
                       pinned: true,
                       sortable: true,
                     },
                     {
                       key: "produto",
                       header: "Produto",
-                      width: 240,
+                      width: 210,
                       pinned: true,
                       sortable: true,
                       filterable: true,
@@ -1596,36 +1588,36 @@ export function useDataSections(): Record<string, React.ReactNode> {
                     {
                       key: "setor",
                       header: "Setor",
-                      width: 150,
+                      width: 125,
                       filterable: true,
                       filterType: "multiselect",
                     },
                     {
-                      key: "pvh",
-                      header: "US-East (N. Virginia)",
+                      key: "usEast",
+                      header: "US-East (Virginia)",
                       group: "Instâncias Ativas",
                       type: "integer",
-                      width: 150,
+                      width: 135,
                       align: "right",
                       aggregate: "sum",
                       editable: true,
                     },
                     {
-                      key: "jpr",
+                      key: "saEast",
                       header: "SA-East (São Paulo)",
                       group: "Instâncias Ativas",
                       type: "integer",
-                      width: 150,
+                      width: 135,
                       align: "right",
                       aggregate: "sum",
                       editable: true,
                     },
                     {
-                      key: "mao",
+                      key: "euWest",
                       header: "EU-West (Dublin)",
                       group: "Instâncias Ativas",
                       type: "integer",
-                      width: 150,
+                      width: 135,
                       align: "right",
                       aggregate: "sum",
                       editable: true,
@@ -1634,7 +1626,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
                       key: "preco",
                       header: "Preço Varejo",
                       type: "currency",
-                      width: 140,
+                      width: 120,
                       align: "right",
                       aggregate: "avg",
                       sortable: true,
@@ -1643,9 +1635,9 @@ export function useDataSections(): Record<string, React.ReactNode> {
                     sku: string;
                     produto: string;
                     setor: string;
-                    pvh: number;
-                    jpr: number;
-                    mao: number;
+                    usEast: number;
+                    saEast: number;
+                    euWest: number;
                     preco: number;
                   }>[]
                 }
@@ -1654,126 +1646,126 @@ export function useDataSections(): Record<string, React.ReactNode> {
                     sku: "SRV-101",
                     produto: "API Gateway Edge Node",
                     setor: "Rede",
-                    pvh: 18,
-                    jpr: 24,
-                    mao: 15,
+                    usEast: 18,
+                    saEast: 24,
+                    euWest: 15,
                     preco: 1899.9,
                   },
                   {
                     sku: "SRV-204",
                     produto: "PostgreSQL HA Primary",
                     setor: "Banco de Dados",
-                    pvh: 12,
-                    jpr: 19,
-                    mao: 22,
+                    usEast: 12,
+                    saEast: 19,
+                    euWest: 22,
                     preco: 2690.0,
                   },
                   {
                     sku: "SRV-309",
                     produto: "Redis Cache Cluster",
                     setor: "Cache",
-                    pvh: 30,
-                    jpr: 25,
-                    mao: 18,
+                    usEast: 30,
+                    saEast: 25,
+                    euWest: 18,
                     preco: 1549.0,
                   },
                   {
                     sku: "SRV-412",
                     produto: "Worker Queue Processor",
                     setor: "Computação",
-                    pvh: 9,
-                    jpr: 14,
-                    mao: 11,
+                    usEast: 9,
+                    saEast: 14,
+                    euWest: 11,
                     preco: 3499.0,
                   },
                   {
                     sku: "SRV-450",
                     produto: "Observability Collector",
                     setor: "Monitoramento",
-                    pvh: 16,
-                    jpr: 20,
-                    mao: 14,
+                    usEast: 16,
+                    saEast: 20,
+                    euWest: 14,
                     preco: 2199.0,
                   },
                   {
                     sku: "SRV-188",
                     produto: "Object Storage CDN",
                     setor: "Storage",
-                    pvh: 7,
-                    jpr: 11,
-                    mao: 8,
+                    usEast: 7,
+                    saEast: 11,
+                    euWest: 8,
                     preco: 2390.0,
                   },
                   {
                     sku: "SRV-502",
                     produto: "Auth Identity Broker",
                     setor: "Segurança",
-                    pvh: 14,
-                    jpr: 16,
-                    mao: 12,
+                    usEast: 14,
+                    saEast: 16,
+                    euWest: 12,
                     preco: 1790.0,
                   },
                   {
                     sku: "SRV-518",
                     produto: "Event Stream Broker (Kafka)",
                     setor: "Mensageria",
-                    pvh: 22,
-                    jpr: 28,
-                    mao: 19,
+                    usEast: 22,
+                    saEast: 28,
+                    euWest: 19,
                     preco: 3120.0,
                   },
                   {
                     sku: "SRV-601",
                     produto: "Search Index Cluster",
                     setor: "Busca",
-                    pvh: 11,
-                    jpr: 15,
-                    mao: 10,
+                    usEast: 11,
+                    saEast: 15,
+                    euWest: 10,
                     preco: 2840.0,
                   },
                   {
                     sku: "SRV-634",
                     produto: "CI/CD Ephemeral Runners",
                     setor: "Computação",
-                    pvh: 26,
-                    jpr: 32,
-                    mao: 21,
+                    usEast: 26,
+                    saEast: 32,
+                    euWest: 21,
                     preco: 1290.0,
                   },
                   {
                     sku: "SRV-710",
                     produto: "Analytics Warehouse Node",
                     setor: "Banco de Dados",
-                    pvh: 8,
-                    jpr: 12,
-                    mao: 9,
+                    usEast: 8,
+                    saEast: 12,
+                    euWest: 9,
                     preco: 4590.0,
                   },
                   {
                     sku: "SRV-745",
                     produto: "WAF & DDoS Edge Shield",
                     setor: "Segurança",
-                    pvh: 20,
-                    jpr: 20,
-                    mao: 18,
+                    usEast: 20,
+                    saEast: 20,
+                    euWest: 18,
                     preco: 1980.0,
                   },
                   {
                     sku: "SRV-812",
                     produto: "Media Transcoder Pool",
                     setor: "Computação",
-                    pvh: 6,
-                    jpr: 10,
-                    mao: 7,
+                    usEast: 6,
+                    saEast: 10,
+                    euWest: 7,
                     preco: 2740.0,
                   },
                   {
                     sku: "SRV-890",
                     produto: "Backup Cold Archive",
                     setor: "Storage",
-                    pvh: 15,
-                    jpr: 18,
-                    mao: 16,
+                    usEast: 15,
+                    saEast: 18,
+                    euWest: 16,
                     preco: 980.0,
                   },
                 ]}
@@ -1783,8 +1775,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
                   )
                 }
               />
-            </div>
-          </DemoCard>
+          </div>
         </section>
     ),
     "transfer-list": (

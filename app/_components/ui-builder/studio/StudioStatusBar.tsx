@@ -31,7 +31,7 @@ export default function StudioStatusBar({
   return (
     <>
     {isEasyMode ? (
-      <footer className="h-7 shrink-0 border-t border-border bg-surface px-3 flex items-center justify-between text-[11px] text-muted-foreground select-none">
+      <footer className="hidden lg:flex h-7 shrink-0 border-t border-border bg-surface px-3 items-center justify-between text-[11px] text-muted-foreground select-none">
         <span className="truncate">
           {isDrawMode && drawToolType
             ? `Modo Desenho: clique e arraste na tela para criar ${getFriendlyTypeName(drawToolType)}.`
@@ -42,7 +42,7 @@ export default function StudioStatusBar({
         </span>
       </footer>
     ) : (
-      <footer className="h-7 shrink-0 border-t border-border bg-surface px-3 flex items-center justify-between text-[11px] text-muted-foreground select-none">
+      <footer className="hidden lg:flex h-7 shrink-0 border-t border-border bg-surface px-3 items-center justify-between text-[11px] text-muted-foreground select-none">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1 font-medium text-foreground">
             {isPanMode ? <Hand size={11} /> : <MousePointer2 size={11} />}

@@ -39,7 +39,7 @@ export type CardProps = {
   shadow?: CardShadow;
   /** Border radius */
   radius?: CardRadius;
-  /** Show a top accent bar */
+  /** Subtle semantic border & surface highlight based on `color` */
   accent?: boolean;
   /** Layout direction / overlay mode (daisyUI card-side / image-full inspired) */
   layout?: "vertical" | "horizontal" | "image-full";
@@ -127,55 +127,55 @@ type ColorStyle = {
 const COLOR_STYLES: Record<CardColor, ColorStyle> = {
   default: {
     filled:   "bg-surface-muted/70",
-    accent:   "bg-muted-foreground/60",
+    accent:   "border-border-strong bg-surface-muted/35",
     iconBg:   "bg-surface-muted",
     iconText: "text-muted-foreground",
   },
   primary: {
     filled:   "bg-brand-soft/70",
-    accent:   "bg-brand",
+    accent:   "border-brand/35 bg-gradient-to-b from-brand/[0.045] via-transparent to-transparent",
     iconBg:   "bg-brand-soft",
     iconText: "text-brand-soft-foreground",
   },
   success: {
     filled:   "bg-success-soft/70",
-    accent:   "bg-success",
+    accent:   "border-success/35 bg-gradient-to-b from-success/[0.045] via-transparent to-transparent",
     iconBg:   "bg-success-soft",
     iconText: "text-success-soft-foreground",
   },
   warning: {
     filled:   "bg-warning-soft/70",
-    accent:   "bg-warning",
+    accent:   "border-warning/40 bg-gradient-to-b from-warning/[0.05] via-transparent to-transparent",
     iconBg:   "bg-warning-soft",
     iconText: "text-warning-soft-foreground",
   },
   danger: {
     filled:   "bg-danger-soft/70",
-    accent:   "bg-danger",
+    accent:   "border-danger/35 bg-gradient-to-b from-danger/[0.045] via-transparent to-transparent",
     iconBg:   "bg-danger-soft",
     iconText: "text-danger-soft-foreground",
   },
   info: {
     filled:   "bg-info-soft/70",
-    accent:   "bg-info",
+    accent:   "border-info/35 bg-gradient-to-b from-info/[0.045] via-transparent to-transparent",
     iconBg:   "bg-info-soft",
     iconText: "text-info-soft-foreground",
   },
   violet: {
     filled:   "bg-violet-50 dark:bg-violet-950/40",
-    accent:   "bg-violet-500",
+    accent:   "border-violet-500/35 bg-gradient-to-b from-violet-500/[0.045] via-transparent to-transparent",
     iconBg:   "bg-violet-100 dark:bg-violet-900/50",
     iconText: "text-violet-600 dark:text-violet-300",
   },
   pink: {
     filled:   "bg-pink-50 dark:bg-pink-950/40",
-    accent:   "bg-pink-500",
+    accent:   "border-pink-500/35 bg-gradient-to-b from-pink-500/[0.045] via-transparent to-transparent",
     iconBg:   "bg-pink-100 dark:bg-pink-900/50",
     iconText: "text-pink-600 dark:text-pink-300",
   },
   teal: {
     filled:   "bg-teal-50 dark:bg-teal-950/40",
-    accent:   "bg-teal-500",
+    accent:   "border-teal-500/35 bg-gradient-to-b from-teal-500/[0.045] via-transparent to-transparent",
     iconBg:   "bg-teal-100 dark:bg-teal-900/50",
     iconText: "text-teal-600 dark:text-teal-300",
   },
@@ -349,6 +349,7 @@ export default function Card({
     isHorizontal ? "flex flex-col sm:flex-row" : "flex flex-col",
     VARIANT_CLASSES[resolvedVariant],
     resolvedVariant === "filled" ? c.filled : "",
+    accent && !isImageFull ? c.accent : "",
     isHero ? "shadow-[var(--shadow-floating)] bg-gradient-to-br from-card to-surface-muted/70 border border-border" : SHADOW_CLASSES[shadow],
     RADIUS_CLASSES[radius],
     compact && "[&>div]:px-3.5 [&>div]:py-2.5",
@@ -405,9 +406,6 @@ export default function Card({
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25" />
         </>
-      )}
-      {accent && (
-        <div className={twMerge("relative z-10 h-1 w-full shrink-0", c.accent)} />
       )}
       {isImageFull ? (
         <div className="relative z-10 flex flex-1 flex-col justify-end">{children}</div>

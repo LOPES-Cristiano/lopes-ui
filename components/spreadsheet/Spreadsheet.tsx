@@ -423,7 +423,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
   return (
     <div
       data-component-id={componentId}
-      className={twMerge('flex flex-col min-h-0 rounded-sm border border-border bg-surface text-foreground overflow-hidden', className)}
+      className={twMerge('flex flex-col min-h-0 rounded-none border border-border bg-surface text-foreground overflow-hidden', className)}
       style={{ height }}
     >
       {ctx &&

@@ -370,31 +370,34 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-border">
                 <SmartObject
                   kind="PEDIDO"
                   ref_id="PED-69042"
-                  title="Sofá Retrátil 3L + Painel TV"
+                  title="Licenciamento Enterprise · 250 Assentos"
                   status="approved"
-                  summary="R$ 4.890,00 · São Paulo / SP"
+                  summary="R$ 14.890,00 · São Paulo / SP"
                 />
                 <SmartObject
                   kind="PRODUTO"
                   ref_id="SKU-8841"
-                  title="Geladeira Frost Free 450L Inox"
+                  title="Módulo Fiscal & Conciliação Cloud"
                   status="approved"
+                  summary="Plano Anual · Ativo"
                 />
                 <SmartObject
                   kind="NFE"
                   ref_id="NFE-109482"
-                  title="Danfe Remessa Curitiba / PR"
+                  title="Nota de Serviço · Unidade Curitiba"
                   status="done"
+                  summary="Emitida · Lote #412"
                 />
                 <SmartObject
                   kind="FILA"
-                  ref_id="ROM-310"
-                  title="Rota Ribeirão Preto / Campinas"
+                  ref_id="JOB-310"
+                  title="Sincronização ERP · Filiais Sul/Sudeste"
                   status="analyzing"
+                  summary="Fila assíncrona · 74% concluído"
                 />
               </div>
             </div>
@@ -404,11 +407,11 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
               onClose={() => setCnpjOpen(false)}
               validateCheckDigits={false}
               cityOptions={[
-                { id: 1100205, name: "São Paulo", state: "RO" },
-                { id: 1100023, name: "Ribeirão Preto", state: "RO" },
-                { id: 1100122, name: "Campinas", state: "RO" },
-                { id: 1100049, name: "Joinville", state: "RO" },
-                { id: 1302603, name: "Curitiba", state: "AM" },
+                { id: 3550308, name: "São Paulo", state: "SP" },
+                { id: 3543402, name: "Ribeirão Preto", state: "SP" },
+                { id: 3509502, name: "Campinas", state: "SP" },
+                { id: 4209102, name: "Joinville", state: "SC" },
+                { id: 4106902, name: "Curitiba", state: "PR" },
               ]}
               onLookupCnpj={async (clean) => {
                 await new Promise((r) => setTimeout(r, 450));

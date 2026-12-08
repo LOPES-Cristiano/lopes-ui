@@ -117,7 +117,7 @@ function renderElementJsx(el: UICanvasElement, ctx: GenContext, nestedChildrenJs
       const iconSym = registerIcon(ctx, p.iconName);
 
       return [
-        `<Card${cidProp} variant=${q(p.variant, "default")} color=${q(p.color, "primary")} shadow=${q(p.shadow, "sm")} accent={${asBool(p.accent, true)}}>`,
+        `<Card${cidProp} variant=${q(p.variant, "default")} color=${q(p.color, "primary")} shadow=${q(p.shadow, "sm")}${asBool(p.accent, false) ? " accent" : ""}>`,
         `  <CardHeader`,
         `    title=${q(p.title, "Card")}`,
         `    description=${q(p.description)}`,

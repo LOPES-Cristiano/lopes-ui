@@ -297,27 +297,24 @@ export default function SmartObject({
         ),
       )}
     >
-      {/* Header stripe */}
-      <div className={clsx("h-1.5 w-full", sc.bar)} />
-
       {/* Header body */}
-      <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 px-4 sm:px-5 pt-4 pb-3">
+      <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 px-4 py-3.5">
         <div className="flex items-center gap-3 min-w-0">
           {/* Kind icon */}
-          <div className="shrink-0 w-10 h-10 rounded-[var(--radius-control)] bg-primary/10 flex items-center justify-center text-primary">
-            <span className="[&>svg]:w-5 [&>svg]:h-5">{kc.icon}</span>
+          <div className="shrink-0 w-9 h-9 rounded-[var(--radius-control)] border border-border/70 bg-surface-muted flex items-center justify-center text-foreground/80">
+            <span className="[&>svg]:w-4 [&>svg]:h-4">{kc.icon}</span>
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                 {kc.label}
               </span>
-              <code className="text-[11px] font-mono font-bold text-primary bg-primary/10 px-1.5 rounded">
+              <code className="text-[11px] font-mono font-semibold text-foreground/80 bg-surface-muted border border-border/60 px-1.5 py-0.5 rounded-[var(--radius-control)]">
                 @{ref_id}
               </code>
             </div>
-            <h3 className="text-base font-semibold text-foreground truncate mt-0.5">{title}</h3>
-            {summary && <p className="text-xs text-muted-foreground mt-0.5">{summary}</p>}
+            <h3 className="text-sm font-semibold text-foreground truncate mt-0.5">{title}</h3>
+            {summary && <p className="text-xs text-muted-foreground mt-0.5 truncate">{summary}</p>}
           </div>
         </div>
 

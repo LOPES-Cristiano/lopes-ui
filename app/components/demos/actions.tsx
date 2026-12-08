@@ -1346,58 +1346,43 @@ const [open, setOpen] = useState(false);
             description="Dialog de confirmação focado em ações destrutivas. Suporta variantes danger, warning e info, estado de loading, conteúdo extra e foco automático no botão Cancelar."
           />
 
-          <DemoCard id="confirm-dialog-danger" title="Danger (padrão)">
-            <div className="p-6 flex flex-wrap gap-3">
+          <DemoCard
+            id="confirm-dialog-danger"
+            title="Variantes (Danger, Warning, Info) & Loading Simulado"
+          >
+            <div className="p-6 flex flex-wrap items-center gap-3">
               <ConfirmDialogDemo
                 variant="danger"
-                triggerLabel="Excluir registro"
+                triggerLabel="Excluir registro (Danger)"
                 title="Excluir registro?"
                 description="Esta ação não pode ser desfeita. O registro será removido permanentemente."
                 confirmLabel="Excluir"
               />
-            </div>
-          </DemoCard>
-
-          <DemoCard id="confirm-dialog-warning" title="Warning">
-            <div className="p-6 flex flex-wrap gap-3">
               <ConfirmDialogDemo
                 variant="warning"
-                triggerLabel="Arquivar projeto"
+                triggerLabel="Arquivar projeto (Warning)"
                 title="Arquivar projeto?"
                 description="O projeto será movido para a área de arquivados e ficará inacessível para a equipe."
                 confirmLabel="Arquivar"
               />
-            </div>
-          </DemoCard>
-
-          <DemoCard id="confirm-dialog-info" title="Info">
-            <div className="p-6 flex flex-wrap gap-3">
               <ConfirmDialogDemo
                 variant="info"
-                triggerLabel="Reatribuir responsável"
+                triggerLabel="Reatribuir responsável (Info)"
                 title="Reatribuir responsável?"
                 description="O responsável atual será notificado e perderá o acesso de edição ao item."
                 confirmLabel="Reatribuir"
               />
               <ConfirmDialogDemo
                 variant="info"
-                triggerLabel="Enviar para revisão"
+                triggerLabel="Enviar para revisão (Info)"
                 title="Enviar para revisão?"
                 description="O documento seguirá para a fila de aprovação e não poderá ser editado durante o processo."
                 confirmLabel="Enviar"
               />
-            </div>
-          </DemoCard>
-
-          <DemoCard
-            id="confirm-dialog-body"
-            title="Com conteúdo extra e loading simulado"
-          >
-            <div className="p-6 flex flex-wrap gap-3">
               <ConfirmDialogDemo
                 variant="danger"
                 loading
-                triggerLabel="Cancelar contrato"
+                triggerLabel="Cancelar contrato (Loading + Extra)"
                 title="Cancelar contrato #CT-0042?"
                 description="Ao confirmar, as seguintes consequências serão aplicadas:"
                 confirmLabel="Confirmar cancelamento"

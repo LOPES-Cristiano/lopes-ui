@@ -10,19 +10,10 @@ import {
   LayoutDashboard,
   Plus,
   Settings,
-  ShieldCheck,
   ShoppingBag,
-  Sparkles,
-  TrendingUp,
-  Users,
-  Zap,
 } from "lucide-react";
-import PageHeader from "@/components/PageHeader";
-import Breadcrumb from "@/components/Breadcrumb";
-import StatCard from "@/components/StatCard";
 import Chart from "@/components/Chart";
 import DataTable, { type DataTableColumn } from "@/components/DataTable";
-import ActivityFeed from "@/components/ActivityFeed";
 import KanbanBoard, { type KanbanColumn } from "@/components/KanbanBoard";
 import InboxList, { type InboxItem } from "@/components/InboxList";
 import ChatWindow, { type ChatConversation } from "@/components/ChatWindow";
@@ -36,8 +27,6 @@ import Badge from "@/components/Badge";
 import Card, { CardHeader, CardBody } from "@/components/Card";
 import Alert from "@/components/Alert";
 import Snippet from "@/components/Snippet";
-import Countdown from "@/components/Countdown";
-import Marquee from "@/components/Marquee";
 import HoverGallery from "@/components/HoverGallery";
 import Stepper from "@/components/Stepper";
 import TransferList, { type TransferListItem } from "@/components/TransferList";
@@ -232,110 +221,120 @@ export default function TemplatesPage() {
 
   return (
     <main className="flex-1 min-w-0 overflow-x-hidden bg-background">
-      {/* Top Banner & Template Selector */}
+      {/* Compact Header & Segmented Template Tabs */}
       <div className="border-b border-border bg-background">
-        <div className="mx-auto max-w-[90rem] px-4 py-8 sm:px-8">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="mx-auto max-w-[90rem] px-4 py-6 sm:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="mb-1.5 text-[13px] font-medium text-muted-foreground">
-                Templates & Cenários Reais
-              </p>
-              <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Blocos prontos para produção
+              <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                Templates
               </h1>
-              <p className="mt-2 max-w-2xl text-base text-muted-foreground text-pretty">
-                Explore 5 aplicações corporativas completas construídas com componentes da Lopes UI.
+              <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+                Cinco telas corporativas completas prontas para copiar e adaptar em projetos Next.js.
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
-              <Button
-                variant={showCode ? "primary" : "outline"}
-                size="sm"
-                leftIcon={showCode ? <Eye size={14} /> : <Code2 size={14} />}
-                onClick={() => setShowCode((v) => !v)}
-              >
-                {showCode ? "Ver Aplicação" : "Ver Código TSX"}
-              </Button>
+            {/* Clean horizontal tabs instead of bulky cards */}
+            <div
+              role="tablist"
+              aria-label="Templates disponíveis"
+              className="flex items-center gap-1 overflow-x-auto rounded-lg border border-border bg-surface-muted/60 p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {TEMPLATES.map((tpl) => {
+                const Icon = tpl.icon;
+                const isActive = tpl.id === activeTab;
+                return (
+                  <button
+                    key={tpl.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => handleSelectTemplate(tpl.id)}
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
+                      isActive
+                        ? "bg-surface text-foreground shadow-[var(--shadow-control)]"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <Icon size={13} className="shrink-0" />
+                    <span>{tpl.label}</span>
+                  </button>
+                );
+              })}
             </div>
-          </div>
-
-          {/* Template selector cards */}
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-            {TEMPLATES.map((tpl) => {
-              const Icon = tpl.icon;
-              const isActive = tpl.id === activeTab;
-              return (
-                <button
-                  key={tpl.id}
-                  type="button"
-                  onClick={() => handleSelectTemplate(tpl.id)}
-                  className={`flex cursor-pointer flex-col items-start gap-2 rounded-[var(--radius-card)] border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
-                    isActive
-                      ? "border-foreground/30 bg-muted/70 shadow-2xs"
-                      : "border-border bg-background hover:bg-muted/40"
-                  }`}
-                >
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <div
-                      className={`flex size-8 items-center justify-center rounded-md border ${
-                        isActive
-                          ? "border-foreground bg-foreground text-background"
-                          : "border-border bg-background text-muted-foreground"
-                      }`}
-                    >
-                      <Icon size={15} />
-                    </div>
-                    <span className="rounded-md border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-                      {tpl.badge}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-foreground">{tpl.label}</p>
-                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted-foreground">
-                      {tpl.subtitle}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
           </div>
         </div>
       </div>
 
-      {/* Main Workspace */}
-      <div className="mx-auto max-w-[90rem] px-4 py-8 sm:px-8">
-        {showCode ? (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-semibold tracking-tight text-foreground">
-                  Código-fonte: {currentMeta.label}
-                </h2>
-                <p className="text-xs text-muted-foreground">
-                  Estrutura pronta para copiar e colar em qualquer rota do Next.js App Router.
-                </p>
+      {/* Application Preview Frame */}
+      <div className="mx-auto max-w-[90rem] px-4 py-6 sm:px-8 sm:py-8">
+        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-card)]">
+          {/* Frame Chrome Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-muted/50 px-4 py-2.5">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
+                <span className="size-2.5 rounded-full bg-border-strong" />
+                <span className="size-2.5 rounded-full bg-border-strong" />
+                <span className="size-2.5 rounded-full bg-border-strong" />
               </div>
-              <Button variant="outline" size="sm" onClick={() => setShowCode(false)}>
-                Voltar para pré-visualização
-              </Button>
+              <div className="flex min-w-0 items-center gap-2">
+                <code className="rounded border border-border bg-background px-2 py-0.5 text-[11px] font-mono text-muted-foreground">
+                  app/{activeTab}/page.tsx
+                </code>
+                <span className="hidden md:inline truncate text-xs text-muted-foreground">
+                  {currentMeta.subtitle}
+                </span>
+              </div>
             </div>
-            <CodeBlock
-              filename={`app/${activeTab}/page.tsx`}
-              language="tsx"
-              lineNumbers
-              code={TEMPLATE_CODES[activeTab]}
-            />
+
+            <div className="inline-flex items-center rounded-md border border-border bg-background p-0.5">
+              <button
+                type="button"
+                onClick={() => setShowCode(false)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors ${
+                  !showCode
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Eye size={13} />
+                <span>Preview</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowCode(true)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors ${
+                  showCode
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Code2 size={13} />
+                <span>Código</span>
+              </button>
+            </div>
           </div>
-        ) : (
-          <>
-            {activeTab === "dashboard" && <DashboardTemplate />}
-            {activeTab === "crm" && <CrmTemplate />}
-            {activeTab === "helpdesk" && <HelpdeskTemplate />}
-            {activeTab === "settings" && <SettingsTemplate />}
-            {activeTab === "catalog" && <CatalogTemplate />}
-          </>
-        )}
+
+          {/* Frame Body */}
+          <div className="p-5 sm:p-6 bg-background">
+            {showCode ? (
+              <CodeBlock
+                filename={`app/${activeTab}/page.tsx`}
+                language="tsx"
+                lineNumbers
+                code={TEMPLATE_CODES[activeTab]}
+              />
+            ) : (
+              <>
+                {activeTab === "dashboard" && <DashboardTemplate />}
+                {activeTab === "crm" && <CrmTemplate />}
+                {activeTab === "helpdesk" && <HelpdeskTemplate />}
+                {activeTab === "settings" && <SettingsTemplate />}
+                {activeTab === "catalog" && <CatalogTemplate />}
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </main>
   );
@@ -359,14 +358,6 @@ const CHANNEL_DONUT_DATA = [
   { label: "Self-Service SaaS", value: 490, color: "emerald" },
   { label: "Parceiros & Canais", value: 210, color: "amber" },
   { label: "Marketplace", value: 102, color: "sky" },
-];
-
-const REGIONAL_BAR_DATA = [
-  { label: "Norte", recorrente: 310, expansao: 120 },
-  { label: "Sudeste", recorrente: 540, expansao: 210 },
-  { label: "Sul", recorrente: 290, expansao: 95 },
-  { label: "Centro-Oeste", recorrente: 220, expansao: 85 },
-  { label: "Nordeste", recorrente: 260, expansao: 110 },
 ];
 
 type InvoiceRow = {
@@ -410,109 +401,96 @@ const INVOICE_COLS: DataTableColumn<InvoiceRow>[] = [
   { key: "date", label: "Data", width: "130px" },
 ];
 
-const DASHBOARD_REF_TIME = new Date("2026-04-05T14:00:00.000Z").getTime();
+const DASHBOARD_METRICS = [
+  { label: "Receita Recorrente (MRR)", value: "R$ 1.482.900", delta: "+14,2%", note: "vs. mês anterior", positive: true },
+  { label: "Clientes Enterprise", value: "1.284", delta: "+8,4%", note: "+98 novas contas", positive: true },
+  { label: "Retenção Líquida (NRR)", value: "118,4%", delta: "+3,1%", note: "Meta 110%", positive: true },
+  { label: "Churn Mensal", value: "1,12%", delta: "-0,4%", note: "Menor nível histórico", positive: true },
+];
 
 function DashboardTemplate() {
   const [period, setPeriod] = useState("6m");
 
   return (
     <div id="dashboard" className="space-y-6">
-      <Breadcrumb
-        homeIcon
-        items={[
-          { label: "Templates", href: "/templates" },
-          { label: "Dashboard Executivo" },
-        ]}
-      />
-
-      <PageHeader
-        title="Dashboard Executivo & Receita"
-        description="Indicadores consolidados de ARR, retenção líquida (NRR) e faturamento em tempo real."
-        badge={<Badge label="Ao vivo" variant="success" dot size="sm" />}
-        actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <ToggleGroup
-              type="single"
-              size="sm"
-              variant="outline"
-              value={period}
-              onValueChange={(v) => v && setPeriod(v)}
-            >
-              <ToggleGroupItem value="30d">30 dias</ToggleGroupItem>
-              <ToggleGroupItem value="3m">Trimestre</ToggleGroupItem>
-              <ToggleGroupItem value="6m">Semestre</ToggleGroupItem>
-              <ToggleGroupItem value="12m">12 meses</ToggleGroupItem>
-            </ToggleGroup>
-            <Button
-              variant="primary"
-              size="sm"
-              leftIcon={<Download size={14} />}
-              onClick={() => {
-                toast.success("Relatório executivo exportado em PDF!");
-              }}
-            >
-              Exportar PDF
-            </Button>
+      {/* Compact Workspace Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <h2 className="text-lg font-semibold tracking-tight text-foreground">
+              Visão Executiva & Receita
+            </h2>
+            <Badge label="Ao vivo" variant="success" dot size="xs" />
           </div>
-        }
-      />
+          <p className="text-xs text-muted-foreground">
+            ARR, retenção líquida e faturamento consolidados em tempo real.
+          </p>
+        </div>
 
-      {/* KPI Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard
-          title="Receita Recorrente (MRR)"
-          value="R$ 1.482.900"
-          trend={{ value: 14.2, label: "vs. mês anterior" }}
-          icon={TrendingUp}
-          color="indigo"
-          spark={[880, 940, 1020, 1150, 1290, 1482].map((v) => ({ value: v }))}
-        />
-        <StatCard
-          title="Clientes Ativos Enterprise"
-          value="1.284"
-          trend={{ value: 8.4, label: "+98 novas contas" }}
-          icon={Users}
-          color="emerald"
-          spark={[980, 1040, 1100, 1160, 1210, 1284].map((v) => ({ value: v }))}
-        />
-        <StatCard
-          title="Retenção Líquida (NRR)"
-          value="118,4%"
-          trend={{ value: 3.1, label: "Acima da meta (110%)" }}
-          icon={Zap}
-          color="amber"
-          spark={[108, 111, 112, 115, 116, 118].map((v) => ({ value: v }))}
-        />
-        <StatCard
-          title="Inadimplência (Churn)"
-          value="1,12%"
-          trend={{ value: -0.4, label: "Menor nível histórico", inverted: true }}
-          icon={ShieldCheck}
-          color="blue"
-          spark={[2.1, 1.9, 1.7, 1.5, 1.3, 1.1].map((v) => ({ value: v }))}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <ToggleGroup
+            type="single"
+            size="sm"
+            variant="outline"
+            value={period}
+            onValueChange={(v) => v && setPeriod(v)}
+          >
+            <ToggleGroupItem value="30d">30d</ToggleGroupItem>
+            <ToggleGroupItem value="3m">3m</ToggleGroupItem>
+            <ToggleGroupItem value="6m">6m</ToggleGroupItem>
+            <ToggleGroupItem value="12m">12m</ToggleGroupItem>
+          </ToggleGroup>
+          <Button
+            variant="primary"
+            size="sm"
+            leftIcon={<Download size={14} />}
+            onClick={() => {
+              toast.success("Relatório executivo exportado em PDF!");
+            }}
+          >
+            Exportar
+          </Button>
+        </div>
+      </div>
+
+      {/* Unified 4-col Metric Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border rounded-lg border border-border bg-surface">
+        {DASHBOARD_METRICS.map((m) => (
+          <div key={m.label} className="p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-muted-foreground">{m.label}</span>
+              <span className="rounded bg-success-soft px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-success-soft-foreground">
+                {m.delta}
+              </span>
+            </div>
+            <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-foreground">
+              {m.value}
+            </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">{m.note}</p>
+          </div>
+        ))}
       </div>
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <Chart
           className="lg:col-span-2"
           type="area"
-          title="Evolução de Receita Realizada vs. Meta"
-          subtitle="Valores consolidados em R$ mil no semestre atual"
-          height={250}
+          title="Receita Realizada vs. Meta"
+          subtitle="Consolidado em R$ mil no semestre"
+          height={240}
           data={REVENUE_SERIES_DATA}
           series={[
-            { key: "realizado", label: "Receita Realizada", color: "indigo" },
-            { key: "meta", label: "Meta Planejada", color: "emerald" },
+            { key: "realizado", label: "Realizado", color: "indigo" },
+            { key: "meta", label: "Meta", color: "emerald" },
           ]}
           valueFormatter={(v) => `R$ ${v}k`}
         />
 
         <Chart
           type="donut"
-          title="Distribuição por Canal"
-          subtitle="Participação no faturamento mensal"
+          title="Receita por Canal"
+          subtitle="Participação no mês"
           height={210}
           data={CHANNEL_DONUT_DATA}
           centerLabel="R$ 1,48M"
@@ -521,64 +499,13 @@ function DashboardTemplate() {
         />
       </div>
 
-      {/* Bottom Row: Regional Chart + Table + Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
-          <DataTable<InvoiceRow>
-            title="Últimas Faturas Emitidas"
-            rows={RECENT_INVOICES}
-            columns={INVOICE_COLS}
-            rowKey={(r) => r.id}
-          />
-        </div>
-
-        <div className="space-y-6">
-          <Chart
-            type="bar"
-            stacked
-            title="Receita por Região (R$ mil)"
-            subtitle="Base recorrente + expansão"
-            height={210}
-            data={REGIONAL_BAR_DATA}
-            series={[
-              { key: "recorrente", label: "Recorrente", color: "indigo" },
-              { key: "expansao", label: "Expansão", color: "sky" },
-            ]}
-            valueFormatter={(v) => `${v}k`}
-          />
-
-          <Card>
-            <CardHeader title="Eventos em Tempo Real" description="Últimas atualizações financeiras" />
-            <CardBody>
-              <ActivityFeed
-                events={[
-                  {
-                    id: "ev1",
-                    title: "Fatura FAT-9041 liquidada via PIX Corporativo",
-                    description: "TechNova Cloud S.A. · R$ 48.900,00",
-                    color: "emerald",
-                    timestamp: new Date(DASHBOARD_REF_TIME - 8 * 60_000),
-                  },
-                  {
-                    id: "ev2",
-                    title: "Upgrade de plano concluído",
-                    description: "Atlas Finanças migrou para Scale Up Anual",
-                    color: "indigo",
-                    timestamp: new Date(DASHBOARD_REF_TIME - 42 * 60_000),
-                  },
-                  {
-                    id: "ev3",
-                    title: "Conciliação bancária finalizada",
-                    description: "142 boletos compensados sem divergências",
-                    color: "blue",
-                    timestamp: new Date(DASHBOARD_REF_TIME - 120 * 60_000),
-                  },
-                ]}
-              />
-            </CardBody>
-          </Card>
-        </div>
-      </div>
+      {/* Full-width Invoices Table */}
+      <DataTable<InvoiceRow>
+        title="Faturas Recentes"
+        rows={RECENT_INVOICES}
+        columns={INVOICE_COLS}
+        rowKey={(r) => r.id}
+      />
     </div>
   );
 }
@@ -604,7 +531,7 @@ const INITIAL_CRM_COLUMNS: KanbanColumn[] = [
       },
       {
         id: "deal-2",
-        title: "Implantação Cloud — Rede Amazônica Log",
+        title: "Implantação Cloud — Vértice Logística",
         description: "R$ 42.500/ano · Migração dedicada",
         tags: ["Inbound", "Prioridade"],
         color: "blue",
@@ -713,43 +640,59 @@ function CrmTemplate() {
   };
 
   return (
-    <div id="crm" className="space-y-6">
-      <PageHeader
-        title="CRM & Pipeline de Vendas"
-        description="Acompanhe negociações ativas, previsão de fechamento (Forecast) e metas da equipe."
-        actions={
-          <Button
-            variant="primary"
-            size="sm"
-            leftIcon={<Plus size={14} />}
-            onClick={() => setDrawerOpen(true)}
-          >
-            Nova Oportunidade
-          </Button>
-        }
+    <div id="crm" className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            Pipeline Comercial
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            Negociações ativas, previsão de fechamento e etapas do funil.
+          </p>
+        </div>
+        <Button
+          variant="primary"
+          size="sm"
+          leftIcon={<Plus size={14} />}
+          onClick={() => setDrawerOpen(true)}
+        >
+          Nova Oportunidade
+        </Button>
+      </div>
+
+      {/* Unified Funnel Metric Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border rounded-lg border border-border bg-surface">
+        {[
+          { label: "Total em Pipeline", value: "R$ 748.400", delta: "+18,5%" },
+          { label: "Forecast Ponderado", value: "R$ 454.000", delta: "+11,2%" },
+          { label: "Taxa de Conversão", value: "34,8%", delta: "+4,1%" },
+        ].map((kpi) => (
+          <div key={kpi.label} className="flex items-baseline justify-between gap-2 px-4 py-3">
+            <div>
+              <span className="text-xs text-muted-foreground">{kpi.label}</span>
+              <p className="mt-0.5 text-xl font-semibold tracking-tight tabular-nums text-foreground">
+                {kpi.value}
+              </p>
+            </div>
+            <span className="rounded bg-success-soft px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-success-soft-foreground">
+              {kpi.delta}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Inline Filter Chips */}
+      <FilterChips
+        options={[
+          { value: "all", label: "Todas", count: 6 },
+          { value: "qualificacao", label: "Qualificação", count: 2 },
+          { value: "proposta", label: "Proposta", count: 2 },
+          { value: "negociacao", label: "Negociação", count: 1 },
+          { value: "ganho", label: "Ganho", count: 1 },
+        ]}
+        value={stageFilter}
+        onChange={(v) => setStageFilter((v as string) || "all")}
       />
-
-      {/* Funnel KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard title="Valor Total em Pipeline" value="R$ 748.400" trend={{ value: 18.5 }} color="indigo" />
-        <StatCard title="Forecast Ponderado (Mês)" value="R$ 454.000" trend={{ value: 11.2 }} color="emerald" />
-        <StatCard title="Taxa de Conversão (Win Rate)" value="34,8%" trend={{ value: 4.1 }} color="amber" />
-      </div>
-
-      {/* Filter chips bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3.5">
-        <FilterChips
-          options={[
-            { value: "all", label: "Todas as etapas", count: 6 },
-            { value: "qualificacao", label: "Qualificação", count: 2 },
-            { value: "proposta", label: "Proposta", count: 2 },
-            { value: "negociacao", label: "Negociação", count: 1 },
-            { value: "ganho", label: "Fechado Ganho", count: 1 },
-          ]}
-          value={stageFilter}
-          onChange={(v) => setStageFilter((v as string) || "all")}
-        />
-      </div>
 
       {/* Kanban */}
       <KanbanBoard columns={filteredColumns} />
@@ -883,37 +826,82 @@ const HELPDESK_CONVERSATIONS: ChatConversation[] = [
 
 function HelpdeskTemplate() {
   const [selectedTicket, setSelectedTicket] = useState("t1");
+  const [mobilePane, setMobilePane] = useState<"inbox" | "chat" | "profile">("chat");
 
   return (
-    <div id="helpdesk" className="space-y-6">
-      <PageHeader
-        title="Central Helpdesk Omnichannel"
-        description="Atendimento unificado via Chat ao vivo, E-mail e histórico completo do cliente."
-        badge={<Badge label="SLA 99,4% no prazo" tone="success" dot size="sm" />}
-      />
+    <div id="helpdesk" className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <h2 className="text-lg font-semibold tracking-tight text-foreground">
+              Central Helpdesk
+            </h2>
+            <Badge label="SLA 99,4%" tone="success" dot size="xs" />
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Fila de chamados, atendimento ao vivo e contexto 360° do cliente em um workspace unificado.
+          </p>
+        </div>
+      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Column 1: Ticket Inbox */}
-        <div className="lg:col-span-4 rounded-[var(--radius-card)] border border-border bg-surface overflow-hidden">
-          <div className="border-b border-border px-4 py-3 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Fila de Chamados (3)
+      {/* Mobile pane switcher (< lg) */}
+      <div className="grid grid-cols-3 gap-1 rounded-lg border border-border bg-surface-muted/60 p-1 lg:hidden">
+        {(
+          [
+            { id: "inbox", label: "Fila (3)" },
+            { id: "chat", label: "Atendimento" },
+            { id: "profile", label: "Cliente" },
+          ] as const
+        ).map((pane) => (
+          <button
+            key={pane.id}
+            type="button"
+            onClick={() => setMobilePane(pane.id)}
+            className={`min-h-8 cursor-pointer rounded-md px-2 py-1 text-xs font-medium transition-colors ${
+              mobilePane === pane.id
+                ? "bg-surface text-foreground shadow-2xs"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {pane.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Unified 3-Pane Split Workspace */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-lg border border-border bg-surface divide-y lg:divide-y-0 lg:divide-x divide-border overflow-hidden">
+        {/* Pane 1: Ticket Inbox */}
+        <div
+          className={`lg:col-span-3 ${
+            mobilePane === "inbox" ? "block" : "hidden lg:block"
+          }`}
+        >
+          <div className="border-b border-border px-3.5 py-2.5 flex items-center justify-between bg-surface-muted/40">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Fila (3)
             </span>
             <Badge label="2 novos" variant="primary" size="xs" />
           </div>
           <InboxList
             items={HELPDESK_TICKETS}
             selectedId={selectedTicket}
-            onSelect={setSelectedTicket}
+            onSelect={(id) => {
+              setSelectedTicket(id);
+              setMobilePane("chat");
+            }}
           />
         </div>
 
-        {/* Column 2: Chat / Email Responder */}
-        <div className="lg:col-span-5 rounded-[var(--radius-card)] border border-border bg-surface p-4">
-          <Tabs defaultValue="chat" variant="pills">
-            <TabsList className="mb-4">
-              <TabsTrigger value="chat">Chat em Tempo Real</TabsTrigger>
-              <TabsTrigger value="email">Responder por E-mail</TabsTrigger>
+        {/* Pane 2: Chat / Email Responder */}
+        <div
+          className={`min-w-0 lg:col-span-6 p-4 ${
+            mobilePane === "chat" ? "block" : "hidden lg:block"
+          }`}
+        >
+          <Tabs defaultValue="chat" variant="underline">
+            <TabsList className="mb-4 max-w-full overflow-x-auto">
+              <TabsTrigger value="chat">Chat ao Vivo</TabsTrigger>
+              <TabsTrigger value="email">E-mail</TabsTrigger>
             </TabsList>
 
             <TabsContent value="chat">
@@ -933,32 +921,34 @@ function HelpdeskTemplate() {
           </Tabs>
         </div>
 
-        {/* Column 3: Customer 360 Profile */}
-        <div className="lg:col-span-3 space-y-4">
+        {/* Pane 3: Customer 360 Profile */}
+        <div
+          className={`lg:col-span-3 p-4 space-y-5 bg-surface-muted/20 ${
+            mobilePane === "profile" ? "block" : "hidden lg:block"
+          }`}
+        >
           <DescriptionList
-            title="Ficha 360° do Cliente"
-            subtitle="TechNova Cloud S.A."
+            title="TechNova Cloud S.A."
+            subtitle="Perfil do cliente"
             layout="stacked"
             items={[
-              { label: "Plano Contratado", value: <Badge label="Enterprise Anual" variant="primary" size="xs" /> },
-              { label: "ID da Organização", value: "org_99481a7b", copyValue: "org_99481a7b" },
-              { label: "Gerente de Conta (CSM)", value: "Ana Souza" },
-              { label: "Saúde da Conta (Health)", value: <Badge label="Saudável (96/100)" tone="success" size="xs" dot /> },
+              { label: "Plano", value: <Badge label="Enterprise Anual" variant="primary" size="xs" /> },
+              { label: "Org ID", value: "org_99481a7b", copyValue: "org_99481a7b" },
+              { label: "CSM", value: "Ana Souza" },
+              { label: "Saúde", value: <Badge label="96/100" tone="success" size="xs" dot /> },
             ]}
           />
 
-          <Card>
-            <CardHeader title="Histórico do Chamado" />
-            <CardBody>
-              <Timeline
-                items={[
-                  { title: "Chamado aberto via Portal", date: "10:39", color: "primary" },
-                  { title: "Atribuído automaticamente", description: "Fila Engenharia N2", date: "10:40", color: "info" },
-                  { title: "Primeira resposta em 48s", description: "Dentro da meta de SLA VIP", date: "10:41", color: "success" },
-                ]}
-              />
-            </CardBody>
-          </Card>
+          <div className="pt-4 border-t border-border">
+            <p className="text-xs font-semibold text-foreground mb-3">Histórico</p>
+            <Timeline
+              items={[
+                { title: "Chamado aberto", date: "10:39", color: "primary" },
+                { title: "Fila Engenharia N2", date: "10:40", color: "info" },
+                { title: "1ª resposta em 48s", date: "10:41", color: "success" },
+              ]}
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -988,14 +978,18 @@ function SettingsTemplate() {
   const grantedTaskIds = sourcePerms.map((p) => String(p.id));
 
   return (
-    <div id="settings" className="space-y-6">
-      <PageHeader
-        title="Configurações & Segurança Corporativa"
-        description="Personalize identidade visual, políticas de segurança, chaves de API e controle de acesso RBAC."
-      />
+    <div id="settings" className="space-y-5">
+      <div>
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">
+          Configurações & Segurança
+        </h2>
+        <p className="text-xs text-muted-foreground">
+          Identidade visual, domínios CORS, controle de acesso RBAC e chaves de API.
+        </p>
+      </div>
 
       <Tabs defaultValue="general" variant="underline">
-        <TabsList className="mb-6">
+        <TabsList className="mb-6 max-w-full overflow-x-auto">
           <TabsTrigger value="general">Identidade & Domínios</TabsTrigger>
           <TabsTrigger value="rbac">Controle de Acesso (RBAC)</TabsTrigger>
           <TabsTrigger value="security">API Keys & 2FA</TabsTrigger>
@@ -1073,7 +1067,7 @@ function SettingsTemplate() {
                   />
                   <CardBody>
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-medium text-muted-foreground">Modo de Acesso:</span>
                         <ToggleGroup
                           type="single"
@@ -1093,7 +1087,7 @@ function SettingsTemplate() {
                         defaultAllow={false}
                       >
                         <div className="space-y-3 pt-2 border-t border-border">
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs text-muted-foreground">
                               Requer <code className="font-mono text-brand">users.write</code>:
                             </span>
@@ -1108,7 +1102,7 @@ function SettingsTemplate() {
                             </Button>
                           </div>
 
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs text-muted-foreground">
                               Requer <code className="font-mono text-brand">api.keys</code>:
                             </span>
@@ -1123,7 +1117,7 @@ function SettingsTemplate() {
                             </Button>
                           </div>
 
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs text-muted-foreground">
                               Requer <code className="font-mono text-brand">reports.export</code>:
                             </span>
@@ -1265,75 +1259,51 @@ function CatalogTemplate() {
 
   return (
     <div id="catalog" className="space-y-6">
-      {/* Flash Sale Banner with Countdown */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border border-brand-border bg-gradient-to-r from-brand-soft via-surface to-brand-soft/40 p-5">
-        <div className="space-y-1">
-          <Badge label="Oferta Corporativa Relâmpago" variant="primary" size="xs" />
-          <h2 className="text-xl font-black text-foreground">
-            Equipamentos para Equipes de Alta Performance
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            Catálogo B2B & Checkout Corporativo
           </h2>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            Faturamento faturado em até 12x sem juros ou 10% OFF no PIX Corporativo.
+          <p className="text-xs text-muted-foreground">
+            Equipamentos corporativos com faturamento para CNPJ, 10% OFF no PIX e garantia on-site.
           </p>
         </div>
-
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Encerra em:
-          </span>
-          <Countdown seconds={20539} size="sm" variant="boxed" showDays={false} />
-        </div>
+        <Badge label="Faturamento CNPJ" variant="neutral" size="sm" />
       </div>
 
-      {/* Marquee benefits */}
-      <Marquee duration={24} className="rounded-[var(--radius-card)] border border-border bg-surface py-2.5">
-        {[
-          "Frete Expresso Segurado para todo o Brasil",
-          "Garantia Corporativa On-Site de 36 meses",
-          "Faturamento Direto para CNPJ",
-          "Suporte Técnico 24/7 Dedicado",
-          "Nota Fiscal Eletrônica Instantânea",
-        ].map((item) => (
-          <div key={item} className="inline-flex items-center gap-2 px-3 text-xs font-medium text-muted-foreground">
-            <Sparkles size={13} className="text-brand" />
-            <span>{item}</span>
-          </div>
-        ))}
-      </Marquee>
-
       {/* Product Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {CATALOG_PRODUCTS.map((prod) => (
           <div
             key={prod.id}
-            className="flex flex-col justify-between rounded-[var(--radius-card)] border border-border bg-surface p-4 transition-shadow hover:shadow-md"
+            className="flex flex-col justify-between rounded-lg border border-border bg-surface p-4 transition-colors hover:border-border-strong"
           >
             <div>
-              <div className="relative mb-3">
+              <div className="relative mb-3 overflow-hidden rounded-md">
                 <HoverGallery images={prod.images} aspectClassName="aspect-[16/10]" />
-                <div className="absolute top-2.5 left-2.5 z-10">
-                  <Badge label={prod.badge} variant="primary" solid size="xs" />
+                <div className="absolute top-2 left-2 z-10">
+                  <Badge label={prod.badge} variant="neutral" size="xs" />
                 </div>
               </div>
               <span className="text-[11px] font-medium text-muted-foreground">{prod.category}</span>
-              <h3 className="text-base font-bold text-foreground mt-0.5">
+              <h3 className="text-sm font-semibold text-foreground mt-0.5">
                 {prod.name}
               </h3>
               <div className="flex items-center gap-2 mt-1.5">
                 <RatingField value={prod.rating} allowHalf readOnly size="sm" />
-                <span className="text-xs text-muted-foreground">({prod.reviews} avaliações)</span>
+                <span className="text-xs text-muted-foreground">({prod.reviews})</span>
               </div>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-border flex items-center justify-between">
+            <div className="mt-4 pt-3 border-t border-border flex items-center justify-between">
               <div>
-                <span className="text-[11px] text-muted-foreground block">Valor unitário</span>
-                <span className="text-lg font-black text-foreground">
+                <span className="text-[11px] text-muted-foreground block">Unitário</span>
+                <span className="text-base font-semibold tabular-nums text-foreground">
                   R$ {prod.price.toLocaleString("pt-BR")}
                 </span>
               </div>
               <Button
-                variant="primary"
+                variant="outline"
                 size="sm"
                 onClick={() => {
                   toast.success(`${prod.name} adicionado ao pedido!`);
@@ -1347,73 +1317,74 @@ function CatalogTemplate() {
       </div>
 
       {/* Interactive Checkout Box */}
-      <Card>
-        <CardHeader
-          title="Finalização Rápida de Pedido (Checkout B2B)"
-          description="Exemplo combinando Stepper, RadioGroupField em modo Cards e resumo financeiro"
+      <div className="rounded-lg border border-border bg-surface p-5 space-y-5">
+        <div>
+          <h3 className="text-sm font-semibold text-foreground">
+            Checkout B2B
+          </h3>
+          <p className="text-xs text-muted-foreground">
+            Fluxo de fechamento com etapas e seleção de modalidade de pagamento.
+          </p>
+        </div>
+
+        <Stepper
+          activeStep={checkoutStep}
+          steps={[
+            { title: "Identificação CNPJ", description: "Dados de faturamento" },
+            { title: "Pagamento", description: "PIX, Boleto ou Cartão" },
+            { title: "Confirmação", description: "Emissão de NF-e" },
+          ]}
         />
-        <CardBody>
-          <div className="space-y-6">
-            <Stepper
-              activeStep={checkoutStep}
-              steps={[
-                { title: "Identificação CNPJ", description: "Dados de faturamento" },
-                { title: "Forma de Pagamento", description: "PIX, Boleto ou Cartão" },
-                { title: "Confirmação", description: "Emissão de NF-e" },
-              ]}
-            />
 
-            <RadioGroupField
-              label="Selecione a Modalidade de Pagamento"
-              variant="cards"
-              columns={3}
-              value={paymentMethod}
-              onChange={setPaymentMethod}
-              options={[
-                {
-                  value: "pix",
-                  label: "PIX Corporativo (-10%)",
-                  description: "Aprovação instantânea com desconto aplicado na hora.",
-                },
-                {
-                  value: "boleto",
-                  label: "Boleto Faturado 28 dias",
-                  description: "Exclusivo para empresas com cadastro aprovado.",
-                },
-                {
-                  value: "card",
-                  label: "Cartão Corporativo (até 12x)",
-                  description: "Parcelamento sem juros com confirmação imediata.",
-                },
-              ]}
-            />
+        <RadioGroupField
+          label="Modalidade de Pagamento"
+          variant="cards"
+          columns={3}
+          value={paymentMethod}
+          onChange={setPaymentMethod}
+          options={[
+            {
+              value: "pix",
+              label: "PIX Corporativo (-10%)",
+              description: "Aprovação instantânea com desconto aplicado na hora.",
+            },
+            {
+              value: "boleto",
+              label: "Boleto Faturado 28 dias",
+              description: "Para empresas com limite de crédito aprovado.",
+            },
+            {
+              value: "card",
+              label: "Cartão Corporativo (até 12x)",
+              description: "Parcelamento sem juros com confirmação imediata.",
+            },
+          ]}
+        />
 
-            <div className="flex items-center justify-between pt-2 border-t border-border">
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={checkoutStep === 0}
-                onClick={() => setCheckoutStep((s) => Math.max(0, s - 1))}
-              >
-                Etapa Anterior
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => {
-                  if (checkoutStep < 2) {
-                    setCheckoutStep((s) => s + 1);
-                  } else {
-                    toast.success("Pedido corporativo #98412 confirmado com sucesso!");
-                  }
-                }}
-              >
-                {checkoutStep < 2 ? "Avançar Etapa" : "Finalizar Pedido Corporativo"}
-              </Button>
-            </div>
-          </div>
-        </CardBody>
-      </Card>
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={checkoutStep === 0}
+            onClick={() => setCheckoutStep((s) => Math.max(0, s - 1))}
+          >
+            Etapa Anterior
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => {
+              if (checkoutStep < 2) {
+                setCheckoutStep((s) => s + 1);
+              } else {
+                toast.success("Pedido corporativo #98412 confirmado com sucesso!");
+              }
+            }}
+          >
+            {checkoutStep < 2 ? "Avançar Etapa" : "Finalizar Pedido"}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

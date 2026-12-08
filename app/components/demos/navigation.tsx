@@ -23,6 +23,7 @@ import Kbd, { KbdGroup } from "@/components/Kbd";
 import Dock from "@/components/Dock";
 import TableOfContents from "@/components/TableOfContents";
 import { SectionHeader, DemoCard, PropsTable } from "@/app/showcase/_shared";
+import { SORTED_REGISTRY } from "@/app/components/registry";
 import Footer from "@/components/Footer";
 
 const DEMO_APPS: AppItem[] = [
@@ -1113,7 +1114,7 @@ function DockShowcaseDemo() {
       }}
       items={[
         { id: "painel", label: "Dashboard", icon: <LayoutDashboard size={18} /> },
-        { id: "componentes", label: "Componentes", icon: <Code2 size={18} />, badge: "75+" },
+        { id: "componentes", label: "Componentes", icon: <Code2 size={18} />, badge: String(SORTED_REGISTRY.length) },
         { id: "analytics", label: "Analytics", icon: <BarChart2 size={18} />, badge: 3 },
         { id: "usuarios", label: "Usuários", icon: <Users size={18} /> },
         { id: "config", label: "Configurações", icon: <Settings size={18} /> },

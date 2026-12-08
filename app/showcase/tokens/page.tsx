@@ -115,9 +115,9 @@ const SHADOW_TOKENS = [
 ];
 
 const INVENTORY_ROWS = [
-  { sku: "BL-EST-104", produto: "Sofá Retrátil 3 Lugares Linho Bege", categoria: "Eletrônicos", filial: "São Paulo — Centro (SP)", telefone: "(11) 3221-4010", estoque: 14, preco: "R$ 3.490,00", entrega: "48h · Frota Própria", status: "Disponível" },
-  { sku: "BL-ELT-219", produto: "Geladeira Frost Free Duplex 410L Inox", categoria: "Acessórios", filial: "Curitiba — Vieiralves (PR)", telefone: "(41) 3304-8820", estoque: 9, preco: "R$ 4.199,00", entrega: "24h · CD Curitiba", status: "Disponível" },
-  { sku: "BL-COL-087", produto: "Conjunto Box Queen Molas Ensacadas", categoria: "Periféricos", filial: "Campinas — Av. Brasil (SP)", telefone: "(11) 3422-1190", estoque: 4, preco: "R$ 2.890,00", entrega: "72h · Rota BR-364", status: "Estoque Baixo" },
+  { sku: "CLD-104", produto: "API Gateway Edge Node (32 vCPU)", categoria: "Rede", filial: "São Paulo — sa-east-1 (SP)", telefone: "(11) 3221-4010", estoque: 14, preco: "R$ 3.490,00", entrega: "Ativação imediata", status: "Disponível" },
+  { sku: "CLD-219", produto: "Cluster PostgreSQL HA NVMe 2TB", categoria: "Banco de Dados", filial: "Curitiba — br-south-1 (PR)", telefone: "(41) 3304-8820", estoque: 9, preco: "R$ 4.199,00", entrega: "SLA 99,95%", status: "Disponível" },
+  { sku: "CLD-087", produto: "Workers Assíncronos Dedicados", categoria: "Computação", filial: "Campinas — sa-east-2 (SP)", telefone: "(19) 3422-1190", estoque: 4, preco: "R$ 2.890,00", entrega: "Auto-scaling", status: "Capacidade Baixa" },
   { sku: "BL-MOV-332", produto: "Guarda-Roupa 6 Portas Carvalho / Off-White", categoria: "Dormitórios", filial: "Ribeirão Preto — Setor 01 (SP)", telefone: "(11) 3535-2700", estoque: 7, preco: "R$ 2.150,00", entrega: "Montagem inclusa", status: "Disponível" },
   { sku: "BL-ELT-512", produto: "Lavadora de Roupas 12kg Inverter Branca", categoria: "Lavanderia", filial: "Florianópolis — Av. Major Amarante (SP)", telefone: "(11) 3321-6540", estoque: 11, preco: "R$ 2.649,00", entrega: "48h · Frota Própria", status: "Disponível" },
   { sku: "BL-TV-601", produto: "Smart TV 55\" 4K UHD HDR10+", categoria: "Eletrônicos", filial: "Itacoatiara — Centro (PR)", telefone: "(41) 3521-3180", estoque: 2, preco: "R$ 2.999,00", entrega: "72h · Fluvial/Rodov.", status: "Reposição" },
@@ -172,7 +172,7 @@ function TokenSwatch({
             </span>
           ) : (
             <Copy
-              className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shrink-0"
+              className="h-3 w-3 text-muted-foreground opacity-60 sm:opacity-0 sm:group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shrink-0"
               aria-hidden="true"
             />
           )}
@@ -455,7 +455,12 @@ export default function TokensPage() {
         <p className="text-xs text-muted-foreground mb-3">
           Role a tabela horizontalmente para observar as sombras laterais progressivas (<code className="font-mono text-brand">.lopes-scroll-hint-left</code> / <code className="font-mono text-brand">.lopes-scroll-hint-right</code>) controladas via <code className="font-mono">@container scroll-state(scrollable: left | right)</code> sem JavaScript.
         </p>
-        <div className="lopes-scroll-shadow-x flex rounded-[var(--radius-card)] border border-border bg-surface">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Tabela de estoque com rolagem horizontal"
+          className="lopes-scroll-shadow-x flex rounded-[var(--radius-card)] border border-border bg-surface"
+        >
           <div className="lopes-scroll-hint-left" aria-hidden="true" />
           <table className="min-w-[960px] w-full text-xs">
             <thead className="bg-surface-muted border-b border-border text-muted-foreground">

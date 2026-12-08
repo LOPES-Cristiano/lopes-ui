@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/Toast";
 import SiteHeader from "@/app/_components/SiteHeader";
 import AppSidebar from "@/app/_components/AppSidebar";
+import MobileBottomNav from "@/app/_components/MobileBottomNav";
 import { ShellProvider } from "@/components/ShellContext";
 import { ThemeProvider, ThemeScript } from "@/components/ThemeContext";
 import { cookies } from "next/headers";
@@ -55,6 +56,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   colorScheme: "light dark",
 };
 
@@ -71,7 +75,7 @@ export default async function RootLayout({
       <head>
         <ThemeScript />
       </head>
-      <body className="min-h-dvh w-full flex flex-col bg-background text-foreground antialiased">
+      <body className="min-h-dvh w-full flex flex-col bg-background text-foreground antialiased [scroll-padding-bottom:calc(4.5rem+env(safe-area-inset-bottom,0px))] md:[scroll-padding-bottom:0px]">
         <ThemeProvider>
           <Toaster position="top-right" maxToasts={6} />
           <ShellProvider defaultCollapsed={sidebarCollapsed} defaultHasSidebar>
@@ -82,6 +86,7 @@ export default async function RootLayout({
                 {children}
               </div>
             </div>
+            <MobileBottomNav />
           </ShellProvider>
         </ThemeProvider>
       </body>

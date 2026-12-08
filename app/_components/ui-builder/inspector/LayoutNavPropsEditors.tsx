@@ -132,8 +132,8 @@ export default function LayoutNavPropsEditors({
           </div>
           <Switch
             size="sm"
-            label="Barra Superior de Destaque (Accent)"
-            checked={asBool(p.accent, true)}
+            label="Destaque Semântico (Accent)"
+            checked={asBool(p.accent, false)}
             onChange={(v) => updateSingleProp("accent", v)}
           />
           <Switch

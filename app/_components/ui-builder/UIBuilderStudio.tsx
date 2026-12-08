@@ -10,8 +10,12 @@ import React, {
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  Crosshair,
   Lock,
+  PanelLeft,
+  PanelRight,
   PenTool,
+  Play,
   Sparkles,
 } from "lucide-react";
 import ConfirmDialog from "@/components/confirm/ConfirmDialog";
@@ -266,10 +270,21 @@ function UIBuilderStudioCore() {
   const fitZoomToViewport = useCallback(() => {
     const vp = viewportRef.current;
     if (!vp) return;
-    const availW = Math.max(320, vp.clientWidth - RULER_SIZE - CANVAS_PAD * 2 - 24);
-    const ratio = Math.min(1.25, Math.max(0.25, Number((availW / config.width).toFixed(2))));
+    const horizontalChrome = isEasyMode ? 32 : RULER_SIZE + 32;
+    const availW = Math.max(220, vp.clientWidth - horizontalChrome);
+    const ratio = Math.min(1.25, Math.max(0.22, Number((availW / config.width).toFixed(2))));
     setZoom(ratio);
-  }, [config.width]);
+  }, [config.width, isEasyMode]);
+
+  // Auto-fit artboard zoom on mobile viewports after mount so the canvas fits the screen
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      const frame = window.requestAnimationFrame(() => {
+        fitZoomToViewport();
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [fitZoomToViewport]);
 
   // Smart Magnetic Snap computation for dragging/resizing
   const computeSmartSnap = useCallback(
@@ -1002,7 +1017,7 @@ function UIBuilderStudioCore() {
       }}
       className={cn(
         "flex flex-col bg-surface-muted text-foreground overflow-hidden",
-        isFullscreen ? "fixed inset-0 z-[500]" : "h-[calc(100vh-4rem)] w-full",
+        isFullscreen ? "fixed inset-0 z-[500]" : "h-[calc(100dvh-3.5rem)] w-full",
       )}
     >
       {/* Accessible Live Region for Screen Readers */}
@@ -1093,11 +1108,19 @@ function UIBuilderStudioCore() {
             {showLeftCatalog && (
               <>
                 <div
-                  className="fixed inset-0 z-30 bg-black/40 backdrop-blur-[1px] lg:hidden"
+                  className={cn(
+                    "fixed inset-x-0 bottom-0 z-30 bg-black/40 backdrop-blur-[1px] lg:hidden",
+                    isFullscreen ? "top-0" : "top-14",
+                  )}
                   onClick={() => setShowLeftCatalog(false)}
                   aria-hidden="true"
                 />
-                <div className="fixed inset-y-0 left-0 z-40 flex h-full lg:static lg:z-auto">
+                <div
+                  className={cn(
+                    "fixed bottom-0 left-0 z-40 flex max-w-[88vw] lg:static lg:z-auto lg:h-full lg:max-w-none",
+                    isFullscreen ? "top-0" : "top-14",
+                  )}
+                >
                   {isEasyMode && !showAllCatalogInEasy ? (
                     <EasyCatalogSidebar
                       activeDrawType={isDrawMode ? drawToolType : null}
@@ -1596,6 +1619,12 @@ function UIBuilderStudioCore() {
                               onMouseLeave={() =>
                                 setHoveredId((prev) => (prev === el.id ? null : prev))
                               }
+                              onTouchStart={(e) => {
+                                if (isPanMode || isDrawMode) return;
+                                e.stopPropagation();
+                                const groupExpanded = expandGroups(config.elements, [el.id]);
+                                setSelectedIds(groupExpanded);
+                              }}
                               onMouseDown={(e) => {
                                 if (isPanMode || e.button !== 0) return;
                                 // Allow drawing a new component on top of existing elements (Paint-style!)
@@ -1777,7 +1806,13 @@ function UIBuilderStudioCore() {
                                       <div
                                         key={h.dir}
                                         style={{ cursor: h.cursor }}
-                                        onMouseDown={(e) => {
+                                        onTouchStart={(e) => {
+                                if (isPanMode || isDrawMode) return;
+                                e.stopPropagation();
+                                const groupExpanded = expandGroups(config.elements, [el.id]);
+                                setSelectedIds(groupExpanded);
+                              }}
+                              onMouseDown={(e) => {
                                           e.stopPropagation();
                                           e.preventDefault();
                                           const pt = clientToCanvas(e.clientX, e.clientY);
@@ -1982,11 +2017,19 @@ function UIBuilderStudioCore() {
             {showRightInspector && (
               <>
                 <div
-                  className="fixed inset-0 z-30 bg-black/40 backdrop-blur-[1px] lg:hidden"
+                  className={cn(
+                    "fixed inset-x-0 bottom-0 z-30 bg-black/40 backdrop-blur-[1px] lg:hidden",
+                    isFullscreen ? "top-0" : "top-14",
+                  )}
                   onClick={() => setShowRightInspector(false)}
                   aria-hidden="true"
                 />
-                <div className="fixed inset-y-0 right-0 z-40 flex h-full lg:static lg:z-auto">
+                <div
+                  className={cn(
+                    "fixed bottom-0 right-0 z-40 flex max-w-[90vw] lg:static lg:z-auto lg:h-full lg:max-w-none",
+                    isFullscreen ? "top-0" : "top-14",
+                  )}
+                >
                   <UIBuilderInspector
                     config={config}
                     selectedIds={selectedIds}
@@ -2033,6 +2076,98 @@ function UIBuilderStudioCore() {
           />
         )}
       </div>
+
+      {/* Mobile Studio Bottom Bar (< lg) */}
+      <nav
+        aria-label="Controles mobile do UI Builder"
+        className="shrink-0 border-t border-border bg-surface/95 backdrop-blur-md lg:hidden select-none"
+        style={{
+          paddingBottom: "env(safe-area-inset-bottom, 0px)",
+          paddingLeft: "env(safe-area-inset-left, 0px)",
+          paddingRight: "env(safe-area-inset-right, 0px)",
+        }}
+      >
+        <div className="grid h-14 grid-cols-4 items-stretch">
+          <button
+            type="button"
+            onClick={() => {
+              if (mode !== "canvas") setMode("canvas");
+              setShowRightInspector(false);
+              setShowLeftCatalog((v) => !v);
+            }}
+            className={cn(
+              "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors cursor-pointer",
+              showLeftCatalog && mode === "canvas"
+                ? "text-brand font-semibold"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <PanelLeft size={17} aria-hidden="true" />
+            <span>Blocos</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={fitZoomToViewport}
+            className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            <Crosshair size={17} aria-hidden="true" />
+            <span>Ajustar ({Math.round(zoom * 100)}%)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setShowLeftCatalog(false);
+              setShowRightInspector(false);
+              setMode((m) => (m === "preview" ? "canvas" : "preview"));
+            }}
+            className={cn(
+              "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors cursor-pointer",
+              mode === "preview"
+                ? "text-brand font-semibold"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {mode === "preview" ? (
+              <>
+                <PenTool size={17} aria-hidden="true" />
+                <span>Editar</span>
+              </>
+            ) : (
+              <>
+                <Play size={17} aria-hidden="true" />
+                <span>Preview</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (mode !== "canvas") setMode("canvas");
+              setShowLeftCatalog(false);
+              setShowRightInspector((v) => !v);
+            }}
+            className={cn(
+              "relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors cursor-pointer",
+              showRightInspector && mode === "canvas"
+                ? "text-brand font-semibold"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <span className="relative">
+              <PanelRight size={17} aria-hidden="true" />
+              {selectedIds.length > 0 && (
+                <span className="absolute -right-2 -top-1 flex size-4 items-center justify-center rounded-full bg-brand text-[9px] font-bold text-brand-foreground">
+                  {selectedIds.length}
+                </span>
+              )}
+            </span>
+            <span>Ajustes</span>
+          </button>
+        </div>
+      </nav>
 
       {/* 4. RIGHT-CLICK CONTEXT MENU PORTAL */}
       <StudioContextMenu
@@ -2104,7 +2239,7 @@ export default function UIBuilderStudio() {
 
   if (!isClient) {
     return (
-      <div className="h-[calc(100vh-4rem)] w-full flex flex-col bg-surface-muted animate-pulse">
+      <div className="h-[calc(100dvh-3.5rem)] w-full flex flex-col bg-surface-muted animate-pulse">
         <div className="h-13 border-b border-border bg-surface" />
         <div className="h-10 border-b border-border bg-surface-muted/80" />
         <div className="flex-1 flex">

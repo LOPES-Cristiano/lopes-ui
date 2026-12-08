@@ -57,10 +57,10 @@ function CopyCommand({ command }: { command: string }) {
       type="button"
       onClick={handleCopy}
       aria-label="Copiar comando de instalação"
-      className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-border bg-muted/40 px-3 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+      className="inline-flex h-10 sm:h-9 w-full sm:w-auto max-w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-muted/40 px-3 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
     >
       <Terminal className="size-3.5 shrink-0" aria-hidden="true" />
-      <span>{command}</span>
+      <span className="truncate">{command}</span>
       {copied ? (
         <Check className="size-3.5 shrink-0 text-success" aria-hidden="true" />
       ) : (
@@ -78,35 +78,35 @@ export default function Home() {
   return (
     <main className="flex-1 min-w-0 bg-background">
       {/* Hero */}
-      <section className="mx-auto max-w-5xl px-4 pb-12 pt-16 text-center sm:px-8 sm:pt-24 sm:pb-16">
+      <section className="mx-auto max-w-5xl px-4 pb-10 pt-10 text-center sm:px-8 sm:pt-24 sm:pb-16">
         <Link
           href="/showcase/animations"
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 sm:mb-6 sm:px-3.5 sm:py-1"
         >
-          <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
-          <span>Lopes UI v1.5 — {SORTED_REGISTRY.length} componentes, Isometric & Variante Animated</span>
-          <ArrowRight className="size-3 text-muted-foreground" aria-hidden="true" />
+          <span className="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+          <span className="truncate">Lopes UI v1.5 — {SORTED_REGISTRY.length} componentes & Animated</span>
+          <ArrowRight className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
         </Link>
 
-        <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight text-foreground text-balance sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+        <h1 className="mx-auto max-w-3xl text-3xl font-semibold tracking-tight text-foreground text-balance sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
           A base para seus produtos em React e Next.js
         </h1>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground text-pretty sm:mt-5 sm:text-lg">
           Componentes acessíveis, tipados e prontos para produção com Tailwind CSS v4, Radix UI,
           controle de acesso RBAC nativo e tokens claro/escuro consistentes.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <Link
             href="/components"
-            className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[var(--shadow-control)] transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="inline-flex h-10 sm:h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[var(--shadow-control)] transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             Explorar Componentes
           </Link>
           <Link
             href="/templates"
-            className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground shadow-2xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="inline-flex h-10 sm:h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground shadow-2xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             Ver Templates
           </Link>
@@ -115,9 +115,9 @@ export default function Home() {
       </section>
 
       {/* Live Preview Window (shadcn-style) */}
-      <section className="mx-auto max-w-[90rem] px-4 pb-16 sm:px-8">
+      <section className="mx-auto max-w-[90rem] px-4 pb-12 sm:px-8 sm:pb-16">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-1">
+          <div className="flex w-full items-center gap-1 overflow-x-auto rounded-lg border border-border bg-muted/40 p-1 sm:w-auto">
             {PREVIEW_TABS.map((tab) => {
               const active = previewTab === tab.id;
               return (
@@ -126,7 +126,7 @@ export default function Home() {
                   type="button"
                   onClick={() => setPreviewTab(tab.id)}
                   className={cn(
-                    "cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                    "min-h-9 flex-1 whitespace-nowrap cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 sm:min-h-0 sm:flex-initial sm:py-1",
                     active
                       ? "bg-background text-foreground shadow-2xs"
                       : "text-muted-foreground hover:text-foreground",
@@ -149,8 +149,8 @@ export default function Home() {
         <div className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-background shadow-[var(--shadow-card)]">
           {previewTab === "overview" && (
             <div className="grid grid-cols-1 divide-y divide-border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-              <div className="p-6 lg:col-span-2">
-                <div className="mb-4 flex items-center justify-between">
+              <div className="min-w-0 p-4 sm:p-6 lg:col-span-2">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-xs font-medium text-muted-foreground">Receita consolidada</p>
                     <p className="mt-0.5 text-2xl font-semibold tracking-tight tabular-nums text-foreground">
@@ -177,7 +177,7 @@ export default function Home() {
                 />
               </div>
 
-              <div className="flex flex-col justify-between gap-6 p-6">
+              <div className="flex min-w-0 flex-col justify-between gap-6 p-4 sm:p-6">
                 <div className="space-y-4">
                   <div>
                     <h3 className="text-sm font-semibold text-foreground">Controles do Sistema</h3>
@@ -220,8 +220,8 @@ export default function Home() {
           )}
 
           {previewTab === "forms" && (
-            <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
-              <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-5 p-4 sm:gap-6 sm:p-6 md:grid-cols-2">
+              <div className="min-w-0 space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-foreground">Cadastro de Unidade</h3>
                   <p className="text-xs text-muted-foreground">
@@ -230,7 +230,7 @@ export default function Home() {
                 </div>
                 <TextField label="Nome da filial" defaultValue="Unidade Centro — São Paulo (SP)" />
                 <TextField label="Telefone comercial" defaultValue="(11) 3214-8800" />
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-2 pt-1">
                   <Button variant="primary" size="sm">
                     Salvar unidade
                   </Button>
@@ -242,7 +242,7 @@ export default function Home() {
                   </Link>
                 </div>
               </div>
-              <div className="rounded-lg border border-border bg-muted/30 p-4">
+              <div className="min-w-0 rounded-lg border border-border bg-muted/30 p-3 sm:p-4">
                 <CodeBlock
                   filename="UnidadeForm.tsx"
                   language="tsx"
@@ -253,8 +253,8 @@ export default function Home() {
           )}
 
           {previewTab === "rbac" && (
-            <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
-              <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-5 p-4 sm:gap-6 sm:p-6 md:grid-cols-2">
+              <div className="min-w-0 space-y-3">
                 <Badge label="AccessControlProvider" variant="info" size="xs" />
                 <h3 className="text-base font-semibold text-foreground">
                   Controle de acesso nativo via <code className="font-mono text-sm">componentId</code>
@@ -266,14 +266,14 @@ export default function Home() {
                 <div className="pt-1">
                   <Link
                     href="/showcase/enterprise"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium text-foreground hover:bg-muted"
+                    className="inline-flex h-9 sm:h-8 items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium text-foreground hover:bg-muted"
                   >
                     Explorar Padrões Corporativos
                     <ArrowRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
-              <div className="rounded-lg border border-border bg-muted/30 p-4">
+              <div className="min-w-0 rounded-lg border border-border bg-muted/30 p-3 sm:p-4">
                 <CodeBlock
                   filename="ExportButton.tsx"
                   language="tsx"
@@ -349,17 +349,17 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="space-y-8 border-l border-border pl-6">
-          <div className="relative space-y-2">
-            <span className="absolute -left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
+        <div className="space-y-8 border-l border-border pl-5 sm:pl-6">
+          <div className="relative min-w-0 space-y-2">
+            <span className="absolute -left-[29px] sm:-left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
               1
             </span>
             <h3 className="text-sm font-semibold text-foreground">Instale o pacote</h3>
             <CodeBlock filename="terminal" language="bash" code={INSTALL_CODE} />
           </div>
 
-          <div className="relative space-y-2">
-            <span className="absolute -left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
+          <div className="relative min-w-0 space-y-2">
+            <span className="absolute -left-[29px] sm:-left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
               2
             </span>
             <h3 className="text-sm font-semibold text-foreground">Configure com a CLI</h3>
@@ -370,8 +370,8 @@ export default function Home() {
             <CodeBlock filename="terminal" language="bash" code={INIT_CODE} />
           </div>
 
-          <div className="relative space-y-2">
-            <span className="absolute -left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
+          <div className="relative min-w-0 space-y-2">
+            <span className="absolute -left-[29px] sm:-left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
               3
             </span>
             <h3 className="text-sm font-semibold text-foreground">Importe e use</h3>

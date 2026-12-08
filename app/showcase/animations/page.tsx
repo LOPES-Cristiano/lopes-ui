@@ -389,7 +389,7 @@ export default function AnimationsShowcasePage() {
                 Disparar nas 6 posições
               </Button>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {TOAST_POSITIONS.map((p) => {
                 const active = toastPos === p.value;
                 return (

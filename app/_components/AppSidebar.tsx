@@ -9,6 +9,8 @@ import { COMPONENT_LINKS, SIDEBAR_GROUPS, hasDocsSidebar, type DocsLink } from "
 
 /** Evento disparado quando a URL muda via history.replaceState (ex.: feed /components). */
 export const HASH_EVENT = "lopes:hashchange";
+/** Evento disparado quando o usuário clica num link com #hash da mesma rota (Next.js Link usa pushState e não dispara hashchange). */
+export const NAVIGATE_HASH_EVENT = "lopes:navigate-hash";
 
 function subscribeHash(cb: () => void) {
   window.addEventListener("hashchange", cb);
@@ -37,21 +39,39 @@ function isActive(link: DocsLink, pathname: string, hash: string) {
 
 function NavLink({
   link,
+  pathname,
   active,
   onNavigate,
 }: {
   link: DocsLink;
+  pathname: string;
   active: boolean;
   onNavigate?: () => void;
 }) {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const [linkPath, anchor] = link.href.split("#");
+    if (anchor && linkPath === pathname) {
+      e.preventDefault();
+      const nextHash = `#${anchor}`;
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, "", `${linkPath}${nextHash}`);
+      }
+      window.dispatchEvent(new Event(HASH_EVENT));
+      window.dispatchEvent(
+        new CustomEvent(NAVIGATE_HASH_EVENT, { detail: { slug: anchor } }),
+      );
+    }
+    onNavigate?.();
+  };
+
   return (
     <Link
       href={link.href}
-      onClick={onNavigate}
+      onClick={handleClick}
       aria-current={active ? "page" : undefined}
       data-active={active || undefined}
       className={cn(
-        "group flex h-8 w-full items-center gap-2 rounded-md px-2 text-[13px] transition-colors",
+        "group flex min-h-10 md:min-h-0 md:h-8 w-full items-center gap-2 rounded-md px-2.5 md:px-2 text-sm md:text-[13px] transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         active
           ? "bg-muted font-medium text-foreground"
@@ -83,7 +103,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
         <div key={group.title} className="flex flex-col gap-0.5">
           <h4 className="mb-1 px-2 text-xs font-medium text-muted-foreground/80">{group.title}</h4>
           {group.items.map((link) => (
-            <NavLink key={link.href} link={link} active={isActive(link, pathname, hash)} onNavigate={onNavigate} />
+            <NavLink key={link.href} link={link} pathname={pathname} active={isActive(link, pathname, hash)} onNavigate={onNavigate} />
           ))}
         </div>
       ))}
@@ -104,14 +124,14 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
             onChange={(e) => setFilter(e.target.value)}
             placeholder="Filtrar componentes…"
             aria-label="Filtrar componentes"
-            className="h-8 w-full rounded-md border border-border bg-transparent pl-7 pr-2 text-[13px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="h-10 md:h-8 w-full rounded-md border border-border bg-transparent pl-8 md:pl-7 pr-2 text-sm md:text-[13px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           />
         </div>
         {components.length === 0 && (
           <p className="px-2 py-1.5 text-[13px] text-muted-foreground">Nenhum componente encontrado.</p>
         )}
         {components.map((link) => (
-          <NavLink key={link.title} link={link} active={isActive(link, pathname, hash)} onNavigate={onNavigate} />
+          <NavLink key={link.title} link={link} pathname={pathname} active={isActive(link, pathname, hash)} onNavigate={onNavigate} />
         ))}
       </div>
     </nav>

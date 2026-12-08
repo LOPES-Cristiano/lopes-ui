@@ -192,7 +192,7 @@ lopes-ui/
 │   ├── showcase/             # Vitrines por domínio (cascas finas sobre app/components/demos)
 │   ├── templates/  ui-builder/  access-denied/  cause-error/
 ├── cli/index.ts              # Binário `npx lopes-ui init`
-├── components/               # Código-fonte da biblioteca (~135 componentes .tsx na raiz)
+├── components/               # Código-fonte da biblioteca (129 .tsx na raiz + subpacotes = 158 componentes)
 │   ├── primitives/           # 18 primitivas Radix + CVA
 │   ├── form/                 # ~32 arquivos: campos, seletores e <ZodForm />
 │   ├── header/               # Brand, Nav, SearchInput, ProfileMenu, ProfileActions, ProfileTrigger

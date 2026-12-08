@@ -32,6 +32,7 @@ import Skeleton from "@/components/Skeleton";
 import Masonry from "@/components/Masonry";
 import CodeBlock from "@/components/CodeBlock";
 import toast from "@/components/Toast";
+import { SORTED_REGISTRY } from "@/app/components/registry";
 import { TrendingUp, Star, ShoppingCart, Users, Package, ArrowRight, MoreHorizontal, Globe, Cpu, Layers, MapPin, Phone, Truck, Bell } from "lucide-react";
 import Button from "@/components/Button";
 import { SectionHeader, DemoCard, PropsTable } from "@/app/showcase/_shared";
@@ -457,12 +458,12 @@ import { Star } from "lucide-react";
 
             {/* Accent */}
             <div id="card-accent">
-              <h3 className="text-base font-semibold text-foreground mb-4">Barra de Destaque (accent)</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Destaque Semântico (accent)</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {(["primary", "success", "warning", "danger"] as const).map((c) => (
                   <Card key={c} variant="default" color={c} accent radius="xl" shadow="sm">
-                    <CardHeader title={`Accent · ${c}`} description="Barra colorida no topo." />
-                    <CardBody><p className="text-sm text-muted-foreground">Chama atenção para categorias ou prioridades.</p></CardBody>
+                    <CardHeader title={`Accent · ${c}`} description="Borda e gradiente sutis." />
+                    <CardBody><p className="text-sm text-muted-foreground">Destaque leve por cor semântica sem barras sólidas no topo.</p></CardBody>
                   </Card>
                 ))}
               </div>
@@ -1152,7 +1153,7 @@ import { Star } from "lucide-react";
                       Biblioteca de componentes React com acessibilidade WAI-ARIA, suporte a temas e RBAC nativo.
                     </p>
                     <div className="flex items-center gap-4 pt-1 text-xs font-medium text-muted-foreground">
-                      <span className="inline-flex items-center gap-1"><Layers size={12} /> 75+ Componentes</span>
+                      <span className="inline-flex items-center gap-1"><Layers size={12} /> {SORTED_REGISTRY.length} Componentes</span>
                       <span className="inline-flex items-center gap-1"><Cpu size={12} /> TypeScript Strict</span>
                     </div>
                   </div>
@@ -1545,7 +1546,7 @@ import { Star } from "lucide-react";
                   featured
                   icon={Layers}
                   badge={<Badge label="Arquitetura Modular" variant="primary" size="xs" />}
-                  title="Mais de 80 Componentes Prontos para Produção"
+                  title={`${SORTED_REGISTRY.length} Componentes Prontos para Produção`}
                   description="Construídos sobre Radix UI e Tailwind CSS v4 com suporte nativo a temas Light/Dark, validação Zod e árvore de pacotes otimizada (tree-shakeable)."
                   cta="Explorar Templates"
                   href="/templates"
@@ -1724,24 +1725,24 @@ import { Star } from "lucide-react";
 
 
 function CalloutSpoilerHighlightDemo() {
-  const [query, setQuery] = useState("sofa saopaulo colchao");
+  const [query, setQuery] = useState("gateway latencia cluster");
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Alert variant="info" accent="left" title="Conforto e qualidade para o seu lar">
-          Entregas agendadas com montagem própria para toda a rede em{" "}
-          <strong>São Paulo, Campinas (SP)</strong> e <strong>Curitiba (PR)</strong>.
+        <Alert variant="info" accent="left" title="Janela de Manutenção Programada">
+          Replicação automática e failover ativo para todos os nós em{" "}
+          <strong>São Paulo (sa-east-1)</strong> e <strong>Virgínia (us-east-1)</strong>.
         </Alert>
 
         <Alert
           variant="warning"
           accent="left"
-          title="Verificação de Voltagem (Recolhível)"
+          title="Rotação de Chaves de API (Recolhível)"
           collapsible
           defaultOpen
         >
-          Confirme a tensão elétrica do imóvel (127V em Curitiba e São Paulo) antes de finalizar o pedido de refrigeradores, lava e seca ou micro-ondas.
+          Verifique as credenciais de webhook e certificados TLS antes de concluir o deploy em produção nos ambientes monitorados.
         </Alert>
       </div>
 
@@ -1751,16 +1752,16 @@ function CalloutSpoilerHighlightDemo() {
           <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Spoiler — Especificação Técnica Expansível
           </p>
-          <Spoiler maxHeight={78} showLabel="Ler ficha técnica completa" hideLabel="Recolher ficha">
+          <Spoiler maxHeight={78} showLabel="Ler especificação completa" hideLabel="Recolher especificação">
             <div className="space-y-2 text-xs leading-relaxed text-muted-foreground">
               <p>
-                <strong>Conjunto Sala &amp; Quarto Premium:</strong> Estrutura em madeira de reflorestamento tratada e seca em estufa, percintas elásticas italianas de alta resistência e espuma D-33 Soft certificada.
+                <strong>Arquitetura de Alta Disponibilidade:</strong> Cluster distribuído em 3 zonas de disponibilidade com balanceamento automático, health-checks a cada 5 segundos e failover sem perda de sessão.
               </p>
               <p>
-                <strong>Dimensões &amp; Montagem:</strong> Largura 2,30m × Profundidade aberto 1,75m × Altura 1,05m. Módulos bipartidos que facilitam o acesso em elevadores residenciais e escadas.
+                <strong>Observabilidade &amp; Telemetria:</strong> Coleta nativa via OpenTelemetry com métricas p95/p99, tracing distribuído ponta a ponta e retenção de logs estruturados por 90 dias.
               </p>
               <p>
-                <strong>Garantia &amp; Assistência:</strong> 12 meses de cobertura estrutural nas praças de São Paulo e Paraná com atendimento direto pelo SAC (11) e (41).
+                <strong>SLA &amp; Suporte:</strong> Garantia de disponibilidade de 99,95% com plantão técnico 24/7 e escalonamento direto pelo portal de incidentes.
               </p>
             </div>
           </Spoiler>
@@ -1777,7 +1778,7 @@ function CalloutSpoilerHighlightDemo() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Digite termos (ex: sofa saopaulo eletro)..."
+            placeholder="Digite termos (ex: gateway latencia cluster)..."
             className="w-full rounded-[var(--radius-control)] border border-input-border bg-input px-3 py-1.5 text-xs text-input-foreground focus:outline-none focus:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
           />
           <HighlightText
@@ -1785,7 +1786,7 @@ function CalloutSpoilerHighlightDemo() {
             tone="amber"
             className="text-xs sm:text-sm leading-relaxed text-foreground"
             highlight={query.split(/\s+/).filter(Boolean)}
-            text="Nosso showroom de Produtos & Serviços oferece Sofá Retrátil, Colchão de Molas Ensacadas, Guarda-Roupa e Acessórios com entrega rápida em São Paulo (São Paulo e Campinas) e no Paraná (Curitiba)."
+            text="Nosso API Gateway monitora latência p99, réplicas do cluster principal, telemetria distribuída e métricas de disponibilidade em São Paulo e Virgínia."
           />
         </div>
       </div>

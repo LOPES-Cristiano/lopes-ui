@@ -17,7 +17,7 @@ import {
   type ReactNode,
 } from "react";
 import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink } from "lucide-react";
-import { HASH_EVENT } from "@/app/_components/AppSidebar";
+import { HASH_EVENT, NAVIGATE_HASH_EVENT } from "@/app/_components/AppSidebar";
 import { resolveFeedOwnerSlug, slugify, type ComponentEntry } from "./registry";
 
 const DEFAULT_HEIGHT = 480;
@@ -369,7 +369,7 @@ function Feed({ entries }: { entries: ComponentEntry[] }) {
     if (el) observerRef.current?.observe(el);
   }, []);
 
-  // Link direto (/components#alert) e mudanças de hash.
+  // Link direto (/components#alert) e mudanças de hash (inclusive cliques na sidebar via pushState).
   useEffect(() => {
     const go = (smooth: boolean) => {
       const slug = decodeURIComponent(window.location.hash.replace(/^#/, ""));
@@ -381,10 +381,19 @@ function Feed({ entries }: { entries: ComponentEntry[] }) {
       setReady(true);
     });
     const onHash = () => go(true);
+    const onNavigateHash = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ slug?: string }>).detail;
+      const slug = detail?.slug ? decodeURIComponent(detail.slug) : decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      if (slug) scrollToSlug(slug, true);
+    };
     window.addEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onHash);
+    window.addEventListener(NAVIGATE_HASH_EVENT, onNavigateHash);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onHash);
+      window.removeEventListener(NAVIGATE_HASH_EVENT, onNavigateHash);
     };
   }, [scrollToSlug, update]);
 
@@ -432,22 +441,22 @@ function Feed({ entries }: { entries: ComponentEntry[] }) {
   const next = items[activeIndex + 1];
 
   return (
-    <div className="flex h-[calc(100dvh-3.5rem)] min-w-0 bg-background">
+    <div className="flex h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom,0px))] md:h-[calc(100dvh-3.5rem)] min-w-0 bg-background">
       <div
         ref={scrollerRef}
-        className="relative min-w-0 flex-1 overflow-y-auto overscroll-contain scroll-pt-14"
+        className="relative min-w-0 flex-1 overflow-y-auto overscroll-contain scroll-pt-24 md:scroll-pt-14"
       >
         {/* Barra sticky de navegação entre componentes */}
-        <div className="sticky top-0 z-20 border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6 lg:px-10">
-          <div className="flex h-12 w-full items-center justify-between gap-2 sm:gap-3">
+        <div className="sticky top-0 z-20 border-b border-border bg-background/90 px-3.5 py-2 backdrop-blur-md sm:px-6 md:py-0 lg:px-10">
+          <div className="flex min-h-10 md:h-12 w-full items-center justify-between gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => scrollToIndex(activeIndex - 1)}
               disabled={!prev}
               aria-label={prev ? `Anterior: ${prev.entry.name}` : "Anterior"}
-              className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              className="inline-flex h-9 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
-              <ArrowLeft className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              <ArrowLeft className="size-4 sm:size-3.5 text-muted-foreground" aria-hidden="true" />
               <span className="hidden sm:inline">Anterior</span>
             </button>
 
@@ -460,35 +469,36 @@ function Feed({ entries }: { entries: ComponentEntry[] }) {
               </span>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-              <select
-                aria-label="Ir para componente"
-                value={activeItem?.slug ?? ""}
-                onChange={(e) => scrollToSlug(e.target.value)}
-                className="h-8 max-w-28 rounded-md border border-border bg-background px-2 text-xs text-foreground md:hidden"
-              >
-                {items.map((i) => (
-                  <option key={i.slug} value={i.slug}>
-                    {i.entry.name}
-                  </option>
-                ))}
-              </select>
+            <button
+              type="button"
+              onClick={() => scrollToIndex(activeIndex + 1)}
+              disabled={!next}
+              aria-label={next ? `Próximo: ${next.entry.name}` : "Próximo"}
+              className="inline-flex h-9 sm:h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            >
+              <span className="hidden sm:inline">Próximo</span>
+              <ArrowRight className="size-4 sm:size-3.5 text-muted-foreground" aria-hidden="true" />
+            </button>
+          </div>
 
-              <button
-                type="button"
-                onClick={() => scrollToIndex(activeIndex + 1)}
-                disabled={!next}
-                aria-label={next ? `Próximo: ${next.entry.name}` : "Próximo"}
-                className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-              >
-                <span className="hidden sm:inline">Próximo</span>
-                <ArrowRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
-              </button>
-            </div>
+          {/* Seletor rápido em largura total no mobile */}
+          <div className="mt-2 md:hidden">
+            <select
+              aria-label="Ir para componente"
+              value={activeItem?.slug ?? ""}
+              onChange={(e) => scrollToSlug(e.target.value)}
+              className="h-9 w-full rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            >
+              {items.map((i) => (
+                <option key={i.slug} value={i.slug}>
+                  {i.entry.name} — {i.entry.category}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
-        <div className="w-full px-4 sm:px-6 lg:px-10">
+        <div className="w-full px-3.5 sm:px-6 lg:px-10">
           {items.map((item, index) => {
             const { entry, slug, page, anchor, aliases } = item;
             const showDemo = mountedSet.has(slug);
@@ -558,13 +568,18 @@ function Feed({ entries }: { entries: ComponentEntry[] }) {
             );
           })}
 
-          <p className="py-12 text-center text-xs text-muted-foreground">
-            Fim do catálogo · use{" "}
-            <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[11px]">←</kbd>{" "}
-            <kbd className="rounded border-border border bg-muted px-1.5 py-0.5 font-mono text-[11px]">→</kbd> para
-            navegar ou <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[11px]">⌘K</kbd>{" "}
-            para buscar
-          </p>
+          <div className="py-10 text-center text-xs text-muted-foreground">
+            <p className="sm:hidden">
+              Fim do catálogo · use o seletor no topo ou a busca para ir a qualquer componente
+            </p>
+            <p className="hidden sm:block">
+              Fim do catálogo · use{" "}
+              <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[11px]">←</kbd>{" "}
+              <kbd className="rounded border-border border bg-muted px-1.5 py-0.5 font-mono text-[11px]">→</kbd> para
+              navegar ou <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[11px]">⌘K</kbd>{" "}
+              para buscar
+            </p>
+          </div>
         </div>
       </div>
     </div>

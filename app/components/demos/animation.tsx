@@ -554,7 +554,7 @@ function TextRotateManualDemo() {
           align="center"
           staggerFrom="center"
           staggerDuration={0.05}
-          items={["São Paulo (SP)", "Curitiba (PR)", "Campinas (SP)", "Ribeirão Preto (SP)", "Itacoatiara (PR)"]}
+          items={["São Paulo (SP)", "Curitiba (PR)", "Campinas (SP)", "Joinville (SC)", "Florianópolis (SC)"]}
         />
       </div>
       <div className="flex justify-center gap-2">
@@ -573,20 +573,52 @@ function TextRotateManualDemo() {
 }
 
 const CODE_SAMPLES: Record<string, string> = {
-  sql: `-- Consulta de Vendas por Praça (São Paulo & Paraná)\nSELECT\n  f.uf,\n  f.cidade,\n  p.departamento,\n  COUNT(v.id) AS total_pedidos,\n  SUM(v.valor_liquido) AS receita_brl\nFROM vendas v\nJOIN filiais f ON f.id = v.filial_id\nJOIN produtos p ON p.id = v.produto_id\nWHERE f.uf IN ('RO', 'AM')\n  AND v.status = 'FATURADO'\nGROUP BY f.uf, f.cidade, p.departamento\nORDER BY receita_brl DESC;`,
+  sql: `-- Consulta de Métricas por Região (Sul & Sudeste)
+WITH metricas_mensais AS (
+  SELECT
+    r.uf,
+    r.cidade,
+    s.categoria,
+    COUNT(o.id) AS total_eventos,
+    SUM(o.valor_liquido) AS receita_brl,
+    ROUND(AVG(o.latencia_ms), 2) AS latencia_media_ms
+  FROM operacoes o
+  JOIN regioes r ON r.id = o.regiao_id
+  JOIN servicos s ON s.id = o.servico_id
+  WHERE r.uf IN ('SP', 'PR', 'SC')
+    AND o.status = 'CONCLUIDO'
+    AND o.criado_em >= CURRENT_DATE - INTERVAL '30 days'
+  GROUP BY r.uf, r.cidade, s.categoria
+)
+SELECT
+  uf,
+  cidade,
+  categoria,
+  total_eventos,
+  receita_brl,
+  latencia_media_ms
+FROM metricas_mensais
+ORDER BY receita_brl DESC
+LIMIT 50;`,
   json: JSON.stringify(
     {
       library: "lopes-ui",
-      version: "1.4.0",
-      empresa: "Lopes Distribuidora Ltda.",
-      pracas: ["São Paulo (11)", "Paraná (41)"],
+      version: "1.5.0",
+      workspace: "Lopes Cloud Platform",
+      regions: ["sa-east-1 (São Paulo)", "us-east-1 (Virgínia)"],
       editors: ["RichTextEditor", "RichTextField", "CodeEditor", "EmailComposer", "ChatComposer"],
       treeShakeable: true,
     },
     null,
     2,
   ),
-  typescript: `import { RichTextEditor } from "lopes-ui/rich-text";\nimport { SegmentedControl, StatsSegmentsCard } from "lopes-ui";\n\nexport function PainelFilial() {\n  const pracas = ["São Paulo / SP", "Curitiba / PR"] as const;\n  return pracas.map((p) => p.toUpperCase());\n}`,
+  typescript: `import { RichTextEditor } from "lopes-ui/rich-text";
+import { Tabs, StatsSegmentsCard } from "lopes-ui";
+
+export function PainelRegioes() {
+  const regioes = ["São Paulo / SP", "Curitiba / PR", "Florianópolis / SC"] as const;
+  return regioes.map((r) => r.toUpperCase());
+}`,
 };
 
 function CodeEditorDemo() {
@@ -611,7 +643,7 @@ function CodeEditorDemo() {
       </div>
 
       <CodeEditor
-        title={lang === "sql" ? "relatorio_vendas_ro_am.sql" : lang === "json" ? "config.json" : "PainelFilial.tsx"}
+        title={lang === "sql" ? "relatorio_metricas_cloud.sql" : lang === "json" ? "config.json" : "PainelRegioes.tsx"}
         language={lang}
         allowLanguageChange
         onLanguageChange={(next) => {
@@ -625,7 +657,7 @@ function CodeEditorDemo() {
           await new Promise((r) => setTimeout(r, 400));
           toast.success(`Executado com sucesso (${src.split("\n").length} linhas processadas)!`);
         }}
-        height={290}
+        height={520}
       />
     </div>
   );

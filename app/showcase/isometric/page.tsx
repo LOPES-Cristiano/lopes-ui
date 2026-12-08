@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { DemoCard, HR, PropsTable, SectionHeader } from "@/app/showcase/_shared";
+import { DemoCard, HR, PropsTable } from "@/app/showcase/_shared";
 import CodeBlock from "@/components/CodeBlock";
 import {
   BOUNCY,
@@ -559,15 +559,8 @@ export default function IsometricShowcasePage() {
   const activePreset = PRESET_CATALOG[presetIdx]!;
 
   return (
-    <main className="flex-1 min-w-0 overflow-x-hidden bg-background">
-      <div className="px-4 sm:px-6 lg:px-10 pt-10 sm:pt-14 pb-20 max-w-5xl">
-        <SectionHeader
-          label="Subpath Export · lopes-ui/isometric"
-          title="Isometric Workbench & Showcase"
-          description="Motor vetorial isométrico zero-dependência com física de molas a 240Hz, ordenação topológica AABB 3D, sombras de contato, 8 tons de material integrados ao Light/Dark e interação direta nas peças."
-        />
-
-        {/* Demo 1: IsometricShowcase */}
+    <div className="space-y-6 min-w-0">
+      {/* Demo 1: IsometricShowcase */}
         <DemoCard id="isometric-showcase" title="1. IsometricShowcase — Palco Completo (hover-lift 240Hz, tilt 3D, clique e ← / →)">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
             <div className="flex flex-wrap items-center gap-4">
@@ -619,8 +612,8 @@ export default function IsometricShowcasePage() {
 
         {/* Demo 2: Catálogo dos 8 Objetos Prontos (Presets) */}
         <DemoCard id="isometric-presets" title="2. Objetos Prontos (8 Presets composáveis via combinePresets)">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
               {PRESET_CATALOG.map((item, idx) => (
                 <button
                   key={item.id}
@@ -630,7 +623,7 @@ export default function IsometricShowcasePage() {
                     setPresetAlt(false);
                   }}
                   aria-pressed={presetIdx === idx}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`min-h-9 shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     presetIdx === idx
                       ? "border-brand-border bg-brand-soft text-brand-soft-foreground"
                       : "border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground"
@@ -645,7 +638,7 @@ export default function IsometricShowcasePage() {
               type="button"
               onClick={() => setPresetAlt((v) => !v)}
               aria-pressed={presetAlt}
-              className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-9 w-full sm:w-auto rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {presetAlt ? activePreset.actionLabel[1] : activePreset.actionLabel[0]}
             </button>
@@ -802,7 +795,6 @@ export default function IsometricShowcasePage() {
             ["iso-kit", "iso, slabOf, cylinder, extrude, knurl, coil, dotGrid, topTicks, faceTextSvg", "Primitivas geométricas 3D puras (77 exports) para ilustrações técnicas e câmeras customizadas."],
           ]}
         />
-      </div>
-    </main>
+    </div>
   );
 }

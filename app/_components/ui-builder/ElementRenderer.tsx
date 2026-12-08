@@ -294,7 +294,7 @@ export default function ElementRenderer({
             color={asStr(p.color, "primary") as CardColor}
             shadow={asStr(p.shadow, "sm") as CardShadow}
             radius={asStr(p.radius, "xl") as CardRadius}
-            accent={asBool(p.accent, true)}
+            accent={asBool(p.accent, false)}
             className="h-full w-full justify-between"
           >
             <div>

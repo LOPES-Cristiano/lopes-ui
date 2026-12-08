@@ -179,15 +179,6 @@ export function ActiveTimerWidget({
           className,
         )}
       >
-        <div
-          className={cn(
-            'h-1 w-full',
-            running
-              ? 'bg-gradient-to-r from-emerald-500 via-primary to-emerald-500'
-              : 'bg-amber-500',
-          )}
-        />
-
         <div className="p-3.5">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
@@ -209,6 +200,13 @@ export function ActiveTimerWidget({
                       {code}
                     </span>
                   )}
+                  <span
+                    className={cn(
+                      'inline-block h-1.5 w-1.5 shrink-0 rounded-full',
+                      running ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500',
+                    )}
+                    aria-hidden="true"
+                  />
                   <span className="text-[11px] font-medium text-muted-foreground">
                     {running ? 'Em andamento' : 'Pausado'}
                   </span>

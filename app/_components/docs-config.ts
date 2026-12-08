@@ -21,7 +21,7 @@ export type DocsGroup = {
 
 /** Links da barra superior. */
 export const MAIN_NAV: DocsLink[] = [
-  { title: "Docs", href: "/showcase/tokens" },
+  { title: "Docs", href: "/docs" },
   { title: "Componentes", href: "/components" },
   { title: "Templates", href: "/templates" },
   { title: "Animações", href: "/showcase/animations" },
@@ -30,6 +30,12 @@ export const MAIN_NAV: DocsLink[] = [
 
 /** Páginas de documentação, na ordem de leitura (usada também pelo Anterior/Próximo). */
 export const DOCS_PAGES: DocsLink[] = [
+  {
+    title: "Guia de Início",
+    href: "/docs",
+    description:
+      "Instalação, configuração do Tailwind CSS v4, subpaths para tree-shaking, providers globais e controle de acesso RBAC nativo.",
+  },
   {
     title: "Design Tokens",
     href: "/showcase/tokens",
@@ -112,7 +118,7 @@ export const SIDEBAR_GROUPS: DocsGroup[] = [
     title: "Primeiros passos",
     items: [
       { title: "Introdução", href: "/" },
-      { title: "Instalação", href: "/#instalacao" },
+      page("/docs"),
       page("/showcase/tokens"),
       page("/showcase/primitives"),
     ],
@@ -152,7 +158,11 @@ export const COMPONENT_LINKS: DocsLink[] = SORTED_REGISTRY.map((c) => ({
 
 /** Rotas que usam o layout de documentação com sidebar. */
 export function hasDocsSidebar(pathname: string) {
-  return pathname.startsWith("/showcase") || pathname.startsWith("/components");
+  return (
+    pathname.startsWith("/docs") ||
+    pathname.startsWith("/showcase") ||
+    pathname.startsWith("/components")
+  );
 }
 
 export function getDocsPage(pathname: string) {
