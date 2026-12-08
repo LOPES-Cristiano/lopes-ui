@@ -231,102 +231,88 @@ export default function TemplatesPage() {
   const currentMeta = TEMPLATES.find((t) => t.id === activeTab) ?? TEMPLATES[0];
 
   return (
-    <main className="flex-1 min-w-0 overflow-x-hidden bg-zinc-50 dark:bg-zinc-950">
+    <main className="flex-1 min-w-0 overflow-x-hidden bg-background">
       {/* Top Banner & Template Selector */}
-      <div className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 sm:px-6 lg:px-10 py-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-1.5">
-              <Sparkles size={13} />
-              <span>Páginas Exemplo Prontas para Produção</span>
+      <div className="border-b border-border bg-background">
+        <div className="mx-auto max-w-[90rem] px-4 py-8 sm:px-8">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="mb-1.5 text-[13px] font-medium text-muted-foreground">
+                Templates & Cenários Reais
+              </p>
+              <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Blocos prontos para produção
+              </h1>
+              <p className="mt-2 max-w-2xl text-base text-muted-foreground text-pretty">
+                Explore 5 aplicações corporativas completas construídas com componentes da Lopes UI.
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
-              Templates & Cenários Reais
-            </h1>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1 max-w-2xl">
-              Explore 5 aplicações corporativas completas construídas 100% com componentes da{" "}
-              <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Lopes UI</strong>.
-            </p>
-          </div>
 
-          <div className="flex items-center gap-2">
-            <Button
-              variant={showCode ? "primary" : "outline"}
-              size="sm"
-              leftIcon={showCode ? <Eye size={14} /> : <Code2 size={14} />}
-              onClick={() => setShowCode((v) => !v)}
-            >
-              {showCode ? "Ver Aplicação" : "Ver Código TSX"}
-            </Button>
-          </div>
-        </div>
-
-        {/* Template selector cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          {TEMPLATES.map((tpl) => {
-            const Icon = tpl.icon;
-            const isActive = tpl.id === activeTab;
-            return (
-              <button
-                key={tpl.id}
-                type="button"
-                onClick={() => handleSelectTemplate(tpl.id)}
-                className={`flex flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-colors ${
-                  isActive
-                    ? "border-indigo-600 bg-indigo-50/70 dark:border-indigo-500 dark:bg-indigo-950/40 shadow-xs"
-                    : "border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/60 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-white dark:hover:bg-zinc-800/60"
-                }`}
+            <div className="flex items-center gap-2">
+              <Button
+                variant={showCode ? "primary" : "outline"}
+                size="sm"
+                leftIcon={showCode ? <Eye size={14} /> : <Code2 size={14} />}
+                onClick={() => setShowCode((v) => !v)}
               >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <div
-                    className={`flex size-8 items-center justify-center rounded-lg ${
-                      isActive
-                        ? "bg-indigo-600 text-white"
-                        : "bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700"
-                    }`}
-                  >
-                    <Icon size={16} />
+                {showCode ? "Ver Aplicação" : "Ver Código TSX"}
+              </Button>
+            </div>
+          </div>
+
+          {/* Template selector cards */}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            {TEMPLATES.map((tpl) => {
+              const Icon = tpl.icon;
+              const isActive = tpl.id === activeTab;
+              return (
+                <button
+                  key={tpl.id}
+                  type="button"
+                  onClick={() => handleSelectTemplate(tpl.id)}
+                  className={`flex cursor-pointer flex-col items-start gap-2 rounded-[var(--radius-card)] border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
+                    isActive
+                      ? "border-foreground/30 bg-muted/70 shadow-2xs"
+                      : "border-border bg-background hover:bg-muted/40"
+                  }`}
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <div
+                      className={`flex size-8 items-center justify-center rounded-md border ${
+                        isActive
+                          ? "border-foreground bg-foreground text-background"
+                          : "border-border bg-background text-muted-foreground"
+                      }`}
+                    >
+                      <Icon size={15} />
+                    </div>
+                    <span className="rounded-md border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                      {tpl.badge}
+                    </span>
                   </div>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                      isActive
-                        ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/70 dark:text-indigo-300"
-                        : "bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
-                    }`}
-                  >
-                    {tpl.badge}
-                  </span>
-                </div>
-                <div>
-                  <p
-                    className={`text-xs font-bold ${
-                      isActive
-                        ? "text-indigo-950 dark:text-indigo-100"
-                        : "text-zinc-900 dark:text-zinc-100"
-                    }`}
-                  >
-                    {tpl.label}
-                  </p>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 line-clamp-2 mt-0.5 leading-snug">
-                    {tpl.subtitle}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
+                  <div>
+                    <p className="text-xs font-semibold text-foreground">{tpl.label}</p>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted-foreground">
+                      {tpl.subtitle}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* Main Workspace */}
-      <div className="px-4 sm:px-6 lg:px-10 py-8">
+      <div className="mx-auto max-w-[90rem] px-4 py-8 sm:px-8">
         {showCode ? (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-lg font-semibold tracking-tight text-foreground">
                   Código-fonte: {currentMeta.label}
                 </h2>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="text-xs text-muted-foreground">
                   Estrutura pronta para copiar e colar em qualquer rota do Next.js App Router.
                 </p>
               </div>
