@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Check, Copy, Layers, Sparkles, Tag, Truck } from "lucide-react";
-import { DemoCard, HR, SectionHeader } from "../_shared";
+import { DemoCard, HR } from "../_shared";
 
 interface ColorToken {
   cssVar: string;
@@ -191,12 +191,6 @@ export default function TokensPage() {
 
   return (
     <div className="space-y-6">
-      <SectionHeader
-        label="Foundations"
-        title="Design Tokens & Fundações"
-        description="Paleta semântica adaptativa (Light & Dark), raios geométricos, elevação em camadas, tipografia corporativa e utilitários de CSS declarados em styles/lopes-ui.css. Clique em qualquer swatch para copiar o token."
-      />
-
       {/* 1. Superfícies & Controles */}
       <DemoCard id="paleta-superficies" title="Paleta Semântica — Superfícies & Controles">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
