@@ -30,7 +30,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/primitives";
-import { DemoCard, HR, PropsTable, SectionHeader } from "../_shared";
+import { DemoCard, HR, PropsTable } from "../_shared";
 
 const OVERLAP_COMPARISON_ROWS: string[][] = [
   [
@@ -92,12 +92,6 @@ export default function PrimitivesPage() {
 
   return (
     <div className="space-y-6">
-      <SectionHeader
-        label="Primitives"
-        title="Primitives (lopes-ui/primitives)"
-        description="Camada base leve construída sobre Radix UI e Class Variance Authority (CVA). Ideal para compor novos componentes internos ou quando você precisa de controle direto do DOM sem overhead de wrappers."
-      />
-
       {/* Tabela comparativa dos 8 pares sobrepostos */}
       <DemoCard id="comparativo-exports" title="Quando usar lopes-ui vs lopes-ui/primitives (8 pares sobrepostos)">
         <p className="text-xs text-muted-foreground mb-4">
