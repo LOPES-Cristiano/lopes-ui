@@ -35,18 +35,18 @@ function EmailComposerDemo() {
       templates={[
         {
           id: "entrega-ro",
-          label: "Agendamento de Entrega & Montagem (RO/AM)",
-          subject: "Sua entrega de Móveis & Eletro está agendada!",
-          body: "<p>Olá,</p><p>Confirmamos a entrega e montagem dos seus <strong>móveis e eletrodomésticos</strong> para o próximo período agendado. Nossa equipe entrará em contato pelo WhatsApp <strong>(69) / (92)</strong> 30 minutos antes da chegada.</p><p><em>Conforto e qualidade para o seu lar!</em></p>",
+          label: "Agendamento de Entrega & Montagem (SP/PR)",
+          subject: "Sua entrega de Produtos & Serviços está agendada!",
+          body: "<p>Olá,</p><p>Confirmamos a entrega e montagem dos seus <strong>Produtos e Serviços</strong> para o próximo período agendado. Nossa equipe entrará em contato pelo WhatsApp <strong>(11) / (41)</strong> 30 minutos antes da chegada.</p><p><em>Conforto e qualidade para o seu lar!</em></p>",
         },
         {
           id: "pos-venda",
           label: "Pesquisa de Satisfação Pós-Montagem",
-          subject: "Como foi a montagem dos seus móveis?",
+          subject: "Como foi a montagem dos seus produtos?",
           body: "<p>Olá,</p><p>Esperamos que seu novo ambiente tenha ficado excelente! Conte para nós como foi sua experiência com nossa equipe de entrega e montagem.</p>",
         },
       ]}
-      signature="<strong>Central de Relacionamento — Móveis &amp; Eletro</strong><br/>Rondônia (69) &amp; Amazonas (92) · <em>Conforto e qualidade para o seu lar</em>"
+      signature="<strong>Central de Relacionamento — Produtos &amp; Eletro</strong><br/>São Paulo (11) &amp; Paraná (41) · <em>Conforto e qualidade para o seu lar</em>"
       onAttach={(files) => {
         const newAtts: EmailAttachment[] = files.map((f, i) => ({
           id: `${Date.now()}-${i}`,

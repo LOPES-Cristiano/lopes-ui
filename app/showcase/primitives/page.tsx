@@ -88,7 +88,7 @@ export default function PrimitivesPage() {
   const [entregaAgendada, setEntregaAgendada] = useState(true);
   const [montagemInclusa, setMontagemInclusa] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [transferDestino, setTransferDestino] = useState("Manaus — Vieiralves (AM)");
+  const [transferDestino, setTransferDestino] = useState("Curitiba — Vieiralves (PR)");
 
   return (
     <div className="space-y-6">
@@ -153,7 +153,7 @@ export default function PrimitivesPage() {
           <Badge variant="outline">Outline</Badge>
           <Badge variant="success">Entregue</Badge>
           <Badge variant="warning">Aguardando Montagem</Badge>
-          <Badge variant="info">Em Rota (RO/AM)</Badge>
+          <Badge variant="info">Em Rota (SP/PR)</Badge>
           <Badge variant="destructive">Pendência Fiscal</Badge>
           <Badge variant="violet">Linha Premium</Badge>
           <Badge variant="teal">Showroom</Badge>
@@ -178,7 +178,7 @@ export default function PrimitivesPage() {
               <Input
                 id="prim-filial"
                 success
-                defaultValue="Porto Velho — Centro (69) 3221-4010"
+                defaultValue="São Paulo — Centro (11) 3221-4010"
               />
             </div>
           </div>
@@ -205,7 +205,7 @@ export default function PrimitivesPage() {
             />
             {skuError && (
               <p id="prim-sku-err" className="text-xs text-danger">
-                SKU não encontrado no catálogo de Móveis &amp; Eletrodomésticos.
+                SKU não encontrado no catálogo de Produtos &amp; Acessórios.
               </p>
             )}
           </div>
@@ -228,7 +228,7 @@ export default function PrimitivesPage() {
           <div className="flex items-center justify-between gap-4 rounded-[var(--radius-control)] border border-border p-3">
             <div>
               <label htmlFor="sw-entrega" className="text-sm font-medium text-foreground cursor-pointer">
-                Entrega agendada (RO / AM)
+                Entrega agendada (SP/PR)
               </label>
               <p className="text-xs text-muted-foreground">Notificar cliente por WhatsApp antes da saída do caminhão.</p>
             </div>
@@ -244,7 +244,7 @@ export default function PrimitivesPage() {
               <label htmlFor="sw-montagem" className="text-sm font-medium text-foreground cursor-pointer">
                 Montagem inclusa
               </label>
-              <p className="text-xs text-muted-foreground">Agendar equipe técnica para móveis planejados e quartos.</p>
+              <p className="text-xs text-muted-foreground">Agendar equipe técnica para produtos planejados e quartos.</p>
             </div>
             <Switch
               id="sw-montagem"
@@ -270,7 +270,7 @@ export default function PrimitivesPage() {
         <Tabs defaultValue="especificacoes" className="max-w-xl">
           <TabsList>
             <TabsTrigger value="especificacoes">Especificações</TabsTrigger>
-            <TabsTrigger value="estoque">Estoque RO/AM</TabsTrigger>
+            <TabsTrigger value="estoque">Estoque SP/PR</TabsTrigger>
             <TabsTrigger value="garantia">Garantia</TabsTrigger>
           </TabsList>
 
@@ -283,21 +283,21 @@ export default function PrimitivesPage() {
 
           <TabsContent value="estoque" className="rounded-[var(--radius-control)] border border-border bg-surface-muted/30 p-4 text-xs text-foreground space-y-1.5">
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Porto Velho — Centro (RO)</span>
+              <span className="text-muted-foreground">São Paulo — Centro (SP)</span>
               <span className="font-mono font-semibold">14 unidades</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Ji-Paraná — Av. Brasil (RO)</span>
+              <span className="text-muted-foreground">Campinas — Av. Brasil (SP)</span>
               <span className="font-mono font-semibold">6 unidades</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Manaus — Vieiralves (AM)</span>
+              <span className="text-muted-foreground">Curitiba — Vieiralves (PR)</span>
               <span className="font-mono font-semibold">9 unidades</span>
             </div>
           </TabsContent>
 
           <TabsContent value="garantia" className="rounded-[var(--radius-control)] border border-border bg-surface-muted/30 p-4 text-xs text-muted-foreground">
-            Garantia de 12 meses contra defeitos de fabricação, com assistência técnica autorizada em Rondônia e Amazonas.
+            Garantia de 12 meses contra defeitos de fabricação, com assistência técnica autorizada em São Paulo e Paraná.
           </TabsContent>
         </Tabs>
       </DemoCard>
@@ -325,14 +325,14 @@ export default function PrimitivesPage() {
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-foreground">
                       <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-                      Rondônia (RO)
+                      São Paulo (SP)
                     </span>
                     <Badge variant="success">Ativo</Badge>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-foreground">
                       <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-                      Amazonas (AM)
+                      Paraná (PR)
                     </span>
                     <Badge variant="success">Ativo</Badge>
                   </div>
@@ -348,7 +348,7 @@ export default function PrimitivesPage() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top">
-                Prazo estimado de 48h para Porto Velho e Manaus.
+                Prazo estimado de 48h para São Paulo e Curitiba.
               </TooltipContent>
             </Tooltip>
 
@@ -380,7 +380,7 @@ export default function PrimitivesPage() {
               <DialogHeader>
                 <DialogTitle>Transferência de Estoque</DialogTitle>
                 <DialogDescription>
-                  Solicite o remanejamento de móveis ou eletrodomésticos entre os centros de distribuição RO/AM.
+                  Solicite o remanejamento de produtos ou acessórios entre os centros de distribuição SP/PR.
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-3 py-2">
@@ -388,7 +388,7 @@ export default function PrimitivesPage() {
                   <label htmlFor="dlg-origem" className="text-xs font-medium text-foreground">
                     Filial de origem
                   </label>
-                  <Input id="dlg-origem" defaultValue="CD Porto Velho (RO)" readOnly />
+                  <Input id="dlg-origem" defaultValue="CD São Paulo (SP)" readOnly />
                 </div>
                 <div className="space-y-1">
                   <label htmlFor="dlg-destino" className="text-xs font-medium text-foreground">
@@ -425,13 +425,13 @@ export default function PrimitivesPage() {
             <div className="rounded-[var(--radius-control)] border border-border p-4 space-y-3">
               <div>
                 <p className="text-sm font-semibold text-foreground">Lopes ERP</p>
-                <p className="text-xs text-muted-foreground">Linha de Salas, Quartos, Cozinhas e Eletrodomésticos</p>
+                <p className="text-xs text-muted-foreground">Linha de Salas, Quartos, Cozinhas e Acessórios</p>
               </div>
               <Separator />
               <div className="flex h-5 items-center gap-3 text-xs text-muted-foreground">
-                <span>Rondônia (69)</span>
+                <span>São Paulo (11)</span>
                 <Separator orientation="vertical" />
-                <span>Amazonas (92)</span>
+                <span>Paraná (41)</span>
                 <Separator orientation="vertical" />
                 <span>Frota Própria</span>
               </div>

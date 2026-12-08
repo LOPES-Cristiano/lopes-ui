@@ -18,7 +18,7 @@ import Swap from "@/components/Swap";
 import Loading, { Spin } from "@/components/Loading";
 import SortableList from "@/components/SortableList";
 import State from "@/components/State";
-import { type ResultStatus } from "@/components/Result";
+import { type ResultStatus } from "@/components/state/Result";
 import FloatButton, { FloatButtonGroup, BackTop } from "@/components/FloatButton";
 import TextField from "@/components/form/TextField";
 import SelectField from "@/components/form/SelectField";
@@ -260,7 +260,7 @@ function DrawerFormAndCameraDemo() {
                 Cliente: Marcos Oliveira
               </p>
               <p className="text-zinc-500">
-                Contato: (69) 99214-8800 · Porto Velho - RO · Montagem & Entrega
+                Contato: (11) 99214-8800 · São Paulo / SP · Montagem & Entrega
               </p>
             </div>
             <Badge dot tone="info" label="Agendado" />
@@ -1944,7 +1944,7 @@ toast.promise(salvarConfiguracoes(), {
             description="Painel estruturado para conclusão de pedidos, confirmações de pagamento, alertas fiscais e estados HTTP (success, info, warning, error, 403, 404, 500) com halo ilustrado, ações e bloco de recibo."
           />
 
-          <DemoCard id="result-demo" title="Alterne o Status ao Vivo — Pedido Móveis & Eletro">
+          <DemoCard id="result-demo" title="Alterne o Status ao Vivo — Pedido Produtos & Serviços">
             <ResultShowcaseDemo />
           </DemoCard>
         </section>
@@ -2439,7 +2439,7 @@ function PasswordConfirmShowcaseDemo() {
         onClose={() => setMode(null)}
         title="Confirmar emissão de nota"
         description="Digite sua senha operacional para assinar e transmitir o lote de entregas."
-        userBadge="Carlos Mendes · Gerente Filial Porto Velho (RO)"
+        userBadge="Carlos Mendes · Gerente Filial São Paulo (SP)"
         onConfirm={async ({ password }) => {
           await new Promise((r) => setTimeout(r, 450));
           if (password !== "123456") {
@@ -2455,9 +2455,9 @@ function PasswordConfirmShowcaseDemo() {
         onClose={() => setMode(null)}
         tone="warning"
         title="Autorização Gerencial de Desconto"
-        description="Descontos acima da alçada comercial em Estofados & Eletro exigem matrícula do supervisor e justificativa."
+        description="Descontos acima da alçada comercial em Produtos & Serviços exigem matrícula do supervisor e justificativa."
         requireUsername
-        defaultUsername="sup.manaus"
+        defaultUsername="sup.curitiba"
         requireReason
         confirmLabel="Autorizar Desconto"
         onConfirm={async ({ password, username }) => {
@@ -2479,28 +2479,28 @@ function SortableListShowcaseDemo() {
       id: "rt-1",
       pedido: "PED-69042",
       produto: "Sofá Retrátil 3 Lugares + Painel TV",
-      destino: "Bairro Embratel · Porto Velho (RO)",
+      destino: "Bairro Embratel · São Paulo (SP)",
       tipo: "Entrega + Montagem",
     },
     {
       id: "rt-2",
       pedido: "PED-69048",
       produto: "Geladeira Frost Free Inverter 450L",
-      destino: "Av. Sete de Setembro · Porto Velho (RO)",
+      destino: "Av. Sete de Setembro · São Paulo (SP)",
       tipo: "Entrega Expressa",
     },
     {
       id: "rt-3",
       pedido: "PED-92115",
       produto: "Colchão King Molas Ensacadas + Base Box",
-      destino: "Cidade Nova · Manaus (AM)",
+      destino: "Cidade Nova · Curitiba (PR)",
       tipo: "Entrega Agendada",
     },
     {
       id: "rt-4",
       pedido: "PED-69055",
       produto: "Guarda-Roupa Casal 6 Portas c/ Espelho",
-      destino: "Centro · Ji-Paraná (RO)",
+      destino: "Centro · Campinas (SP)",
       tipo: "Entrega + Montagem",
     },
   ]);
@@ -2550,7 +2550,7 @@ function SpinContainerShowcaseDemo() {
 
       <Spin
         spinning={spinning}
-        tip="Consultando saldo no CD Porto Velho (RO) e Manaus (AM)..."
+        tip="Consultando saldo no CD São Paulo (SP) e Curitiba (PR)..."
         variant="ring"
       >
         <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-2">
@@ -2561,7 +2561,7 @@ function SpinContainerShowcaseDemo() {
             <Badge dot label="Em Estoque" tone="success" />
           </div>
           <p className="text-xs text-zinc-500">
-            14 unidades disponíveis em Porto Velho (RO) · 19 unidades em Manaus (AM) · Montagem especializada inclusa.
+            14 unidades disponíveis em São Paulo (SP) · 19 unidades em Curitiba (PR) · Montagem especializada inclusa.
           </p>
         </div>
       </Spin>
@@ -2579,7 +2579,7 @@ function AlertBannerShowcaseDemo() {
           <Alert
             banner
             variant="warning"
-            title="Rota Expressa Norte: Entregas agendadas para hoje em Porto Velho (69) e Manaus (92)."
+            title="Rota Expressa Norte: Entregas agendadas para hoje em São Paulo (11) e Curitiba (41)."
             closeText="Entendi"
             onDismiss={() => setBannerVisible(false)}
           />
@@ -2599,7 +2599,7 @@ function PopconfirmShowcaseDemo() {
       <Confirm mode="popover"
         tone="danger"
         title="Cancelar agendamento de montagem?"
-        description="A equipe técnica de Porto Velho (RO) liberará este horário na rota."
+        description="A equipe técnica de São Paulo (SP) liberará este horário na rota."
         confirmLabel="Sim, cancelar"
         cancelLabel="Manter"
         onConfirm={async () => {
@@ -2615,7 +2615,7 @@ function PopconfirmShowcaseDemo() {
       <Confirm mode="popover"
         tone="warning"
         title="Reemitir etiqueta de volume?"
-        description="Uma nova etiqueta será enviada para a impressora térmica do CD Manaus (AM)."
+        description="Uma nova etiqueta será enviada para a impressora térmica do CD Curitiba (PR)."
         confirmLabel="Reimprimir"
         onConfirm={() => toast.info("Etiqueta enviada para impressão!")}
       >
@@ -2628,7 +2628,7 @@ function PopconfirmShowcaseDemo() {
         tone="primary"
         side="right"
         title="Liberar pedido para expedição?"
-        description="Confirma que a voltagem 127V dos eletrodomésticos foi validada com o cliente?"
+        description="Confirma que a voltagem 127V dos acessórios foi validada com o cliente?"
         confirmLabel="Liberar Rota"
         onConfirm={() => toast.success("Pedido #PED-69042 liberado para expedição!")}
       >
@@ -2646,11 +2646,11 @@ function ResultShowcaseDemo() {
   const metaByStatus: Record<ResultStatus, { title: string; sub: string }> = {
     success: {
       title: "Pedido #PED-69042 Aprovado e Agendado!",
-      sub: "Pagamento confirmado. Nossa equipe realizará a entrega e montagem dos móveis em Porto Velho (RO).",
+      sub: "Pagamento confirmado. Nossa equipe realizará a entrega e montagem dos produtos em São Paulo (SP).",
     },
     info: {
       title: "Separação Iniciada no Centro de Distribuição",
-      sub: "Seus móveis e eletrodomésticos estão sendo conferidos na expedição Manaus (AM).",
+      sub: "Seus Produtos e Serviços estão sendo conferidos na expedição Curitiba (PR).",
     },
     warning: {
       title: "Confirmação de Voltagem Pendente (127V / 220V)",
@@ -2666,7 +2666,7 @@ function ResultShowcaseDemo() {
     },
     "404": {
       title: "Romaneio Não Localizado (404)",
-      sub: "Verifique o número do pedido ou consulte a filial de origem em Rondônia ou Amazonas.",
+      sub: "Verifique o número do pedido ou consulte a filial de origem em São Paulo ou Paraná.",
     },
     "500": {
       title: "Serviço SEFAZ Temporariamente Indisponível (500)",
@@ -2708,7 +2708,7 @@ function ResultShowcaseDemo() {
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span>
-            <strong>Unidade:</strong> Lopes Móveis & Eletro — Porto Velho (RO · DDD 69)
+            <strong>Unidade:</strong> Lopes Sistemas — São Paulo (SP · DDD 11)
           </span>
           <span>
             <strong>Itens:</strong> Sofá Retrátil 3L + Geladeira Inverter 450L
@@ -2740,7 +2740,7 @@ function FloatButtonShowcaseDemo() {
             icon={Bell}
             badge={{ count: 3, color: "danger" }}
             tooltip="3 entregas em rota"
-            onClick={() => toast("3 entregas ativas em RO/AM")}
+            onClick={() => toast("3 entregas ativas em SP/PR")}
           />
         </FloatButtonGroup>
         <span className="text-xs font-medium text-zinc-500">
@@ -2755,7 +2755,7 @@ function FloatButtonShowcaseDemo() {
             shape="square"
             icon={FilePlus}
             description="Cotar"
-            tooltip="Nova cotação de móveis"
+            tooltip="Nova cotação de produtos"
             onClick={() => toast("Nova cotação iniciada")}
           />
           <FloatButton
@@ -2790,7 +2790,7 @@ function FloatButtonShowcaseDemo() {
 
 function UnsavedChangesDialogShowcaseDemo() {
   const initialTitle = "Sofá Retrátil Imperial 3 Lugares";
-  const initialBranch = "Porto Velho (RO) — (69) 3214-8800";
+  const initialBranch = "São Paulo (SP) — (11) 3214-8800";
 
   const [savedTitle, setSavedTitle] = React.useState(initialTitle);
   const [savedBranch, setSavedBranch] = React.useState(initialBranch);
@@ -2865,7 +2865,7 @@ function UnsavedChangesDialogShowcaseDemo() {
           variant="outline"
           onClick={() => {
             setTitle("Sofá Retrátil Imperial 3 Lugares — Veludo Cinza");
-            setBranch("Manaus (AM) — (92) 3642-7100");
+            setBranch("Curitiba (PR) — (41) 3642-7100");
           }}
         >
           Simular edição

@@ -315,7 +315,7 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
               </h3>
               <div className="p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800 space-y-6">
                 <div className="flex flex-wrap items-center gap-6">
-                  <Badge status="processing" text="Em rota de entrega (RO)" />
+                  <Badge status="processing" text="Em rota de entrega (SP)" />
                   <Badge status="success" text="Montagem concluída" />
                   <Badge status="warning" text="Aguardando confirmação 127V" />
                   <Badge status="error" text="Endereço pendente" />
@@ -326,14 +326,14 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
                   <BadgeRibbon text="Mais Vendido RO" variant="primary">
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900 p-4 pt-5 space-y-1">
                       <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100 pr-16">Sofá Retrátil 3 Lugares</p>
-                      <p className="text-xs text-zinc-500">Molas ensacadas + espuma D-33 Soft · Porto Velho (69)</p>
+                      <p className="text-xs text-zinc-500">Molas ensacadas + espuma D-33 Soft · São Paulo (11)</p>
                     </div>
                   </BadgeRibbon>
 
                   <BadgeRibbon text="Inverter 127V" variant="success">
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900 p-4 pt-5 space-y-1">
                       <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100 pr-16">Geladeira Duplex 450L</p>
-                      <p className="text-xs text-zinc-500">Pronta entrega no CD Manaus (92)</p>
+                      <p className="text-xs text-zinc-500">Pronta entrega no CD Curitiba (41)</p>
                     </div>
                   </BadgeRibbon>
 
@@ -864,9 +864,9 @@ import { Star } from "lucide-react";
                   totalValue="R$ 1.842.500"
                   trend={{ value: 14.8, label: "vs. mês anterior" }}
                   segments={[
-                    { label: "Estofados & Salas", value: "R$ 773.850", share: 42, color: "indigo" },
-                    { label: "Eletrodomésticos", value: "R$ 571.175", share: 31, color: "emerald" },
-                    { label: "Colchões & Quartos", value: "R$ 331.650", share: 18, color: "amber" },
+                    { label: "Eletrônicos & Salas", value: "R$ 773.850", share: 42, color: "indigo" },
+                    { label: "Acessórios", value: "R$ 571.175", share: 31, color: "emerald" },
+                    { label: "Periféricos & Quartos", value: "R$ 331.650", share: 18, color: "amber" },
                     { label: "Cozinhas", value: "R$ 165.825", share: 9, color: "teal" },
                   ]}
                 />
@@ -879,8 +879,8 @@ import { Star } from "lucide-react";
                     progress={89}
                     color="emerald"
                     stats={[
-                      { label: "Rondônia (RO)", value: "812 entregas" },
-                      { label: "Amazonas (AM)", value: "616 entregas" },
+                      { label: "São Paulo (SP)", value: "812 entregas" },
+                      { label: "Paraná (PR)", value: "616 entregas" },
                       { label: "Em rota hoje", value: "64 caminhões" },
                     ]}
                   />
@@ -1597,16 +1597,16 @@ import { Star } from "lucide-react";
             <DemoCard id="action-grid-demo" title="Atalhos Operacionais da Loja & Preferências de Logística">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                 <ActionGridCard
-                  title="Central Operacional — Móveis & Eletro"
+                  title="Central Operacional — Produtos & Serviços"
                   subtitle="Acesso rápido às rotinas das unidades RO e AM"
                   columns={3}
                   items={[
-                    { id: "cat", label: "Showroom & Salas", icon: Layers, color: "indigo", onClick: () => toast("Abrindo catálogo de estofados") },
+                    { id: "cat", label: "Showroom & Salas", icon: Layers, color: "indigo", onClick: () => toast("Abrindo catálogo de eletrônicos") },
                     { id: "frete", label: "Rota de Entregas", icon: Truck, color: "emerald", badge: "12", onClick: () => toast("12 entregas em rota hoje") },
                     { id: "mont", label: "Agendar Montagem", icon: Package, color: "amber", onClick: () => toast("Agenda de montadores aberta") },
                     { id: "cli", label: "Clientes & Pós-Venda", icon: Users, color: "blue", onClick: () => toast("Central de atendimento") },
-                    { id: "filiais", label: "Lojas RO & AM", icon: MapPin, color: "teal", onClick: () => toast("Porto Velho, Ji-Paraná e Manaus") },
-                    { id: "sac", label: "WhatsApp (69)/(92)", icon: Phone, color: "violet", onClick: () => toast("Canal WhatsApp conectado") },
+                    { id: "filiais", label: "Lojas RO & AM", icon: MapPin, color: "teal", onClick: () => toast("São Paulo, Campinas e Curitiba") },
+                    { id: "sac", label: "WhatsApp (11) / (41)", icon: Phone, color: "violet", onClick: () => toast("Canal WhatsApp conectado") },
                   ]}
                 />
 
@@ -1617,7 +1617,7 @@ import { Star } from "lucide-react";
                   items={[
                     {
                       id: "alerta-estoque",
-                      title: "Alerta de Estoque Mínimo (Colchões & Eletro)",
+                      title: "Alerta de Estoque Mínimo (Periféricos & Eletro)",
                       description: "Notifica compras quando itens curva A atingirem o ponto de reposição.",
                       badge: "Recomendado",
                       defaultChecked: true,
@@ -1625,13 +1625,13 @@ import { Star } from "lucide-react";
                     {
                       id: "rota-auto",
                       title: "Confirmação de Entrega via WhatsApp",
-                      description: "Dispara lembrete automático para clientes DDD (69) e (92) no dia da rota.",
+                      description: "Dispara lembrete automático para clientes DDD (11) e (41) no dia da rota.",
                       defaultChecked: true,
                     },
                     {
                       id: "montagem-expressa",
                       title: "Agendamento Automático de Montador",
-                      description: "Reserva equipe de montagem assim que a NF-e de móveis for faturada.",
+                      description: "Reserva equipe de montagem assim que a NF-e de produtos for faturada.",
                       defaultChecked: false,
                     },
                   ]}
@@ -1724,14 +1724,14 @@ import { Star } from "lucide-react";
 
 
 function CalloutSpoilerHighlightDemo() {
-  const [query, setQuery] = useState("sofa rondonia colchao");
+  const [query, setQuery] = useState("sofa saopaulo colchao");
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Alert variant="info" accent="left" title="Conforto e qualidade para o seu lar">
           Entregas agendadas com montagem própria para toda a rede em{" "}
-          <strong>Porto Velho, Ji-Paraná (RO)</strong> e <strong>Manaus (AM)</strong>.
+          <strong>São Paulo, Campinas (SP)</strong> e <strong>Curitiba (PR)</strong>.
         </Alert>
 
         <Alert
@@ -1741,7 +1741,7 @@ function CalloutSpoilerHighlightDemo() {
           collapsible
           defaultOpen
         >
-          Confirme a tensão elétrica do imóvel (127V em Manaus e Porto Velho) antes de finalizar o pedido de refrigeradores, lava e seca ou micro-ondas.
+          Confirme a tensão elétrica do imóvel (127V em Curitiba e São Paulo) antes de finalizar o pedido de refrigeradores, lava e seca ou micro-ondas.
         </Alert>
       </div>
 
@@ -1760,7 +1760,7 @@ function CalloutSpoilerHighlightDemo() {
                 <strong>Dimensões &amp; Montagem:</strong> Largura 2,30m × Profundidade aberto 1,75m × Altura 1,05m. Módulos bipartidos que facilitam o acesso em elevadores residenciais e escadas.
               </p>
               <p>
-                <strong>Garantia &amp; Assistência:</strong> 12 meses de cobertura estrutural nas praças de Rondônia e Amazonas com atendimento direto pelo SAC (69) e (92).
+                <strong>Garantia &amp; Assistência:</strong> 12 meses de cobertura estrutural nas praças de São Paulo e Paraná com atendimento direto pelo SAC (11) e (41).
               </p>
             </div>
           </Spoiler>
@@ -1777,7 +1777,7 @@ function CalloutSpoilerHighlightDemo() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Digite termos (ex: sofa rondonia eletro)..."
+            placeholder="Digite termos (ex: sofa saopaulo eletro)..."
             className="w-full rounded-lg border border-input-border bg-input px-3 py-1.5 text-xs text-input-foreground focus:outline-none focus:border-ring"
           />
           <HighlightText
@@ -1785,7 +1785,7 @@ function CalloutSpoilerHighlightDemo() {
             tone="amber"
             className="text-xs sm:text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
             highlight={query.split(/\s+/).filter(Boolean)}
-            text="Nosso showroom de Móveis & Eletro oferece Sofá Retrátil, Colchão de Molas Ensacadas, Guarda-Roupa e Eletrodomésticos com entrega rápida em Rondônia (Porto Velho e Ji-Paraná) e no Amazonas (Manaus)."
+            text="Nosso showroom de Produtos & Serviços oferece Sofá Retrátil, Colchão de Molas Ensacadas, Guarda-Roupa e Acessórios com entrega rápida em São Paulo (São Paulo e Campinas) e no Paraná (Curitiba)."
           />
         </div>
       </div>
@@ -1797,31 +1797,31 @@ const SHOWROOM_GALLERY: LightboxMediaItem[] = [
   {
     id: "sala",
     title: "Showroom Sala de Estar — Sofá Retrátil & Painel Ripado",
-    caption: "Unidade Flagship Porto Velho (RO) · Linha Conforto",
+    caption: "Unidade Flagship São Paulo (SP) · Linha Conforto",
     src:
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#4338ca"/></linearGradient></defs><rect width="960" height="600" fill="url(#g1)"/><rect x="110" y="130" width="740" height="240" rx="28" fill="#e0e7ff" opacity="0.16"/><rect x="180" y="310" width="600" height="145" rx="24" fill="#f8fafc"/><rect x="155" y="340" width="60" height="115" rx="18" fill="#cbd5e1"/><rect x="745" y="340" width="60" height="115" rx="18" fill="#cbd5e1"/><text x="480" y="210" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Sala de Estar &amp; Estofados</text><text x="480" y="255" fill="#c7d2fe" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">Sofá Retrátil Imperial 3 Lugares · Porto Velho - RO</text></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#4338ca"/></linearGradient></defs><rect width="960" height="600" fill="url(#g1)"/><rect x="110" y="130" width="740" height="240" rx="28" fill="#e0e7ff" opacity="0.16"/><rect x="180" y="310" width="600" height="145" rx="24" fill="#f8fafc"/><rect x="155" y="340" width="60" height="115" rx="18" fill="#cbd5e1"/><rect x="745" y="340" width="60" height="115" rx="18" fill="#cbd5e1"/><text x="480" y="210" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Sala de Estar &amp; Eletrônicos</text><text x="480" y="255" fill="#c7d2fe" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">Sofá Retrátil Imperial 3 Lugares · São Paulo / SP</text></svg>`,
       ),
   },
   {
     id: "quarto",
     title: "Ambiente Quarto Casal — Colchão Pocket & Guarda-Roupa",
-    caption: "Showroom Manaus (AM) · Conforto e qualidade para o seu lar",
+    caption: "Showroom Curitiba (PR) · Conforto e qualidade para o seu lar",
     src:
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs><rect width="960" height="600" fill="url(#g2)"/><rect x="200" y="280" width="560" height="180" rx="22" fill="#f0fdfa"/><rect x="235" y="245" width="215" height="55" rx="14" fill="#ccfbf1"/><rect x="510" y="245" width="215" height="55" rx="14" fill="#ccfbf1"/><text x="480" y="165" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Colchões &amp; Dormitórios</text><text x="480" y="208" fill="#99f6e4" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">Molas Ensacadas &amp; Guarda-Roupa 6 Portas · Manaus - AM</text></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs><rect width="960" height="600" fill="url(#g2)"/><rect x="200" y="280" width="560" height="180" rx="22" fill="#f0fdfa"/><rect x="235" y="245" width="215" height="55" rx="14" fill="#ccfbf1"/><rect x="510" y="245" width="215" height="55" rx="14" fill="#ccfbf1"/><text x="480" y="165" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Periféricos &amp; Dormitórios</text><text x="480" y="208" fill="#99f6e4" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">Molas Ensacadas &amp; Guarda-Roupa 6 Portas · Curitiba / PR</text></svg>`,
       ),
   },
   {
     id: "cozinha",
-    title: "Linha Branca & Eletrodomésticos Inverter",
+    title: "Linha Branca & Acessórios Inverter",
     caption: "Refrigeradores Frost Free, Fogões e Lavanderia · RO & AM",
     src:
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs><rect width="960" height="600" fill="url(#g3)"/><rect x="270" y="190" width="180" height="310" rx="18" fill="#e2e8f0"/><line x1="270" y1="315" x2="450" y2="315" stroke="#94a3b8" stroke-width="4"/><rect x="500" y="290" width="190" height="210" rx="18" fill="#f1f5f9"/><circle cx="595" cy="400" r="56" fill="#334155"/><text x="480" y="115" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Cozinha &amp; Eletrodomésticos</text><text x="480" y="155" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">Geladeira Inverter 450L + Lava &amp; Seca 11kg</text></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs><rect width="960" height="600" fill="url(#g3)"/><rect x="270" y="190" width="180" height="310" rx="18" fill="#e2e8f0"/><line x1="270" y1="315" x2="450" y2="315" stroke="#94a3b8" stroke-width="4"/><rect x="500" y="290" width="190" height="210" rx="18" fill="#f1f5f9"/><circle cx="595" cy="400" r="56" fill="#334155"/><text x="480" y="115" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Cozinha &amp; Acessórios</text><text x="480" y="155" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">Geladeira Inverter 450L + Lava &amp; Seca 11kg</text></svg>`,
       ),
   },
 ];
@@ -1928,7 +1928,7 @@ function QRCodeShowcaseDemo() {
           }}
           moduleStyle={moduleStyle}
           title="PIX / Pedido #PED-69042"
-          caption="Porto Velho (RO) · R$ 3.490,00"
+          caption="São Paulo (SP) · R$ 3.490,00"
           icon={
             <span className="flex h-full w-full items-center justify-center rounded-md bg-indigo-600 text-[11px] font-black text-white">
               LP
@@ -1945,8 +1945,8 @@ function QRCodeShowcaseDemo() {
           size={176}
           moduleStyle="dots"
           color="#0f766e"
-          title="Etiqueta Showroom Manaus"
-          caption="Colchão Pocket King · (92)"
+          title="Etiqueta Showroom Curitiba"
+          caption="Colchão Pocket King · (41)"
           copyable
           downloadable
         />
@@ -1956,7 +1956,7 @@ function QRCodeShowcaseDemo() {
 }
 
 function WatermarkShowcaseDemo() {
-  const [stamp, setStamp] = useState("LOPES MÓVEIS & ELETRO");
+  const [stamp, setStamp] = useState("Lopes Sistemas");
 
   return (
     <div className="space-y-3">
@@ -1971,7 +1971,7 @@ function WatermarkShowcaseDemo() {
       </div>
 
       <Watermark
-        content={[stamp || "CONFIDENCIAL", "RO (69) · AM (92)"]}
+        content={[stamp || "CONFIDENCIAL", "RO (11) · AM (41)"]}
         className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8"
       >
         <div className="max-w-2xl space-y-3">
@@ -1983,7 +1983,7 @@ function WatermarkShowcaseDemo() {
             Certificado de Entrega Técnica & Montagem — Lopes Distribuidora Ltda.
           </h4>
           <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-            Declaramos que os móveis (Sofá Retrátil Imperial 3 Lugares e Guarda-Roupa Casal 6 Portas) foram montados e nivelados conforme padrão técnico de qualidade — <em>&ldquo;Conforto e qualidade para o seu lar&rdquo;</em> — com garantia integral assistida nas unidades de Rondônia e Amazonas.
+            Declaramos que os produtos (Sofá Retrátil Imperial 3 Lugares e Guarda-Roupa Casal 6 Portas) foram montados e nivelados conforme padrão técnico de qualidade — <em>&ldquo;Conforto e qualidade para o seu lar&rdquo;</em> — com garantia integral assistida nas unidades de São Paulo e Paraná.
           </p>
         </div>
       </Watermark>
@@ -2016,10 +2016,10 @@ function SkeletonShowcaseDemo() {
               <Avatar name="Mariana Costa" size="lg" status="online" />
               <div className="space-y-1">
                 <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                  Mariana Costa — Consultora Showroom Porto Velho (RO)
+                  Mariana Costa — Consultora Showroom São Paulo (SP)
                 </p>
                 <p className="text-xs text-zinc-500 leading-relaxed">
-                  Especialista em projetos de Salas de Estar, Colchões de Molas Ensacadas e Eletrodomésticos Inverter. Atendimento WhatsApp (69) 99245-1820.
+                  Especialista em projetos de Salas de Estar, Periféricos de Molas Ensacadas e Acessórios Inverter. Atendimento WhatsApp (11) 99245-1820.
                 </p>
               </div>
             </div>
@@ -2039,7 +2039,7 @@ function MasonryAndRibbonShowcaseDemo() {
       ribbon: "Mais Vendido RO",
       ribbonVariant: "primary" as const,
       status: "processing" as const,
-      statusText: "Montagem inclusa em Porto Velho e Ji-Paraná",
+      statusText: "Montagem inclusa em São Paulo e Campinas",
       title: "Sofá Retrátil & Reclinável Imperial 3 Lugares",
       desc: "Molas ensacadas no assento, espuma D-33 Soft, abertura de 1,80m e revestimento em linho macio.",
       price: "R$ 3.490,00",
@@ -2049,7 +2049,7 @@ function MasonryAndRibbonShowcaseDemo() {
       ribbon: "Inverter 127V",
       ribbonVariant: "success" as const,
       status: "success" as const,
-      statusText: "Pronta entrega CD Manaus (AM)",
+      statusText: "Pronta entrega CD Curitiba (PR)",
       title: "Geladeira Frost Free Duplex 450L",
       desc: "Painel eletrônico externo, turbo freezer e economia de até 35% de energia para sua cozinha.",
       price: "R$ 4.299,90",
@@ -2069,7 +2069,7 @@ function MasonryAndRibbonShowcaseDemo() {
       ribbon: "Novidade",
       ribbonVariant: "teal" as const,
       status: "processing" as const,
-      statusText: "Disponível em RO (69) e AM (92)",
+      statusText: "Disponível em RO (11) e AM (41)",
       title: "Guarda-Roupa Casal 6 Portas c/ Espelho",
       desc: "Corrediças telescópicas, cabideiros em alumínio e divisão interna ele & ela.",
       price: "R$ 2.190,00",

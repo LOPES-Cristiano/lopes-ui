@@ -2,7 +2,7 @@
 
 import React from "react";
 import { twMerge } from "tailwind-merge";
-import { ChevronRight, X, type LucideIcon } from "lucide-react";
+import { ChevronRight, type LucideIcon } from "lucide-react";
 import { useAccessControl } from "./useAccessControl";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -93,7 +93,6 @@ export default function PageHeader({
   className,
   componentId,
   hideIfDenied = true,
-  onClose: _onClose,
 }: PageHeaderProps) {
   const { canAccess } = useAccessControl();
   const hasPermission = componentId ? canAccess(componentId) : true;

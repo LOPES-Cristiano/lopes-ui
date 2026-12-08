@@ -2,8 +2,8 @@
 
 import React, { useState, useCallback, useSyncExternalStore } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { cn } from '../utils/cn';
-import { hasOpenFloatingOverlay } from '../utils/overlay';
+import { cn } from '../../utils/cn';
+import { hasOpenFloatingOverlay } from '../../utils/overlay';
 import { AlertTriangle, Info, Trash2, X, type LucideIcon } from 'lucide-react';
 import {
   AlertDialog,
@@ -14,9 +14,9 @@ import {
   AlertDialogDescription,
   AlertDialogCancel,
   AlertDialogAction,
-} from './primitives/alert-dialog';
-import Button from './Button';
-import { useEscKey } from './Modal';
+} from '../primitives/alert-dialog';
+import Button from '../Button';
+import { useEscKey } from '../Modal';
 
 export type ConfirmDialogVariant = 'danger' | 'warning' | 'info' | 'primary' | 'default';
 

@@ -20,8 +20,8 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 180,
     primaryTextProp: "sectionTitle",
     defaultProps: {
-      sectionTitle: "Cadastro Rápido de Cliente — RO/AM",
-      sectionDescription: "Informe os dados para entrega e montagem de móveis e eletrodomésticos",
+      sectionTitle: "Cadastro Rápido de Cliente — SP/PR",
+      sectionDescription: "Informe os dados para entrega e montagem de Produtos e Serviços",
       submitLabel: "Salvar Cadastro",
     },
     inspectorFields: [
@@ -379,7 +379,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     primaryTextProp: "label",
     defaultProps: {
       label: "Filtrar por Linha",
-      defaultValue: "estofados",
+      defaultValue: "eletrônicos",
       size: "sm",
     },
     inspectorFields: [
@@ -516,7 +516,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     defaultProps: {
       placeholder: "Descreva os detalhes do produto ou comunicado...",
       defaultValue:
-        "<p><strong>Lopes ERP</strong> — Conforto e qualidade para o seu lar nas praças de <em>Rondônia (69)</em> e <em>Amazonas (92)</em>.</p>",
+        "<p><strong>Lopes ERP</strong> — Conforto e qualidade para o seu lar nas praças de <em>São Paulo (11)</em> e <em>Paraná (41)</em>.</p>",
       showCount: true,
     },
     inspectorFields: [
@@ -562,7 +562,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minWidth: 240,
     minHeight: 100,
     defaultProps: {
-      html: "<h3>Garantia Estendida Lopes</h3><p>Cobertura completa para <strong>estofados, colchões e eletrodomésticos</strong> com assistência técnica em <em>Porto Velho (RO)</em> e <em>Manaus (AM)</em>.</p>",
+      html: "<h3>Garantia Estendida Lopes</h3><p>Cobertura completa para <strong>eletrônicos, periféricos e acessórios</strong> com assistência técnica em <em>São Paulo (SP)</em> e <em>Curitiba (PR)</em>.</p>",
     },
     inspectorFields: [{ key: "html", label: "Conteúdo HTML", kind: "textarea", rows: 4 }],
   },
@@ -696,7 +696,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 64,
     primaryTextProp: "content",
     defaultProps: {
-      senderName: "Fernanda Vasconcelos (Manaus)",
+      senderName: "Fernanda Vasconcelos (Curitiba)",
       content: "Olá! O Sofá Retrátil Bari está disponível para entrega amanhã na Cidade Nova?",
       timestamp: "10:24",
       mine: false,
@@ -754,7 +754,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 62,
     primaryTextProp: "name",
     defaultProps: {
-      name: "Equipe Montagem — Porto Velho (69)",
+      name: "Equipe Montagem — São Paulo (11)",
       lastMessage: "Montagem do pedido #PED-9041 concluída com sucesso!",
       timestamp: "14:18",
       unread: 3,
@@ -787,7 +787,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     defaultProps: {
       mode: "inline",
       title: "Enviar Confirmação de Entrega",
-      defaultSubject: "Sua entrega de Móveis & Eletro Lopes está agendada!",
+      defaultSubject: "Sua entrega de Produtos & Serviços Lopes está agendada!",
     },
     inspectorFields: [
       { key: "title", label: "Título", kind: "text" },
@@ -826,7 +826,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     iconName: "Building2",
     accent: "violet",
     lopesComponent: "ScopeSelector",
-    description: "Seletor hierárquico de escopo (Global, Regional RO/AM ou Filial)",
+    description: "Seletor hierárquico de escopo (Global, Regional SP/PR ou Filial)",
     defaultWidth: 320,
     defaultHeight: 56,
     minWidth: 200,
@@ -851,7 +851,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     iconName: "Store",
     accent: "violet",
     lopesComponent: "TenantSwitcherModal",
-    description: "Gatilho + modal para troca rápida de empresa/filial (Rondônia e Amazonas)",
+    description: "Gatilho + modal para troca rápida de empresa/filial (São Paulo e Paraná)",
     defaultWidth: 280,
     defaultHeight: 56,
     minWidth: 180,
@@ -882,7 +882,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     defaultProps: {
       triggerLabel: "Consultar CNPJ Fornecedor",
       title: "Consulta de CNPJ — Cadastro Corporativo",
-      subtitle: "Preenchimento automático para fornecedores de Móveis & Eletro",
+      subtitle: "Preenchimento automático para fornecedores de Produtos & Serviços",
     },
     inspectorFields: [
       { key: "triggerLabel", label: "Texto do Gatilho", kind: "text" },
@@ -964,7 +964,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     defaultProps: {
       code: "OS-6912",
       title: "Montagem Cozinha Modulada 7P",
-      subtitle: "Porto Velho (RO) · Equipe Alpha",
+      subtitle: "São Paulo (SP) · Equipe Alpha",
       elapsedSeconds: 1845,
       running: true,
     },
@@ -1036,7 +1036,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     primaryTextProp: "title",
     defaultProps: {
       title: "Falha ao carregar módulo fiscal",
-      description: "Verifique a conexão com o serviço SEFAZ RO/AM e tente novamente.",
+      description: "Verifique a conexão com o serviço SEFAZ SP/PR e tente novamente.",
       retryLabel: "Recarregar módulo",
     },
     inspectorFields: [
@@ -1214,7 +1214,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 60,
     primaryTextProp: "label",
     defaultProps: {
-      label: "Faturamento Regional (RO/AM)",
+      label: "Faturamento Regional (SP/PR)",
       value: 289450.8,
       format: "currency",
     },
@@ -1248,8 +1248,8 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 240,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Top 3 Consultores — Móveis & Eletro",
-      subtitle: "Competência atual · Rondônia (69) & Amazonas (92)",
+      title: "Top 3 Consultores — Produtos & Serviços",
+      subtitle: "Competência atual · São Paulo (11) e Paraná (41)",
       variant: "pedestal",
     },
     inspectorFields: [

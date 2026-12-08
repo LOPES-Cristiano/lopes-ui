@@ -3,7 +3,7 @@
 import React from 'react';
 import { ArrowLeft, Home } from 'lucide-react';
 import { useAccessControl } from './useAccessControl';
-import StatusPage from './StatusPage';
+import StatusPage from './state/StatusPage';
 import Button from './Button';
 import { cn } from '../utils/cn';
 import { sanitizeSafeHref } from '../utils/sanitize';

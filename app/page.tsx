@@ -228,8 +228,8 @@ export default function Home() {
                     Validação, máscaras brasileiras e estados acessíveis prontos para uso.
                   </p>
                 </div>
-                <TextField label="Nome da filial" defaultValue="Unidade Centro — Porto Velho (RO)" />
-                <TextField label="Telefone comercial" defaultValue="(69) 3214-8800" />
+                <TextField label="Nome da filial" defaultValue="Unidade Centro — São Paulo (SP)" />
+                <TextField label="Telefone comercial" defaultValue="(11) 3214-8800" />
                 <div className="flex items-center gap-2 pt-1">
                   <Button variant="primary" size="sm">
                     Salvar unidade
@@ -246,7 +246,7 @@ export default function Home() {
                 <CodeBlock
                   filename="UnidadeForm.tsx"
                   language="tsx"
-                  code={`<TextField\n  label="Nome da filial"\n  defaultValue="Unidade Centro — Porto Velho (RO)"\n/>\n<TextField\n  label="Telefone comercial"\n  defaultValue="(69) 3214-8800"\n/>`}
+                  code={`<TextField\n  label="Nome da filial"\n  defaultValue="Unidade Centro — São Paulo (SP)"\n/>\n<TextField\n  label="Telefone comercial"\n  defaultValue="(11) 3214-8800"\n/>`}
                 />
               </div>
             </div>

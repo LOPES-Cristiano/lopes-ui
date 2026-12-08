@@ -83,7 +83,7 @@ function asBool(val: unknown, fallback = false): boolean {
 
 const DEMO_ZOD_SCHEMA = z.object({
   cliente: z.string().min(3, "Informe ao menos 3 caracteres"),
-  filial: z.string().min(2, "Informe a filial RO/AM"),
+  filial: z.string().min(2, "Informe a filial SP/PR"),
 });
 
 const DEMO_NOTIF_REF = new Date("2026-11-26T14:00:00.000Z").getTime();
@@ -92,22 +92,22 @@ const DEMO_NOTIFICATIONS: NotificationItem[] = [
     id: "n1",
     type: "success",
     title: "NF-e autorizada — Pedido #PED-9041",
-    description: "Sofá Retrátil Bari liberado no CD Porto Velho (RO).",
+    description: "Sofá Retrátil Bari liberado no CD São Paulo (SP).",
     timestamp: new Date(DEMO_NOTIF_REF - 5 * 60_000),
   },
   {
     id: "n2",
     type: "info",
-    title: "Montagem agendada — Manaus (AM)",
+    title: "Montagem agendada — Curitiba (PR)",
     description: "Equipe Cidade Nova confirmada para amanhã às 09:00.",
     timestamp: new Date(DEMO_NOTIF_REF - 40 * 60_000),
   },
 ];
 
 const DEMO_TENANTS = [
-  { id: "ro-pvh", name: "Filial Porto Velho — Centro (RO)", subtitle: "DDD (69) · CD Regional", primary: true },
-  { id: "am-mao", name: "Filial Manaus — Cidade Nova (AM)", subtitle: "DDD (92) · Filial Norte" },
-  { id: "ro-jpr", name: "Filial Ji-Paraná — Av. Brasil (RO)", subtitle: "DDD (69) · Filial Interior" },
+  { id: "ro-pvh", name: "Filial São Paulo — Centro (SP)", subtitle: "DDD (11) · CD Regional", primary: true },
+  { id: "am-mao", name: "Filial Curitiba — Cidade Nova (PR)", subtitle: "DDD (41) · Filial Norte" },
+  { id: "ro-jpr", name: "Filial Campinas — Av. Brasil (SP)", subtitle: "DDD (11) · Filial Interior" },
 ];
 
 function useDemoIsoScene() {
@@ -124,8 +124,8 @@ function useDemoIsoScene() {
       callouts: [],
     });
     const steps: readonly IsometricShowcaseStep[] = [
-      { id: "pdv", tag: "01", title: "Pedido no Salão", caption: "Seleção de Móveis & Eletro no PDV das lojas RO/AM." },
-      { id: "cd", tag: "02", title: "Expedição CD", caption: "Separação automatizada nos CDs de Porto Velho e Manaus." },
+      { id: "pdv", tag: "01", title: "Pedido no Salão", caption: "Seleção de Produtos & Serviços no PDV das lojas SP/PR." },
+      { id: "cd", tag: "02", title: "Expedição CD", caption: "Separação automatizada nos CDs de São Paulo e Curitiba." },
     ];
     return { scene, steps };
   }, []);
@@ -166,7 +166,7 @@ export default function ExtendedRendererFormsEnterprise({
             >
               <FormRow columns={2}>
                 <TextField size="sm" label="Nome Completo" defaultValue="Raimundo Nonato" />
-                <TextField size="sm" label="Telefone (RO/AM)" defaultValue="(69) 99214-3380" />
+                <TextField size="sm" label="Telefone (SP/PR)" defaultValue="(11) 99214-3380" />
               </FormRow>
               <div className="pt-2 flex justify-end">
                 <Button type="submit" size="sm" variant="primary">
@@ -186,7 +186,7 @@ export default function ExtendedRendererFormsEnterprise({
           </p>
           <ZodForm
             schema={DEMO_ZOD_SCHEMA}
-            defaultValues={{ cliente: "Luciana Albuquerque", filial: "Manaus (AM)" }}
+            defaultValues={{ cliente: "Luciana Albuquerque", filial: "Curitiba (PR)" }}
             onSubmit={() => {
               if (interactive) toast.success("Dados validados pelo Zod!");
             }}
@@ -208,7 +208,7 @@ export default function ExtendedRendererFormsEnterprise({
                 {({ value, onChange, onBlur, error }) => (
                   <TextField
                     size="sm"
-                    label="Filial (RO/AM)"
+                    label="Filial (SP/PR)"
                     value={String(value ?? "")}
                     onChange={(e) => onChange(e.target.value)}
                     onBlur={onBlur}
@@ -253,10 +253,10 @@ export default function ExtendedRendererFormsEnterprise({
             defaultValue={asStr(p.defaultValue, "ro-pvh")}
             wrapperClassName="w-full"
           >
-            <option value="ro-pvh">Porto Velho — Centro (RO)</option>
-            <option value="am-mao">Manaus — Cidade Nova (AM)</option>
-            <option value="ro-jpr">Ji-Paraná — Av. Brasil (RO)</option>
-            <option value="ro-arq">Ariquemes — Centro (RO)</option>
+            <option value="ro-pvh">São Paulo — Centro (SP)</option>
+            <option value="am-mao">Curitiba — Cidade Nova (PR)</option>
+            <option value="ro-jpr">Campinas — Av. Brasil (SP)</option>
+            <option value="ro-arq">Ribeirão Preto — Centro (SP)</option>
           </NativeSelect>
         </div>
       );
@@ -271,8 +271,8 @@ export default function ExtendedRendererFormsEnterprise({
             searchable={asBool(p.searchable, true)}
             defaultValue={Array.isArray(p.defaultValue) ? (p.defaultValue as string[]) : ["moveis", "eletro"]}
             options={[
-              { value: "moveis", label: "Móveis & Estofados" },
-              { value: "colchoes", label: "Colchões & Box" },
+              { value: "moveis", label: "Produtos & Eletrônicos" },
+              { value: "colchoes", label: "Periféricos & Box" },
               { value: "eletro", label: "Eletro & Linha Branca" },
               { value: "cozinhas", label: "Cozinhas Moduladas" },
             ]}
@@ -331,7 +331,7 @@ export default function ExtendedRendererFormsEnterprise({
             columns={Math.min(3, Math.max(1, asNum(p.columns, 2))) as 1 | 2 | 3}
             defaultValue={asStr(p.defaultValue, "propria")}
             options={[
-              { value: "propria", label: "Entrega Própria RO/AM", description: "Frota própria" },
+              { value: "propria", label: "Entrega Própria SP/PR", description: "Frota própria" },
               { value: "retira", label: "Retirar na Filial", description: "Pronta-entrega em loja" },
             ]}
             className="w-full"
@@ -431,12 +431,12 @@ export default function ExtendedRendererFormsEnterprise({
           <FilterChips
             componentId={element.componentId}
             label={asStr(p.label, "Filtrar por Linha")}
-            defaultValue={asStr(p.defaultValue, "estofados")}
+            defaultValue={asStr(p.defaultValue, "eletrônicos")}
             size={asStr(p.size, "sm") as "xs" | "sm" | "md"}
             options={[
-              { value: "estofados", label: "Estofados" },
-              { value: "colchoes", label: "Colchões" },
-              { value: "eletro", label: "Eletrodomésticos" },
+              { value: "eletrônicos", label: "Eletrônicos" },
+              { value: "colchoes", label: "Periféricos" },
+              { value: "eletro", label: "Acessórios" },
               { value: "cozinhas", label: "Cozinhas" },
             ]}
           />
@@ -470,10 +470,10 @@ export default function ExtendedRendererFormsEnterprise({
             defaultValue={asStr(p.defaultValue)}
             rows={asNum(p.rows, 2)}
             options={[
-              { value: "equipe_ro", label: "Equipe Montagem RO (69)" },
-              { value: "equipe_am", label: "Equipe Montagem AM (92)" },
-              { value: "cd_pvh", label: "CD Porto Velho" },
-              { value: "cd_mao", label: "CD Manaus" },
+              { value: "equipe_ro", label: "Equipe Montagem RO (11)" },
+              { value: "equipe_am", label: "Equipe Montagem AM (41)" },
+              { value: "cd_pvh", label: "CD São Paulo" },
+              { value: "cd_mao", label: "CD Curitiba" },
             ]}
             className="w-full"
           />
@@ -608,7 +608,7 @@ export default function ExtendedRendererFormsEnterprise({
             conversations={[
               {
                 id: "pvh",
-                name: "Loja Porto Velho (69)",
+                name: "Loja São Paulo (11)",
                 online: true,
                 unread: 2,
                 lastMessage: "Sofá Retrátil Bari reservado no CD!",
@@ -620,7 +620,7 @@ export default function ExtendedRendererFormsEnterprise({
               },
               {
                 id: "mao",
-                name: "Loja Manaus (92)",
+                name: "Loja Curitiba (41)",
                 online: true,
                 unread: 0,
                 lastMessage: "Geladeira Inverter 474L faturada.",
@@ -686,7 +686,7 @@ export default function ExtendedRendererFormsEnterprise({
             title={asStr(p.title, "Nova mensagem")}
             defaultTo={[{ name: "Raimundo Nonato", email: "contato@lopes.app" }]}
             defaultSubject={asStr(p.defaultSubject, "Confirmação de Entrega")}
-            defaultBody="<p>Confirmamos o agendamento da entrega e montagem dos seus móveis e eletrodomésticos.</p>"
+            defaultBody="<p>Confirmamos o agendamento da entrega e montagem dos seus Produtos e Serviços.</p>"
             onSend={() => {
               if (interactive) toast.success("E-mail enviado!");
             }}
@@ -723,9 +723,9 @@ export default function ExtendedRendererFormsEnterprise({
             sectionLabel={asStr(p.sectionLabel, "Praças & Filiais")}
             variant={asStr(p.variant, "default") as "default" | "inline"}
             options={[
-              { id: "ro-pvh", label: "Porto Velho — Centro (RO)", description: "DDD (69)", icon: Store },
-              { id: "am-mao", label: "Manaus — Cidade Nova (AM)", description: "DDD (92)", icon: Store },
-              { id: "ro-jpr", label: "Ji-Paraná — Av. Brasil (RO)", description: "DDD (69)", icon: Store },
+              { id: "ro-pvh", label: "São Paulo — Centro (SP)", description: "DDD (11)", icon: Store },
+              { id: "am-mao", label: "Curitiba — Cidade Nova (PR)", description: "DDD (41)", icon: Store },
+              { id: "ro-jpr", label: "Campinas — Av. Brasil (SP)", description: "DDD (11)", icon: Store },
             ]}
           />
         </div>
@@ -781,7 +781,7 @@ export default function ExtendedRendererFormsEnterprise({
                 cnpj,
                 legalName: "Lopes Sistemas Corporativos Ltda.",
                 tradeName: "Lopes ERP",
-                city: "Porto Velho",
+                city: "São Paulo",
                 state: "RO",
               })}
               onConfirm={(data) => {
@@ -804,7 +804,7 @@ export default function ExtendedRendererFormsEnterprise({
             status={asStr(p.status, "analyzing") as "pending" | "analyzing" | "approved" | "rejected" | "warning" | "done"}
             mode={asStr(p.mode, "card") as "chip" | "card"}
             fields={[
-              { label: "Filial", value: "Porto Velho (RO)" },
+              { label: "Filial", value: "São Paulo (SP)" },
               { label: "Total", value: "R$ 4.890,00", highlight: true },
               { label: "Entrega", value: "Montagem Inclusa" },
             ]}
@@ -853,7 +853,7 @@ export default function ExtendedRendererFormsEnterprise({
             <AccessDeniedState
               resourceName={asStr(p.resourceName, "Aprovação de Desconto")}
               title="Acesso restrito por RBAC"
-              description="Solicite liberação ao gerente regional (RO/AM)."
+              description="Solicite liberação ao gerente regional (SP/PR)."
             />
           ) : (
             <AccessGuard task={asStr(p.task, "vendas.desconto.aprovar")}>
@@ -966,9 +966,9 @@ export default function ExtendedRendererFormsEnterprise({
             onFinish={() => interactive && toast.success("Tour concluído!")}
             steps={[
               {
-                title: "Catálogo de Móveis & Eletro",
+                title: "Catálogo de Produtos & Serviços",
                 badge: "Passo 1",
-                description: "Consulte estoque em tempo real nos CDs de Porto Velho (RO) e Manaus (AM).",
+                description: "Consulte estoque em tempo real nos CDs de São Paulo (SP) e Curitiba (PR).",
               },
               {
                 title: "Entrega & Montagem Própria",
@@ -1010,10 +1010,10 @@ export default function ExtendedRendererFormsEnterprise({
           >
             {[
               "Sofás Retráteis & Salas",
-              "Colchões Molas Ensacadas",
+              "Periféricos Molas Ensacadas",
               "Refrigeradores Inverter",
-              "Porto Velho — RO (69)",
-              "Manaus — AM (92)",
+              "São Paulo — SP (11)",
+              "Curitiba — PR (41)",
             ].map((tag) => (
               <div
                 key={tag}
@@ -1047,12 +1047,12 @@ export default function ExtendedRendererFormsEnterprise({
           <LeaderboardPodium
             componentId={element.componentId}
             variant={asStr(p.variant, "pedestal") as "pedestal" | "cards"}
-            title={asStr(p.title, "Top 3 Consultores — Móveis & Eletro")}
+            title={asStr(p.title, "Top 3 Consultores — Produtos & Serviços")}
             subtitle={asStr(p.subtitle)}
             items={[
-              { id: 1, rank: 1, name: "Camila Souza", subtitle: "Porto Velho (RO)", value: 6420.5, valueLabel: "Comissão", progressPct: 118 },
-              { id: 2, rank: 2, name: "Rafael Nascimento", subtitle: "Manaus (AM)", value: 5310, valueLabel: "Comissão", progressPct: 106 },
-              { id: 3, rank: 3, name: "Juliana Mendes", subtitle: "Ji-Paraná (RO)", value: 4490.8, valueLabel: "Comissão", progressPct: 98 },
+              { id: 1, rank: 1, name: "Camila Souza", subtitle: "São Paulo (SP)", value: 6420.5, valueLabel: "Comissão", progressPct: 118 },
+              { id: 2, rank: 2, name: "Rafael Nascimento", subtitle: "Curitiba (PR)", value: 5310, valueLabel: "Comissão", progressPct: 106 },
+              { id: 3, rank: 3, name: "Juliana Mendes", subtitle: "Campinas (SP)", value: 4490.8, valueLabel: "Comissão", progressPct: 98 },
             ]}
           />
         </div>
@@ -1086,9 +1086,9 @@ export default function ExtendedRendererFormsEnterprise({
             className="space-y-2"
           >
             {[
-              { sku: "EST-3091", name: "Sofá Retrátil Imperial 3 Lugares", branch: "Porto Velho (RO)" },
-              { sku: "ELE-8820", name: "Geladeira Frost Free Inverter 450L", branch: "Manaus (AM)" },
-              { sku: "COL-7740", name: "Colchão King Molas Ensacadas", branch: "Ji-Paraná (RO)" },
+              { sku: "EST-3091", name: "Sofá Retrátil Imperial 3 Lugares", branch: "São Paulo (SP)" },
+              { sku: "ELE-8820", name: "Geladeira Frost Free Inverter 450L", branch: "Curitiba (PR)" },
+              { sku: "COL-7740", name: "Colchão King Molas Ensacadas", branch: "Campinas (SP)" },
             ].map((item) => (
               <StaggerItem
                 key={item.sku}

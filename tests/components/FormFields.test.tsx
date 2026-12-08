@@ -11,8 +11,8 @@ import InputGroup, {
 
 describe("CheckboxGroup", () => {
   const options = [
-    { value: "ro", label: "Rondônia (RO)" },
-    { value: "am", label: "Amazonas (AM)" },
+    { value: "ro", label: "São Paulo (SP)" },
+    { value: "am", label: "Paraná (PR)" },
     { value: "ac", label: "Acre (AC)", disabled: true },
   ];
 
@@ -30,8 +30,8 @@ describe("CheckboxGroup", () => {
     expect(screen.getByRole("group")).toBeInTheDocument();
     expect(screen.getByText("Selecione ao menos uma praça")).toBeInTheDocument();
 
-    const roCheckbox = screen.getByLabelText("Rondônia (RO)");
-    const amCheckbox = screen.getByLabelText("Amazonas (AM)");
+    const roCheckbox = screen.getByLabelText("São Paulo (SP)");
+    const amCheckbox = screen.getByLabelText("Paraná (PR)");
     const acCheckbox = screen.getByLabelText("Acre (AC)");
 
     expect(acCheckbox).toBeDisabled();

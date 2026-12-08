@@ -44,7 +44,7 @@ export type ExpandableDataCardProps = {
   icon?: React.ReactNode;
   /** Full readable card title (wraps up to 2 lines without harsh truncation) */
   title: React.ReactNode;
-  /** Secondary subtitle below the title (e.g. branch city RO/AM, category, timestamp) */
+  /** Secondary subtitle below the title (e.g. branch city, category, timestamp) */
   subtitle?: React.ReactNode;
   /** Primary headline metric on the right (accepts ReactNode or animated number config) */
   primaryValue?: React.ReactNode | ExpandableDataAnimatedValue;

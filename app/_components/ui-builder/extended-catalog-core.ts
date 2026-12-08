@@ -26,8 +26,8 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       fanOnHover: true,
       cycleOnClick: true,
       cards: [
-        { title: "Sofá Retrátil Bari 2,90m", subtitle: "Pronta entrega — CD Porto Velho (RO)" },
-        { title: "Geladeira Frost Free 474L", subtitle: "Linha Branca Inverter — Manaus (AM)" },
+        { title: "Sofá Retrátil Bari 2,90m", subtitle: "Pronta entrega — CD São Paulo (SP)" },
+        { title: "Geladeira Frost Free 474L", subtitle: "Linha Branca Inverter — Curitiba (PR)" },
         { title: "Colchão Queen Molas Ensacadas", subtitle: "Conforto e qualidade para o seu lar" },
       ],
     },
@@ -63,7 +63,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "caption",
     defaultProps: {
       ratio: 16 / 9,
-      caption: "Ambiente Sala de Estar — Coleção Lopes RO/AM",
+      caption: "Ambiente Sala de Estar — Coleção Lopes SP/PR",
       badgeText: "16:9",
     },
     inspectorFields: [
@@ -96,7 +96,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       columns: 3,
       cards: [
         {
-          title: "Estofados & Salas",
+          title: "Eletrônicos & Salas",
           description: "Sofás retráteis, poltronas e racks ripados com entrega própria em RO e AM.",
           badge: "Destaque",
           colSpan: 2,
@@ -105,7 +105,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
           iconName: "Sofa",
         },
         {
-          title: "Colchões & Box",
+          title: "Periféricos & Box",
           description: "Molas ensacadas e espuma D33 certificada.",
           badge: "68 SKUs",
           colSpan: 1,
@@ -119,7 +119,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
         },
         {
           title: "Montagem Própria",
-          description: "Equipes técnicas em Porto Velho (69) e Manaus (92).",
+          description: "Equipes técnicas em São Paulo (11) e Curitiba (41).",
           colSpan: 2,
           iconName: "Wrench",
         },
@@ -154,12 +154,12 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       columns: 3,
       gap: 12,
       items: [
-        { id: "m1", title: "Sala Retrátil Bari", subtitle: "Porto Velho (RO)", height: 110 },
-        { id: "m2", title: "Cozinha Planejada 7P", subtitle: "Manaus (AM)", height: 150 },
-        { id: "m3", title: "Dormitório Casal 6P", subtitle: "Ji-Paraná (RO)", height: 120 },
-        { id: "m4", title: "Lavanderia Inverter", subtitle: "Ariquemes (RO)", height: 130 },
-        { id: "m5", title: "Home Theater 65\"", subtitle: "Manaus C. Nova (AM)", height: 100 },
-        { id: "m6", title: "Conjunto Box King", subtitle: "Cacoal (RO)", height: 140 },
+        { id: "m1", title: "Sala Retrátil Bari", subtitle: "São Paulo (SP)", height: 110 },
+        { id: "m2", title: "Cozinha Planejada 7P", subtitle: "Curitiba (PR)", height: 150 },
+        { id: "m3", title: "Dormitório Casal 6P", subtitle: "Campinas (SP)", height: 120 },
+        { id: "m4", title: "Lavanderia Inverter", subtitle: "Ribeirão Preto (SP)", height: 130 },
+        { id: "m5", title: "Home Theater 65\"", subtitle: "Curitiba C. Nova (PR)", height: 100 },
+        { id: "m6", title: "Conjunto Box King", subtitle: "Joinville (SC)", height: 140 },
       ],
     },
     inspectorFields: [
@@ -182,11 +182,11 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "title",
     defaultProps: {
       title: "Pedido #PED-9041 — Sofá Retrátil Bari + Painel Ripado",
-      subtitle: "Cliente: Raimundo Nonato Souza · (69) 99214-3380 · Porto Velho (RO)",
+      subtitle: "Cliente: Raimundo Nonato Souza · (11) 99214-3380 · São Paulo (SP)",
       badgeText: "Faturado",
       panelTitle: "Resumo Comercial & Logístico",
       fields: [
-        { label: "Filial de Origem", value: "Loja 01 — Porto Velho Centro (RO)" },
+        { label: "Filial de Origem", value: "Loja 01 — São Paulo Centro (SP)" },
         { label: "Valor Total", value: "R$ 4.890,00", highlight: true },
         { label: "Condição", value: "10× sem juros no Crediário" },
         { label: "Montagem", value: "Agendada para 28/11 — Equipe Norte" },
@@ -216,7 +216,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       kind: "browser",
       url: "https://erp.lopes.app/vendas/ro-am",
       title: "Portal Lopes ERP",
-      body: "Visualização em tempo real do estoque de móveis, colchões e eletrodomésticos nas filiais de Rondônia e Amazonas.",
+      body: "Visualização em tempo real do estoque de produtos, periféricos e acessórios nas filiais de São Paulo e Paraná.",
     },
     inspectorFields: [
       {
@@ -249,12 +249,12 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 120,
     primaryTextProp: "content",
     defaultProps: {
-      content: "USO INTERNO · RO/AM",
+      content: "USO INTERNO · SP/PR",
       rotate: -22,
       opacity: 0.14,
       fontSize: 14,
-      bodyTitle: "Tabela de Preços Confidencial — Móveis & Eletro",
-      bodyText: "Uso restrito aos gerentes de loja das praças de Rondônia (69) e Amazonas (92).",
+      bodyTitle: "Tabela de Preços Confidencial — Produtos & Serviços",
+      bodyText: "Uso restrito aos gerentes de loja das praças de São Paulo (11) e Paraná (41).",
     },
     inspectorFields: [
       { key: "content", label: "Texto da Marca d'Água", kind: "text" },
@@ -278,7 +278,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "label",
     defaultProps: {
       shape: "squircle",
-      label: "Filiais RO/AM",
+      label: "Filiais SP/PR",
     },
     inspectorFields: [
       {
@@ -315,9 +315,9 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       loop: true,
       slidesPerView: 1,
       slides: [
-        { title: "Festival de Estofados — RO & AM", subtitle: "Até 12× sem juros com montagem inclusa" },
+        { title: "Festival de Eletrônicos — RO & AM", subtitle: "Até 12× sem juros com montagem inclusa" },
         { title: "Semana da Linha Branca Inverter", subtitle: "Geladeiras, lavadoras e fogões com entrega rápida" },
-        { title: "Dormitórios & Colchões Premium", subtitle: "Conforto e qualidade para o seu lar" },
+        { title: "Dormitórios & Periféricos Premium", subtitle: "Conforto e qualidade para o seu lar" },
       ],
     },
     inspectorFields: [
@@ -403,7 +403,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       hideLabel: "Recolher especificações",
       fadeGradient: true,
       content:
-        "Estrutura em madeira maciça de eucalipto reflorestado, percintas elásticas italianas, molas ensacadas individuais, espuma D33 certificada e revestimento em veludo suede de fácil limpeza. Garantia de 12 meses e montagem especializada nas praças de Rondônia (69) e Amazonas (92).",
+        "Estrutura em madeira maciça de eucalipto reflorestado, percintas elásticas italianas, molas ensacadas individuais, espuma D33 certificada e revestimento em veludo suede de fácil limpeza. Garantia de 12 meses e montagem especializada nas praças de São Paulo (11) e Paraná (41).",
     },
     inspectorFields: [
       { key: "maxHeight", label: "Altura Recolhida", kind: "number", min: 36, max: 240, suffix: "px" },
@@ -427,8 +427,8 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 40,
     primaryTextProp: "text",
     defaultProps: {
-      text: "Entrega própria e montagem especializada de Móveis e Eletrodomésticos em Porto Velho (RO) e Manaus (AM).",
-      highlight: "Móveis, Eletrodomésticos, Porto Velho, Manaus",
+      text: "Entrega própria e montagem especializada de Produtos e Serviços em São Paulo (SP) e Curitiba (PR).",
+      highlight: "Produtos, Acessórios, São Paulo, Curitiba",
       tone: "amber",
       ignoreAccents: true,
     },
@@ -465,7 +465,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "title",
     defaultProps: {
       title: "Conjunto Box Queen Molas Ensacadas",
-      description: "CD Porto Velho (RO) · 18 unidades em estoque",
+      description: "CD São Paulo (SP) · 18 unidades em estoque",
       variant: "outline",
       size: "md",
       actionLabel: "Detalhes",
@@ -552,8 +552,8 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "triggerLabel",
     defaultProps: {
       triggerLabel: "@filial-porto-velho-ro",
-      title: "Filial 01 — Porto Velho Centro (RO)",
-      description: "Av. Sete de Setembro · Tel: (69) 3221-4000 · Showroom Móveis & Eletro",
+      title: "Filial 01 — São Paulo Centro (SP)",
+      description: "Av. Sete de Setembro · Tel: (11) 3221-4000 · Showroom Produtos & Serviços",
       side: "bottom",
     },
     inspectorFields: [
@@ -755,21 +755,21 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
           id: "ag1",
           title: "Montagem Cozinha Modulada 7P",
           time: "09:00",
-          location: "Bairro Embratel — Porto Velho (RO)",
+          location: "Bairro Embratel — São Paulo (SP)",
           color: "indigo",
         },
         {
           id: "ag2",
           title: "Entrega Sofá Retrátil + Rack",
           time: "14:00",
-          location: "Cidade Nova — Manaus (AM)",
+          location: "Cidade Nova — Curitiba (PR)",
           color: "emerald",
         },
         {
           id: "ag3",
           title: "Vistoria Garantia Geladeira Inverter",
           time: "16:30",
-          location: "Centro — Ji-Paraná (RO)",
+          location: "Centro — Campinas (SP)",
           color: "amber",
         },
       ],
@@ -807,7 +807,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       latitude: -8.7619,
       zoom: 11,
       theme: "liberty",
-      markerLabel: "CD Porto Velho (RO)",
+      markerLabel: "CD São Paulo (SP)",
     },
     inspectorFields: [
       { key: "markerLabel", label: "Rótulo do Marcador", kind: "text" },
@@ -842,7 +842,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "title",
     defaultProps: {
       title: "Privacidade e Cookies — Lopes",
-      description: "Utilizamos cookies para melhorar sua experiência no catálogo de Móveis & Eletro.",
+      description: "Utilizamos cookies para melhorar sua experiência no catálogo de Produtos & Serviços.",
       allowCustomize: true,
     },
     inspectorFields: [
@@ -887,7 +887,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       brandName: "Lopes ERP",
       navItems: [
         { label: "Dashboard", href: "#" },
-        { label: "Pedidos RO/AM", href: "#" },
+        { label: "Pedidos SP/PR", href: "#" },
         { label: "Estoque CDs", href: "#" },
         { label: "Entregas & Montagem", href: "#" },
       ],
@@ -910,7 +910,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     defaultProps: {
       brandTitle: "Lopes ERP",
       userName: "Camila Souza",
-      userRole: "Gerente — Porto Velho (RO)",
+      userRole: "Gerente — São Paulo (SP)",
       defaultMode: "expanded",
     },
     inspectorFields: [
@@ -934,7 +934,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "brand",
     defaultProps: {
       brand: "Lopes ERP",
-      tagline: "Conforto e qualidade para o seu lar — Rondônia (69) & Amazonas (92)",
+      tagline: "Conforto e qualidade para o seu lar — São Paulo (11) e Paraná (41)",
       copyright: "© 2026 Lopes Sistemas Corporativos Ltda.",
       variant: "bordered",
     },
@@ -1021,7 +1021,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "triggerLabel",
     defaultProps: {
       triggerLabel: "Buscar telas e pedidos (⌘K)...",
-      placeholder: "Digite um comando, SKU ou filial RO/AM...",
+      placeholder: "Digite um comando, SKU ou filial SP/PR...",
     },
     inspectorFields: [
       { key: "triggerLabel", label: "Texto do Botão", kind: "text" },
@@ -1086,7 +1086,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       direction: "horizontal",
       defaultSplit: 45,
       withHandle: true,
-      firstTitle: "Lista de Pedidos (RO/AM)",
+      firstTitle: "Lista de Pedidos (SP/PR)",
       secondTitle: "Detalhes da Entrega & Montagem",
     },
     inspectorFields: [
@@ -1152,7 +1152,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "triggerLabel",
     defaultProps: {
       triggerLabel: "Política de Montagem Técnica — RO & AM",
-      content: "Montagem inclusa em até 48h úteis após entrega nas capitais Porto Velho e Manaus e cidades atendidas.",
+      content: "Montagem inclusa em até 48h úteis após entrega nas capitais São Paulo e Curitiba e cidades atendidas.",
       defaultOpen: true,
     },
     inspectorFields: [
@@ -1311,8 +1311,8 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "title",
     defaultProps: {
       code: "FIL-01",
-      title: "Porto Velho — Centro (RO)",
-      subtitle: "Móveis, Estofados & Eletrodomésticos",
+      title: "São Paulo — Centro (SP)",
+      subtitle: "Produtos, Produtos & Serviçosdomésticos",
       primaryValue: "R$ 482.900",
       primaryLabel: "Faturamento Mensal",
       progress: 92,
@@ -1362,8 +1362,8 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 240,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Catálogo de Produtos — Móveis & Eletro",
-      description: "Estoque consolidado CD Porto Velho (RO) e CD Manaus (AM)",
+      title: "Catálogo de Produtos — Produtos & Serviços",
+      description: "Estoque consolidado CD São Paulo (SP) e CD Curitiba (PR)",
       globalSearch: true,
       pagination: true,
       showSummary: true,
@@ -1433,7 +1433,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 160,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Payload NF-e — SEFAZ RO/AM",
+      title: "Payload NF-e — SEFAZ SP/PR",
       rootName: "pedido",
       defaultExpandDepth: 2,
       searchable: true,
@@ -1639,7 +1639,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 100,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Puxe para atualizar estoque RO/AM",
+      title: "Puxe para atualizar estoque SP/PR",
       subtitle: "Última sincronização: agora mesmo",
     },
     inspectorFields: [
@@ -1697,7 +1697,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     defaultProps: {
       kind: "empty",
       title: "Nenhum pedido pendente nesta filial",
-      description: "Todas as entregas de Móveis & Eletro para hoje já foram expedidas.",
+      description: "Todas as entregas de Produtos & Serviços para hoje já foram expedidas.",
       status: "success",
       size: "sm",
     },
@@ -1732,7 +1732,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     defaultProps: {
       type: "success",
       message: "NF-e autorizada com sucesso!",
-      description: "Pedido #PED-9041 liberado para expedição em Porto Velho (RO).",
+      description: "Pedido #PED-9041 liberado para expedição em São Paulo (SP).",
       closeButton: true,
     },
     inspectorFields: [
@@ -1770,7 +1770,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       variant: "spinner",
       size: "md",
       tone: "primary",
-      label: "Sincronizando estoque RO/AM...",
+      label: "Sincronizando estoque SP/PR...",
     },
     inspectorFields: [
       { key: "label", label: "Texto", kind: "text" },
@@ -1812,8 +1812,8 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "triggerLabel",
     defaultProps: {
       triggerLabel: "Abrir FormModal (Cadastro)",
-      title: "Cadastro de Produto — Móveis & Eletro",
-      subtitle: "Catálogo unificado Rondônia & Amazonas",
+      title: "Cadastro de Produto — Produtos & Serviços",
+      subtitle: "Catálogo unificado São Paulo & Paraná",
       code: "SKU-4821",
     },
     inspectorFields: [
@@ -1841,7 +1841,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       tone: "danger",
       triggerLabel: "Confirmar Cancelamento",
       title: "Cancelar pedido #PED-9041?",
-      description: "O estoque reservado no CD Porto Velho (RO) será liberado imediatamente.",
+      description: "O estoque reservado no CD São Paulo (SP) será liberado imediatamente.",
       confirmLabel: "Sim, cancelar",
     },
     inspectorFields: [
@@ -1885,7 +1885,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     defaultProps: {
       triggerLabel: "Simular Alterações Não Salvas",
       title: "Você tem alterações não salvas",
-      description: "Deseja salvar o orçamento de móveis antes de sair desta tela?",
+      description: "Deseja salvar o orçamento de produtos antes de sair desta tela?",
     },
     inspectorFields: [
       { key: "triggerLabel", label: "Texto do Gatilho", kind: "text" },

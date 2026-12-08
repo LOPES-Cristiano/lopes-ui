@@ -20,7 +20,7 @@ describe("Modal", () => {
         open={true}
         onClose={onClose}
         title="Detalhes do Pedido"
-        description="Resumo da venda de móveis"
+        description="Resumo da venda de produtos"
       >
         <p>Conteúdo do modal</p>
       </Modal>,
@@ -30,7 +30,7 @@ describe("Modal", () => {
     expect(dialog).toBeInTheDocument();
     expect(dialog).toHaveAttribute("aria-modal", "true");
     expect(screen.getByText("Detalhes do Pedido")).toBeInTheDocument();
-    expect(screen.getByText("Resumo da venda de móveis")).toBeInTheDocument();
+    expect(screen.getByText("Resumo da venda de produtos")).toBeInTheDocument();
     expect(screen.getByText("Conteúdo do modal")).toBeInTheDocument();
   });
 
@@ -66,7 +66,7 @@ describe("Drawer", () => {
         open={true}
         onClose={onClose}
         title="Cadastro de Produto"
-        description="Linha de estofados e colchões"
+        description="Linha de equipamentos e acessórios"
       >
         <p>Formulário do produto</p>
       </Drawer>,
@@ -76,7 +76,7 @@ describe("Drawer", () => {
     expect(dialog).toBeInTheDocument();
     expect(dialog).toHaveAttribute("aria-modal", "true");
     expect(screen.getByText("Cadastro de Produto")).toBeInTheDocument();
-    expect(screen.getByText("Linha de estofados e colchões")).toBeInTheDocument();
+    expect(screen.getByText("Linha de equipamentos e acessórios")).toBeInTheDocument();
     expect(screen.getByText("Formulário do produto")).toBeInTheDocument();
   });
 

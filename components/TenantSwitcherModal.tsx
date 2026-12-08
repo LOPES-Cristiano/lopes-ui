@@ -9,7 +9,7 @@ import { useAccessControl } from './useAccessControl';
 export interface TenantItem {
   id: string | number;
   name: string;
-  /** Optional subtitle such as `"Porto Velho / RO"` or `"CNPJ 12.345.678/0001-90"` */
+  /** Optional subtitle such as `"Matriz · São Paulo / SP"` or `"CNPJ 12.345.678/0001-90"` */
   subtitle?: string;
   /** Optional short code or number */
   code?: string;

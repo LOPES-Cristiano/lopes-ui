@@ -51,7 +51,7 @@ export type BarcodeProps = {
   formatDisplayValue?: (value: string) => string;
   /** Optional header title (e.g. "CHAVE DE ACESSO NF-e" or product title) */
   label?: string;
-  /** Optional secondary metadata (e.g. "Filial Porto Velho · Série 001") */
+  /** Optional secondary metadata (e.g. "Filial Centro · Série 001") */
   sublabel?: string;
   /** Show copy value button. Default: false */
   copyable?: boolean;

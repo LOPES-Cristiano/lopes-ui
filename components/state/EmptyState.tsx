@@ -6,7 +6,7 @@ import {
   Inbox, FileSearch, Lock, AlertTriangle, WifiOff,
   PackageOpen, Frown, Loader2, type LucideIcon,
 } from "lucide-react";
-import { useAccessControl } from "./useAccessControl";
+import { useAccessControl } from "../useAccessControl";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

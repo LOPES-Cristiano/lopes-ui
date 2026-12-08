@@ -70,7 +70,7 @@ export function renderExtendedElementJsx(
     case "bento_grid":
       ctx.lopesImports.add("BentoGrid");
       ctx.lopesImports.add("BentoCard");
-      return `<BentoGrid${cid} columns={${Math.min(4, Math.max(2, asNum(p.columns, 3)))}}>\n  <BentoCard title="Estofados & Salas" description="Entrega própria RO & AM" colSpan={2} featured />\n  <BentoCard title="Colchões & Box" description="Molas ensacadas e espuma D33" />\n</BentoGrid>`;
+      return `<BentoGrid${cid} columns={${Math.min(4, Math.max(2, asNum(p.columns, 3)))}}>\n  <BentoCard title="Eletrônicos & Salas" description="Entrega própria RO & AM" colSpan={2} featured />\n  <BentoCard title="Periféricos & Box" description="Molas ensacadas e espuma D33" />\n</BentoGrid>`;
 
     case "masonry":
       ctx.lopesImports.add("Masonry");
@@ -86,7 +86,7 @@ export function renderExtendedElementJsx(
         `  <DetailHeader titleLabel=${q(p.subtitle, "Detalhe")} titleValue=${q(p.title, "Detalhe do Pedido")} />`,
         `  <DetailPanel title=${q(p.panelTitle, "Resumo")}>`,
         `    <DetailGrid columns={2}>`,
-        `      <InfoField label="Filial" value="Porto Velho — Centro (RO)" />`,
+        `      <InfoField label="Filial" value="São Paulo — Centro (SP)" />`,
         `      <InfoField label="Total" value="R$ 4.890,00" highlight />`,
         `    </DetailGrid>`,
         `  </DetailPanel>`,
@@ -121,7 +121,7 @@ export function renderExtendedElementJsx(
 
     case "carousel":
       ctx.lopesImports.add("Carousel");
-      return `<Carousel${cid} arrows={${asBool(p.arrows, true)}} dots={${asBool(p.dots, true)}} loop={${asBool(p.loop, true)}} slidesPerView={${asNum(p.slidesPerView, 1)}}>\n  <div className="p-6 rounded-xl border">Festival de Estofados — RO &amp; AM</div>\n  <div className="p-6 rounded-xl border">Semana da Linha Branca Inverter</div>\n</Carousel>`;
+      return `<Carousel${cid} arrows={${asBool(p.arrows, true)}} dots={${asBool(p.dots, true)}} loop={${asBool(p.loop, true)}} slidesPerView={${asNum(p.slidesPerView, 1)}}>\n  <div className="p-6 rounded-xl border">Festival de Eletrônicos — RO &amp; AM</div>\n  <div className="p-6 rounded-xl border">Semana da Linha Branca Inverter</div>\n</Carousel>`;
 
     case "hover_gallery":
       ctx.lopesImports.add("HoverGallery");
@@ -186,7 +186,7 @@ export function renderExtendedElementJsx(
 
     case "agenda":
       ctx.lopesImports.add("Agenda");
-      return `<Agenda${cid} size=${q(p.size, "sm")} showTime={${asBool(p.showTime, true)}} showLocation={${asBool(p.showLocation, true)}} events={[{ id: "1", title: "Montagem Cozinha Modulada", date: new Date(), time: "09:00", location: "Porto Velho (RO)" }]} />`;
+      return `<Agenda${cid} size=${q(p.size, "sm")} showTime={${asBool(p.showTime, true)}} showLocation={${asBool(p.showLocation, true)}} events={[{ id: "1", title: "Montagem Cozinha Modulada", date: new Date(), time: "09:00", location: "São Paulo (SP)" }]} />`;
 
     case "map":
       ctx.lopesImports.add("Map");
@@ -204,13 +204,13 @@ export function renderExtendedElementJsx(
     // ── Navegação ───────────────────────────────────────────────────────────
     case "header":
       ctx.lopesImports.add("Header");
-      return `<Header${cid} brand={<span className="font-bold">${esc(asStr(p.brandName, "Lopes ERP"))}</span>} nav={[{ label: "Dashboard", href: "/" }, { label: "Pedidos RO/AM", href: "/pedidos" }]} />`;
+      return `<Header${cid} brand={<span className="font-bold">${esc(asStr(p.brandName, "Lopes ERP"))}</span>} nav={[{ label: "Dashboard", href: "/" }, { label: "Pedidos SP/PR", href: "/pedidos" }]} />`;
 
     case "sidebar":
       ctx.lopesImports.add("Sidebar");
       ctx.lucideImports.add("LayoutDashboard");
       ctx.lucideImports.add("ShoppingBag");
-      return `<Sidebar groups={[{ label: ${q(p.brandTitle, "Comercial RO & AM")}, items: [{ label: "Dashboard", icon: LayoutDashboard, active: true }, { label: "Pedidos", icon: ShoppingBag }] }]} user={{ name: ${q(p.userName, "Camila Souza")}, role: ${q(p.userRole, "Porto Velho (RO)")} }} />`;
+      return `<Sidebar groups={[{ label: ${q(p.brandTitle, "Comercial RO & AM")}, items: [{ label: "Dashboard", icon: LayoutDashboard, active: true }, { label: "Pedidos", icon: ShoppingBag }] }]} user={{ name: ${q(p.userName, "Camila Souza")}, role: ${q(p.userRole, "São Paulo (SP)")} }} />`;
 
     case "footer":
       ctx.lopesImports.add("Footer");
@@ -228,7 +228,7 @@ export function renderExtendedElementJsx(
 
     case "command_menu":
       ctx.lopesImports.add("CommandMenu");
-      return `<CommandMenu${cid} triggerLabel=${q(p.triggerLabel)} placeholder=${q(p.placeholder)} items={[{ id: "1", label: "Novo Pedido RO/AM", group: "Vendas", onSelect: () => {} }]} />`;
+      return `<CommandMenu${cid} triggerLabel=${q(p.triggerLabel)} placeholder=${q(p.placeholder)} items={[{ id: "1", label: "Novo Pedido SP/PR", group: "Vendas", onSelect: () => {} }]} />`;
 
     case "quick_actions":
       ctx.lopesImports.add("QuickActions");
@@ -274,7 +274,7 @@ export function renderExtendedElementJsx(
     // ── KPIs & Dados ────────────────────────────────────────────────────────
     case "touch_chart_card":
       ctx.lopesImports.add("TouchChartCard");
-      return `<TouchChartCard title=${q(p.title)} subtitle=${q(p.subtitle)} series={[{ key: "ro", label: "Rondônia (69)", color: "#4f46e5" }]}>\n  <div className="p-4">Conteúdo do gráfico</div>\n</TouchChartCard>`;
+      return `<TouchChartCard title=${q(p.title)} subtitle=${q(p.subtitle)} series={[{ key: "ro", label: "São Paulo (11)", color: "#4f46e5" }]}>\n  <div className="p-4">Conteúdo do gráfico</div>\n</TouchChartCard>`;
 
     case "expandable_data_card":
       ctx.lopesImports.add("ExpandableDataCard");
@@ -294,11 +294,11 @@ export function renderExtendedElementJsx(
 
     case "inbox_list":
       ctx.lopesImports.add("InboxList");
-      return `<InboxList${cid} items={[{ id: "1", from: "CD Porto Velho (RO)", subject: "Romaneio liberado", preview: "12 pedidos expedidos", date: new Date(), unread: true }]} />`;
+      return `<InboxList${cid} items={[{ id: "1", from: "CD São Paulo (SP)", subject: "Romaneio liberado", preview: "12 pedidos expedidos", date: new Date(), unread: true }]} />`;
 
     case "json_viewer":
       ctx.lopesImports.add("JsonViewer");
-      return `<JsonViewer${cid} title=${q(p.title)} rootName=${q(p.rootName, "pedido")} defaultExpandDepth={${asNum(p.defaultExpandDepth, 2)}} searchable={${asBool(p.searchable, true)}} data={{ numero: "PED-9041", praca: "Porto Velho - RO" }} />`;
+      return `<JsonViewer${cid} title=${q(p.title)} rootName=${q(p.rootName, "pedido")} defaultExpandDepth={${asNum(p.defaultExpandDepth, 2)}} searchable={${asBool(p.searchable, true)}} data={{ numero: "PED-9041", praca: "São Paulo / SP" }} />`;
 
     // ── Ações & Feedback ────────────────────────────────────────────────────
     case "button_group":
@@ -322,7 +322,7 @@ export function renderExtendedElementJsx(
 
     case "sortable_list":
       ctx.lopesImports.add("SortableList");
-      return `<SortableList${cid} items={[{ id: "1", title: "Entrega Porto Velho (RO)" }]} onChange={() => {}} keyExtractor={(i) => i.id} renderItem={(i) => <span>{i.title}</span>} showIndex={${asBool(p.showIndex, true)}} />`;
+      return `<SortableList${cid} items={[{ id: "1", title: "Entrega São Paulo (SP)" }]} onChange={() => {}} keyExtractor={(i) => i.id} renderItem={(i) => <span>{i.title}</span>} showIndex={${asBool(p.showIndex, true)}} />`;
 
     case "pull_to_refresh":
       ctx.lopesImports.add("PullToRefresh");
@@ -393,7 +393,7 @@ export function renderExtendedElementJsx(
       ctx.lopesImports.add("FormRow");
       ctx.lopesImports.add("TextField");
       ctx.lopesImports.add("Button");
-      return `<Form onSubmit={(e) => e.preventDefault()}>\n  <FormSection title=${q(p.sectionTitle)} description=${q(p.sectionDescription)}>\n    <FormRow columns={2}>\n      <TextField label="Nome Completo" />\n      <TextField label="Telefone (RO/AM)" />\n    </FormRow>\n    <Button type="submit" variant="primary">${esc(asStr(p.submitLabel, "Salvar"))}</Button>\n  </FormSection>\n</Form>`;
+      return `<Form onSubmit={(e) => e.preventDefault()}>\n  <FormSection title=${q(p.sectionTitle)} description=${q(p.sectionDescription)}>\n    <FormRow columns={2}>\n      <TextField label="Nome Completo" />\n      <TextField label="Telefone (SP/PR)" />\n    </FormRow>\n    <Button type="submit" variant="primary">${esc(asStr(p.submitLabel, "Salvar"))}</Button>\n  </FormSection>\n</Form>`;
 
     case "zod_form":
       ctx.lopesImports.add("ZodForm");
@@ -407,11 +407,11 @@ export function renderExtendedElementJsx(
 
     case "native_select":
       ctx.lopesImports.add("NativeSelect");
-      return `<NativeSelect${cid} defaultValue=${q(p.defaultValue, "ro-pvh")}>\n  <option value="ro-pvh">Porto Velho — Centro (RO)</option>\n  <option value="am-mao">Manaus — Cidade Nova (AM)</option>\n</NativeSelect>`;
+      return `<NativeSelect${cid} defaultValue=${q(p.defaultValue, "ro-pvh")}>\n  <option value="ro-pvh">São Paulo — Centro (SP)</option>\n  <option value="am-mao">Curitiba — Cidade Nova (PR)</option>\n</NativeSelect>`;
 
     case "multi_select_field":
       ctx.lopesImports.add("MultiSelectField");
-      return `<MultiSelectField${cid} label=${q(p.label)} placeholder=${q(p.placeholder)} searchable={${asBool(p.searchable, true)}} options={[{ value: "moveis", label: "Móveis & Estofados" }, { value: "eletro", label: "Eletro & Linha Branca" }]} />`;
+      return `<MultiSelectField${cid} label=${q(p.label)} placeholder=${q(p.placeholder)} searchable={${asBool(p.searchable, true)}} options={[{ value: "moveis", label: "Produtos & Eletrônicos" }, { value: "eletro", label: "Eletro & Linha Branca" }]} />`;
 
     case "autocomplete_field":
       ctx.lopesImports.add("AutocompleteField");
@@ -423,7 +423,7 @@ export function renderExtendedElementJsx(
 
     case "radio_group_field":
       ctx.lopesImports.add("RadioGroupField");
-      return `<RadioGroupField${cid} label=${q(p.label)} variant=${q(p.variant, "cards")} columns={${asNum(p.columns, 2)}} options={[{ value: "propria", label: "Entrega Própria RO/AM" }, { value: "retira", label: "Retirar na Filial" }]} />`;
+      return `<RadioGroupField${cid} label=${q(p.label)} variant=${q(p.variant, "cards")} columns={${asNum(p.columns, 2)}} options={[{ value: "propria", label: "Entrega Própria SP/PR" }, { value: "retira", label: "Retirar na Filial" }]} />`;
 
     case "date_field":
       ctx.lopesImports.add("DateField");
@@ -454,7 +454,7 @@ export function renderExtendedElementJsx(
 
     case "filter_chips":
       ctx.lopesImports.add("FilterChips");
-      return `<FilterChips${cid} label=${q(p.label)} size=${q(p.size, "sm")} defaultValue=${q(p.defaultValue, "estofados")} options={[{ value: "estofados", label: "Estofados" }, { value: "colchoes", label: "Colchões" }, { value: "eletro", label: "Eletrodomésticos" }]} />`;
+      return `<FilterChips${cid} label=${q(p.label)} size=${q(p.size, "sm")} defaultValue=${q(p.defaultValue, "eletrônicos")} options={[{ value: "eletrônicos", label: "Eletrônicos" }, { value: "colchoes", label: "Periféricos" }, { value: "eletro", label: "Acessórios" }]} />`;
 
     case "tag_input_field":
       ctx.lopesImports.add("TagInputField");
@@ -503,7 +503,7 @@ export function renderExtendedElementJsx(
     // ── Comunicação ─────────────────────────────────────────────────────────
     case "chat_window":
       ctx.lopesImports.add("ChatWindow");
-      return `<ChatWindow${cid} title=${q(p.title)} defaultOpen={${asBool(p.defaultOpen, true)}} conversations={[{ id: "pvh", name: "Loja Porto Velho (69)", online: true, messages: [] }]} />`;
+      return `<ChatWindow${cid} title=${q(p.title)} defaultOpen={${asBool(p.defaultOpen, true)}} conversations={[{ id: "pvh", name: "Loja São Paulo (11)", online: true, messages: [] }]} />`;
 
     case "chat_message":
       ctx.lopesImports.add("ChatMessage");
@@ -528,7 +528,7 @@ export function renderExtendedElementJsx(
     // ── Corporativo & RBAC ──────────────────────────────────────────────────
     case "scope_selector":
       ctx.lopesImports.add("ScopeSelector");
-      return `<ScopeSelector${cid} value="ro-pvh" onChange={() => {}} allowGlobal={${asBool(p.allowGlobal, true)}} globalLabel=${q(p.globalLabel)} sectionLabel=${q(p.sectionLabel)} options={[{ id: "ro-pvh", label: "Porto Velho (RO)" }, { id: "am-mao", label: "Manaus (AM)" }]} />`;
+      return `<ScopeSelector${cid} value="ro-pvh" onChange={() => {}} allowGlobal={${asBool(p.allowGlobal, true)}} globalLabel=${q(p.globalLabel)} sectionLabel=${q(p.sectionLabel)} options={[{ id: "ro-pvh", label: "São Paulo (SP)" }, { id: "am-mao", label: "Curitiba (PR)" }]} />`;
 
     case "tenant_switcher_modal": {
       ctx.lopesImports.add("TenantSwitcherModal");
@@ -538,9 +538,9 @@ export function renderExtendedElementJsx(
       const s = `setTenantOpen${idx}`;
       ctx.stateVars.push({ varName: v, setterName: s, comment: el.name });
       ctx.overlayModalsJsx.push(
-        `<TenantSwitcherModal open={${v}} onClose={() => ${s}(false)} title=${q(p.title)} tenants={[{ id: "ro-pvh", name: "Filial Porto Velho (RO)" }]} onSelect={() => ${s}(false)} />`,
+        `<TenantSwitcherModal open={${v}} onClose={() => ${s}(false)} title=${q(p.title)} tenants={[{ id: "ro-pvh", name: "Filial São Paulo (SP)" }]} onSelect={() => ${s}(false)} />`,
       );
-      return `<TenantSwitcherTrigger${cid} currentTenant={{ id: "ro-pvh", name: "Filial Porto Velho (RO)" }} onClick={() => ${s}(true)} />`;
+      return `<TenantSwitcherTrigger${cid} currentTenant={{ id: "ro-pvh", name: "Filial São Paulo (SP)" }} onClick={() => ${s}(true)} />`;
     }
 
     case "cnpj_lookup_modal": {
@@ -608,7 +608,7 @@ export function renderExtendedElementJsx(
 
     case "marquee":
       ctx.lopesImports.add("Marquee");
-      return `<Marquee${cid} duration={${asNum(p.duration, 24)}} pauseOnHover={${asBool(p.pauseOnHover, true)}} reverse={${asBool(p.reverse, false)}}>\n  <span>Sofás Retráteis</span>\n  <span>Colchões Molas Ensacadas</span>\n  <span>Linha Branca Inverter</span>\n</Marquee>`;
+      return `<Marquee${cid} duration={${asNum(p.duration, 24)}} pauseOnHover={${asBool(p.pauseOnHover, true)}} reverse={${asBool(p.reverse, false)}}>\n  <span>Sofás Retráteis</span>\n  <span>Periféricos Molas Ensacadas</span>\n  <span>Linha Branca Inverter</span>\n</Marquee>`;
 
     case "animated_number":
       ctx.lopesImports.add("AnimatedNumber");
@@ -616,7 +616,7 @@ export function renderExtendedElementJsx(
 
     case "leaderboard_podium":
       ctx.lopesImports.add("LeaderboardPodium");
-      return `<LeaderboardPodium${cid} variant=${q(p.variant, "pedestal")} title=${q(p.title)} subtitle=${q(p.subtitle)} items={[{ id: 1, rank: 1, name: "Camila Souza", subtitle: "Porto Velho (RO)", value: 6420.5 }]} />`;
+      return `<LeaderboardPodium${cid} variant=${q(p.variant, "pedestal")} title=${q(p.title)} subtitle=${q(p.subtitle)} items={[{ id: 1, rank: 1, name: "Camila Souza", subtitle: "São Paulo (SP)", value: 6420.5 }]} />`;
 
     case "motion_collapse":
       ctx.lopesImports.add("MotionCollapse");

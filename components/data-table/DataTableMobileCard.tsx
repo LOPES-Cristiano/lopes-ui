@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Minus, MoreVertical, Plus } from 'lucide-react';
 import { twMerge } from 'tailwind-merge';
 import type { DataTableAction, DataTableColumn } from './DataTable.types';
-import ConfirmDialog from '../ConfirmDialog';
+import ConfirmDialog from '../confirm/ConfirmDialog';
 import MotionCollapse from '../MotionCollapse';
 import { useEscKey } from '../Modal';
 

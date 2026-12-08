@@ -11,9 +11,9 @@ const SAMPLE_MULTI = [
 ];
 
 const SAMPLE_SINGLE = [
-  { label: "Estofados", value: 420, color: "indigo" as const },
-  { label: "Eletrodomésticos", value: 315, color: "emerald" as const },
-  { label: "Colchões", value: 225, color: "amber" as const },
+  { label: "Eletrônicos", value: 420, color: "indigo" as const },
+  { label: "Acessórios", value: 315, color: "emerald" as const },
+  { label: "Periféricos", value: 225, color: "amber" as const },
 ];
 
 const ALL_TYPES: ChartType[] = [
@@ -97,7 +97,7 @@ describe("Chart component (2D & 3D Isometric)", () => {
         type="bar"
         variant="2d"
         allowVariantToggle
-        title="Faturamento RO/AM"
+        title="Faturamento SP/PR"
         data={SAMPLE_MULTI}
       />,
     );

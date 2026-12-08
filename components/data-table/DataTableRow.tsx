@@ -11,7 +11,7 @@ import type {
   DataTableSize,
 } from './DataTable.types';
 import { getRawColumnValue } from './utils/sorting';
-import ConfirmDialog from '../ConfirmDialog';
+import ConfirmDialog from '../confirm/ConfirmDialog';
 
 function resolveActionIcon<T>(action: DataTableAction<T>, row: T) {
   if (action.getIcon) return action.getIcon(row);

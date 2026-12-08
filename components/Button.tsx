@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '../utils/cn';
-import ConfirmDialog, { type ConfirmDialogVariant } from './ConfirmDialog';
+import ConfirmDialog, { type ConfirmDialogVariant } from './confirm/ConfirmDialog';
 import { useAccessControl } from './useAccessControl';
 import {
   Tooltip,

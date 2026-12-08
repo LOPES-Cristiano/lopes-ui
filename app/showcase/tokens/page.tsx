@@ -115,12 +115,12 @@ const SHADOW_TOKENS = [
 ];
 
 const INVENTORY_ROWS = [
-  { sku: "BL-EST-104", produto: "Sofá Retrátil 3 Lugares Linho Bege", categoria: "Estofados", filial: "Porto Velho — Centro (RO)", telefone: "(69) 3221-4010", estoque: 14, preco: "R$ 3.490,00", entrega: "48h · Frota Própria", status: "Disponível" },
-  { sku: "BL-ELT-219", produto: "Geladeira Frost Free Duplex 410L Inox", categoria: "Eletrodomésticos", filial: "Manaus — Vieiralves (AM)", telefone: "(92) 3304-8820", estoque: 9, preco: "R$ 4.199,00", entrega: "24h · CD Manaus", status: "Disponível" },
-  { sku: "BL-COL-087", produto: "Conjunto Box Queen Molas Ensacadas", categoria: "Colchões", filial: "Ji-Paraná — Av. Brasil (RO)", telefone: "(69) 3422-1190", estoque: 4, preco: "R$ 2.890,00", entrega: "72h · Rota BR-364", status: "Estoque Baixo" },
-  { sku: "BL-MOV-332", produto: "Guarda-Roupa 6 Portas Carvalho / Off-White", categoria: "Dormitórios", filial: "Ariquemes — Setor 01 (RO)", telefone: "(69) 3535-2700", estoque: 7, preco: "R$ 2.150,00", entrega: "Montagem inclusa", status: "Disponível" },
-  { sku: "BL-ELT-512", produto: "Lavadora de Roupas 12kg Inverter Branca", categoria: "Lavanderia", filial: "Vilhena — Av. Major Amarante (RO)", telefone: "(69) 3321-6540", estoque: 11, preco: "R$ 2.649,00", entrega: "48h · Frota Própria", status: "Disponível" },
-  { sku: "BL-TV-601", produto: "Smart TV 55\" 4K UHD HDR10+", categoria: "Eletrônicos", filial: "Itacoatiara — Centro (AM)", telefone: "(92) 3521-3180", estoque: 2, preco: "R$ 2.999,00", entrega: "72h · Fluvial/Rodov.", status: "Reposição" },
+  { sku: "BL-EST-104", produto: "Sofá Retrátil 3 Lugares Linho Bege", categoria: "Eletrônicos", filial: "São Paulo — Centro (SP)", telefone: "(11) 3221-4010", estoque: 14, preco: "R$ 3.490,00", entrega: "48h · Frota Própria", status: "Disponível" },
+  { sku: "BL-ELT-219", produto: "Geladeira Frost Free Duplex 410L Inox", categoria: "Acessórios", filial: "Curitiba — Vieiralves (PR)", telefone: "(41) 3304-8820", estoque: 9, preco: "R$ 4.199,00", entrega: "24h · CD Curitiba", status: "Disponível" },
+  { sku: "BL-COL-087", produto: "Conjunto Box Queen Molas Ensacadas", categoria: "Periféricos", filial: "Campinas — Av. Brasil (SP)", telefone: "(11) 3422-1190", estoque: 4, preco: "R$ 2.890,00", entrega: "72h · Rota BR-364", status: "Estoque Baixo" },
+  { sku: "BL-MOV-332", produto: "Guarda-Roupa 6 Portas Carvalho / Off-White", categoria: "Dormitórios", filial: "Ribeirão Preto — Setor 01 (SP)", telefone: "(11) 3535-2700", estoque: 7, preco: "R$ 2.150,00", entrega: "Montagem inclusa", status: "Disponível" },
+  { sku: "BL-ELT-512", produto: "Lavadora de Roupas 12kg Inverter Branca", categoria: "Lavanderia", filial: "Florianópolis — Av. Major Amarante (SP)", telefone: "(11) 3321-6540", estoque: 11, preco: "R$ 2.649,00", entrega: "48h · Frota Própria", status: "Disponível" },
+  { sku: "BL-TV-601", produto: "Smart TV 55\" 4K UHD HDR10+", categoria: "Eletrônicos", filial: "Itacoatiara — Centro (PR)", telefone: "(41) 3521-3180", estoque: 2, preco: "R$ 2.999,00", entrega: "72h · Fluvial/Rodov.", status: "Reposição" },
 ];
 
 function useCopyToken() {
@@ -350,7 +350,7 @@ export default function TokensPage() {
                 Conforto e qualidade para o seu lar
               </p>
               <p className="font-sans text-sm text-muted-foreground">
-                Lopes ERP — gestão integrada de lojas em Rondônia (RO) e Amazonas (AM).
+                Lopes ERP — gestão integrada de lojas em São Paulo (SP) e Paraná (PR).
               </p>
             </div>
 
@@ -363,7 +363,7 @@ export default function TokensPage() {
                 BL-EST-104 · R$ 3.490,00
               </p>
               <p className="font-mono text-xs text-muted-foreground">
-                Filial RO-PVH-01 · SAC (69) 3221-4010 · CD Manaus (92) 3304-8820
+                Filial RO-PVH-01 · SAC (11) 3221-4010 · CD Curitiba (41) 3304-8820
               </p>
             </div>
           </div>
@@ -376,7 +376,7 @@ export default function TokensPage() {
               <div className="rounded-[var(--radius-control)] border border-border bg-surface p-3">
                 <code className="font-mono text-[11px] text-brand">.app-chrome-text</code>
                 <p className="app-chrome-text text-foreground mt-1.5">
-                  Catálogo de Móveis · Pedidos de Entrega · Filiais RO/AM
+                  Catálogo de Produtos · Pedidos de Entrega · Filiais SP/PR
                 </p>
                 <p className="text-[11px] text-muted-foreground mt-1">
                   --app-chrome-font-size: 0.875rem · weight: 450
@@ -425,7 +425,7 @@ export default function TokensPage() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface-muted px-3 py-1.5 text-xs font-medium text-foreground">
                     <Truck className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-                    <span className={showGuides ? "border-y border-danger/50" : undefined}>Rota Porto Velho</span>
+                    <span className={showGuides ? "border-y border-danger/50" : undefined}>Rota São Paulo</span>
                   </span>
                 </div>
               </div>
@@ -441,7 +441,7 @@ export default function TokensPage() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface-muted px-3 py-1.5 text-xs font-medium text-foreground">
                     <Tag className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-                    <span className={`lopes-trim-cap ${showGuides ? "border-y border-success/60" : ""}`}>Rota Porto Velho</span>
+                    <span className={`lopes-trim-cap ${showGuides ? "border-y border-success/60" : ""}`}>Rota São Paulo</span>
                   </span>
                 </div>
               </div>

@@ -133,18 +133,18 @@ type DemoProductRow = {
 };
 
 const DEMO_PRODUCT_ROWS: DemoProductRow[] = [
-  { id: "1", sku: "EST-290", produto: "Sofá Retrátil Bari 2,90m", categoria: "Estofados", filial: "Porto Velho (RO)", estoque: 18, preco: 3890 },
-  { id: "2", sku: "ELE-474", produto: "Geladeira Frost Free Inverter 474L", categoria: "Linha Branca", filial: "Manaus Centro (AM)", estoque: 24, preco: 4590 },
-  { id: "3", sku: "COL-158", produto: "Conjunto Box Queen Molas Ensacadas", categoria: "Colchões", filial: "Ji-Paraná (RO)", estoque: 14, preco: 2690 },
-  { id: "4", sku: "DOR-600", produto: "Guarda-Roupa Casal 6 Portas c/ Espelho", categoria: "Dormitórios", filial: "Manaus C. Nova (AM)", estoque: 9, preco: 2390 },
-  { id: "5", sku: "COZ-700", produto: "Cozinha Modulada 7 Peças Freijó", categoria: "Cozinhas", filial: "Ariquemes (RO)", estoque: 11, preco: 3150 },
+  { id: "1", sku: "EST-290", produto: "Sofá Retrátil Bari 2,90m", categoria: "Eletrônicos", filial: "São Paulo (SP)", estoque: 18, preco: 3890 },
+  { id: "2", sku: "ELE-474", produto: "Geladeira Frost Free Inverter 474L", categoria: "Linha Branca", filial: "Curitiba Centro (PR)", estoque: 24, preco: 4590 },
+  { id: "3", sku: "COL-158", produto: "Conjunto Box Queen Molas Ensacadas", categoria: "Periféricos", filial: "Campinas (SP)", estoque: 14, preco: 2690 },
+  { id: "4", sku: "DOR-600", produto: "Guarda-Roupa Casal 6 Portas c/ Espelho", categoria: "Dormitórios", filial: "Curitiba C. Nova (PR)", estoque: 9, preco: 2390 },
+  { id: "5", sku: "COZ-700", produto: "Cozinha Modulada 7 Peças Freijó", categoria: "Cozinhas", filial: "Ribeirão Preto (SP)", estoque: 11, preco: 3150 },
 ];
 
 const DEMO_DATATABLE_COLS: DataTableColumn<DemoProductRow>[] = [
   { key: "sku", label: "SKU", width: "92px", sortable: true },
   { key: "produto", label: "Produto", sortable: true },
   { key: "categoria", label: "Linha", sortable: true },
-  { key: "filial", label: "Filial (RO/AM)", sortable: true },
+  { key: "filial", label: "Filial (SP/PR)", sortable: true },
   { key: "estoque", label: "Saldo", align: "right", sortable: true, summary: "sum" },
   {
     key: "preco",
@@ -157,8 +157,8 @@ const DEMO_DATATABLE_COLS: DataTableColumn<DemoProductRow>[] = [
 
 const DEMO_SPREADSHEET_COLS: SpreadsheetColumn<DemoProductRow>[] = [
   { key: "sku", header: "SKU", width: 100, pinned: true },
-  { key: "produto", header: "Produto (Móveis & Eletro)", width: 240, editable: true },
-  { key: "filial", header: "Filial RO/AM", width: 160 },
+  { key: "produto", header: "Produto (Produtos & Serviços)", width: 240, editable: true },
+  { key: "filial", header: "Filial SP/PR", width: 160 },
   { key: "estoque", header: "Estoque", type: "integer", align: "right", editable: true, aggregate: "sum", width: 100 },
   { key: "preco", header: "Preço Unit.", type: "currency", align: "right", editable: true, aggregate: "avg", width: 130 },
 ];
@@ -167,16 +167,16 @@ const DEMO_INBOX_REF = new Date("2026-11-26T14:00:00.000Z").getTime();
 const DEMO_INBOX_ITEMS: InboxItem[] = [
   {
     id: "in1",
-    from: "CD Porto Velho (RO)",
+    from: "CD São Paulo (SP)",
     subject: "Romaneio #ROM-412 liberado para expedição",
-    preview: "12 pedidos de móveis e colchões carregados na rota BR-364.",
+    preview: "12 pedidos de produtos e periféricos carregados na rota BR-364.",
     date: new Date(DEMO_INBOX_REF - 900_000),
     unread: true,
     starred: true,
   },
   {
     id: "in2",
-    from: "Filial Manaus Centro (AM)",
+    from: "Filial Curitiba Centro (PR)",
     subject: "Solicitação de transferência — Geladeira Inverter 474L",
     preview: "Necessário reforço de 6 unidades para campanha do fim de semana.",
     date: new Date(DEMO_INBOX_REF - 3_600_000),
@@ -185,7 +185,7 @@ const DEMO_INBOX_ITEMS: InboxItem[] = [
   },
   {
     id: "in3",
-    from: "Equipe Montagem Ji-Paraná",
+    from: "Equipe Montagem Campinas",
     subject: "OS #6912 concluída com foto e assinatura",
     preview: "Cozinha Modulada 7P montada sem pendências técnicas.",
     date: new Date(DEMO_INBOX_REF - 86_400_000),
@@ -206,9 +206,9 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
   const [page, setPage] = useState(asNum(p.page, 2));
   const [inboxSelected, setInboxSelected] = useState(asStr(p.selectedId, "in1"));
   const [sortItems, setSortItems] = useState([
-    { id: "s1", title: "1. Entrega Sofá Retrátil Bari — Porto Velho (RO)" },
-    { id: "s2", title: "2. Montagem Guarda-Roupa 6P — Ji-Paraná (RO)" },
-    { id: "s3", title: "3. Entrega Geladeira Inverter — Manaus (AM)" },
+    { id: "s1", title: "1. Entrega Sofá Retrátil Bari — São Paulo (SP)" },
+    { id: "s2", title: "2. Montagem Guarda-Roupa 6P — Campinas (SP)" },
+    { id: "s3", title: "3. Entrega Geladeira Inverter — Curitiba (PR)" },
   ]);
   const [hiddenSeries, setHiddenSeries] = useState<string[]>([]);
   const [formTab, setFormTab] = useState("geral");
@@ -219,8 +219,8 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
       const rawCards = Array.isArray(p.cards)
         ? p.cards
         : [
-            { title: "Sofá Retrátil Bari 2,90m", subtitle: "CD Porto Velho (RO)" },
-            { title: "Geladeira Frost Free 474L", subtitle: "CD Manaus (AM)" },
+            { title: "Sofá Retrátil Bari 2,90m", subtitle: "CD São Paulo (SP)" },
+            { title: "Geladeira Frost Free 474L", subtitle: "CD Curitiba (PR)" },
             { title: "Colchão Queen Molas Ensacadas", subtitle: "Lopes ERP" },
           ];
       return (
@@ -370,7 +370,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
         return (
           <CodeMockup className="h-full w-full">
             <pre data-prefix="$"><code>npm run sync:cds -- --region=RO,AM</code></pre>
-            <pre data-prefix=">" className="text-emerald-400"><code>CD Porto Velho &amp; CD Manaus sincronizados!</code></pre>
+            <pre data-prefix=">" className="text-emerald-400"><code>CD São Paulo &amp; CD Curitiba sincronizados!</code></pre>
           </CodeMockup>
         );
       }
@@ -406,7 +406,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
             shape={asStr(p.shape, "squircle") as MaskShape}
             className="h-full w-full max-w-[180px] max-h-[180px] bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-xs font-bold text-center p-3"
           >
-            {asStr(p.label, "Filiais RO/AM")}
+            {asStr(p.label, "Filiais SP/PR")}
           </Mask>
         </div>
       );
@@ -724,7 +724,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
               <div className="h-full w-full bg-slate-100 dark:bg-zinc-900 flex flex-col items-center justify-center gap-1.5 p-4 text-center">
                 <MapPin size={22} className="text-indigo-500" />
                 <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
-                  {asStr(p.markerLabel, "CD Porto Velho (RO)")}
+                  {asStr(p.markerLabel, "CD São Paulo (SP)")}
                 </p>
                 <p className="text-[11px] font-mono text-zinc-500">
                   {asNum(p.latitude, -8.7619).toFixed(4)}, {asNum(p.longitude, -63.9039).toFixed(4)}
@@ -823,7 +823,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
             ]}
             user={{
               name: asStr(p.userName, "Camila Souza"),
-              role: asStr(p.userRole, "Porto Velho (RO)"),
+              role: asStr(p.userRole, "São Paulo (SP)"),
               initials: "CS",
               status: "online",
             }}
@@ -843,16 +843,16 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
               {
                 title: "Departamentos",
                 links: [
-                  { label: "Estofados & Salas", href: "#" },
-                  { label: "Colchões & Dormitórios", href: "#" },
-                  { label: "Eletrodomésticos", href: "#" },
+                  { label: "Eletrônicos & Salas", href: "#" },
+                  { label: "Periféricos & Dormitórios", href: "#" },
+                  { label: "Acessórios", href: "#" },
                 ],
               },
               {
                 title: "Praças",
                 links: [
-                  { label: "Rondônia — DDD (69)", href: "#" },
-                  { label: "Amazonas — DDD (92)", href: "#" },
+                  { label: "São Paulo — DDD (11)", href: "#" },
+                  { label: "Paraná — DDD (41)", href: "#" },
                 ],
               },
             ]}
@@ -886,10 +886,10 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
             size={asStr(p.size, "sm") as "sm" | "md" | "lg"}
             apps={[
               { id: "vendas", label: "Vendas Salão", description: "PDV e Orçamentos", icon: ShoppingBag },
-              { id: "estoque", label: "Estoque CDs", description: "Porto Velho & Manaus", icon: Boxes },
+              { id: "estoque", label: "Estoque CDs", description: "São Paulo & Curitiba", icon: Boxes },
               { id: "logistica", label: "Logística", description: "Rotas & Montagem", icon: Truck },
               { id: "crediario", label: "Crediário", description: "Análise de Crédito", icon: CreditCard },
-              { id: "fiscal", label: "Fiscal NF-e", description: "SEFAZ RO / AM", icon: FileCheck2 },
+              { id: "fiscal", label: "Fiscal NF-e", description: "SEFAZ SP/PR", icon: FileCheck2 },
               { id: "config", label: "Administração", description: "Filiais & RBAC", icon: Settings },
             ]}
           />
@@ -904,9 +904,9 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
             triggerLabel={asStr(p.triggerLabel, "Buscar (⌘K)...")}
             placeholder={asStr(p.placeholder, "Digite um comando...")}
             items={[
-              { id: "c1", label: "Novo Pedido de Móveis", group: "Vendas", icon: ShoppingBag, onSelect: () => interactive && toast.info("Novo Pedido") },
-              { id: "c2", label: "Consultar Estoque CD Porto Velho (RO)", group: "Estoque", icon: Boxes, onSelect: () => interactive && toast.info("CD Porto Velho") },
-              { id: "c3", label: "Consultar Estoque CD Manaus (AM)", group: "Estoque", icon: Store, onSelect: () => interactive && toast.info("CD Manaus") },
+              { id: "c1", label: "Novo Pedido de Produtos", group: "Vendas", icon: ShoppingBag, onSelect: () => interactive && toast.info("Novo Pedido") },
+              { id: "c2", label: "Consultar Estoque CD São Paulo (SP)", group: "Estoque", icon: Boxes, onSelect: () => interactive && toast.info("CD São Paulo") },
+              { id: "c3", label: "Consultar Estoque CD Curitiba (PR)", group: "Estoque", icon: Store, onSelect: () => interactive && toast.info("CD Curitiba") },
             ]}
             className="w-full"
           />
@@ -954,7 +954,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
             first={
               <div className="h-full w-full bg-white dark:bg-zinc-900 p-3.5 text-xs">
                 <p className="font-bold text-zinc-900 dark:text-zinc-100">{asStr(p.firstTitle, "Painel 1")}</p>
-                <p className="text-zinc-500 mt-1">Pedidos ativos nas filiais de Rondônia e Amazonas.</p>
+                <p className="text-zinc-500 mt-1">Pedidos ativos nas filiais de São Paulo e Paraná.</p>
               </div>
             }
             second={
@@ -1015,13 +1015,13 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
           >
             <div className="space-y-1.5 pr-2 text-xs text-zinc-600 dark:text-zinc-300">
               {[
-                "Porto Velho — Centro (69)",
-                "Porto Velho — Zona Leste (69)",
-                "Manaus — Centro (92)",
-                "Manaus — Cidade Nova (92)",
-                "Ji-Paraná — Av. Brasil (69)",
-                "Ariquemes — Centro (69)",
-                "Cacoal — Av. Porto Velho (69)",
+                "São Paulo — Centro (11)",
+                "São Paulo — Zona Leste (11)",
+                "Curitiba — Centro (41)",
+                "Curitiba — Cidade Nova (41)",
+                "Campinas — Av. Brasil (11)",
+                "Ribeirão Preto — Centro (11)",
+                "Joinville — Av. São Paulo (11)",
               ].map((branch) => (
                 <div
                   key={branch}
@@ -1089,8 +1089,8 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
           title={asStr(p.title, "Vendas por Praça")}
           subtitle={asStr(p.subtitle)}
           series={[
-            { key: "ro", label: "Rondônia (69)", color: "#4f46e5" },
-            { key: "am", label: "Amazonas (92)", color: "#10b981" },
+            { key: "ro", label: "São Paulo (11)", color: "#4f46e5" },
+            { key: "am", label: "Paraná (41)", color: "#10b981" },
           ]}
           hiddenSeriesKeys={hiddenSeries}
           onToggleSeries={(k) =>
@@ -1105,7 +1105,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
               { lbl: "Salas", ro: 78, am: 86 },
               { lbl: "Quartos", ro: 64, am: 72 },
               { lbl: "Eletro", ro: 92, am: 88 },
-              { lbl: "Colchões", ro: 58, am: 69 },
+              { lbl: "Periféricos", ro: 58, am: 69 },
             ].map((b) => (
               <div key={b.lbl} className="flex flex-col items-center gap-1 flex-1">
                 <div className="flex items-end gap-1 h-24">
@@ -1129,7 +1129,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
           <ExpandableDataCard
             componentId={element.componentId}
             code={asStr(p.code, "FIL-01")}
-            title={asStr(p.title, "Porto Velho — Centro (RO)")}
+            title={asStr(p.title, "São Paulo — Centro (SP)")}
             subtitle={asStr(p.subtitle)}
             primaryValue={asStr(p.primaryValue, "R$ 482.900")}
             primaryLabel={asStr(p.primaryLabel, "Faturamento")}
@@ -1221,7 +1221,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
             data={{
               numero: "PED-9041",
               empresa: "Lopes Sistemas Corporativos Ltda.",
-              praca: "Porto Velho - RO (69)",
+              praca: "São Paulo — SP (11)",
               itens: ["Sofá Retrátil Bari 2,90m", "Painel Ripado 2,20m"],
               totalBrl: 4890.0,
               montagemInclusa: true,
@@ -1331,7 +1331,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
         <div className="relative h-full w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden p-3">
           <PullToRefresh
             onRefresh={async () => {
-              if (interactive) toast.success("Estoque RO/AM sincronizado!");
+              if (interactive) toast.success("Estoque SP/PR sincronizado!");
             }}
           />
           <div className="space-y-1">
@@ -1439,7 +1439,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
               code={asStr(p.code, "SKU-4821")}
               tabs={[
                 { id: "geral", label: "Dados Gerais" },
-                { id: "estoque", label: "Estoque RO/AM" },
+                { id: "estoque", label: "Estoque SP/PR" },
               ]}
               activeTab={formTab}
               onTabChange={setFormTab}

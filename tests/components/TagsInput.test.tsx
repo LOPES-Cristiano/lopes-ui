@@ -22,16 +22,16 @@ describe("TagsInput", () => {
     expect(screen.getByText("Sofás")).toBeInTheDocument();
     expect(onChange).toHaveBeenLastCalledWith(["Sofás"]);
 
-    fireEvent.change(input, { target: { value: "Colchões" } });
+    fireEvent.change(input, { target: { value: "Periféricos" } });
     fireEvent.keyDown(input, { key: "Enter" });
 
-    expect(screen.getByText("Colchões")).toBeInTheDocument();
-    expect(onChange).toHaveBeenLastCalledWith(["Sofás", "Colchões"]);
+    expect(screen.getByText("Periféricos")).toBeInTheDocument();
+    expect(onChange).toHaveBeenLastCalledWith(["Sofás", "Periféricos"]);
 
     fireEvent.change(input, { target: { value: "sofás" } });
     fireEvent.keyDown(input, { key: "Enter" });
 
-    expect(onChange).toHaveBeenLastCalledWith(["Sofás", "Colchões"]);
+    expect(onChange).toHaveBeenLastCalledWith(["Sofás", "Periféricos"]);
   });
 
   it("removes a single tag via its remove button and clears all tags", () => {
@@ -39,18 +39,18 @@ describe("TagsInput", () => {
     render(
       <TagsInput
         label="Linhas"
-        defaultValue={["Estofados", "Cozinhas", "Lavanderias"]}
+        defaultValue={["Eletrônicos", "Cozinhas", "Lavanderias"]}
         onChange={onChange}
       />,
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Remover Cozinhas" }));
     expect(screen.queryByText("Cozinhas")).not.toBeInTheDocument();
-    expect(screen.getByText("Estofados")).toBeInTheDocument();
-    expect(onChange).toHaveBeenLastCalledWith(["Estofados", "Lavanderias"]);
+    expect(screen.getByText("Eletrônicos")).toBeInTheDocument();
+    expect(onChange).toHaveBeenLastCalledWith(["Eletrônicos", "Lavanderias"]);
 
     fireEvent.click(screen.getByRole("button", { name: "Remover todas as tags" }));
-    expect(screen.queryByText("Estofados")).not.toBeInTheDocument();
+    expect(screen.queryByText("Eletrônicos")).not.toBeInTheDocument();
     expect(screen.queryByText("Lavanderias")).not.toBeInTheDocument();
     expect(onChange).toHaveBeenLastCalledWith([]);
   });

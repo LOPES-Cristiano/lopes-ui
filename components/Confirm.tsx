@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import ConfirmDialog, { type ConfirmDialogProps } from "./ConfirmDialog";
-import PasswordConfirmDialog, { type PasswordConfirmDialogProps } from "./PasswordConfirmDialog";
-import Popconfirm, { type PopconfirmProps } from "./Popconfirm";
+import ConfirmDialog, { type ConfirmDialogProps } from "./confirm/ConfirmDialog";
+import PasswordConfirmDialog, { type PasswordConfirmDialogProps } from "./confirm/PasswordConfirmDialog";
+import Popconfirm, { type PopconfirmProps } from "./confirm/Popconfirm";
 
 /**
  * Tom semântico único para qualquer tipo de confirmação.

@@ -9,7 +9,7 @@ import Badge from "@/components/Badge";
 import Button from "@/components/Button";
 import Card, { CardBody, CardHeader } from "@/components/Card";
 import CommandMenu from "@/components/CommandMenu";
-import ConfirmDialog from "@/components/ConfirmDialog";
+import ConfirmDialog from "@/components/confirm/ConfirmDialog";
 import DataTable, { type DataTableColumn } from "@/components/DataTable";
 import Drawer, { type DrawerSide } from "@/components/Drawer";
 import FormModal, { FormSection, FormSectionHeader, type FormTabItem } from "@/components/FormModal";
@@ -61,8 +61,8 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
     id: 1,
     sku: "BL-SF-301",
     produto: "Sofá Retrátil e Reclinável 3 Lugares Suede",
-    categoria: "Estofados",
-    filial: "Porto Velho (RO)",
+    categoria: "Eletrônicos",
+    filial: "São Paulo (SP)",
     estoque: 18,
     preco: "R$ 3.490,00",
     status: "Disponível",
@@ -71,8 +71,8 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
     id: 2,
     sku: "BL-EL-410",
     produto: "Geladeira Frost Free Duplex 410L Inox",
-    categoria: "Eletrodomésticos",
-    filial: "Manaus Centro (AM)",
+    categoria: "Acessórios",
+    filial: "Curitiba Centro (PR)",
     estoque: 5,
     preco: "R$ 3.899,00",
     status: "Estoque Baixo",
@@ -81,8 +81,8 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
     id: 3,
     sku: "BL-CL-158",
     produto: "Colchão Queen Molas Ensacadas + Box",
-    categoria: "Colchões",
-    filial: "Ji-Paraná (RO)",
+    categoria: "Periféricos",
+    filial: "Campinas (SP)",
     estoque: 12,
     preco: "R$ 2.650,00",
     status: "Disponível",
@@ -91,8 +91,8 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
     id: 4,
     sku: "BL-MV-602",
     produto: "Guarda-Roupa Casal 6 Portas com Espelho",
-    categoria: "Móveis",
-    filial: "Manaus Zona Leste (AM)",
+    categoria: "Produtos",
+    filial: "Curitiba Zona Leste (PR)",
     estoque: 0,
     preco: "R$ 2.190,00",
     status: "Em Trânsito",
@@ -101,8 +101,8 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
     id: 5,
     sku: "BL-EL-515",
     produto: "Fogão 5 Bocas Mesa de Vidro Temperado",
-    categoria: "Eletrodomésticos",
-    filial: "Ariquemes (RO)",
+    categoria: "Acessórios",
+    filial: "Ribeirão Preto (SP)",
     estoque: 9,
     preco: "R$ 1.749,00",
     status: "Disponível",
@@ -112,7 +112,7 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
     sku: "BL-EL-130",
     produto: "Lavadora Automática 13kg Ciclo Rápido",
     categoria: "Lavanderia",
-    filial: "Porto Velho (RO)",
+    filial: "São Paulo (SP)",
     estoque: 3,
     preco: "R$ 2.340,00",
     status: "Estoque Baixo",
@@ -170,7 +170,7 @@ const ESTOQUE_COLUMNS: DataTableColumn<EstoqueRow>[] = [
 
 const FORM_MODAL_TABS: FormTabItem[] = [
   { id: "produto", label: "Dados do Produto", icon: <Package size={15} /> },
-  { id: "filiais", label: "Estoque RO / AM", icon: <Building2 size={15} />, badge: 4 },
+  { id: "filiais", label: "Estoque SP/PR", icon: <Building2 size={15} />, badge: 4 },
   { id: "entrega", label: "Logística & Montagem", icon: <Truck size={15} /> },
 ];
 
@@ -197,7 +197,7 @@ export default function AnimationsShowcasePage() {
   const [drawerVariant, setDrawerVariant] = useState<"default" | "animated">("animated");
   const [drawerSide, setDrawerSide] = useState<DrawerSide>("right");
   const [drawerNome, setDrawerNome] = useState("Sofá Retrátil 3 Lugares Suede");
-  const [drawerFilial, setDrawerFilial] = useState("Porto Velho (RO) — (69) 3211-4400");
+  const [drawerFilial, setDrawerFilial] = useState("São Paulo (SP) — (11) 3211-4400");
 
   // FormModal states
   const [modalOpen, setModalOpen] = useState(false);
@@ -266,7 +266,7 @@ export default function AnimationsShowcasePage() {
                 toast.success("Pedido #4821 faturado!", {
                   variant: "animated",
                   position: toastPos,
-                  description: "Sofá Retrátil 3 Lugares · Filial Porto Velho (RO)",
+                  description: "Sofá Retrátil 3 Lugares · Filial São Paulo (SP)",
                   closeButton: true,
                 })
               }
@@ -281,7 +281,7 @@ export default function AnimationsShowcasePage() {
                 toast.info("Transferência em rota", {
                   variant: "animated",
                   position: toastPos,
-                  description: "Carga expedida do CD Manaus (AM) para Ariquemes (RO).",
+                  description: "Carga expedida do CD Curitiba (PR) para Ribeirão Preto (SP).",
                   action: {
                     label: "Rastrear",
                     onClick: () =>
@@ -304,7 +304,7 @@ export default function AnimationsShowcasePage() {
                 toast.warning("Estoque baixo na filial", {
                   variant: "animated",
                   position: toastPos,
-                  description: "Geladeira Frost Free 410L com apenas 5 unidades em Manaus.",
+                  description: "Geladeira Frost Free 410L com apenas 5 unidades em Curitiba.",
                   closeButton: true,
                 })
               }
@@ -337,7 +337,7 @@ export default function AnimationsShowcasePage() {
                   p,
                   {
                     loading: "Sincronizando tabela de preços...",
-                    success: "Tabela atualizada em todas as lojas RO/AM!",
+                    success: "Tabela atualizada em todas as lojas SP/PR!",
                     error: "Erro ao sincronizar.",
                   },
                   { variant: "animated", position: toastPos },
@@ -433,7 +433,7 @@ export default function AnimationsShowcasePage() {
                 type="success"
                 variant="default"
                 message="Pedido #4821 faturado!"
-                description="Sofá Retrátil 3 Lugares · Filial Porto Velho (RO)"
+                description="Sofá Retrátil 3 Lugares · Filial São Paulo (SP)"
                 closeButton
               />
             </div>
@@ -446,7 +446,7 @@ export default function AnimationsShowcasePage() {
                 type="success"
                 variant="animated"
                 message="Pedido #4821 faturado!"
-                description="Sofá Retrátil 3 Lugares · Filial Porto Velho (RO)"
+                description="Sofá Retrátil 3 Lugares · Filial São Paulo (SP)"
                 closeButton
               />
             </div>
@@ -500,7 +500,7 @@ export default function AnimationsShowcasePage() {
                 tip="Calculando estoque consolidado..."
               >
                 <div className="rounded-lg border border-border bg-surface p-3.5 text-xs space-y-1">
-                  <div className="font-semibold text-foreground">CD Manaus (AM) · Setor Eletro</div>
+                  <div className="font-semibold text-foreground">CD Curitiba (PR) · Setor Eletro</div>
                   <div className="text-muted-foreground">
                     142 itens conferidos · Última sincronização há 2 min
                   </div>
@@ -558,7 +558,7 @@ export default function AnimationsShowcasePage() {
             rows={ESTOQUE_ROWS}
             rowKey={(r) => r.id}
             loading={tableLoading}
-            loadingLabel="Consultando estoque nas filiais RO/AM..."
+            loadingLabel="Consultando estoque nas filiais SP/PR..."
             selectable
             globalSearch
             searchPlaceholder="Buscar produto, SKU ou filial..."
@@ -668,7 +668,7 @@ export default function AnimationsShowcasePage() {
             label="Filial / Telefone"
             value={drawerFilial}
             onChange={(e) => setDrawerFilial(e.target.value)}
-            placeholder="Ex.: Porto Velho (RO) — (69) 3211-4400"
+            placeholder="Ex.: São Paulo (SP) — (11) 3211-4400"
           />
           <div className="rounded-[var(--radius-control)] border border-border bg-muted/30 p-3 text-xs text-muted-foreground">
             Repare como o painel chega com amortecimento elástico (spring) e os blocos internos entram em sequência suave sem parecer pesado.
@@ -769,7 +769,7 @@ export default function AnimationsShowcasePage() {
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <TextField label="Nome do Produto" defaultValue="Sofá Retrátil 3 Lugares Suede" />
-                <TextField label="Linha / Categoria" defaultValue="Salas & Estofados" />
+                <TextField label="Linha / Categoria" defaultValue="Salas & Eletrônicos" />
                 <TextField label="SKU" defaultValue="BL-SF-301" />
                 <TextField label="Preço Sugerido" defaultValue="R$ 3.490,00" />
               </div>
@@ -784,10 +784,10 @@ export default function AnimationsShowcasePage() {
                 icon={<Building2 size={14} className="text-brand" />}
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <TextField label="Porto Velho (RO)" defaultValue="18 unidades · (69) 3211-4400" />
-                <TextField label="Ji-Paraná (RO)" defaultValue="12 unidades · (69) 3422-1800" />
-                <TextField label="Manaus Centro (AM)" defaultValue="9 unidades · (92) 3622-5100" />
-                <TextField label="Ariquemes (RO)" defaultValue="6 unidades · (69) 3535-2900" />
+                <TextField label="São Paulo (SP)" defaultValue="18 unidades · (11) 3211-4400" />
+                <TextField label="Campinas (SP)" defaultValue="12 unidades · (11) 3422-1800" />
+                <TextField label="Curitiba Centro (PR)" defaultValue="9 unidades · (41) 3622-5100" />
+                <TextField label="Ribeirão Preto (SP)" defaultValue="6 unidades · (11) 3535-2900" />
               </div>
             </FormSection>
           )}
@@ -891,7 +891,7 @@ export default function AnimationsShowcasePage() {
                 color="emerald"
                 checked={swSync}
                 onChange={setSwSync}
-                inlineLabel="Sincronização automática CD Manaus (AM)"
+                inlineLabel="Sincronização automática CD Curitiba (PR)"
                 description="Atualiza vitrine e saldo a cada 5 minutos."
               />
               <Switch
@@ -914,14 +914,14 @@ export default function AnimationsShowcasePage() {
                 size="sm"
                 checked={chkA}
                 onCheckedChange={setChkA}
-                label="Conferência de estofados concluída"
+                label="Conferência de eletrônicos concluída"
                 description="Verificação visual antes do carregamento na doca."
               />
               <Checkbox
                 size="md"
                 checked={chkB}
                 onCheckedChange={setChkB}
-                label="Incluir garantia estendida para eletrodomésticos"
+                label="Incluir garantia estendida para acessórios"
                 description="Cobertura adicional de 12 meses nas praças RO e AM."
               />
               <Checkbox
@@ -953,10 +953,10 @@ export default function AnimationsShowcasePage() {
                 value={segFilial}
                 onChange={setSegFilial}
                 data={[
-                  { value: "pvh", label: "Porto Velho (RO)" },
-                  { value: "jpr", label: "Ji-Paraná (RO)" },
-                  { value: "mao", label: "Manaus (AM)" },
-                  { value: "arq", label: "Ariquemes (RO)" },
+                  { value: "pvh", label: "São Paulo (SP)" },
+                  { value: "jpr", label: "Campinas (SP)" },
+                  { value: "mao", label: "Curitiba (PR)" },
+                  { value: "arq", label: "Ribeirão Preto (SP)" },
                 ]}
               />
             </div>
@@ -968,27 +968,27 @@ export default function AnimationsShowcasePage() {
             items={[
               {
                 value: "salas",
-                label: "Salas & Estofados",
+                label: "Salas & Eletrônicos",
                 badge: 24,
                 content: (
                   <div className="mt-3 rounded-[var(--radius-control)] border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
-                    Sofás retráteis, poltronas reclináveis, racks e painéis para sala de estar com pronta entrega em Rondônia e Amazonas.
+                    Sofás retráteis, poltronas reclináveis, racks e painéis para sala de estar com pronta entrega em São Paulo e Paraná.
                   </div>
                 ),
               },
               {
                 value: "quartos",
-                label: "Quartos & Colchões",
+                label: "Quartos & Periféricos",
                 badge: 18,
                 content: (
                   <div className="mt-3 rounded-[var(--radius-control)] border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
-                    Colchões de molas ensacadas, camas box conjugadas e guarda-roupas 6 e 8 portas com montagem própria.
+                    Periféricos de molas ensacadas, camas box conjugadas e guarda-roupas 6 e 8 portas com montagem própria.
                   </div>
                 ),
               },
               {
                 value: "eletro",
-                label: "Eletrodomésticos",
+                label: "Acessórios",
                 badge: 31,
                 content: (
                   <div className="mt-3 rounded-[var(--radius-control)] border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
@@ -1040,7 +1040,7 @@ export default function AnimationsShowcasePage() {
                 tone="default"
                 size="md"
                 showValue
-                label="Meta mensal de entregas — Filial Porto Velho (RO)"
+                label="Meta mensal de entregas — Filial São Paulo (SP)"
               />
               <Progress
                 value={Math.min(100, progressVal + 12)}
@@ -1066,7 +1066,7 @@ export default function AnimationsShowcasePage() {
               <Card spotlight hoverable>
                 <CardHeader
                   title="Portal Corporativo"
-                  description="Gestão de filiais RO/AM"
+                  description="Gestão de filiais SP/PR"
                   icon={Building2}
                   iconColor="primary"
                 />
@@ -1637,16 +1637,16 @@ function StatCardDemo() {
           segments={
             segmentPreset === 0
               ? [
-                  { label: "Estofados", value: "1.012", share: 42, color: "indigo" },
+                  { label: "Eletrônicos", value: "1.012", share: 42, color: "indigo" },
                   { label: "Eletro", value: "675", share: 28, color: "emerald" },
-                  { label: "Colchões", value: "434", share: 18, color: "amber" },
-                  { label: "Móveis", value: "289", share: 12, color: "teal" },
+                  { label: "Periféricos", value: "434", share: 18, color: "amber" },
+                  { label: "Produtos", value: "289", share: 12, color: "teal" },
                 ]
               : [
-                  { label: "Estofados", value: "626", share: 26, color: "indigo" },
+                  { label: "Eletrônicos", value: "626", share: 26, color: "indigo" },
                   { label: "Eletro", value: "988", share: 41, color: "emerald" },
-                  { label: "Colchões", value: "506", share: 21, color: "amber" },
-                  { label: "Móveis", value: "290", share: 12, color: "teal" },
+                  { label: "Periféricos", value: "506", share: 21, color: "amber" },
+                  { label: "Produtos", value: "290", share: 12, color: "teal" },
                 ]
           }
         />

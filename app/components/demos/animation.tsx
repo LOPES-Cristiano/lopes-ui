@@ -129,7 +129,7 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
           <DemoCard id="timeline-left" title="Rastreamento de Entrega & Montagem">
             <Timeline
               items={[
-                { title: "Pedido aprovado", description: "Sofá Retrátil 3L + Geladeira Inverter reservados no CD Porto Velho (RO).", date: "08:30", color: "primary", badge: "Faturado" },
+                { title: "Pedido aprovado", description: "Sofá Retrátil 3L + Geladeira Inverter reservados no CD São Paulo (SP).", date: "08:30", color: "primary", badge: "Faturado" },
                 { title: "NF-e emitida", description: "Nota fiscal autorizada e etiqueta de volume gerada.", date: "09:15", color: "info" },
                 { title: "Em rota de entrega", description: "Caminhão baú saiu para entrega no bairro Embratel.", date: "11:00", color: "warning", badge: "Em trânsito" },
                 { title: "Entregue & Montado", description: "Montagem concluída e canhoto digital assinado pelo cliente.", date: "14:40", color: "success", badge: "Concluído" },
@@ -182,7 +182,7 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
                   duration={2200}
                   staggerFrom="center"
                   staggerDuration={0.06}
-                  items={["MÓVEIS", "ESTOFADOS", "COLCHÕES", "ELETRO", "CONFORTO"]}
+                  items={["PRODUTOS", "ELETRÔNICOS", "PERIFÉRICOS", "SERVIÇOS", "QUALIDADE"]}
                 />
               </div>
             </div>
@@ -205,12 +205,12 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             <Marquee duration={26} pauseOnHover>
               {[
                 "Sofás Retráteis & Salas",
-                "Colchões Molas Ensacadas",
+                "Periféricos Molas Ensacadas",
                 "Refrigeradores Inverter",
                 "Guarda-Roupas & Dormitórios",
-                "Porto Velho — RO (69)",
-                "Manaus — AM (92)",
-                "Ji-Paraná — RO (69)",
+                "São Paulo — SP (11)",
+                "Curitiba — PR (41)",
+                "Campinas — RO (11)",
                 "Lavadoras & Lava e Seca",
               ].map((tag) => (
                 <div
@@ -232,7 +232,7 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
           title="AnimatedNumber"
           description="Contador numérico interpolado por mola (motion/react) com tabular-nums, formatação nativa pt-BR (moeda, percentual, decimal e inteiro) e respeito automático a prefers-reduced-motion."
         />
-        <DemoCard id="animated-number-demo" title="Troca de Dezena & Metas (Móveis & Eletro)">
+        <DemoCard id="animated-number-demo" title="Troca de Dezena & Metas (Produtos & Serviços)">
           <AnimatedNumberShowcaseDemo />
         </DemoCard>
       </section>
@@ -333,7 +333,7 @@ function AnimatedNumberShowcaseDemo() {
           />
         </div>
         <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
-          <span className="block text-xs text-zinc-500">Entregas Móveis & Eletro</span>
+          <span className="block text-xs text-zinc-500">Entregas Produtos & Serviços</span>
           <AnimatedNumber
             value={current.pedidos}
             format="integer"
@@ -350,13 +350,13 @@ function LeaderboardPodiumShowcaseDemo() {
     <LeaderboardPodium
       variant="pedestal"
       title="Top 3 Vendedores — Salão & Eletro"
-      subtitle="Competência atual · Rondônia & Amazonas"
+      subtitle="Competência atual · São Paulo & Paraná"
       items={[
         {
           id: 1,
           rank: 1,
           name: "Camila Souza",
-          subtitle: "Porto Velho - RO",
+          subtitle: "São Paulo / SP",
           value: 6420.5,
           valueLabel: "Comissão",
           progressPct: 118.4,
@@ -367,7 +367,7 @@ function LeaderboardPodiumShowcaseDemo() {
           id: 2,
           rank: 2,
           name: "Rafael Nascimento",
-          subtitle: "Manaus - AM",
+          subtitle: "Curitiba / PR",
           value: 5310.0,
           valueLabel: "Comissão",
           progressPct: 106.2,
@@ -378,7 +378,7 @@ function LeaderboardPodiumShowcaseDemo() {
           id: 3,
           rank: 3,
           name: "Juliana Mendes",
-          subtitle: "Ji-Paraná - RO",
+          subtitle: "Campinas / SP",
           value: 4490.8,
           valueLabel: "Comissão",
           progressPct: 98.7,
@@ -395,8 +395,8 @@ function LeaderboardPodiumShowcaseDemo() {
 function StepperShowcaseDemo() {
   const [active, setActive] = useState(1);
   const steps = [
-    { title: "Pedido & Itens", description: "Móveis e Eletro selecionados" },
-    { title: "Frete & Montagem", description: "Agendamento RO / AM" },
+    { title: "Pedido & Itens", description: "Produtos e Eletro selecionados" },
+    { title: "Frete & Montagem", description: "Agendamento SP/PR" },
     { title: "Pagamento", description: "Aprovação financeira" },
     { title: "Concluído", description: "Pronto para expedição" },
   ];
@@ -519,7 +519,7 @@ function TextRotateManualDemo() {
           align="center"
           staggerFrom="center"
           staggerDuration={0.05}
-          items={["Porto Velho (RO)", "Manaus (AM)", "Ji-Paraná (RO)", "Ariquemes (RO)", "Itacoatiara (AM)"]}
+          items={["São Paulo (SP)", "Curitiba (PR)", "Campinas (SP)", "Ribeirão Preto (SP)", "Itacoatiara (PR)"]}
         />
       </div>
       <div className="flex justify-center gap-2">
@@ -538,20 +538,20 @@ function TextRotateManualDemo() {
 }
 
 const CODE_SAMPLES: Record<string, string> = {
-  sql: `-- Consulta de Vendas por Praça (Rondônia & Amazonas)\nSELECT\n  f.uf,\n  f.cidade,\n  p.departamento,\n  COUNT(v.id) AS total_pedidos,\n  SUM(v.valor_liquido) AS receita_brl\nFROM vendas v\nJOIN filiais f ON f.id = v.filial_id\nJOIN produtos p ON p.id = v.produto_id\nWHERE f.uf IN ('RO', 'AM')\n  AND v.status = 'FATURADO'\nGROUP BY f.uf, f.cidade, p.departamento\nORDER BY receita_brl DESC;`,
+  sql: `-- Consulta de Vendas por Praça (São Paulo & Paraná)\nSELECT\n  f.uf,\n  f.cidade,\n  p.departamento,\n  COUNT(v.id) AS total_pedidos,\n  SUM(v.valor_liquido) AS receita_brl\nFROM vendas v\nJOIN filiais f ON f.id = v.filial_id\nJOIN produtos p ON p.id = v.produto_id\nWHERE f.uf IN ('RO', 'AM')\n  AND v.status = 'FATURADO'\nGROUP BY f.uf, f.cidade, p.departamento\nORDER BY receita_brl DESC;`,
   json: JSON.stringify(
     {
       library: "lopes-ui",
       version: "1.4.0",
       empresa: "Lopes Distribuidora Ltda.",
-      pracas: ["Rondônia (69)", "Amazonas (92)"],
+      pracas: ["São Paulo (11)", "Paraná (41)"],
       editors: ["RichTextEditor", "RichTextField", "CodeEditor", "EmailComposer", "ChatComposer"],
       treeShakeable: true,
     },
     null,
     2,
   ),
-  typescript: `import { RichTextEditor } from "lopes-ui/rich-text";\nimport { SegmentedControl, StatsSegmentsCard } from "lopes-ui";\n\nexport function PainelFilial() {\n  const pracas = ["Porto Velho - RO", "Manaus - AM"] as const;\n  return pracas.map((p) => p.toUpperCase());\n}`,
+  typescript: `import { RichTextEditor } from "lopes-ui/rich-text";\nimport { SegmentedControl, StatsSegmentsCard } from "lopes-ui";\n\nexport function PainelFilial() {\n  const pracas = ["São Paulo / SP", "Curitiba / PR"] as const;\n  return pracas.map((p) => p.toUpperCase());\n}`,
 };
 
 function CodeEditorDemo() {
@@ -626,7 +626,7 @@ function MotionCollapseShowcaseDemo() {
             </div>
             <div>
               <span className="block font-semibold text-zinc-800 dark:text-zinc-200">Disponibilidade</span>
-              CD Porto Velho (RO) e CD Manaus (AM)
+              CD São Paulo (SP) e CD Curitiba (PR)
             </div>
           </div>
         </MotionCollapse>
@@ -652,7 +652,7 @@ function MotionCollapseShowcaseDemo() {
         >
           <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Entrega própria com caminhão baú e montagem especializada inclusa nas praças de{" "}
-            <strong>Rondônia — DDD (69)</strong> e <strong>Amazonas — DDD (92)</strong>. O modo{" "}
+            <strong>São Paulo — DDD (11)</strong> e <strong>Paraná — DDD (41)</strong>. O modo{" "}
             <code className="font-mono bg-zinc-100 dark:bg-zinc-800 px-1 rounded">keepMounted</code>{" "}
             mantém o DOM montado para preservar foco e estado de formulários internos.
           </p>
@@ -663,20 +663,20 @@ function MotionCollapseShowcaseDemo() {
 }
 
 const EXTRA_CATALOG_ITEMS = [
-  { sku: "ELE-9104", name: "Lava e Seca 11kg Inverter Inox", branch: "Manaus (AM)" },
-  { sku: "DOR-4412", name: "Guarda-Roupa Casal 6 Portas c/ Espelho", branch: "Ji-Paraná (RO)" },
-  { sku: "COZ-2280", name: "Cozinha Compacta 7 Peças Freijó/Off-White", branch: "Ariquemes (RO)" },
-  { sku: "EST-5190", name: "Poltrona Reclinável do Papai Couro Sintético", branch: "Porto Velho (RO)" },
+  { sku: "ELE-9104", name: "Lava e Seca 11kg Inverter Inox", branch: "Curitiba (PR)" },
+  { sku: "DOR-4412", name: "Guarda-Roupa Casal 6 Portas c/ Espelho", branch: "Campinas (SP)" },
+  { sku: "COZ-2280", name: "Cozinha Compacta 7 Peças Freijó/Off-White", branch: "Ribeirão Preto (SP)" },
+  { sku: "EST-5190", name: "Poltrona Reclinável do Papai Couro Sintético", branch: "São Paulo (SP)" },
 ];
 
 function StaggerListShowcaseDemo() {
   const [runKey, setRunKey] = useState(0);
   const [extraIdx, setExtraIdx] = useState(0);
   const [items, setItems] = useState([
-    { sku: "EST-3091", name: "Sofá Retrátil Imperial 3 Lugares", branch: "Porto Velho (RO)" },
-    { sku: "ELE-8820", name: "Geladeira Frost Free Inverter 450L", branch: "Manaus (AM)" },
-    { sku: "COL-7740", name: "Colchão King Molas Ensacadas + Box", branch: "Porto Velho (RO)" },
-    { sku: "ELE-6102", name: "Smart TV 55\" 4K UHD QLED", branch: "Manaus (AM)" },
+    { sku: "EST-3091", name: "Sofá Retrátil Imperial 3 Lugares", branch: "São Paulo (SP)" },
+    { sku: "ELE-8820", name: "Geladeira Frost Free Inverter 450L", branch: "Curitiba (PR)" },
+    { sku: "COL-7740", name: "Colchão King Molas Ensacadas + Box", branch: "São Paulo (SP)" },
+    { sku: "ELE-6102", name: "Smart TV 55\" 4K UHD QLED", branch: "Curitiba (PR)" },
   ]);
 
   const handleAdd = () => {

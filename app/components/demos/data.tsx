@@ -1748,7 +1748,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 type="area"
                 allowVariantToggle
                 title="Faturamento Mensal vs. Meta (R$ mil)"
-                subtitle="Rede Lopes ERP — RO (69) e AM (92)"
+                subtitle="Rede Lopes ERP — RO (11) e AM (41)"
                 height={250}
                 data={[
                   { label: "Jan", receita: 420, meta: 380 },
@@ -1771,19 +1771,19 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 allowVariantToggle
                 stacked
                 title="Vendas por Filial e Linha (3D Isométrico)"
-                subtitle="Móveis, Estofados e Eletrodomésticos — clique na legenda para filtrar"
+                subtitle="Produtos, Eletrônicos e Acessórios — clique na legenda para filtrar"
                 height={250}
                 data={[
-                  { label: "Porto Velho", moveis: 210, eletro: 165, colchoes: 95 },
-                  { label: "Manaus", moveis: 260, eletro: 190, colchoes: 110 },
-                  { label: "Ji-Paraná", moveis: 145, eletro: 115, colchoes: 70 },
-                  { label: "Ariquemes", moveis: 120, eletro: 98, colchoes: 55 },
-                  { label: "Vilhena", moveis: 135, eletro: 108, colchoes: 64 },
+                  { label: "São Paulo", moveis: 210, eletro: 165, colchoes: 95 },
+                  { label: "Curitiba", moveis: 260, eletro: 190, colchoes: 110 },
+                  { label: "Campinas", moveis: 145, eletro: 115, colchoes: 70 },
+                  { label: "Ribeirão Preto", moveis: 120, eletro: 98, colchoes: 55 },
+                  { label: "Florianópolis", moveis: 135, eletro: 108, colchoes: 64 },
                 ]}
                 series={[
-                  { key: "moveis", label: "Móveis & Salas", color: "indigo" },
-                  { key: "eletro", label: "Eletrodomésticos", color: "sky" },
-                  { key: "colchoes", label: "Colchões & Estofados", color: "amber" },
+                  { key: "moveis", label: "Produtos & Salas", color: "indigo" },
+                  { key: "eletro", label: "Acessórios", color: "sky" },
+                  { key: "colchoes", label: "Periféricos & Eletrônicos", color: "amber" },
                 ]}
                 valueFormatter={(v) => `R$ ${v}k`}
               />
@@ -1806,10 +1806,10 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 height={250}
                 data={[
                   { label: "CD PVH", entregas: 480, color: "indigo" },
-                  { label: "CD Manaus", entregas: 620, color: "emerald" },
-                  { label: "CD Ji-Paraná", entregas: 340, color: "sky" },
-                  { label: "CD Cacoal", entregas: 290, color: "amber" },
-                  { label: "CD Vilhena", entregas: 375, color: "violet" },
+                  { label: "CD Curitiba", entregas: 620, color: "emerald" },
+                  { label: "CD Campinas", entregas: 340, color: "sky" },
+                  { label: "CD Joinville", entregas: 290, color: "amber" },
+                  { label: "CD Florianópolis", entregas: 375, color: "violet" },
                 ]}
                 series={[{ key: "entregas", label: "Entregas", color: "indigo" }]}
                 valueFormatter={(v) => `${v} un.`}
@@ -1850,9 +1850,9 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 subtitle="Passe o mouse para destacar e explodir a fatia 3D"
                 height={220}
                 data={[
-                  { label: "Estofados & Salas", value: 420, color: "indigo" },
+                  { label: "Eletrônicos & Salas", value: 420, color: "indigo" },
                   { label: "Refrigeração & Fogões", value: 315, color: "emerald" },
-                  { label: "Colchões & Camas Box", value: 225, color: "amber" },
+                  { label: "Periféricos & Camas Box", value: 225, color: "amber" },
                   { label: "Smart TVs & Áudio", value: 145, color: "sky" },
                 ]}
                 centerLabel="R$ 1,10 mi"
@@ -1909,7 +1909,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 maxReference={100}
                 data={[
                   { label: "SLA de Entrega (48h)", value: 94, color: "emerald" },
-                  { label: "Meta de Vendas RO/AM", value: 86, color: "indigo" },
+                  { label: "Meta de Vendas SP/PR", value: 86, color: "indigo" },
                   { label: "Montagem no Prazo", value: 79, color: "sky" },
                   { label: "NPS Pós-Venda", value: 91, color: "amber" },
                 ]}
@@ -1921,7 +1921,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
               <Chart
                 type="radar"
                 allowVariantToggle
-                title="Comparativo de Performance: Porto Velho vs. Manaus"
+                title="Comparativo de Performance: São Paulo vs. Curitiba"
                 subtitle="Avaliação multidimensional das praças (0–100)"
                 height={260}
                 data={[
@@ -1933,8 +1933,8 @@ export function useDataSections(): Record<string, React.ReactNode> {
                   { label: "Estoque", pvh: 81, mao: 91 },
                 ]}
                 series={[
-                  { key: "pvh", label: "Porto Velho (RO)", color: "indigo" },
-                  { key: "mao", label: "Manaus (AM)", color: "emerald" },
+                  { key: "pvh", label: "São Paulo (SP)", color: "indigo" },
+                  { key: "mao", label: "Curitiba (PR)", color: "emerald" },
                 ]}
                 valueFormatter={(v) => `${v} pts`}
               />
@@ -2091,7 +2091,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
                   },
                   {
                     label: "Segmento",
-                    value: "Móveis, Estofados, Colchões & Eletro",
+                    value: "Produtos, Eletrônicos, Periféricos & Eletro",
                   },
                   { label: "Próxima Auditoria", value: "01/01/2027" },
                 ]}
@@ -2105,7 +2105,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
           >
             <DescriptionList
               title="Pedido #PED-69042 — Entrega & Montagem Especializada"
-              subtitle="Conforto e qualidade para o seu lar · Filial Porto Velho (RO)"
+              subtitle="Conforto e qualidade para o seu lar · Filial São Paulo (SP)"
               layout="table"
               columns={3}
               extra={
@@ -2115,10 +2115,10 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 { label: "Cliente", value: "Mariana Oliveira" },
                 {
                   label: "WhatsApp",
-                  value: "(69) 99245-1820",
-                  copyValue: "(69) 99245-1820",
+                  value: "(11) 99245-1820",
+                  copyValue: "(11) 99245-1820",
                 },
-                { label: "Filial Origem", value: "RO-PVH-01 · Porto Velho" },
+                { label: "Filial Origem", value: "RO-PVH-01 · São Paulo" },
                 {
                   label: "Ambiente Principal",
                   value: "Sala de Estar & Lavanderia",
@@ -2160,13 +2160,13 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 slogan: "Conforto e qualidade para o seu lar",
                 filial: {
                   codigo: "RO-PVH-01",
-                  cidade: "Porto Velho",
+                  cidade: "São Paulo",
                   uf: "RO",
-                  telefone: "(69) 3000 0000",
+                  telefone: "(11) 3000 0000",
                 },
                 cliente: {
                   nome: "Mariana Oliveira",
-                  contato: "(69) 9 1234 5678",
+                  contato: "(11) 9 1234 5678",
                   bairro: "Embratel",
                 },
                 itens: [
@@ -2208,12 +2208,12 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
           <DemoCard
             id="barcode-demo"
-            title="Chave de Acesso NF-e (44 dígitos Code-128C) & Etiqueta SKU de Móveis"
+            title="Chave de Acesso NF-e (44 dígitos Code-128C) & Etiqueta SKU de Produtos"
           >
             <div className="flex flex-wrap items-start gap-6">
               <Barcode
                 label="CHAVE DE ACESSO NF-e (DANFE)"
-                sublabel="Filial Porto Velho (RO) · Série 001"
+                sublabel="Filial São Paulo (SP) · Série 001"
                 value="11261004821953000190550010000690421008492017"
                 groupDigits={4}
                 height={54}
@@ -2223,8 +2223,8 @@ export function useDataSections(): Record<string, React.ReactNode> {
               />
 
               <Barcode
-                label="ETIQUETA DE VOLUME — ESTOFADOS"
-                sublabel="Sofá Retrátil Imperial 3L · Manaus (AM)"
+                label="ETIQUETA DE VOLUME — EXPEDIÇÃO"
+                sublabel="Sofá Retrátil Imperial 3L · Curitiba (PR)"
                 value="BRASIL-AM-EST-69042"
                 height={54}
                 barWidth={1.7}
@@ -2248,7 +2248,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
         <DemoCard
           id="expandable-data-card-demo"
-          title="Desempenho por Filial & Categoria — Móveis & Eletro (RO / AM)"
+          title="Desempenho por Filial & Categoria — Produtos & Serviços (SP/PR)"
         >
           <ExpandableDataCardShowcaseDemo />
         </DemoCard>
@@ -2307,7 +2307,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
 
         <DemoCard
           id="touch-chart-card-demo"
-          title="Faturamento por Linha de Produto — Porto Velho (RO) & Manaus (AM)"
+          title="Faturamento por Linha de Produto — São Paulo (SP) & Curitiba (PR)"
         >
           <TouchChartCardShowcaseDemo />
         </DemoCard>
@@ -2404,8 +2404,8 @@ function ExpandableDataCardShowcaseDemo() {
       <ExpandableDataCard
         code="FIL-RO01"
         tone="brand"
-        title="Filial Porto Velho — Salão & Estofados"
-        subtitle="Av. Jatuarana · Porto Velho (RO) · (69) 3214-8800"
+        title="Filial São Paulo — Salão & Eletrônicos"
+        subtitle="Av. Jatuarana · São Paulo (SP) · (11) 3214-8800"
         primaryLabel="Faturamento"
         primaryValue={{ value: 482900.5, format: "currency" }}
         status={<Badge variant="success" size="xs" label="Acima da meta" />}
@@ -2417,16 +2417,16 @@ function ExpandableDataCardShowcaseDemo() {
           { label: "Entregas RO", value: "170 pedidos", tone: "success" },
         ]}
         details={[
-          { label: "Sofás & Estofados", value: "R$ 198.400,00", mono: true, tone: "brand" },
+          { label: "Sofás & Eletrônicos", value: "R$ 198.400,00", mono: true, tone: "brand" },
           { label: "Geladeiras & Linha Branca", value: "R$ 154.200,50", mono: true },
-          { label: "Colchões Molas Ensacadas", value: "R$ 89.300,00", mono: true },
+          { label: "Periféricos Molas Ensacadas", value: "R$ 89.300,00", mono: true },
           { label: "Montagens Agendadas", value: "42 equipes em rota", tone: "info" },
         ]}
         actions={
           <Button
             size="sm"
             variant="outline"
-            onClick={() => toast.success("Relatório da Filial Porto Velho (RO) aberto!")}
+            onClick={() => toast.success("Relatório da Filial São Paulo (SP) aberto!")}
           >
             Ver detalhamento
           </Button>
@@ -2436,8 +2436,8 @@ function ExpandableDataCardShowcaseDemo() {
       <ExpandableDataCard
         code="FIL-AM02"
         tone="success"
-        title="Filial Manaus — Dormitórios & Eletrodomésticos"
-        subtitle="Cidade Nova · Manaus (AM) · (92) 3642-7100"
+        title="Filial Curitiba — Dormitórios & Acessórios"
+        subtitle="Cidade Nova · Curitiba (PR) · (41) 3642-7100"
         primaryLabel="Faturamento"
         primaryValue={{ value: 394200.0, format: "currency" }}
         status={<Badge variant="info" size="xs" label="Em ritmo" />}
@@ -2450,14 +2450,14 @@ function ExpandableDataCardShowcaseDemo() {
         details={[
           { label: "Guarda-Roupas & Quartos", value: "R$ 146.800,00", mono: true },
           { label: "Climatização & Lavadoras", value: "R$ 138.900,00", mono: true },
-          { label: "Colchões King & Queen", value: "R$ 108.500,00", mono: true },
+          { label: "Periféricos King & Queen", value: "R$ 108.500,00", mono: true },
           { label: "Prazo Médio Entrega", value: "48h (frota própria)", tone: "success" },
         ]}
         actions={
           <Button
             size="sm"
             variant="outline"
-            onClick={() => toast.success("Relatório da Filial Manaus (AM) aberto!")}
+            onClick={() => toast.success("Relatório da Filial Curitiba (PR) aberto!")}
           >
             Ver detalhamento
           </Button>
@@ -2474,7 +2474,7 @@ function KpiCarouselShowcaseDemo() {
     all: [
       {
         id: "faturamento",
-        title: "Faturamento Móveis & Eletro",
+        title: "Faturamento Produtos & Serviços",
         numericValue: 877100.5,
         numberFormat: "currency",
         trend: { value: 14.2, label: "vs. mês anterior" },
@@ -2498,7 +2498,7 @@ function KpiCarouselShowcaseDemo() {
         title: "Margem Operacional",
         numericValue: 34.8,
         numberFormat: "percent",
-        trend: { value: 2.1, label: "estofados e colchões" },
+        trend: { value: 2.1, label: "equipamentos e acessórios" },
         icon: TrendingUp,
         color: "blue",
       },
@@ -2515,10 +2515,10 @@ function KpiCarouselShowcaseDemo() {
     ro: [
       {
         id: "faturamento",
-        title: "Faturamento — Rondônia (69)",
+        title: "Faturamento — São Paulo (11)",
         numericValue: 482900.5,
         numberFormat: "currency",
-        trend: { value: 16.4, label: "Porto Velho & Ji-Paraná" },
+        trend: { value: 16.4, label: "São Paulo & Campinas" },
         icon: DollarSign,
         color: "emerald",
         progress: 92,
@@ -2526,7 +2526,7 @@ function KpiCarouselShowcaseDemo() {
       },
       {
         id: "pedidos",
-        title: "Pedidos Entregues (RO)",
+        title: "Pedidos Entregues (SP)",
         numericValue: 170,
         numberFormat: "integer",
         unit: "entregas",
@@ -2536,7 +2536,7 @@ function KpiCarouselShowcaseDemo() {
       },
       {
         id: "margem",
-        title: "Margem Operacional (RO)",
+        title: "Margem Operacional (SP)",
         numericValue: 35.4,
         numberFormat: "percent",
         trend: { value: 2.6, label: "salas e dormitórios" },
@@ -2545,7 +2545,7 @@ function KpiCarouselShowcaseDemo() {
       },
       {
         id: "montagens",
-        title: "Montagens no Prazo (RO)",
+        title: "Montagens no Prazo (SP)",
         numericValue: 97.1,
         numberFormat: "percent",
         trend: { value: 2.0, label: "SLA 48h" },
@@ -2556,10 +2556,10 @@ function KpiCarouselShowcaseDemo() {
     am: [
       {
         id: "faturamento",
-        title: "Faturamento — Amazonas (92)",
+        title: "Faturamento — Paraná (41)",
         numericValue: 394200.0,
         numberFormat: "currency",
-        trend: { value: 11.8, label: "Manaus & Itacoatiara" },
+        trend: { value: 11.8, label: "Curitiba & Itacoatiara" },
         icon: DollarSign,
         color: "emerald",
         progress: 83,
@@ -2567,17 +2567,17 @@ function KpiCarouselShowcaseDemo() {
       },
       {
         id: "pedidos",
-        title: "Pedidos Entregues (AM)",
+        title: "Pedidos Entregues (PR)",
         numericValue: 126,
         numberFormat: "integer",
         unit: "entregas",
-        trend: { value: 7.4, label: "CD Manaus" },
+        trend: { value: 7.4, label: "CD Curitiba" },
         icon: Truck,
         color: "indigo",
       },
       {
         id: "margem",
-        title: "Margem Operacional (AM)",
+        title: "Margem Operacional (PR)",
         numericValue: 34.0,
         numberFormat: "percent",
         trend: { value: 1.5, label: "linha branca" },
@@ -2586,7 +2586,7 @@ function KpiCarouselShowcaseDemo() {
       },
       {
         id: "montagens",
-        title: "Montagens no Prazo (AM)",
+        title: "Montagens no Prazo (PR)",
         numericValue: 95.5,
         numberFormat: "percent",
         trend: { value: 1.4, label: "SLA 48h" },
@@ -2602,8 +2602,8 @@ function KpiCarouselShowcaseDemo() {
         {(
           [
             { id: "all", label: "Consolidado RO + AM" },
-            { id: "ro", label: "Rondônia (69)" },
-            { id: "am", label: "Amazonas (92)" },
+            { id: "ro", label: "São Paulo (11)" },
+            { id: "am", label: "Paraná (41)" },
           ] as const
         ).map((tab) => (
           <Button
@@ -2621,16 +2621,16 @@ function KpiCarouselShowcaseDemo() {
         items={dataByRegion[region]}
         desktopColumns={4}
         mobileCardWidth="peek"
-        ariaLabel="Indicadores comerciais de Móveis e Eletrodomésticos"
+        ariaLabel="Indicadores comerciais de Produtos e Serviços"
       />
     </div>
   );
 }
 
 const TOUCH_CHART_SERIES: TouchChartSeries[] = [
-  { key: "sofas", label: "Sofás & Estofados", color: "#4f46e5" },
+  { key: "sofas", label: "Sofás & Eletrônicos", color: "#4f46e5" },
   { key: "geladeiras", label: "Geladeiras & Eletro", color: "#10b981" },
-  { key: "colchoes", label: "Colchões & Quartos", color: "#f59e0b" },
+  { key: "colchoes", label: "Periféricos & Quartos", color: "#f59e0b" },
 ];
 
 const TOUCH_CHART_DATA = [
@@ -2668,7 +2668,7 @@ function TouchChartCardShowcaseDemo() {
   return (
     <TouchChartCard
       title="Vendas por Departamento (R$ mil)"
-      subtitle="Lojas Porto Velho (RO) e Manaus (AM) · Clique nos chips para filtrar séries"
+      subtitle="Lojas São Paulo (SP) e Curitiba (PR) · Clique nos chips para filtrar séries"
       icon={<BarChart2 size={16} />}
       series={TOUCH_CHART_SERIES}
       hiddenSeriesKeys={hiddenKeys}
@@ -2693,9 +2693,9 @@ function TouchChartCardShowcaseDemo() {
       }
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2 text-zinc-500">
-          <span>Base consolidada: Móveis, Estofados, Colchões e Eletrodomésticos</span>
+          <span>Base consolidada: Soluções Corporativas & Operações</span>
           <span className="font-mono font-semibold text-zinc-700 dark:text-zinc-300">
-            RO (69) · AM (92)
+            RO (11) · AM (41)
           </span>
         </div>
       }

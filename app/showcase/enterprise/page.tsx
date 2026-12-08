@@ -7,7 +7,9 @@ const ORDER = [
   "tenant-scope",
   "cnpj-smart-object",
   "viewer-timer",
-  "resilience-rbac-privacy",
+  "access-guard",
+  "error-boundary",
+  "cookie-banner",
 ];
 
 export default function Page() {

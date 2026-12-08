@@ -12,7 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { twMerge } from "tailwind-merge";
-import { useAccessControl } from "./useAccessControl";
+import { useAccessControl } from "../useAccessControl";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

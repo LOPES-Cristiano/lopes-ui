@@ -12,7 +12,7 @@ beforeAll(() => {
 describe("Tabs", () => {
   const items = [
     { value: "salas", label: "Salas", content: <p>Catálogo de sofás e racks</p> },
-    { value: "quartos", label: "Quartos", content: <p>Catálogo de colchões e camas</p> },
+    { value: "quartos", label: "Quartos", content: <p>Catálogo de módulos e licenças</p> },
     { value: "eletro", label: "Eletro", content: <p>Geladeiras e lavadoras</p>, disabled: true },
   ];
 
@@ -42,6 +42,6 @@ describe("Tabs", () => {
     expect(onValueChange).toHaveBeenCalledWith("quartos");
     expect(quartosTab).toHaveAttribute("aria-selected", "true");
     expect(salasTab).toHaveAttribute("aria-selected", "false");
-    expect(screen.getByText("Catálogo de colchões e camas")).toBeInTheDocument();
+    expect(screen.getByText("Catálogo de módulos e licenças")).toBeInTheDocument();
   });
 });

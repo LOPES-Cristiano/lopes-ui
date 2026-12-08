@@ -148,9 +148,9 @@ export const COMPONENT_REGISTRY: ComponentEntry[] = [
   e("CnpjLookupModal", "Corporativo", "enterprise", "cnpj-smart-object", "Consulta de CNPJ."),
   e("SmartObject", "Corporativo", "enterprise", "cnpj-smart-object", "Objeto inteligente de entidade."),
   e("ActiveTimerWidget", "Corporativo", "enterprise", "viewer-timer", "Widget de cronômetro ativo."),
-  e("AccessGuard", "Corporativo", "enterprise", "resilience-rbac-privacy", "Protege conteúdo por permissão."),
-  e("Can", "Corporativo", "enterprise", "resilience-rbac-privacy", "Renderiza por permissão (RBAC)."),
-  e("ErrorBoundary", "Corporativo", "enterprise", "resilience-rbac-privacy", "Captura de erros de renderização."),
+  e("AccessGuard", "Corporativo", "enterprise", "access-guard", "Protege conteúdo por permissão."),
+  e("Can", "Corporativo", "enterprise", "access-guard", "Renderiza por permissão (RBAC)."),
+  e("ErrorBoundary", "Corporativo", "enterprise", "error-boundary", "Captura de erros de renderização."),
   e("CameraCaptureModal", "Corporativo", "enterprise", null, "Captura de foto pela câmera."),
 
   // Formulários
@@ -221,7 +221,7 @@ export const COMPONENT_REGISTRY: ComponentEntry[] = [
   // Layout & Utilitários
   e("Stack", "Layout & Utilitários", "display", null, "Empilha elementos com espaçamento."),
   e("AspectRatio", "Layout & Utilitários", "display", null, "Mantém proporção de aspecto."),
-  e("CookieBanner", "Layout & Utilitários", "display", null, "Aviso de cookies."),
+  e("CookieBanner", "Layout & Utilitários", "enterprise", "cookie-banner", "Aviso de cookies."),
   e("Agenda", "Exibição", "display", "calendar", "Agenda de compromissos."),
   e("Map", "Exibição", "display", null, "Mapa interativo."),
   e("ContextMenu", "Navegação", "navigation", null, "Menu de contexto (botão direito)."),

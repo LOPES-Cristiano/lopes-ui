@@ -230,7 +230,7 @@ export const ARTBOARD_PRESETS: UIArtboardPresetMeta[] = [
     shortLabel: "Tablet 768",
     width: 768,
     height: 1024,
-    description: "Catálogo consultivo para vendedores de móveis e colchões",
+    description: "Catálogo consultivo para vendedores de produtos e periféricos",
   },
   {
     id: "mobile",
@@ -306,9 +306,9 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minWidth: 160,
     minHeight: 96,
     defaultProps: {
-      title: "Showroom Estofados & Salas",
-      description: "Conforto e qualidade para o seu lar — Linha Premium RO/AM",
-      body: "Conjuntos retráteis, poltronas reclináveis e racks ripados disponíveis para pronta-entrega nos CDs de Porto Velho e Manaus.",
+      title: "Showroom Eletrônicos & Salas",
+      description: "Conforto e qualidade para o seu lar — Linha Premium SP/PR",
+      body: "Conjuntos retráteis, poltronas reclináveis e racks ripados disponíveis para pronta-entrega nos CDs de São Paulo e Curitiba.",
       variant: "default",
       color: "primary",
       shadow: "sm",
@@ -375,8 +375,8 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minWidth: 320,
     minHeight: 68,
     defaultProps: {
-      title: "Gestão Comercial — Móveis & Eletro",
-      description: "Acompanhamento de vendas, crediário e expedição nas filiais de Rondônia e Amazonas",
+      title: "Gestão Comercial — Produtos & Serviços",
+      description: "Acompanhamento de vendas, crediário e expedição nas filiais de São Paulo e Paraná",
       iconName: "Store",
       variant: "default",
       badgeText: "RO & AM Online",
@@ -401,8 +401,8 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       homeIcon: true,
       items: [
         { label: "Lopes UI", href: "#" },
-        { label: "Comercial RO/AM", href: "#" },
-        { label: "Móveis & Eletrodomésticos" },
+        { label: "Comercial SP/PR", href: "#" },
+        { label: "Produtos & Serviços" },
       ],
     },
   },
@@ -426,13 +426,13 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       items: [
         {
           value: "moveis",
-          label: "Móveis & Estofados",
+          label: "Produtos & Eletrônicos",
           badge: "142",
-          content: "Mix completo de salas, quartos, cozinhas planejadas e roupeiros nas lojas RO/AM.",
+          content: "Mix completo de salas, quartos, cozinhas planejadas e roupeiros nas lojas SP/PR.",
         },
         {
           value: "colchoes",
-          label: "Colchões & Box",
+          label: "Periféricos & Box",
           badge: "68",
           content: "Linha ortopédica, molas ensacadas King/Queen e conjuntos box conjugados.",
         },
@@ -464,8 +464,8 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       fullWidth: true,
       items: [
         { value: "todas", label: "Todas Praças" },
-        { value: "ro", label: "Rondônia (69)" },
-        { value: "am", label: "Amazonas (92)" },
+        { value: "ro", label: "São Paulo (11)" },
+        { value: "am", label: "Paraná (41)" },
       ],
       defaultValue: "todas",
     },
@@ -489,9 +489,9 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       size: "md",
       clickable: true,
       steps: [
-        { title: "Itens do Lar", description: "Móveis & Eletros" },
-        { title: "Crediário / Pagamento", description: "Análise RO/AM" },
-        { title: "Faturamento NF-e", description: "SEFAZ RO / AM" },
+        { title: "Itens do Lar", description: "Produtos & Serviçoss" },
+        { title: "Crediário / Pagamento", description: "Análise SP/PR" },
+        { title: "Faturamento NF-e", description: "SEFAZ SP/PR" },
         { title: "Entrega & Montagem", description: "Agendamento" },
       ],
     },
@@ -511,7 +511,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minWidth: 190,
     minHeight: 118,
     defaultProps: {
-      title: "Faturamento Móveis & Eletro",
+      title: "Faturamento Produtos & Serviços",
       value: "R$ 1.482.900",
       unit: "mês atual",
       trendValue: 14.8,
@@ -520,7 +520,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       color: "indigo",
       iconName: "ShoppingBag",
       progress: 84,
-      progressLabel: "84% da meta Regional Norte (RO/AM)",
+      progressLabel: "84% da meta Regional Norte (SP/PR)",
       showSparkline: true,
       sparkValues: [62, 70, 68, 79, 85, 91, 98],
     },
@@ -539,25 +539,25 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minHeight: 220,
     defaultProps: {
       type: "bar",
-      title: "Vendas por Linha — Filiais Rondônia & Amazonas",
-      subtitle: "Desempenho comparativo em R$ mil (Móveis, Colchões e Eletrodomésticos)",
+      title: "Vendas por Linha — Filiais São Paulo & Paraná",
+      subtitle: "Desempenho comparativo em R$ mil (Produtos, Periféricos e Acessórios)",
       showLegend: true,
       showGrid: true,
       stacked: false,
       bordered: true,
       centerLabel: "R$ 4,2M",
-      centerSublabel: "Total RO/AM",
+      centerSublabel: "Total SP/PR",
       series: [
-        { key: "moveis", label: "Móveis & Estofados", color: "indigo" },
+        { key: "moveis", label: "Produtos & Eletrônicos", color: "indigo" },
         { key: "eletro", label: "Eletro & Linha Branca", color: "emerald" },
-        { key: "colchoes", label: "Colchões & Quartos", color: "amber" },
+        { key: "colchoes", label: "Periféricos & Quartos", color: "amber" },
       ],
       data: [
-        { label: "Porto Velho", moveis: 420, eletro: 380, colchoes: 195, value: 995 },
-        { label: "Manaus Centro", moveis: 465, eletro: 440, colchoes: 210, value: 1115 },
-        { label: "Ji-Paraná", moveis: 290, eletro: 255, colchoes: 140, value: 685 },
-        { label: "Manaus C. Nova", moveis: 350, eletro: 330, colchoes: 175, value: 855 },
-        { label: "Ariquemes", moveis: 235, eletro: 210, colchoes: 115, value: 560 },
+        { label: "São Paulo", moveis: 420, eletro: 380, colchoes: 195, value: 995 },
+        { label: "Curitiba Centro", moveis: 465, eletro: 440, colchoes: 210, value: 1115 },
+        { label: "Campinas", moveis: 290, eletro: 255, colchoes: 140, value: 685 },
+        { label: "Curitiba C. Nova", moveis: 350, eletro: 330, colchoes: 175, value: 855 },
+        { label: "Ribeirão Preto", moveis: 235, eletro: 210, colchoes: 115, value: 560 },
       ],
     },
   },
@@ -591,14 +591,14 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     iconName: "Server",
     accent: "emerald",
     lopesComponent: "ServiceStatusCard",
-    description: "Monitor de disponibilidade e latência (SEFAZ RO/AM, TEF, Crediário)",
+    description: "Monitor de disponibilidade e latência (SEFAZ SP/PR, TEF, Crediário)",
     defaultWidth: 400,
     defaultHeight: 168,
     minWidth: 250,
     minHeight: 130,
     defaultProps: {
       name: "Autorizador NF-e / MDF-e — SEFAZ RO & SEFAZ AM",
-      description: "Emissão fiscal para lojas e Centros de Distribuição Porto Velho e Manaus",
+      description: "Emissão fiscal para lojas e Centros de Distribuição São Paulo e Curitiba",
       status: "operational",
       latencyMs: 64,
       uptimePct: 99.96,
@@ -628,7 +628,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       columns: [
         { key: "pedido", label: "Pedido", align: "left", sortable: true },
         { key: "cliente", label: "Cliente / Contato", align: "left", sortable: true },
-        { key: "filial", label: "Filial (RO/AM)", align: "left", sortable: true },
+        { key: "filial", label: "Filial (SP/PR)", align: "left", sortable: true },
         { key: "itens", label: "Produtos do Lar", align: "left", sortable: false },
         { key: "valor", label: "Total", align: "right", sortable: true },
         { key: "status", label: "Logística & Montagem", align: "center", sortable: true },
@@ -636,32 +636,32 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       rows: [
         {
           pedido: "#PED-9041",
-          cliente: " Raimundo Nonato Souza · (69) 99214-3380",
-          filial: "Porto Velho - Centro (RO)",
+          cliente: " Raimundo Nonato Souza · (11) 99214-3380",
+          filial: "São Paulo - Centro (SP)",
           itens: "Sofá Retrátil Bari 2,90m + Painel Ripado",
           valor: "R$ 4.890,00",
           status: "Em Rota de Entrega",
         },
         {
           pedido: "#PED-9042",
-          cliente: "Luciana Albuquerque · (92) 98140-7712",
-          filial: "Manaus - Cidade Nova (AM)",
+          cliente: "Luciana Albuquerque · (41) 98140-7712",
+          filial: "Curitiba - Cidade Nova (PR)",
           itens: "Geladeira Inverter 474L + Lavadora 14kg",
           valor: "R$ 6.740,00",
           status: "NF-e Autorizada",
         },
         {
           pedido: "#PED-9043",
-          cliente: "Carlos Eduardo Mendes · (69) 98451-1904",
-          filial: "Ji-Paraná - Av. Brasil (RO)",
+          cliente: "Carlos Eduardo Mendes · (11) 98451-1904",
+          filial: "Campinas - Av. Brasil (SP)",
           itens: "Conjunto Box Queen Molas Ensacadas + Roupeiro 6P",
           valor: "R$ 5.320,00",
           status: "Montagem Agendada",
         },
         {
           pedido: "#PED-9044",
-          cliente: "Fernanda Vasconcelos · (92) 99302-6155",
-          filial: "Manaus - Centro (AM)",
+          cliente: "Fernanda Vasconcelos · (41) 99302-6155",
+          filial: "Curitiba - Centro (PR)",
           itens: "Cozinha Compacta Itatiaia + Fogão 5 Bocas Inox",
           valor: "R$ 3.680,00",
           status: "Entregue & Montado",
@@ -684,8 +684,8 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     defaultProps: {
       clearAllLabel: "Limpar filtros",
       filters: [
-        { id: "f1", label: "Praça", value: "Rondônia & Amazonas" },
-        { id: "f2", label: "Departamento", value: "Móveis, Colchões & Eletro" },
+        { id: "f1", label: "Praça", value: "São Paulo & Paraná" },
+        { id: "f2", label: "Departamento", value: "Produtos, Periféricos & Eletro" },
         { id: "f3", label: "Montagem", value: "Inclusa" },
       ],
     },
@@ -704,7 +704,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minHeight: 140,
     defaultProps: {
       title: "Ficha Técnica do Produto",
-      subtitle: "Especificações de estoque e montagem — Móveis & Eletro",
+      subtitle: "Especificações de estoque e montagem — Produtos & Serviços",
       layout: "grid",
       columns: 2,
       bordered: true,
@@ -712,11 +712,11 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       size: "sm",
       items: [
         { label: "SKU / Código", value: "EST-BARI-290-TER", copyValue: "EST-BARI-290-TER" },
-        { label: "Categoria", value: "Estofados Retráteis & Reclináveis" },
+        { label: "Categoria", value: "Eletrônicos Retráteis & Reclináveis" },
         { label: "Dimensões (L×A×P)", value: "290 × 105 × 122 / 180 cm" },
         { label: "Revestimento", value: "Veludo Linho Terracota — Espuma D33 Soft" },
-        { label: "Estoque CD Porto Velho (RO)", value: "18 unidades disponíveis" },
-        { label: "Estoque CD Manaus (AM)", value: "24 unidades disponíveis" },
+        { label: "Estoque CD São Paulo (SP)", value: "18 unidades disponíveis" },
+        { label: "Estoque CD Curitiba (PR)", value: "24 unidades disponíveis" },
       ],
     },
   },
@@ -743,11 +743,11 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
               id: "k1",
               codigo: "PED-9051",
               title: "Roupeiro Casal 6 Portas + Cômoda",
-              customerName: "Marcos Vinícius · (69) 99288-4100",
-              branchName: "CD Porto Velho (RO)",
+              customerName: "Marcos Vinícius · (11) 99288-4100",
+              branchName: "CD São Paulo (SP)",
               monetaryValue: 3490,
               priority: "ALTA",
-              tags: ["Móveis Quarto"],
+              tags: ["Produtos Quarto"],
             },
           ],
         },
@@ -760,8 +760,8 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
               id: "k2",
               codigo: "PED-9048",
               title: "Geladeira Side by Side 540L + Micro-ondas",
-              customerName: "Patrícia Nogueira · (92) 98112-9034",
-              branchName: "CD Manaus (AM)",
+              customerName: "Patrícia Nogueira · (41) 98112-9034",
+              branchName: "CD Curitiba (PR)",
               monetaryValue: 7850,
               priority: "URGENTE",
               tags: ["Linha Branca"],
@@ -777,8 +777,8 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
               id: "k3",
               codigo: "PED-9039",
               title: "Cozinha Modulada 7 Peças + Mesa 6 Cadeiras",
-              customerName: "Antônio Ferreira · (69) 98409-5521",
-              branchName: "Cacoal (RO)",
+              customerName: "Antônio Ferreira · (11) 98409-5521",
+              branchName: "Joinville (SC)",
               monetaryValue: 6120,
               priority: "MEDIA",
               tags: ["Montagem Técnica"],
@@ -806,7 +806,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       items: [
         {
           title: "Pedido Aprovado no Crediário Próprio",
-          description: "Filial Porto Velho Centro (RO) · Vendedor: Henrique",
+          description: "Filial São Paulo Centro (SP) · Vendedor: Henrique",
           date: "Hoje, 08:40",
           color: "success",
           badge: "Concluído",
@@ -820,7 +820,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
         },
         {
           title: "Saída para Entrega & Montagem Residencial",
-          description: "Equipe Técnica 04 · Contato (69) 3224-8800",
+          description: "Equipe Técnica 04 · Contato (11) 3224-8800",
           date: "Previsão 15:30",
           color: "warning",
           badge: "Em Rota",
@@ -841,12 +841,12 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minWidth: 250,
     minHeight: 180,
     defaultProps: {
-      title: "Giro das Lojas & CDs (RO/AM)",
+      title: "Giro das Lojas & CDs (SP/PR)",
       events: [
         {
           id: "ev1",
           title: "Venda fechada — Conjunto Sala Estofado + Rack",
-          description: "Loja Manaus Cidade Nova (AM) · R$ 5.490,00 em 10x",
+          description: "Loja Curitiba Cidade Nova (PR) · R$ 5.490,00 em 10x",
           color: "emerald",
           actorName: "Camila Souza",
           actorInitials: "CS",
@@ -855,7 +855,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
         {
           id: "ev2",
           title: "Montagem concluída com assinatura digital",
-          description: "Ji-Paraná (RO) · Roupeiro 6 Portas + Cama Box Queen",
+          description: "Campinas (SP) · Roupeiro 6 Portas + Cama Box Queen",
           color: "indigo",
           actorName: "Equipe Montagem 02",
           actorInitials: "M2",
@@ -864,7 +864,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
         {
           id: "ev3",
           title: "Transferência de estoque recebida no CD",
-          description: "CD Porto Velho (RO) · 45 Refrigeradores Frost Free",
+          description: "CD São Paulo (SP) · 45 Refrigeradores Frost Free",
           color: "amber",
           actorName: "Logística Norte",
           actorInitials: "LN",
@@ -892,17 +892,17 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       items: [
         {
           id: "ac1",
-          title: "Entrega e Montagem Gratuita (Rondônia & Amazonas)",
+          title: "Entrega e Montagem Gratuita (São Paulo & Paraná)",
           badge: "Padrão Corporativo",
           defaultOpen: true,
           content: "Agendamento de entrega própria e montagem especializada em até 48h úteis nas praças atendidas em RO e AM.",
         },
         {
           id: "ac2",
-          title: "Garantia Estendida Móveis, Colchões & Eletros",
+          title: "Garantia Estendida Produtos, Periféricos & Eletros",
           badge: "12 a 36 meses",
           defaultOpen: false,
-          content: "Cobertura completa de fábrica somada à assistência certificada para linha branca, Smart TVs e estofados.",
+          content: "Cobertura completa de fábrica somada à assistência certificada para linha branca, Smart TVs e eletrônicos.",
         },
         {
           id: "ac3",
@@ -933,18 +933,18 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       items: [
         {
           id: "moveis",
-          label: "Móveis & Decoração",
+          label: "Produtos & Decoração",
           defaultExpanded: true,
           badge: 310,
           children: [
-            { id: "salas", label: "Salas & Estofados Retráteis", badge: 118 },
-            { id: "quartos", label: "Quartos, Roupeiros & Colchões", badge: 124 },
+            { id: "salas", label: "Salas & Eletrônicos Retráteis", badge: 118 },
+            { id: "quartos", label: "Quartos, Roupeiros & Periféricos", badge: 124 },
             { id: "cozinhas", label: "Cozinhas Moduladas & Jantar", badge: 68 },
           ],
         },
         {
           id: "eletro",
-          label: "Eletrodomésticos & Climatização",
+          label: "Acessórios & Climatização",
           defaultExpanded: true,
           badge: 245,
           children: [
@@ -963,7 +963,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     iconName: "SlidersHorizontal",
     accent: "violet",
     lopesComponent: "TransferList",
-    description: "Lista dupla de transferência para vincular filiais RO/AM ou permissões",
+    description: "Lista dupla de transferência para vincular filiais SP/PR ou permissões",
     defaultWidth: 720,
     defaultHeight: 340,
     minWidth: 460,
@@ -972,14 +972,14 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       sourceTitle: "Filiais Participantes da Campanha",
       targetTitle: "Outras Unidades Disponíveis",
       sourceItems: [
-        { id: "pvh1", title: "Porto Velho — Av. Sete de Setembro", subtitle: "Rondônia · (69) 3224-8800", tag: "RO" },
-        { id: "mao1", title: "Manaus — Av. Eduardo Ribeiro", subtitle: "Amazonas · (92) 3622-4500", tag: "AM" },
-        { id: "jpr1", title: "Ji-Paraná — Centro Comercial", subtitle: "Rondônia · (69) 3421-5100", tag: "RO" },
+        { id: "pvh1", title: "São Paulo — Av. Sete de Setembro", subtitle: "São Paulo · (11) 3224-8800", tag: "RO" },
+        { id: "mao1", title: "Curitiba — Av. Eduardo Ribeiro", subtitle: "Paraná · (41) 3622-4500", tag: "AM" },
+        { id: "jpr1", title: "Campinas — Centro Comercial", subtitle: "São Paulo · (11) 3421-5100", tag: "RO" },
       ],
       targetItems: [
-        { id: "mao2", title: "Manaus — Cidade Nova", subtitle: "Amazonas · (92) 3648-2900", tag: "AM" },
-        { id: "ari1", title: "Ariquemes — Setor Institucional", subtitle: "Rondônia · (69) 3535-4400", tag: "RO" },
-        { id: "cac1", title: "Cacoal — Centro", subtitle: "Rondônia · (69) 3441-7200", tag: "RO" },
+        { id: "mao2", title: "Curitiba — Cidade Nova", subtitle: "Paraná · (41) 3648-2900", tag: "AM" },
+        { id: "ari1", title: "Ribeirão Preto — Setor Institucional", subtitle: "São Paulo · (11) 3535-4400", tag: "RO" },
+        { id: "cac1", title: "Joinville — Centro", subtitle: "São Paulo · (11) 3441-7200", tag: "RO" },
       ],
     },
   },
@@ -1010,7 +1010,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     iconName: "Type",
     accent: "amber",
     lopesComponent: "TextField",
-    description: "Campo de texto com label, máscara BR (CPF, CNPJ, CEP, Telefone RO/AM) e validação",
+    description: "Campo de texto com label, máscara BR (CPF, CNPJ, CEP, Telefone SP/PR) e validação",
     defaultWidth: 290,
     defaultHeight: 74,
     minWidth: 140,
@@ -1109,7 +1109,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minWidth: 150,
     minHeight: 56,
     defaultProps: {
-      label: "Filial de Faturamento (RO / AM)",
+      label: "Filial de Faturamento (SP/PR)",
       placeholder: "Selecione a loja ou CD...",
       defaultValue: "pvh_centro",
       searchable: true,
@@ -1118,12 +1118,12 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       variant: "default",
       required: true,
       options: [
-        { value: "pvh_centro", label: "Porto Velho — Centro (RO)" },
-        { value: "pvh_jatuarana", label: "Porto Velho — Zona Sul / Jatuarana (RO)" },
-        { value: "jpr_centro", label: "Ji-Paraná — Av. Brasil (RO)" },
-        { value: "ari_centro", label: "Ariquemes — Centro (RO)" },
-        { value: "mao_centro", label: "Manaus — Av. Eduardo Ribeiro (AM)" },
-        { value: "mao_cidadenova", label: "Manaus — Cidade Nova (AM)" },
+        { value: "pvh_centro", label: "São Paulo — Centro (SP)" },
+        { value: "pvh_jatuarana", label: "São Paulo — Zona Sul / Jatuarana (SP)" },
+        { value: "jpr_centro", label: "Campinas — Av. Brasil (SP)" },
+        { value: "ari_centro", label: "Ribeirão Preto — Centro (SP)" },
+        { value: "mao_centro", label: "Curitiba — Av. Eduardo Ribeiro (PR)" },
+        { value: "mao_cidadenova", label: "Curitiba — Cidade Nova (PR)" },
       ],
     },
   },
@@ -1182,7 +1182,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minHeight: 32,
     defaultProps: {
       label: "Cliente conferiu medidas de portas e elevador",
-      description: "Evita retorno logístico de estofados e refrigeradores grandes",
+      description: "Evita retorno logístico de eletrônicos e refrigeradores grandes",
       defaultChecked: true,
       size: "sm",
     },
@@ -1243,7 +1243,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minHeight: 120,
     defaultProps: {
       title: "Arraste comprovantes do crediário ou fotos da montagem",
-      description: "Aceita PDF, JPG ou PNG até 10 MB (Comprovante Residencial RO/AM ou Canhoto NF-e)",
+      description: "Aceita PDF, JPG ou PNG até 10 MB (Comprovante Residencial SP/PR ou Canhoto NF-e)",
       accept: "image/*,.pdf",
       compact: true,
     },
@@ -1255,7 +1255,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     iconName: "Network",
     accent: "amber",
     lopesComponent: "CascaderField",
-    description: "Seleção hierárquica multi-colunas (Praça RO/AM → Cidade → Filial ou Departamento → Linha)",
+    description: "Seleção hierárquica multi-colunas (Praça SP/PR → Cidade → Filial ou Departamento → Linha)",
     defaultWidth: 380,
     defaultHeight: 74,
     minWidth: 200,
@@ -1271,11 +1271,11 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       options: [
         {
           value: "ro",
-          label: "Rondônia (69)",
+          label: "São Paulo (11)",
           children: [
             {
               value: "pvh",
-              label: "Porto Velho",
+              label: "São Paulo",
               children: [
                 { value: "pvh-centro", label: "Filial 01 — Av. Sete de Setembro" },
                 { value: "pvh-jatuarana", label: "Filial 03 — Zona Sul Jatuarana" },
@@ -1283,21 +1283,21 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
             },
             {
               value: "jipa",
-              label: "Ji-Paraná",
-              children: [{ value: "jipa-01", label: "Filial 05 — Centro Ji-Paraná" }],
+              label: "Campinas",
+              children: [{ value: "jipa-01", label: "Filial 05 — Centro Campinas" }],
             },
           ],
         },
         {
           value: "am",
-          label: "Amazonas (92)",
+          label: "Paraná (41)",
           children: [
             {
               value: "mao",
-              label: "Manaus",
+              label: "Curitiba",
               children: [
                 { value: "mao-cidnova", label: "Filial 08 — Cidade Nova" },
-                { value: "mao-centro", label: "Filial 10 — Manaus Centro" },
+                { value: "mao-centro", label: "Filial 10 — Curitiba Centro" },
               ],
             },
           ],
@@ -1312,7 +1312,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     iconName: "FolderTree",
     accent: "amber",
     lopesComponent: "TreeSelectField",
-    description: "Seletor em árvore expansível para departamentos de Móveis & Eletro ou depósitos CDs",
+    description: "Seletor em árvore expansível para departamentos de Produtos & Serviços ou depósitos CDs",
     defaultWidth: 380,
     defaultHeight: 74,
     minWidth: 200,
@@ -1320,23 +1320,23 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     defaultProps: {
       label: "Departamento do Catálogo",
       placeholder: "Selecione a linha de produtos...",
-      defaultValue: "estofados-retrateis",
+      defaultValue: "eletrônicos-retrateis",
       searchable: true,
       clearable: true,
       treeDefaultExpandAll: true,
       size: "md",
       treeData: [
         {
-          value: "salas-estofados",
-          label: "Salas & Estofados",
+          value: "salas-eletrônicos",
+          label: "Salas & Eletrônicos",
           children: [
-            { value: "estofados-retrateis", label: "Sofás Retráteis & Reclináveis" },
+            { value: "eletrônicos-retrateis", label: "Sofás Retráteis & Reclináveis" },
             { value: "racks-paineis", label: "Racks & Painéis Ripados TV" },
           ],
         },
         {
           value: "quartos-colchoes",
-          label: "Quartos & Colchões",
+          label: "Quartos & Periféricos",
           children: [
             { value: "cama-box-molas", label: "Conjuntos Cama Box Molas Ensacadas" },
             { value: "guarda-roupas", label: "Guarda-Roupas MDF 6 Portas" },
@@ -1344,7 +1344,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
         },
         {
           value: "eletro-linha-branca",
-          label: "Eletrodomésticos & Climatização",
+          label: "Acessórios & Climatização",
           children: [
             { value: "refrigeradores", label: "Refrigeradores Frost Free Inverter" },
             { value: "split-inverter", label: "Ar-Condicionado Split Inverter" },
@@ -1370,7 +1370,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       mode: "inline-add",
       addButtonLabel: "Nova Tag",
       color: "primary",
-      defaultValue: ["Pronta Entrega RO/AM", "Montagem Inclusa", "Garantia 12 Meses"],
+      defaultValue: ["Pronta Entrega SP/PR", "Montagem Inclusa", "Garantia 12 Meses"],
     },
   },
   {
@@ -1387,7 +1387,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minHeight: 168,
     defaultProps: {
       signerName: "Titular do Pedido / Recebedor no Local",
-      signerDocument: "Termo de Recebimento & Montagem — Móveis & Eletro",
+      signerDocument: "Termo de Recebimento & Montagem — Produtos & Serviços",
       placeholder: "Assine aqui com o dedo, caneta digital ou mouse",
       height: 140,
       showToolbar: true,
@@ -1415,7 +1415,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
       defaultValue: JSON.stringify(
         {
           empresa: "Lopes Distribuidora Ltda.",
-          pracasAtivas: ["RO (69)", "AM (92)"],
+          pracasAtivas: ["RO (11)", "AM (41)"],
           freteGratisAcimaDe: 1499.0,
           montagemExpressaHoras: 48,
         },
@@ -1455,7 +1455,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     iconName: "Tag",
     accent: "teal",
     lopesComponent: "Badge",
-    description: "Etiqueta compacta para categorias de móveis, promoções e contadores",
+    description: "Etiqueta compacta para categorias de produtos, promoções e contadores",
     defaultWidth: 156,
     defaultHeight: 32,
     minWidth: 64,
@@ -1481,7 +1481,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minWidth: 72,
     minHeight: 24,
     defaultProps: {
-      label: "Pronta-Entrega CD RO/AM",
+      label: "Pronta-Entrega CD SP/PR",
       tone: "success",
       size: "md",
       dot: true,
@@ -1503,7 +1503,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minHeight: 44,
     defaultProps: {
       name: "Henrique Vasconcelos",
-      role: "Consultor Móveis & Eletro · Loja Porto Velho (69)",
+      role: "Consultor Produtos & Serviços · Loja São Paulo (11)",
       size: "md",
       shape: "circle",
       status: "online",
@@ -1524,8 +1524,8 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minHeight: 96,
     defaultProps: {
       value: "112610048219000145550010001489201004928174",
-      label: "CHAVE DE ACESSO NF-e — MÓVEIS & ELETRO",
-      sublabel: "Filial 01 Porto Velho (RO) · Série 001",
+      label: "CHAVE DE ACESSO NF-e — Produtos & Serviços",
+      sublabel: "Filial 01 São Paulo (SP) · Série 001",
       height: 46,
       groupDigits: 4,
       showValue: true,
@@ -1547,7 +1547,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     defaultProps: {
       value: "https://lopes-ui.com.br/pedido/PED-90482?uf=RO",
       title: "PIX / Rastreio de Entrega",
-      caption: "Aponte a câmera · Móveis & Eletro",
+      caption: "Aponte a câmera · Produtos & Serviços",
       size: 152,
       moduleStyle: "rounded",
       status: "active",
@@ -1571,8 +1571,8 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minWidth: 240,
     minHeight: 64,
     defaultProps: {
-      title: "Rota Expressa Habilitada para Porto Velho & Manaus",
-      description: "Pedidos de estofados, colchões e linha branca faturados até as 14h saem no romaneio do mesmo dia.",
+      title: "Rota Expressa Habilitada para São Paulo & Curitiba",
+      description: "Pedidos de eletrônicos, periféricos e linha branca faturados até as 14h saem no romaneio do mesmo dia.",
       variant: "info",
       accent: "left",
       dismissible: false,
@@ -1612,7 +1612,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     defaultProps: {
       preset: "search",
       title: "Nenhum móvel ou eletrodoméstico encontrado",
-      description: "Ajuste os filtros de departamento, voltagem (127V/220V) ou filial RO/AM para localizar itens em estoque.",
+      description: "Ajuste os filtros de departamento, voltagem (127V/220V) ou filial SP/PR para localizar itens em estoque.",
       actionLabel: "Limpar Filtros",
       size: "sm",
     },
@@ -1632,7 +1632,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     defaultProps: {
       status: "success",
       title: "Pedido #PED-90482 Faturado com Sucesso!",
-      subTitle: "NF-e autorizada na SEFAZ e ordem de entrega + montagem agendada na praça Rondônia (69).",
+      subTitle: "NF-e autorizada na SEFAZ e ordem de entrega + montagem agendada na praça São Paulo (11).",
       primaryAction: "Imprimir DANFE",
       secondaryAction: "Novo Pedido",
       size: "sm",
@@ -1673,8 +1673,8 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minHeight: 72,
     defaultProps: {
       triggerLabel: "Simular Parcelas do Crediário",
-      modalTitle: "Simulador de Crediário — Móveis & Eletro",
-      modalDescription: "Condições especiais para clientes de Rondônia (69) e Amazonas (92)",
+      modalTitle: "Simulador de Crediário — Produtos & Serviços",
+      modalDescription: "Condições especiais para clientes de São Paulo (11) e Paraná (41)",
       modalBody: "Simulação aprovada para Conjunto Sala + Refrigerador Inverter em até 10x fixas no carnê digital ou cartão da loja.",
       size: "md",
       confirmLabel: "Aplicar Condição ao Pedido",
@@ -1693,10 +1693,10 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     minWidth: 200,
     minHeight: 72,
     defaultProps: {
-      triggerLabel: "Consultar Estoque nos CDs RO/AM",
-      drawerTitle: "Saldo por Depósito — Rondônia & Amazonas",
+      triggerLabel: "Consultar Estoque nos CDs SP/PR",
+      drawerTitle: "Saldo por Depósito — São Paulo & Paraná",
       drawerDescription: "Disponibilidade física em tempo real para reserva imediata",
-      drawerBody: "CD Porto Velho (RO): 18 un. · Loja Ji-Paraná (RO): 6 un. · CD Manaus (AM): 24 un. · Loja Manaus Cidade Nova (AM): 9 un.",
+      drawerBody: "CD São Paulo (SP): 18 un. · Loja Campinas (SP): 6 un. · CD Curitiba (PR): 24 un. · Loja Curitiba Cidade Nova (PR): 9 un.",
       side: "right",
       size: "md",
     },
@@ -1716,7 +1716,7 @@ export const COMPONENT_CATALOG: UICatalogEntry[] = [
     defaultProps: {
       triggerLabel: "Cancelar Reserva de Estoque",
       dialogTitle: "Confirmar liberação da reserva?",
-      dialogDescription: "Os volumes reservados no CD Porto Velho / Manaus voltarão imediatamente para o saldo disponível das lojas.",
+      dialogDescription: "Os volumes reservados no CD São Paulo / Curitiba voltarão imediatamente para o saldo disponível das lojas.",
       variant: "danger",
       confirmLabel: "Sim, liberar reserva",
       cancelLabel: "Manter reserva",
@@ -1781,7 +1781,7 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
   },
   {
     id: "blk_kpi_row_4",
-    name: "Faixa de 4 KPIs Comerciais (RO/AM)",
+    name: "Faixa de 4 KPIs Comerciais (SP/PR)",
     category: "KPIs & Dashboards",
     description: "Quatro StatCards distribuídos matematicamente em 12 colunas com gap de 16px",
     iconName: "TrendingUp",
@@ -1791,8 +1791,8 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
       const cardW = Math.floor((usableWidth - gap * 3) / 4);
       const specs = [
         {
-          name: "KPI Faturamento RO/AM",
-          title: "Vendas Móveis & Eletro",
+          name: "KPI Faturamento SP/PR",
+          title: "Vendas Produtos & Serviços",
           value: "R$ 1.842.500",
           unit: "mês",
           trendValue: 16.4,
@@ -1810,7 +1810,7 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
           color: "emerald",
           iconName: "Sofa",
           progress: 78,
-          progressLabel: "Destaque: Estofados & Linha Branca",
+          progressLabel: "Destaque: Eletrônicos & Linha Branca",
         },
         {
           name: "KPI Crediário Aprovado",
@@ -1821,7 +1821,7 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
           color: "amber",
           iconName: "CreditCard",
           progress: 91,
-          progressLabel: "Praças (69) RO e (92) AM",
+          progressLabel: "Praças (11) RO e (41) AM",
         },
         {
           name: "KPI Entregas & Montagens",
@@ -1832,7 +1832,7 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
           color: "teal",
           iconName: "Truck",
           progress: 97,
-          progressLabel: "CDs Porto Velho & Manaus",
+          progressLabel: "CDs São Paulo & Curitiba",
         },
       ];
 
@@ -1861,7 +1861,7 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
     id: "blk_chart_and_feed",
     name: "Gráfico de Vendas (8 col) + Giro Lojas (4 col)",
     category: "KPIs & Dashboards",
-    description: "Composição 2D lado a lado: Chart comparativo RO/AM + ActivityFeed em tempo real",
+    description: "Composição 2D lado a lado: Chart comparativo SP/PR + ActivityFeed em tempo real",
     iconName: "BarChart3",
     build: (startX, startY, usableWidth) => {
       const gid = newGroupId();
@@ -1931,9 +1931,9 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
   },
   {
     id: "blk_form_crediario",
-    name: "Quadro Cadastral Cliente & Crediário (RO/AM)",
+    name: "Quadro Cadastral Cliente & Crediário (SP/PR)",
     category: "Formulários ERP",
-    description: "Container estruturado em 2D com campos de Cliente, CPF, WhatsApp (69)/(92), Filial, Valor e Entrega",
+    description: "Container estruturado em 2D com campos de Cliente, CPF, WhatsApp (11) / (41), Filial, Valor e Entrega",
     iconName: "CreditCard",
     build: (startX, startY, usableWidth) => {
       const gid = newGroupId();
@@ -1949,7 +1949,7 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
       panel.height = 264;
       panel.props = {
         title: "Dados do Cliente & Agendamento de Entrega",
-        subtitle: "Preenchimento obrigatório para faturamento NF-e e rota de montagem (RO/AM)",
+        subtitle: "Preenchimento obrigatório para faturamento NF-e e rota de montagem (SP/PR)",
         showHeader: true,
         tone: "surface",
         dashed: false,
@@ -1969,9 +1969,9 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
 
       const fFone = createCatalogElement("text_field", startX + pad + (col3 + gap) * 2, startY + 68);
       fFone.groupId = gid;
-      fFone.name = "Campo WhatsApp RO/AM";
+      fFone.name = "Campo WhatsApp SP/PR";
       fFone.width = innerW - (col3 + gap) * 2;
-      fFone.props = { ...fFone.props, label: "WhatsApp / Telefone", placeholder: "(69) 99200-0000 ou (92) 98100-0000", mask: "phone" };
+      fFone.props = { ...fFone.props, label: "WhatsApp / Telefone", placeholder: "(11) 99200-0000 ou (41) 98100-0000", mask: "phone" };
 
       const fFilial = createCatalogElement("select_field", startX + pad, startY + 158);
       fFilial.groupId = gid;
@@ -2006,7 +2006,7 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
       const status = createCatalogElement("status_badge", startX + 20, startY + 18);
       status.groupId = gid;
       status.width = 220;
-      status.props = { ...status.props, label: "Estoque Reservado CD RO/AM", tone: "success", dot: true, pulse: true };
+      status.props = { ...status.props, label: "Estoque Reservado CD SP/PR", tone: "success", dot: true, pulse: true };
 
       const btnCancel = createCatalogElement("button", startX + usableWidth - 416, startY + 13);
       btnCancel.groupId = gid;
@@ -2025,9 +2025,9 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
   },
   {
     id: "blk_fiscal_nfe",
-    name: "Painel Fiscal NF-e SEFAZ RO/AM + Barcode",
+    name: "Painel Fiscal NF-e SEFAZ SP/PR + Barcode",
     category: "Fiscal & Logística",
-    description: "ServiceStatusCard SEFAZ RO/AM lado a lado com Etiqueta Code-128 da Chave NF-e",
+    description: "ServiceStatusCard SEFAZ SP/PR lado a lado com Etiqueta Code-128 da Chave NF-e",
     iconName: "Barcode",
     build: (startX, startY, usableWidth) => {
       const gid = newGroupId();
@@ -2079,13 +2079,13 @@ export const COMPOSITE_BLOCKS: UICompositeBlockDefinition[] = [
 export const STUDIO_PRESETS: UIStudioPreset[] = [
   {
     id: "preset_dashboard_comercial",
-    name: "Dashboard Comercial — Móveis & Eletro (RO/AM)",
+    name: "Dashboard Comercial — Produtos & Serviços (SP/PR)",
     badge: "Padrão Studio",
-    description: "Visão executiva 2D com filtro de praças RO/AM, 4 KPIs lado a lado, gráfico comparativo, feed de entregas e grade de pedidos",
+    description: "Visão executiva 2D com filtro de praças SP/PR, 4 KPIs lado a lado, gráfico comparativo, feed de entregas e grade de pedidos",
     iconName: "LayoutDashboard",
     config: {
       version: "2.0",
-      title: "Painel Comercial — Móveis & Eletro",
+      title: "Painel Comercial — Produtos & Serviços",
       route: "/comercial/painel-ro-am",
       exportName: "PainelComercialPage",
       componentIdPrefix: "app.comercial.painel",
@@ -2118,14 +2118,14 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             items: [
               { label: "Lopes UI", href: "#" },
               { label: "Diretoria Comercial", href: "#" },
-              { label: "Praças Rondônia & Amazonas" },
+              { label: "Praças São Paulo & Paraná" },
             ],
           },
         },
         {
           id: "p1_seg",
           type: "segmented_control",
-          name: "Filtro Regional RO/AM",
+          name: "Filtro Regional SP/PR",
           componentId: "app.comercial.painel.regiao",
           x: 848,
           y: 16,
@@ -2138,9 +2138,9 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             fullWidth: true,
             defaultValue: "todas",
             items: [
-              { value: "todas", label: "Todas Lojas (RO/AM)" },
-              { value: "ro", label: "Rondônia (69)" },
-              { value: "am", label: "Amazonas (92)" },
+              { value: "todas", label: "Todas Lojas (SP/PR)" },
+              { value: "ro", label: "São Paulo (11)" },
+              { value: "am", label: "Paraná (41)" },
             ],
           },
         },
@@ -2154,8 +2154,8 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           width: 1232,
           height: 88,
           props: {
-            title: "Painel Comercial — Móveis & Eletro",
-            description: "Conforto e qualidade para o seu lar · Vendas, crediário e logística nas lojas de Rondônia e Amazonas",
+            title: "Painel Comercial — Produtos & Serviços",
+            description: "Conforto e qualidade para o seu lar · Vendas, crediário e logística nas lojas de São Paulo e Paraná",
             iconName: "Store",
             variant: "default",
             badgeText: "RO & AM Ao Vivo",
@@ -2174,7 +2174,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 164,
           groupId: "grp_p1_kpis",
           props: {
-            title: "Faturamento Móveis & Eletro",
+            title: "Faturamento Produtos & Serviços",
             value: "R$ 1.842.500",
             unit: "mês",
             trendValue: 16.4,
@@ -2190,7 +2190,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
         {
           id: "p1_kpi_2",
           type: "stat_card",
-          name: "KPI Estofados & Colchões",
+          name: "KPI Eletrônicos & Periféricos",
           componentId: "app.comercial.painel.kpi-moveis",
           x: 336,
           y: 164,
@@ -2198,7 +2198,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 164,
           groupId: "grp_p1_kpis",
           props: {
-            title: "Giro Móveis, Salas & Colchões",
+            title: "Giro Produtos, Salas & Periféricos",
             value: "R$ 984.200",
             unit: "53% do mix",
             trendValue: 12.1,
@@ -2206,7 +2206,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             color: "emerald",
             iconName: "Sofa",
             progress: 82,
-            progressLabel: "Showrooms Porto Velho & Manaus",
+            progressLabel: "Showrooms São Paulo & Curitiba",
             showSparkline: true,
             sparkValues: [44, 52, 50, 61, 67, 73, 79],
           },
@@ -2230,7 +2230,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             color: "amber",
             iconName: "Refrigerator",
             progress: 91,
-            progressLabel: " Forte demanda Manaus & Ji-Paraná",
+            progressLabel: " Forte demanda Curitiba & Campinas",
             showSparkline: true,
             sparkValues: [40, 46, 55, 62, 70, 78, 89],
           },
@@ -2250,11 +2250,11 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             value: "97,4%",
             unit: "em até 48h",
             trendValue: 2.8,
-            trendLabel: "frota própria RO/AM",
+            trendLabel: "frota própria SP/PR",
             color: "teal",
             iconName: "Truck",
             progress: 97,
-            progressLabel: "CDs Porto Velho (69) e Manaus (92)",
+            progressLabel: "CDs São Paulo (11) e Curitiba (41)",
             showSparkline: true,
             sparkValues: [91, 93, 94, 95, 96, 97, 98],
           },
@@ -2262,7 +2262,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
         {
           id: "p1_chart",
           type: "chart",
-          name: "Gráfico Vendas por Filial RO/AM",
+          name: "Gráfico Vendas por Filial SP/PR",
           componentId: "app.comercial.painel.chart-filiais",
           x: 24,
           y: 344,
@@ -2270,42 +2270,42 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 328,
           props: {
             type: "bar",
-            title: "Receita por Filial — Móveis, Colchões & Eletrodomésticos",
-            subtitle: "Comparativo em R$ mil nas principais unidades de Rondônia e Amazonas",
+            title: "Receita por Filial — Produtos, Periféricos & Acessórios",
+            subtitle: "Comparativo em R$ mil nas principais unidades de São Paulo e Paraná",
             showLegend: true,
             showGrid: true,
             stacked: false,
             bordered: true,
             series: [
-              { key: "moveis", label: "Móveis & Estofados", color: "indigo" },
+              { key: "moveis", label: "Produtos & Eletrônicos", color: "indigo" },
               { key: "eletro", label: "Eletro & Linha Branca", color: "emerald" },
-              { key: "colchoes", label: "Colchões & Quartos", color: "amber" },
+              { key: "colchoes", label: "Periféricos & Quartos", color: "amber" },
             ],
             data: [
-              { label: "Porto Velho", moveis: 420, eletro: 380, colchoes: 195, value: 995 },
-              { label: "Manaus Centro", moveis: 465, eletro: 440, colchoes: 210, value: 1115 },
-              { label: "Ji-Paraná", moveis: 290, eletro: 255, colchoes: 140, value: 685 },
-              { label: "Manaus C. Nova", moveis: 350, eletro: 330, colchoes: 175, value: 855 },
-              { label: "Ariquemes", moveis: 235, eletro: 210, colchoes: 115, value: 560 },
+              { label: "São Paulo", moveis: 420, eletro: 380, colchoes: 195, value: 995 },
+              { label: "Curitiba Centro", moveis: 465, eletro: 440, colchoes: 210, value: 1115 },
+              { label: "Campinas", moveis: 290, eletro: 255, colchoes: 140, value: 685 },
+              { label: "Curitiba C. Nova", moveis: 350, eletro: 330, colchoes: 175, value: 855 },
+              { label: "Ribeirão Preto", moveis: 235, eletro: 210, colchoes: 115, value: 560 },
             ],
           },
         },
         {
           id: "p1_feed",
           type: "activity_feed",
-          name: "Feed Operacional Lojas RO/AM",
+          name: "Feed Operacional Lojas SP/PR",
           componentId: "app.comercial.painel.feed",
           x: 840,
           y: 344,
           width: 416,
           height: 328,
           props: {
-            title: "Giro em Tempo Real (RO/AM)",
+            title: "Giro em Tempo Real (SP/PR)",
             events: [
               {
                 id: "ev1",
                 title: "Pedido #PED-9041 — Sofá Bari 2,90m + Painel",
-                description: "Porto Velho Centro (RO) · R$ 4.890,00 · Crediário 10x",
+                description: "São Paulo Centro (SP) · R$ 4.890,00 · Crediário 10x",
                 color: "emerald",
                 actorName: "Henrique V.",
                 actorInitials: "HV",
@@ -2314,7 +2314,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
               {
                 id: "ev2",
                 title: "Pedido #PED-9042 — Geladeira Inverter + Lavadora",
-                description: "Manaus Cidade Nova (AM) · R$ 6.740,00 · PIX + Cartão",
+                description: "Curitiba Cidade Nova (PR) · R$ 6.740,00 · PIX + Cartão",
                 color: "indigo",
                 actorName: "Camila S.",
                 actorInitials: "CS",
@@ -2323,7 +2323,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
               {
                 id: "ev3",
                 title: "Montagem #MT-318 finalizada com nota 5★",
-                description: "Ji-Paraná (RO) · Roupeiro 6 Portas + Cama Box Queen",
+                description: "Campinas (SP) · Roupeiro 6 Portas + Cama Box Queen",
                 color: "amber",
                 actorName: "Equipe Montagem 02",
                 actorInitials: "M2",
@@ -2350,40 +2350,40 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             columns: [
               { key: "pedido", label: "Pedido", align: "left", sortable: true },
               { key: "cliente", label: "Cliente / WhatsApp", align: "left", sortable: true },
-              { key: "filial", label: "Filial (RO/AM)", align: "left", sortable: true },
-              { key: "itens", label: "Móveis & Eletrodomésticos", align: "left", sortable: false },
+              { key: "filial", label: "Filial (SP/PR)", align: "left", sortable: true },
+              { key: "itens", label: "Produtos & Serviços", align: "left", sortable: false },
               { key: "valor", label: "Total", align: "right", sortable: true },
               { key: "status", label: "Status Logístico", align: "center", sortable: true },
             ],
             rows: [
               {
                 pedido: "#PED-9041",
-                cliente: "Raimundo Nonato Souza · (69) 99214-3380",
-                filial: "Porto Velho - Centro (RO)",
+                cliente: "Raimundo Nonato Souza · (11) 99214-3380",
+                filial: "São Paulo - Centro (SP)",
                 itens: "Sofá Retrátil Bari 2,90m + Painel Ripado",
                 valor: "R$ 4.890,00",
                 status: "Em Rota de Entrega",
               },
               {
                 pedido: "#PED-9042",
-                cliente: "Luciana Albuquerque · (92) 98140-7712",
-                filial: "Manaus - Cidade Nova (AM)",
+                cliente: "Luciana Albuquerque · (41) 98140-7712",
+                filial: "Curitiba - Cidade Nova (PR)",
                 itens: "Geladeira Inverter 474L + Lavadora 14kg",
                 valor: "R$ 6.740,00",
                 status: "NF-e Autorizada",
               },
               {
                 pedido: "#PED-9043",
-                cliente: "Carlos Eduardo Mendes · (69) 98451-1904",
-                filial: "Ji-Paraná - Av. Brasil (RO)",
+                cliente: "Carlos Eduardo Mendes · (11) 98451-1904",
+                filial: "Campinas - Av. Brasil (SP)",
                 itens: "Conjunto Box Queen Molas Ensacadas + Roupeiro 6P",
                 valor: "R$ 5.320,00",
                 status: "Montagem Agendada",
               },
               {
                 pedido: "#PED-9044",
-                cliente: "Fernanda Vasconcelos · (92) 99302-6155",
-                filial: "Manaus - Centro (AM)",
+                cliente: "Fernanda Vasconcelos · (41) 99302-6155",
+                filial: "Curitiba - Centro (PR)",
                 itens: "Cozinha Compacta + Fogão 5 Bocas Inox",
                 valor: "R$ 3.680,00",
                 status: "Entregue & Montado",
@@ -2398,7 +2398,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
     id: "preset_pedido_crediario",
     name: "Cadastro de Pedido & Crediário — Salão de Loja",
     badge: "Formulário 2D",
-    description: "Tela de balcão com Stepper, formulário 2D multi-colunas do cliente RO/AM, simulador de entrada, agendamento de montagem e resumo lateral",
+    description: "Tela de balcão com Stepper, formulário 2D multi-colunas do cliente SP/PR, simulador de entrada, agendamento de montagem e resumo lateral",
     iconName: "CreditCard",
     config: {
       version: "2.0",
@@ -2431,7 +2431,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 88,
           props: {
             title: "Novo Pedido de Venda & Crediário Próprio",
-            description: "Atendimento consultivo de salão · Reserva imediata nos CDs de Porto Velho (RO) e Manaus (AM)",
+            description: "Atendimento consultivo de salão · Reserva imediata nos CDs de São Paulo (SP) e Curitiba (PR)",
             iconName: "CreditCard",
             variant: "default",
             badgeText: "Pedido #PED-9055",
@@ -2455,7 +2455,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             size: "sm",
             clickable: true,
             steps: [
-              { title: "Seleção de Móveis & Eletros", description: "Reserva CD RO/AM" },
+              { title: "Seleção de Produtos & Serviçoss", description: "Reserva CD SP/PR" },
               { title: "Cliente & Crediário", description: "Análise de Crédito" },
               { title: "Entrega & Montagem", description: "Rota Residencial" },
               { title: "Faturamento SEFAZ", description: "NF-e & Carnê" },
@@ -2473,7 +2473,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 536,
           props: {
             title: "Identificação do Cliente, Crediário & Endereço de Montagem",
-            subtitle: "Validação cadastral para praças de Rondônia (69) e Amazonas (92)",
+            subtitle: "Validação cadastral para praças de São Paulo (11) e Paraná (41)",
             showHeader: true,
             tone: "surface",
             dashed: false,
@@ -2520,16 +2520,16 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
         {
           id: "p2_fone",
           type: "text_field",
-          name: "Campo WhatsApp RO/AM",
+          name: "Campo WhatsApp SP/PR",
           componentId: "app.vendas.pedido.cliente-fone",
           x: 624,
           y: 292,
           width: 176,
           height: 74,
           props: {
-            label: "WhatsApp (RO/AM)",
-            placeholder: "(69) 99200-0000",
-            defaultValue: "(69) 99214-3380",
+            label: "WhatsApp (SP/PR)",
+            placeholder: "(11) 99200-0000",
+            defaultValue: "(11) 99214-3380",
             mask: "phone",
             variant: "default",
             size: "md",
@@ -2539,7 +2539,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
         {
           id: "p2_filial",
           type: "select_field",
-          name: "Select Filial RO/AM",
+          name: "Select Filial SP/PR",
           componentId: "app.vendas.pedido.filial",
           x: 48,
           y: 382,
@@ -2554,11 +2554,11 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             variant: "default",
             required: true,
             options: [
-              { value: "pvh_centro", label: "Porto Velho — Centro (RO)" },
-              { value: "jpr_centro", label: "Ji-Paraná — Av. Brasil (RO)" },
-              { value: "ari_centro", label: "Ariquemes — Centro (RO)" },
-              { value: "mao_centro", label: "Manaus — Eduardo Ribeiro (AM)" },
-              { value: "mao_cidadenova", label: "Manaus — Cidade Nova (AM)" },
+              { value: "pvh_centro", label: "São Paulo — Centro (SP)" },
+              { value: "jpr_centro", label: "Campinas — Av. Brasil (SP)" },
+              { value: "ari_centro", label: "Ribeirão Preto — Centro (SP)" },
+              { value: "mao_centro", label: "Curitiba — Eduardo Ribeiro (PR)" },
+              { value: "mao_cidadenova", label: "Curitiba — Cidade Nova (PR)" },
             ],
           },
         },
@@ -2572,7 +2572,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           width: 232,
           height: 74,
           props: {
-            label: "Total Móveis & Eletros",
+            label: "Total Produtos & Serviçoss",
             defaultValue: 5490.0,
             currency: "BRL",
             size: "md",
@@ -2626,7 +2626,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 68,
           props: {
             label: "Agendar Montagem Especializada",
-            description: "Gera O.S. para montador de móveis após confirmação da entrega",
+            description: "Gera O.S. para montador de produtos após confirmação da entrega",
             defaultChecked: true,
             color: "emerald",
             size: "md",
@@ -2687,7 +2687,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
               { label: "Item 01 — Sala", value: "Sofá Retrátil & Reclinável Bari 2,90m" },
               { label: "Item 02 — Quarto", value: "Conjunto Box Queen Molas Ensacadas" },
               { label: "Plano Crediário", value: "Entrada R$ 1.098,00 + 10x de R$ 439,20" },
-              { label: "CD de Saída", value: "CD Porto Velho — BR-364 (RO)" },
+              { label: "CD de Saída", value: "CD São Paulo — BR-364 (SP)" },
             ],
           },
         },
@@ -2702,9 +2702,9 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 108,
           props: {
             triggerLabel: "Abrir Simulador de Parcelas",
-            modalTitle: "Tabela Crediário Próprio (RO/AM)",
+            modalTitle: "Tabela Crediário Próprio (SP/PR)",
             modalDescription: "Simulação instantânea com entrada flexível ou carnê digital",
-            modalBody: "Plano 10x Sem Entrada ou 12x com 20% de entrada habilitado para clientes fidelidade Móveis & Eletro.",
+            modalBody: "Plano 10x Sem Entrada ou 12x com 20% de entrada habilitado para clientes fidelidade Produtos & Serviços.",
             size: "md",
             confirmLabel: "Aplicar Plano Selecionado",
           },
@@ -2719,10 +2719,10 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           width: 416,
           height: 128,
           props: {
-            triggerLabel: "Ver Saldo nos CDs Porto Velho & Manaus",
+            triggerLabel: "Ver Saldo nos CDs São Paulo & Curitiba",
             drawerTitle: "Disponibilidade por Depósito (RO & AM)",
             drawerDescription: "Saldo livre para reserva imediata no pedido #PED-9055",
-            drawerBody: "CD Porto Velho (RO): 18 un. pronta-entrega · Loja Ji-Paraná (RO): 5 un. · CD Manaus Distrito (AM): 24 un.",
+            drawerBody: "CD São Paulo (SP): 18 un. pronta-entrega · Loja Campinas (SP): 5 un. · CD Curitiba Distrito (PR): 24 un.",
             side: "right",
             size: "md",
           },
@@ -2766,13 +2766,13 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
   },
   {
     id: "preset_torre_logistica",
-    name: "Torre Logística & Montagem — CDs Porto Velho & Manaus",
+    name: "Torre Logística & Montagem — CDs São Paulo & Curitiba",
     badge: "Kanban & Fiscal",
-    description: "Painel operacional de expedição, status SEFAZ RO/AM, etiqueta NF-e Code-128 e quadro Kanban de entregas e montagens",
+    description: "Painel operacional de expedição, status SEFAZ SP/PR, etiqueta NF-e Code-128 e quadro Kanban de entregas e montagens",
     iconName: "Truck",
     config: {
       version: "2.0",
-      title: "Torre Logística & Montagem — RO/AM",
+      title: "Torre Logística & Montagem — SP/PR",
       route: "/logistica/expedicao-montagem",
       exportName: "TorreLogisticaMontagemPage",
       componentIdPrefix: "app.logistica.torre",
@@ -2801,7 +2801,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 88,
           props: {
             title: "Torre Logística, Expedição & Montagem Domiciliar",
-            description: "Controle de docas, romaneios rodoviários/fluviais e equipes de montagem em Rondônia e Amazonas",
+            description: "Controle de docas, romaneios rodoviários/fluviais e equipes de montagem em São Paulo e Paraná",
             iconName: "Truck",
             variant: "default",
             badgeText: "18 Caminhões em Rota",
@@ -2812,7 +2812,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
         {
           id: "p3_sefaz",
           type: "service_status_card",
-          name: "Monitor SEFAZ RO/AM",
+          name: "Monitor SEFAZ SP/PR",
           componentId: "app.logistica.torre.sefaz",
           x: 24,
           y: 124,
@@ -2820,7 +2820,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 152,
           props: {
             name: "Autorizador NF-e & MDF-e — SEFAZ RO / SEFAZ AM",
-            description: "Comunicação fiscal ativa nos CDs de Porto Velho (BR-364) e Manaus",
+            description: "Comunicação fiscal ativa nos CDs de São Paulo (BR-364) e Curitiba",
             status: "operational",
             latencyMs: 58,
             uptimePct: 99.98,
@@ -2838,8 +2838,8 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 152,
           props: {
             value: "112610048219000145550010001489201004928174",
-            label: "DANFE SIMPLIFICADO — EXPEDIÇÃO MÓVEIS & ELETRO",
-            sublabel: "CD 01 Porto Velho (RO) · Doca 03 · Romaneio #RM-412",
+            label: "DANFE SIMPLIFICADO — EXPEDIÇÃO Produtos & Serviços",
+            sublabel: "CD 01 São Paulo (SP) · Doca 03 · Romaneio #RM-412",
             height: 48,
             groupDigits: 4,
             showValue: true,
@@ -2866,18 +2866,18 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
                     id: "lk1",
                     codigo: "PED-9051",
                     title: "Roupeiro 6 Portas + Cômoda Sapateira",
-                    customerName: "Marcos Vinícius · (69) 99288-4100",
-                    branchName: "Porto Velho (RO)",
+                    customerName: "Marcos Vinícius · (11) 99288-4100",
+                    branchName: "São Paulo (SP)",
                     monetaryValue: 3490,
                     priority: "ALTA",
-                    tags: ["Móveis Quarto"],
+                    tags: ["Produtos Quarto"],
                   },
                   {
                     id: "lk4",
                     codigo: "PED-9054",
                     title: "Smart TV 65\" 4K + Rack Bancada Suspenso",
-                    customerName: "Elaine Cristina · (92) 99144-2080",
-                    branchName: "Manaus Centro (AM)",
+                    customerName: "Elaine Cristina · (41) 99144-2080",
+                    branchName: "Curitiba Centro (PR)",
                     monetaryValue: 4980,
                     priority: "MEDIA",
                     tags: ["Sala & TV"],
@@ -2893,8 +2893,8 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
                     id: "lk2",
                     codigo: "PED-9048",
                     title: "Refrigerador Inverse 540L + Lavadora 14kg",
-                    customerName: "Patrícia Nogueira · (92) 98112-9034",
-                    branchName: "Manaus C. Nova (AM)",
+                    customerName: "Patrícia Nogueira · (41) 98112-9034",
+                    branchName: "Curitiba C. Nova (PR)",
                     monetaryValue: 7850,
                     priority: "URGENTE",
                     tags: ["Linha Branca"],
@@ -2910,8 +2910,8 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
                     id: "lk3",
                     codigo: "PED-9039",
                     title: "Cozinha Modulada 7 Peças + Mesa Jantar",
-                    customerName: "Antônio Ferreira · (69) 98409-5521",
-                    branchName: "Ji-Paraná (RO)",
+                    customerName: "Antônio Ferreira · (11) 98409-5521",
+                    branchName: "Campinas (SP)",
                     monetaryValue: 6120,
                     priority: "MEDIA",
                     tags: ["Montador em Campo"],
@@ -2936,14 +2936,14 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             items: [
               {
                 title: "Carregamento Concluído — Doca 03",
-                description: "14 entregas de estofados, colchões e eletros conferidas por coletor",
+                description: "14 entregas de eletrônicos, periféricos e eletros conferidas por coletor",
                 date: "07:30",
                 color: "success",
-                badge: "CD Porto Velho",
+                badge: "CD São Paulo",
               },
               {
                 title: "MDF-e Autorizado na SEFAZ-RO",
-                description: "Motorista: João Batista · Placa QRA-4E19 · (69) 99201-4410",
+                description: "Motorista: João Batista · Placa QRA-4E19 · (11) 99201-4410",
                 date: "08:05",
                 color: "primary",
                 badge: "Em Trânsito",
@@ -2970,13 +2970,13 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
   },
   {
     id: "preset_ficha_produto",
-    name: "Ficha 360° do Produto — Estofados, Colchões & Eletros",
+    name: "Ficha 360° do Produto — Eletrônicos, Periféricos & Eletros",
     badge: "Catálogo 360°",
     description: "Visão detalhada de item de showroom com abas, card principal, avaliação pós-venda, especificações técnicas, políticas e código EAN/SKU",
     iconName: "Sofa",
     config: {
       version: "2.0",
-      title: "Ficha 360° de Produto — Catálogo Móveis & Eletro",
+      title: "Ficha 360° de Produto — Catálogo Produtos & Serviços",
       route: "/catalogo/produtos/est-bari-290",
       exportName: "FichaProdutoPage",
       componentIdPrefix: "app.catalogo.produto",
@@ -3008,7 +3008,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
             homeIcon: true,
             items: [
               { label: "Catálogo Geral", href: "#" },
-              { label: "Salas & Estofados", href: "#" },
+              { label: "Salas & Eletrônicos", href: "#" },
               { label: "Sofá Retrátil Bari 2,90m" },
             ],
           },
@@ -3023,7 +3023,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           width: 200,
           height: 32,
           props: {
-            label: "42 un. nos CDs RO/AM",
+            label: "42 un. nos CDs SP/PR",
             tone: "success",
             size: "md",
             dot: true,
@@ -3042,7 +3042,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 88,
           props: {
             title: "Sofá Retrátil & Reclinável Bari 2,90m — Molas Ensacadas",
-            description: "SKU: EST-BARI-290-TER · Conforto e qualidade para o seu lar · Garantia Móveis & Eletro",
+            description: "SKU: EST-BARI-290-TER · Conforto e qualidade para o seu lar · Garantia Produtos & Serviços",
             iconName: "Sofa",
             variant: "default",
             badgeText: "R$ 3.890,00 à vista",
@@ -3061,7 +3061,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           height: 256,
           props: {
             title: "Destaque de Salão — Lojas RO & AM",
-            description: "Campeão de vendas na categoria Salas & Estofados",
+            description: "Campeão de vendas na categoria Salas & Eletrônicos",
             body: "Estrutura em madeira de eucalipto tratado, assentos com pillow top de espuma D33 Soft + molas bonnel e encosto reclinável em 5 estágios. Ideal para salas amplas.",
             variant: "default",
             color: "primary",
@@ -3097,8 +3097,8 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
               { label: "Largura × Altura", value: "290 cm × 105 cm (Bipartido 2 módulos)" },
               { label: "Profundidade Fechado / Aberto", value: "122 cm fechado · 180 cm aberto" },
               { label: "Revestimento & Densidade", value: "Veludo Linho Terracota · Espuma D33 + Molas" },
-              { label: "Saldo Rondônia (69)", value: "18 un. CD Porto Velho · 6 un. Ji-Paraná" },
-              { label: "Saldo Amazonas (92)", value: "18 un. CD Manaus · 8 un. Cidade Nova" },
+              { label: "Saldo São Paulo (11)", value: "18 un. CD São Paulo · 6 un. Campinas" },
+              { label: "Saldo Paraná (41)", value: "18 un. CD Curitiba · 8 un. Cidade Nova" },
             ],
           },
         },
@@ -3151,7 +3151,7 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
           props: {
             value: "7898641920485",
             label: "ETIQUETA DE GÔNDOLA / DEPÓSITO — EAN-13 / CODE-128",
-            sublabel: "Showroom Móveis & Eletro · Sofá Retrátil Bari 2,90m",
+            sublabel: "Showroom Produtos & Serviços · Sofá Retrátil Bari 2,90m",
             height: 48,
             groupDigits: 0,
             showValue: true,
@@ -3181,10 +3181,10 @@ export const STUDIO_PRESETS: UIStudioPreset[] = [
               },
               {
                 id: "pol2",
-                title: "Garantia Oficial Móveis & Eletro (RO / AM)",
+                title: "Garantia Oficial Produtos & Serviços (SP/PR)",
                 badge: "12 Meses",
                 defaultOpen: false,
-                content: "Garantia integral contra defeitos estruturais na madeira, mecanismos retráteis metálicos e costuras, com assistência local em Rondônia e Amazonas.",
+                content: "Garantia integral contra defeitos estruturais na madeira, mecanismos retráteis metálicos e costuras, com assistência local em São Paulo e Paraná.",
               },
               {
                 id: "pol3",

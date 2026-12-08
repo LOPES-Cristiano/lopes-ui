@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import { AlertTriangle, HelpCircle, Info, Loader2, OctagonAlert, type LucideIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
-import { Popover, PopoverContent, PopoverTrigger } from "./primitives/popover";
-import { useAccessControl } from "./useAccessControl";
+import { Popover, PopoverContent, PopoverTrigger } from "../primitives/popover";
+import { useAccessControl } from "../useAccessControl";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

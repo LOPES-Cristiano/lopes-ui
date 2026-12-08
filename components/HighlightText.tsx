@@ -12,7 +12,7 @@ export type HighlightTextProps = {
   text: string;
   /** Single query string or array of query strings to highlight */
   highlight: string | string[];
-  /** Ignore accents/diacritics (e.g. "sofa" matches "Sofá", "rondonia" matches "Rondônia"). Default: true */
+  /** Ignore accents/diacritics (e.g. "acao" matches "Ação", "sao paulo" matches "São Paulo"). Default: true */
   ignoreAccents?: boolean;
   /** Case-sensitive matching. Default: false */
   caseSensitive?: boolean;

@@ -24,10 +24,10 @@ import CodeEditor, {
   type CodeEditorLanguage,
   type CodeEditorVariant,
 } from "@/components/CodeEditor";
-import ConfirmDialog, { type ConfirmDialogVariant } from "@/components/ConfirmDialog";
+import ConfirmDialog, { type ConfirmDialogVariant } from "@/components/confirm/ConfirmDialog";
 import DescriptionList, { type DescriptionItem } from "@/components/DescriptionList";
 import Drawer, { type DrawerSide, type DrawerSize } from "@/components/Drawer";
-import EmptyState, { type EmptyStatePreset } from "@/components/EmptyState";
+import EmptyState, { type EmptyStatePreset } from "@/components/state/EmptyState";
 import FileDropzone from "@/components/FileDropzone";
 import FilterBar, { type FilterChip } from "@/components/FilterBar";
 import CascaderField, { type CascaderOption } from "@/components/form/CascaderField";
@@ -52,7 +52,7 @@ import QRCode, {
   type QRCodeModuleStyle,
   type QRCodeStatus,
 } from "@/components/QRCode";
-import Result, { type ResultStatus } from "@/components/Result";
+import Result, { type ResultStatus } from "@/components/state/Result";
 import SegmentedControl, {
   type SegmentedControlItem,
   type SegmentedControlSize,
@@ -531,7 +531,7 @@ export default function ElementRenderer({
           <div className="h-full w-full flex items-center">
             <SegmentedControl
               componentId={element.componentId}
-              data={data.length > 0 ? data : ["Rondônia (69)", "Amazonas (92)"]}
+              data={data.length > 0 ? data : ["São Paulo (11)", "Paraná (41)"]}
               defaultValue={asStr(p.defaultValue) || data[0]?.value}
               size={asStr(p.size, "sm") as SegmentedControlSize}
               variant={asStr(p.variant, "default") as SegmentedControlVariant}
@@ -685,7 +685,7 @@ export default function ElementRenderer({
         return (
           <ServiceStatusCard
             componentId={element.componentId}
-            name={asStr(p.name, "Serviço Fiscal SEFAZ RO/AM")}
+            name={asStr(p.name, "Serviço Fiscal SEFAZ SP/PR")}
             description={asStr(p.description) || undefined}
             status={asStr(p.status, "operational") as ServiceStatus}
             latencyMs={asNum(p.latencyMs, 62)}
@@ -694,7 +694,7 @@ export default function ElementRenderer({
             onRefresh={
               interactive
                 ? () => {
-                    toast.success("Telemetria SEFAZ RO/AM atualizada!");
+                    toast.success("Telemetria SEFAZ SP/PR atualizada!");
                   }
                 : undefined
             }
@@ -1200,7 +1200,7 @@ export default function ElementRenderer({
       case "tags_input": {
         const rawTags = Array.isArray(p.defaultValue)
           ? p.defaultValue.map((t) => asStr(t)).filter(Boolean)
-          : ["Pronta Entrega RO/AM", "Montagem Inclusa"];
+          : ["Pronta Entrega SP/PR", "Montagem Inclusa"];
         return (
           <TagsInput
             componentId={element.componentId}

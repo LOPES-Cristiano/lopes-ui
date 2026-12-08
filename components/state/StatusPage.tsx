@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
-import { useAccessControl } from './useAccessControl';
+import { useAccessControl } from '../useAccessControl';
 
 export type PageVariant = '401' | '404' | '403' | '500' | 'info' | 'custom';
 

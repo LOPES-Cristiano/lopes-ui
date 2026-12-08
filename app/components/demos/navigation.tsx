@@ -801,8 +801,8 @@ const COMMANDS: CommandItem[] = [
                       Departamentos do Showroom
                     </p>
                     <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300">
-                      <li className="rounded-lg bg-white dark:bg-zinc-800 px-2.5 py-1.5 font-medium shadow-2xs">Salas & Estofados Retráteis</li>
-                      <li className="px-2.5 py-1">Colchões & Guarda-Roupas</li>
+                      <li className="rounded-lg bg-white dark:bg-zinc-800 px-2.5 py-1.5 font-medium shadow-2xs">Salas & Eletrônicos Retráteis</li>
+                      <li className="px-2.5 py-1">Periféricos & Guarda-Roupas</li>
                       <li className="px-2.5 py-1">Refrigeradores & Lavanderia</li>
                     </ul>
                   </div>
@@ -811,14 +811,14 @@ const COMMANDS: CommandItem[] = [
                   <div className="h-full p-5 bg-white dark:bg-zinc-950 flex flex-col justify-between">
                     <div>
                       <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                        Showroom Porto Velho (RO) & Manaus (AM)
+                        Showroom São Paulo (SP) & Curitiba (PR)
                       </p>
                       <p className="text-xs text-zinc-500 mt-1">
                         Clique nas setas na barra divisória para recolher instantaneamente qualquer painel para 0% e restaurar a proporção anterior com um clique.
                       </p>
                     </div>
                     <p className="text-[11px] font-mono text-zinc-400">
-                      Conforto e qualidade para o seu lar · DDDs (69) e (92)
+                      Conforto e qualidade para o seu lar · DDDs (11) e (41)
                     </p>
                   </div>
                 }
@@ -1109,14 +1109,14 @@ function DockShowcaseDemo() {
 
 
 function TableOfContentsShowcaseDemo() {
-  const [active, setActive] = React.useState("estofados");
+  const [active, setActive] = React.useState("eletrônicos");
 
   const tocItems = [
     { id: "visao-geral", label: "1. Visão Geral do Catálogo", level: 2 as const },
-    { id: "estofados", label: "1.1 Salas & Estofados Retráteis", level: 3 as const, badge: "48" },
-    { id: "colchoes", label: "1.2 Colchões & Dormitórios", level: 3 as const, badge: "36" },
-    { id: "eletro", label: "2. Linha Branca & Eletrodomésticos", level: 2 as const, badge: "64" },
-    { id: "logistica-norte", label: "3. Entregas em Rondônia & Amazonas", level: 2 as const },
+    { id: "eletrônicos", label: "1.1 Salas & Eletrônicos Retráteis", level: 3 as const, badge: "48" },
+    { id: "colchoes", label: "1.2 Periféricos & Dormitórios", level: 3 as const, badge: "36" },
+    { id: "eletro", label: "2. Linha Branca & Acessórios", level: 2 as const, badge: "64" },
+    { id: "logistica-norte", label: "3. Entregas em São Paulo & Paraná", level: 2 as const },
   ];
 
   return (
@@ -1152,13 +1152,13 @@ function EditableTabsShowcaseDemo() {
       value: "orc-1",
       label: "Orçamento #1 · Sala",
       closable: false,
-      detail: "Sofá Retrátil 3 Lugares + Painel Ripado TV 75\" — Porto Velho (RO)",
+      detail: "Sofá Retrátil 3 Lugares + Painel Ripado TV 75\" — São Paulo (SP)",
     },
     {
       value: "orc-2",
       label: "Orçamento #2 · Quarto",
       closable: true,
-      detail: "Colchão Molas Ensacadas Queen + Guarda-Roupa 6 Portas — Manaus (AM)",
+      detail: "Colchão Molas Ensacadas Queen + Guarda-Roupa 6 Portas — Curitiba (PR)",
     },
   ]);
 

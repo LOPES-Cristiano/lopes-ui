@@ -12,8 +12,8 @@ import {
   AlertTriangle,
   UserCheck,
 } from "lucide-react";
-import Modal from "./Modal";
-import { useAccessControl } from "./useAccessControl";
+import Modal from "../Modal";
+import { useAccessControl } from "../useAccessControl";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

@@ -116,9 +116,9 @@ export default function DocsPageShell({ children }: { children: ReactNode }) {
   }, [contentEl, pathname]);
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl gap-8 px-4 sm:px-6 lg:px-10">
+    <div className="flex w-full gap-8 px-4 sm:px-6 lg:px-10">
       <main className="min-w-0 flex-1 py-6 sm:py-8 lg:py-10">
-        <div className="mx-auto w-full max-w-4xl">
+        <div className="w-full">
           {meta && (
             <header className="mb-8 border-b border-border pb-6">
               <div className="mb-2.5 flex items-center gap-1.5 text-xs text-muted-foreground">

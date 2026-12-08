@@ -67,7 +67,6 @@ export function DataTableToolbar<T = Record<string, unknown>>({
   selectionBannerSlot,
   onClearSelection,
   onActionError,
-  onClose: _onClose,
   hasSortableColumns,
   onOpenMobileSort,
   sortKey,

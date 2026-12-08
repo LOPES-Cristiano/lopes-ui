@@ -8,62 +8,13 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  AlignCenterHorizontal,
-  AlignCenterVertical,
-  AlignEndHorizontal,
-  AlignEndVertical,
-  AlignHorizontalDistributeCenter,
-  AlignStartHorizontal,
-  AlignStartVertical,
-  Braces,
-  Check,
-  ChevronDown,
-  Code2,
-  Columns3,
-  Copy,
-  Crosshair,
-  Download,
-  Edit3,
-  EyeOff,
-  FileJson,
-  Grid3X3,
-  Group,
-  Hand,
-  HelpCircle,
-  Layers,
-  LayoutDashboard,
   Lock,
-  Maximize2,
-  Minimize2,
-  Minus,
-  MousePointer2,
-  PanelLeft,
-  PanelRight,
   PenTool,
-  Pin,
-  Play,
-  Plus,
-  Redo2,
-  RotateCcw,
-  Scissors,
-  SlidersHorizontal,
   Sparkles,
-  Trash2,
-  Undo2,
-  Ungroup,
-  Unlock,
-  Upload,
-  Wand2,
-  ZoomIn,
-  ZoomOut,
 } from "lucide-react";
-import Badge from "@/components/Badge";
-import Button from "@/components/Button";
-import CodeEditor from "@/components/CodeEditor";
-import ConfirmDialog from "@/components/ConfirmDialog";
+import ConfirmDialog from "@/components/confirm/ConfirmDialog";
 import toast from "@/components/Toast";
 import { cn } from "@/utils/cn";
 import {
@@ -95,13 +46,11 @@ import {
   resolveIcon,
   STUDIO_PRESETS,
 } from "./catalog-and-defaults";
-import { EASY_BLOCKS, PAINT_DRAW_TOOLS } from "./easy-mode-config";
 import EasyCatalogSidebar, { DND_COMPOSITE_MIME } from "./EasyCatalogSidebar";
 import ElementQuickBar from "./ElementQuickBar";
 import ElementRenderer, { getEditablePrimaryPropKey } from "./ElementRenderer";
 import { generateTsxCode } from "./tsx-generator";
 import type {
-  ResizeDirection,
   UICanvasConfig,
   UICanvasElement,
   UICodeExportMode,
@@ -111,95 +60,29 @@ import type {
 } from "./types";
 import UIBuilderInspector from "./UIBuilderInspector";
 import UIJsonEditorModal from "./UIJsonEditorModal";
-
-const STORAGE_KEY = "lopes_ui_studio_2d_v3";
-const EXPERIENCE_MODE_KEY = "lopes_ui_studio_experience_mode";
-const MAX_HISTORY = 40;
-const RULER_SIZE = 24;
-const CANVAS_PAD = 32;
-const ZOOM_STEPS = [0.25, 0.5, 0.75, 0.9, 1, 1.25, 1.5, 2, 3, 4, 5];
-
-const EASY_NAME_BY_TYPE: Partial<Record<UIComponentType, string>> = Object.fromEntries(
-  EASY_BLOCKS.map((b) => [b.type, b.friendlyName]),
-);
-
-function getFriendlyTypeName(type: UIComponentType): string {
-  return EASY_NAME_BY_TYPE[type] || CATALOG_BY_TYPE[type]?.label || type;
-}
-
-function loadInitialExperienceMode(): "easy" | "pro" {
-  if (typeof window === "undefined") return "easy";
-  try {
-    const saved = window.localStorage.getItem(EXPERIENCE_MODE_KEY);
-    return saved === "pro" ? "pro" : "easy";
-  } catch {
-    return "easy";
-  }
-}
-
-const subscribeNoop = () => () => {};
-
-function loadInitialStudioConfig(): UICanvasConfig {
-  const defaultPreset = deepClone(STUDIO_PRESETS[0].config);
-  if (typeof window === "undefined") return defaultPreset;
-  try {
-    window.localStorage.removeItem("lopes_ui_studio_2d_v2");
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (!saved) return defaultPreset;
-    const parsed = JSON.parse(saved) as unknown;
-    return normalizeCanvasConfig(parsed, defaultPreset);
-  } catch {
-    return defaultPreset;
-  }
-}
-
-interface ContextMenuState {
-  clientX: number;
-  clientY: number;
-  canvasX: number;
-  canvasY: number;
-  targetId: string | null;
-}
-
-interface InteractionSession {
-  kind: "move" | "resize" | "group_resize" | "marquee" | "pan" | "guide" | "draw";
-  startClientX: number;
-  startClientY: number;
-  startCanvasX: number;
-  startCanvasY: number;
-  resizeDir?: ResizeDirection;
-  drawType?: UIComponentType;
-  targetIds?: string[];
-  initialElements: UICanvasElement[];
-  initialBounds?: { minX: number; minY: number; width: number; height: number };
-  scrollStartLeft?: number;
-  scrollStartTop?: number;
-  guideAxis?: "x" | "y";
-  guideIndex?: number;
-  hasMoved: boolean;
-}
-
-const RESIZE_HANDLES: { dir: ResizeDirection; posCls: string; cursor: string }[] = [
-  { dir: "nw", posCls: "-left-1.5 -top-1.5", cursor: "nwse-resize" },
-  { dir: "n", posCls: "left-1/2 -translate-x-1/2 -top-1.5", cursor: "ns-resize" },
-  { dir: "ne", posCls: "-right-1.5 -top-1.5", cursor: "nesw-resize" },
-  { dir: "e", posCls: "-right-1.5 top-1/2 -translate-y-1/2", cursor: "ew-resize" },
-  { dir: "se", posCls: "-right-1.5 -bottom-1.5", cursor: "nwse-resize" },
-  { dir: "s", posCls: "left-1/2 -translate-x-1/2 -bottom-1.5", cursor: "ns-resize" },
-  { dir: "sw", posCls: "-left-1.5 -bottom-1.5", cursor: "nesw-resize" },
-  { dir: "w", posCls: "-left-1.5 top-1/2 -translate-y-1/2", cursor: "ew-resize" },
-];
-
-const QUICK_PRIMITIVES: { type: UIComponentType; short: string; icon: string }[] = [
-  { type: "container_panel", short: "Seção", icon: "Square" },
-  { type: "card", short: "Card", icon: "LayoutTemplate" },
-  { type: "typography", short: "Texto", icon: "Heading" },
-  { type: "stat_card", short: "KPI", icon: "TrendingUp" },
-  { type: "chart", short: "Gráfico", icon: "BarChart3" },
-  { type: "table", short: "Tabela", icon: "Table2" },
-  { type: "text_field", short: "Input", icon: "Type" },
-  { type: "button", short: "Botão", icon: "MousePointerClick" },
-];
+import {
+  CANVAS_PAD,
+  EXPERIENCE_MODE_KEY,
+  getFriendlyTypeName,
+  loadInitialExperienceMode,
+  loadInitialStudioConfig,
+  MAX_HISTORY,
+  RESIZE_HANDLES,
+  RULER_SIZE,
+  STORAGE_KEY,
+  subscribeNoop,
+  type ContextMenuState,
+  type InteractionSession,
+} from "./studio/constants";
+import { CanvasXRuler, CanvasYRuler } from "./studio/CanvasRulers";
+import MultiSelectOverlay from "./studio/MultiSelectOverlay";
+import StudioCodeMode from "./studio/StudioCodeMode";
+import StudioContextMenu from "./studio/StudioContextMenu";
+import StudioPreviewMode from "./studio/StudioPreviewMode";
+import StudioStatusBar from "./studio/StudioStatusBar";
+import StudioSubToolbar from "./studio/StudioSubToolbar";
+import StudioTopBar from "./studio/StudioTopBar";
+import { useStudioKeyboardShortcuts } from "./studio/useStudioKeyboardShortcuts";
 
 function UIBuilderStudioCore() {
   const [config, setConfig] = useState<UICanvasConfig>(loadInitialStudioConfig);
@@ -1005,210 +888,35 @@ function UIBuilderStudioCore() {
   }, [mode]);
 
   // ── Comprehensive Studio Keyboard Shortcuts ────────────────────────────────
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const isTyping =
-        Boolean(target) &&
-        (target!.tagName === "INPUT" ||
-          target!.tagName === "TEXTAREA" ||
-          target!.tagName === "SELECT" ||
-          target!.isContentEditable);
-
-      if (isTyping || inlineEditId || showJsonModal) return;
-
-      if (e.code === "Space" && !spacePressed) {
-        e.preventDefault();
-        setSpacePressed(true);
-        return;
-      }
-
-      if (e.key === "?" || e.key === "F1") {
-        e.preventDefault();
-        setShowShortcutsModal((v) => !v);
-        return;
-      }
-
-      const mod = e.ctrlKey || e.metaKey;
-
-      if (!mod && !e.altKey) {
-        if (e.key === "v" || e.key === "V") {
-          setActiveTool("select");
-          setDrawToolType(null);
-          return;
-        }
-        if (e.key === "h" || e.key === "H") {
-          setActiveTool("pan");
-          setDrawToolType(null);
-          return;
-        }
-        if (e.key === "Escape") {
-          if (activeTool === "draw") {
-            setActiveTool("select");
-            setDrawToolType(null);
-            setDrawRect(null);
-            return;
-          }
-          setSelectedIds([]);
-          setContextMenu(null);
-          setPresetsOpen(false);
-          return;
-        }
-      }
-
-      if (mod && (e.key === "z" || e.key === "Z")) {
-        e.preventDefault();
-        if (e.shiftKey) handleRedo();
-        else handleUndo();
-        return;
-      }
-      if (mod && (e.key === "y" || e.key === "Y")) {
-        e.preventDefault();
-        handleRedo();
-        return;
-      }
-      if (mod && (e.key === "a" || e.key === "A")) {
-        e.preventDefault();
-        setSelectedIds(config.elements.filter((el) => !el.hidden).map((el) => el.id));
-        return;
-      }
-      if (mod && e.shiftKey && (e.key === "i" || e.key === "I")) {
-        e.preventDefault();
-        const cur = new Set(selectedIds);
-        setSelectedIds(
-          config.elements.filter((el) => !el.hidden && !cur.has(el.id)).map((el) => el.id),
-        );
-        return;
-      }
-      if (mod && (e.key === "c" || e.key === "C") && selectedIds.length > 0) {
-        e.preventDefault();
-        const set = new Set(selectedIds);
-        setClipboard(deepClone(config.elements.filter((el) => set.has(el.id))));
-        toast.info(`${selectedIds.length} item(ns) copiado(s).`);
-        return;
-      }
-      if (mod && (e.key === "x" || e.key === "X") && selectedIds.length > 0) {
-        e.preventDefault();
-        const set = new Set(selectedIds);
-        setClipboard(deepClone(config.elements.filter((el) => set.has(el.id))));
-        handleDeleteSelected();
-        return;
-      }
-      if (mod && (e.key === "v" || e.key === "V") && clipboard.length > 0) {
-        e.preventDefault();
-        handlePasteAt();
-        return;
-      }
-      if (mod && (e.key === "d" || e.key === "D") && selectedIds.length > 0) {
-        e.preventDefault();
-        handleDuplicateSelected();
-        return;
-      }
-      if (mod && (e.key === "g" || e.key === "G")) {
-        e.preventDefault();
-        if (e.shiftKey) handleUngroup();
-        else handleGroup();
-        return;
-      }
-      if (mod && (e.key === "l" || e.key === "L") && selectedIds.length > 0) {
-        e.preventDefault();
-        const idSet = new Set(selectedIds);
-        const allLocked = config.elements
-          .filter((el) => idSet.has(el.id))
-          .every((el) => el.locked);
-        updateConfig((prev) => ({
-          ...prev,
-          elements: prev.elements.map((el) =>
-            idSet.has(el.id) ? { ...el, locked: !allLocked } : el,
-          ),
-        }));
-        return;
-      }
-      if (mod && (e.key === "]" || e.key === "[")) {
-        e.preventDefault();
-        handleMoveLayer(e.key === "]" ? "UP" : "DOWN", e.altKey);
-        return;
-      }
-      if (mod && e.key === "0") {
-        e.preventDefault();
-        fitZoomToViewport();
-        return;
-      }
-      if (mod && e.key === "1") {
-        e.preventDefault();
-        setZoom(1);
-        return;
-      }
-      if (mod && (e.key === "=" || e.key === "+")) {
-        e.preventDefault();
-        setZoom((z) => Math.min(5, Number((z + 0.15).toFixed(2))));
-        return;
-      }
-      if (mod && e.key === "-") {
-        e.preventDefault();
-        setZoom((z) => Math.max(0.25, Number((z - 0.15).toFixed(2))));
-        return;
-      }
-
-      if ((e.key === "Delete" || e.key === "Backspace") && selectedIds.length > 0) {
-        e.preventDefault();
-        handleDeleteSelected();
-        return;
-      }
-
-      if (
-        selectedIds.length > 0 &&
-        (e.key === "ArrowLeft" ||
-          e.key === "ArrowRight" ||
-          e.key === "ArrowUp" ||
-          e.key === "ArrowDown")
-      ) {
-        e.preventDefault();
-        const baseStep = e.altKey ? 1 : e.shiftKey ? (config.snapGrid || 8) * 2 : config.snapGrid || 8;
-        const dx = e.key === "ArrowLeft" ? -baseStep : e.key === "ArrowRight" ? baseStep : 0;
-        const dy = e.key === "ArrowUp" ? -baseStep : e.key === "ArrowDown" ? baseStep : 0;
-        const idSet = new Set(selectedIds);
-        updateConfig((prev) => ({
-          ...prev,
-          elements: prev.elements.map((el) =>
-            idSet.has(el.id) && !el.locked
-              ? { ...el, x: Math.max(0, el.x + dx), y: Math.max(0, el.y + dy) }
-              : el,
-          ),
-        }));
-      }
-    };
-
-    const onKeyUp = (e: KeyboardEvent) => {
-      if (e.code === "Space") setSpacePressed(false);
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("keyup", onKeyUp);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("keyup", onKeyUp);
-    };
-  }, [
-    activeTool,
-    clipboard.length,
-    config.elements,
-    config.snapGrid,
-    fitZoomToViewport,
-    handleDeleteSelected,
-    handleDuplicateSelected,
-    handleGroup,
-    handleMoveLayer,
-    handlePasteAt,
-    handleRedo,
-    handleUndo,
-    handleUngroup,
-    inlineEditId,
+  useStudioKeyboardShortcuts({
+    config,
     selectedIds,
+    activeTool,
+    clipboard,
+    inlineEditId,
     showJsonModal,
     spacePressed,
+    setSpacePressed,
+    setShowShortcutsModal,
+    setActiveTool,
+    setDrawToolType,
+    setDrawRect,
+    setContextMenu,
+    setPresetsOpen,
+    setSelectedIds,
+    setClipboard,
+    setZoom,
     updateConfig,
-  ]);
+    handleUndo,
+    handleRedo,
+    handleDuplicateSelected,
+    handleDeleteSelected,
+    handleGroup,
+    handleUngroup,
+    handleMoveLayer,
+    handlePasteAt,
+    fitZoomToViewport,
+  });
 
   // ── Export / Import Helpers ────────────────────────────────────────────────
   const generatedTsx = useMemo(
@@ -1311,738 +1019,69 @@ function UIBuilderStudioCore() {
         className="hidden"
       />
 
-      {/* ═════════════════════════════════════════════════════════════════════
-          1. TOP STUDIO HEADER
-         ═════════════════════════════════════════════════════════════════════ */}
-      <header className="min-h-13 h-auto py-1.5 lg:py-0 lg:h-13 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 flex flex-wrap items-center justify-between gap-2 lg:gap-3 select-none">
-        {/* Left: Studio Identity + Editable Title + Templates Trigger */}
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
-            <LayoutDashboard size={16} />
-          </div>
+      {/* 1. TOP STUDIO HEADER & PRESETS MENU */}
+      <StudioTopBar
+        config={config}
+        mode={mode}
+        isEasyMode={isEasyMode}
+        presetsOpen={presetsOpen}
+        presetsPos={presetsPos}
+        presetsBtnRef={presetsBtnRef}
+        fileInputRef={fileInputRef}
+        showLeftCatalog={showLeftCatalog}
+        showRightInspector={showRightInspector}
+        isFullscreen={isFullscreen}
+        setMode={setMode}
+        setPresetsOpen={setPresetsOpen}
+        setPresetsPos={setPresetsPos}
+        setShowJsonModal={setShowJsonModal}
+        setShowLeftCatalog={setShowLeftCatalog}
+        setShowRightInspector={setShowRightInspector}
+        setIsFullscreen={setIsFullscreen}
+        setSelectedIds={setSelectedIds}
+        setInlineEditId={setInlineEditId}
+        setShowAllCatalogInEasy={setShowAllCatalogInEasy}
+        setExperienceMode={setExperienceMode}
+        updateConfig={updateConfig}
+        handleDownloadJson={handleDownloadJson}
+        announce={announce}
+      />
 
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <input
-                type="text"
-                value={config.title}
-                onChange={(e) =>
-                  updateConfig((prev) => ({ ...prev, title: e.target.value }), false)
-                }
-                aria-label="Título da tela no UI Studio"
-                className="max-w-[200px] sm:max-w-[260px] truncate rounded px-1.5 py-0.5 text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              />
-              {!isEasyMode && (
-                <span className="hidden xl:inline-flex items-center rounded-md bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-                  {config.route}
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Templates / Presets Dropdown Button */}
-          <button
-            ref={presetsBtnRef}
-            type="button"
-            onClick={() => {
-              const rect = presetsBtnRef.current?.getBoundingClientRect();
-              if (rect) {
-                setPresetsPos({ top: rect.bottom + 6, left: Math.max(12, rect.left) });
-              }
-              setPresetsOpen((v) => !v);
-            }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100/80 dark:hover:bg-indigo-950/70 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 transition-colors duration-150 cursor-pointer shrink-0 active:scale-95"
-          >
-            <Sparkles size={13} />
-            <span className="hidden sm:inline">{isEasyMode ? "Modelos" : "Templates"}</span>
-            <ChevronDown size={12} />
-          </button>
-        </div>
-
-        {/* Center: Spring Animated Mode Switcher */}
-        <div className="flex items-center rounded-xl bg-zinc-100 dark:bg-zinc-800/90 p-1 gap-0.5 shrink-0">
-          {(isEasyMode
-            ? ([
-                { id: "canvas", label: "Montar Tela", icon: PenTool },
-                { id: "preview", label: "Testar Tela", icon: Play },
-              ] as const)
-            : ([
-                { id: "canvas", label: "Canvas 2D", icon: MousePointer2 },
-                { id: "preview", label: "Preview Interativo", icon: Play },
-                { id: "code", label: "Código TSX", icon: Code2 },
-              ] as const)
-          ).map((item) => {
-            const Icon = item.icon;
-            const active = mode === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setMode(item.id);
-                  setInlineEditId(null);
-                }}
-                className={cn(
-                  "relative rounded-lg px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 cursor-pointer",
-                  active
-                    ? "text-zinc-900 dark:text-zinc-100"
-                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
-                )}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="ui-studio-mode-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-lg bg-white dark:bg-zinc-900 shadow-xs"
-                  />
-                )}
-                <Icon size={13} className={cn("relative z-10", active && "text-indigo-500")} />
-                <span className="relative z-10 hidden md:inline">{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Right: Easy/Pro Switcher + Tools + Sidebars & Fullscreen */}
-        <div className="flex items-center gap-1.5 shrink-0 overflow-x-auto max-w-full">
-          {/* Easy vs Pro Mode Toggle */}
-          <div
-            role="group"
-            aria-label="Nível de interface do estúdio"
-            className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/90 dark:bg-zinc-800/80 p-0.5 text-[11px] font-semibold"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                setExperienceMode("easy");
-                setShowAllCatalogInEasy(false);
-                if (mode === "code") setMode("canvas");
-              }}
-              title="Modo Fácil: interface limpa estilo Paint, sem termos técnicos"
-              className={cn(
-                "rounded-md px-2 py-1 inline-flex items-center gap-1 transition-all cursor-pointer",
-                isEasyMode
-                  ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
-                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
-              )}
-            >
-              <Wand2 size={11} />
-              <span>Fácil</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setExperienceMode("pro")}
-              title="Modo Avançado: réguas, código TSX, JSON, camadas e 160+ componentes"
-              className={cn(
-                "rounded-md px-2 py-1 inline-flex items-center gap-1 transition-all cursor-pointer",
-                !isEasyMode
-                  ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs"
-                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
-              )}
-            >
-              <SlidersHorizontal size={11} />
-              <span>Avançado</span>
-            </button>
-          </div>
-
-          {!isEasyMode && (
-            <>
-              <Button
-                size="sm"
-                variant="outline"
-                leftIcon={<Braces size={13} />}
-                tooltip="Editar AST JSON do Layout 2D"
-                onClick={() => setShowJsonModal(true)}
-              >
-                <span className="hidden lg:inline">AST JSON</span>
-              </Button>
-
-              <button
-                type="button"
-                title="Importar arquivo .json"
-                onClick={() => fileInputRef.current?.click()}
-                className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors duration-150"
-              >
-                <Upload size={14} />
-              </button>
-
-              <button
-                type="button"
-                title="Exportar arquivo .json"
-                onClick={handleDownloadJson}
-                className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors duration-150"
-              >
-                <FileJson size={14} />
-              </button>
-            </>
-          )}
-
-          <div className="h-5 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5" />
-
-          {mode === "canvas" && (
-            <>
-              <button
-                type="button"
-                title={showLeftCatalog ? "Ocultar Blocos" : "Mostrar Blocos"}
-                onClick={() => setShowLeftCatalog((v) => !v)}
-                className={cn(
-                  "h-8 w-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors duration-150",
-                  showLeftCatalog
-                    ? "border-indigo-300 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400"
-                    : "border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800",
-                )}
-              >
-                <PanelLeft size={14} />
-              </button>
-              <button
-                type="button"
-                title={showRightInspector ? "Ocultar Ajustes" : "Mostrar Ajustes"}
-                onClick={() => setShowRightInspector((v) => !v)}
-                className={cn(
-                  "h-8 w-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors duration-150",
-                  showRightInspector
-                    ? "border-indigo-300 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400"
-                    : "border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800",
-                )}
-              >
-                <PanelRight size={14} />
-              </button>
-            </>
-          )}
-
-          <button
-            type="button"
-            title={isFullscreen ? "Sair da Tela Cheia" : "Expandir em Tela Cheia"}
-            onClick={() => setIsFullscreen((v) => !v)}
-            className={cn(
-              "h-8 w-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors duration-150",
-              isFullscreen
-                ? "border-indigo-500 bg-indigo-600 text-white"
-                : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
-            )}
-          >
-            {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-          </button>
-        </div>
-      </header>
-
-      {/* Presets Portal Menu */}
-      {presetsOpen &&
-        presetsPos &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <>
-            <div
-              className="fixed inset-0 z-[6400]"
-              onClick={() => setPresetsOpen(false)}
-            />
-            <div
-              style={{ top: presetsPos.top, left: presetsPos.left }}
-              className="fixed z-[6500] w-96 max-w-[calc(100vw-24px)] rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl p-2 space-y-1"
-            >
-              <div className="px-2.5 py-1.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
-                  {isEasyMode ? "Escolha um Modelo" : "Templates 2D — Lopes UI Studio"}
-                </span>
-                <Badge label={`${STUDIO_PRESETS.length} modelos`} variant="primary" size="xs" />
-              </div>
-              {/* Start from Scratch (Blank Canvas) */}
-              <button
-                type="button"
-                onClick={() => {
-                  updateConfig((prev) => ({
-                    ...prev,
-                    title: "Minha Nova Tela",
-                    elements: [],
-                  }));
-                  setSelectedIds([]);
-                  setPresetsOpen(false);
-                  announce("Tela em branco pronta para desenhar.");
-                  toast.success("Tela em branco criada! Arraste ou desenhe seus blocos.");
-                }}
-                className="w-full text-left rounded-xl p-2.5 flex items-start gap-2.5 transition-colors duration-150 cursor-pointer hover:bg-emerald-50/80 dark:hover:bg-emerald-950/30 border border-dashed border-zinc-200 dark:border-zinc-700 mb-1"
-              >
-                <span className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Plus size={15} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                      Tela em Branco (Começar do Zero)
-                    </span>
-                    <Badge label="Livre" variant="success" size="xs" />
-                  </div>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5">
-                    Folha limpa para arrastar ou desenhar seus próprios blocos.
-                  </p>
-                </div>
-              </button>
-              {STUDIO_PRESETS.map((preset) => {
-                const IconComp = resolveIcon(preset.iconName);
-                const isCurrent = config.title === preset.config.title;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => {
-                      updateConfig(() => deepClone(preset.config));
-                      setSelectedIds([]);
-                      setPresetsOpen(false);
-                      toast.success(`Template "${preset.name}" carregado!`);
-                    }}
-                    className={cn(
-                      "w-full text-left rounded-xl p-2.5 flex items-start gap-2.5 transition-colors duration-150 cursor-pointer",
-                      isCurrent
-                        ? "bg-indigo-50/80 dark:bg-indigo-950/40 ring-1 ring-indigo-300 dark:ring-indigo-800"
-                        : "hover:bg-zinc-100 dark:hover:bg-zinc-800/70",
-                    )}
-                  >
-                    <span className="h-8 w-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <IconComp size={15} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">
-                          {preset.name}
-                        </span>
-                        <Badge label={preset.badge} variant="info" size="xs" />
-                      </div>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5">
-                        {preset.description}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </>,
-          document.body,
-        )}
-
-      {/* ═════════════════════════════════════════════════════════════════════
-          2. SECONDARY TOOLBAR (PAINT EASY BAR vs PRO CAD TOOLBAR)
-         ═════════════════════════════════════════════════════════════════════ */}
-      {mode === "canvas" && isEasyMode && (
-        <div className="min-h-11 h-auto py-1 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-900/95 px-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar select-none">
-          {/* Left: Undo/Redo + Select/Pan */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              disabled={history.past.length === 0}
-              onClick={handleUndo}
-              title="Desfazer (Ctrl+Z)"
-              aria-label="Desfazer"
-              className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 disabled:opacity-35 cursor-pointer active:scale-95 transition-all"
-            >
-              <Undo2 size={14} />
-            </button>
-            <button
-              type="button"
-              disabled={history.future.length === 0}
-              onClick={handleRedo}
-              title="Refazer (Ctrl+Y)"
-              aria-label="Refazer"
-              className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 disabled:opacity-35 cursor-pointer active:scale-95 transition-all"
-            >
-              <Redo2 size={14} />
-            </button>
-
-            <div className="h-5 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5" />
-
-            <div className="inline-flex rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0.5 gap-0.5">
-              <button
-                type="button"
-                title="Selecionar e mover blocos (V)"
-                onClick={() => {
-                  setActiveTool("select");
-                  setDrawToolType(null);
-                }}
-                className={cn(
-                  "h-7 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all active:scale-95",
-                  activeTool === "select" && !spacePressed
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
-                )}
-              >
-                <MousePointer2 size={13} />
-                <span className="hidden sm:inline">Mover</span>
-              </button>
-              <button
-                type="button"
-                title="Arrastar a tela (ou segure Espaço)"
-                onClick={() => {
-                  setActiveTool("pan");
-                  setDrawToolType(null);
-                }}
-                className={cn(
-                  "h-7 px-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-all active:scale-95",
-                  isPanMode
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
-                )}
-              >
-                <Hand size={13} />
-              </button>
-            </div>
-          </div>
-
-          {/* Center: Paint-style Draw-to-Create Shape Tools */}
-          <div className="flex items-center gap-1 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-1.5 py-1 shadow-2xs shrink-0">
-            <span className="hidden 2xl:inline-flex items-center gap-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-              <PenTool size={11} className="text-indigo-500" />
-              Desenhar:
-            </span>
-            {PAINT_DRAW_TOOLS.map((tool) => {
-              const ToolIcon = resolveIcon(tool.iconName);
-              const isActive = activeTool === "draw" && drawToolType === tool.type;
-              return (
-                <button
-                  key={tool.type}
-                  type="button"
-                  title={`${tool.hint} — clique e arraste na tela!`}
-                  onClick={() => handleSelectDrawTool(tool.type)}
-                  className={cn(
-                    "h-7 rounded-lg px-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all active:scale-95",
-                    isActive
-                      ? "bg-indigo-600 text-white shadow-xs"
-                      : "text-zinc-700 dark:text-zinc-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400",
-                  )}
-                >
-                  <ToolIcon size={13} />
-                  <span className="hidden md:inline">{tool.label}</span>
-                </button>
-              );
-            })}
-
-            {isDrawMode && (
-              <>
-                <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-700 mx-0.5" />
-                <button
-                  type="button"
-                  onClick={() => setKeepDrawTool((v) => !v)}
-                  title={
-                    keepDrawTool
-                      ? "Ferramenta fixada: desenhe vários blocos seguidos"
-                      : "Fixar ferramenta para desenhar vários seguidos"
-                  }
-                  className={cn(
-                    "h-7 px-2 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors",
-                    keepDrawTool
-                      ? "bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300"
-                      : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800",
-                  )}
-                >
-                  <Pin size={12} />
-                  <span className="hidden lg:inline">{keepDrawTool ? "Fixado" : "Fixar"}</span>
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* Right: Simple Zoom + Clear */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            <div className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-              <button
-                type="button"
-                title="Afastar zoom"
-                aria-label="Afastar zoom"
-                onClick={() => setZoom((z) => Math.max(0.25, Number((z - 0.1).toFixed(2))))}
-                className="h-8 w-7 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
-              >
-                <Minus size={13} />
-              </button>
-              <button
-                type="button"
-                title="Ajustar tela ao tamanho da janela"
-                onClick={fitZoomToViewport}
-                onDoubleClick={() => setZoom(1)}
-                className="h-8 px-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:text-indigo-600 cursor-pointer"
-              >
-                {Math.round(zoom * 100)}%
-              </button>
-              <button
-                type="button"
-                title="Aproximar zoom"
-                aria-label="Aproximar zoom"
-                onClick={() => setZoom((z) => Math.min(3, Number((z + 0.1).toFixed(2))))}
-                className="h-8 w-7 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
-              >
-                <Plus size={13} />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {mode === "canvas" && !isEasyMode && (
-        <div className="h-10 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-900/95 px-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar select-none">
-          {/* Left: History, Layers Panel, Tool Switcher & Quick Primitives */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              disabled={history.past.length === 0}
-              onClick={handleUndo}
-              title={`Desfazer (Ctrl+Z) · ${history.past.length} ações`}
-              className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:border-indigo-400 disabled:opacity-35 cursor-pointer"
-            >
-              <Undo2 size={13} />
-            </button>
-            <button
-              type="button"
-              disabled={history.future.length === 0}
-              onClick={handleRedo}
-              title={`Refazer (Ctrl+Y) · ${history.future.length} ações`}
-              className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:border-indigo-400 disabled:opacity-35 cursor-pointer"
-            >
-              <Redo2 size={13} />
-            </button>
-
-            <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5" />
-
-            {/* Tool Switcher: Select (V) vs Hand Pan (H) */}
-            <div className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0.5">
-              <button
-                type="button"
-                title="Ferramenta Seleção e Laço (V)"
-                onClick={() => setActiveTool("select")}
-                className={cn(
-                  "h-6 w-6 rounded flex items-center justify-center cursor-pointer",
-                  !isPanMode
-                    ? "bg-indigo-600 text-white"
-                    : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200",
-                )}
-              >
-                <MousePointer2 size={12} />
-              </button>
-              <button
-                type="button"
-                title="Ferramenta Mão / Panorâmica (H ou Espaço)"
-                onClick={() => setActiveTool("pan")}
-                className={cn(
-                  "h-6 w-6 rounded flex items-center justify-center cursor-pointer",
-                  isPanMode
-                    ? "bg-indigo-600 text-white"
-                    : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200",
-                )}
-              >
-                <Hand size={12} />
-              </button>
-            </div>
-
-            {/* Floating Layers Outline Toggle */}
-            <button
-              type="button"
-              onClick={() => setShowFloatingLayers((v) => !v)}
-              className={cn(
-                "h-7 rounded-md border px-2 text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-150",
-                showFloatingLayers
-                  ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300"
-                  : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-indigo-400",
-              )}
-            >
-              <Layers size={12} />
-              <span>Camadas</span>
-              <span className="rounded bg-zinc-100 dark:bg-zinc-800 px-1 text-[10px] font-mono">
-                {config.elements.length}
-              </span>
-            </button>
-
-            <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5 hidden xl:block" />
-
-            {/* Quick-Add Primitives Strip */}
-            <div className="hidden xl:flex items-center gap-1">
-              {QUICK_PRIMITIVES.map((qp) => {
-                const QIcon = resolveIcon(qp.icon);
-                return (
-                  <button
-                    key={qp.type}
-                    type="button"
-                    title={`Inserir ${CATALOG_BY_TYPE[qp.type].label}`}
-                    onClick={() => handleAddComponentAt(qp.type)}
-                    className="h-7 rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 px-2 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors duration-150"
-                  >
-                    <QIcon size={11} />
-                    <span>{qp.short}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Center/Right: Contextual Selection Bar + Grid/Wireframe/Zoom */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            <AnimatePresence initial={false}>
-              {selectedIds.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.12 }}
-                  className="flex items-center gap-1 rounded-lg border border-sky-200 dark:border-sky-900/70 bg-sky-50/80 dark:bg-sky-950/40 px-2 py-0.5"
-                >
-                  <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 pr-1">
-                    {selectedIds.length} sel.
-                  </span>
-                  <button
-                    type="button"
-                    title="Alinhar à Esquerda"
-                    onClick={() => handleAlign("left")}
-                    className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
-                  >
-                    <AlignStartVertical size={12} />
-                  </button>
-                  <button
-                    type="button"
-                    title="Centralizar Horizontalmente"
-                    onClick={() => handleAlign("center")}
-                    className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
-                  >
-                    <AlignCenterVertical size={12} />
-                  </button>
-                  <button
-                    type="button"
-                    title="Alinhar à Direita"
-                    onClick={() => handleAlign("right")}
-                    className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
-                  >
-                    <AlignEndVertical size={12} />
-                  </button>
-                  {selectedIds.length >= 3 && (
-                    <button
-                      type="button"
-                      title="Distribuir Espaçamento Horizontal"
-                      onClick={() => handleDistribute("H")}
-                      className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
-                    >
-                      <AlignHorizontalDistributeCenter size={12} />
-                    </button>
-                  )}
-                  {selectedIds.length >= 2 && (
-                    <button
-                      type="button"
-                      title="Agrupar (Ctrl+G)"
-                      onClick={handleGroup}
-                      className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
-                    >
-                      <Group size={12} />
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    title="Duplicar (Ctrl+D)"
-                    onClick={handleDuplicateSelected}
-                    className="h-6 w-6 rounded hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center justify-center text-sky-700 dark:text-sky-300 cursor-pointer"
-                  >
-                    <Copy size={12} />
-                  </button>
-                  <button
-                    type="button"
-                    title="Remover (Delete)"
-                    onClick={handleDeleteSelected}
-                    className="h-6 w-6 rounded hover:bg-rose-100 dark:hover:bg-rose-950 flex items-center justify-center text-rose-600 cursor-pointer"
-                  >
-                    <Trash2 size={12} />
-                  </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Wireframe Outlines Toggle */}
-            <button
-              type="button"
-              title="Modo Raio-X / Wireframe & IDs RBAC"
-              onClick={() => setShowWireframe((v) => !v)}
-              className={cn(
-                "h-7 rounded-md border px-2 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors duration-150",
-                showWireframe
-                  ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300"
-                  : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300",
-              )}
-            >
-              <Crosshair size={12} />
-              <span className="hidden sm:inline">Raio-X</span>
-            </button>
-
-            {/* 12-Col Layout Grid Toggle */}
-            <button
-              type="button"
-              title="Sobrepor Grade de 12 Colunas Responsiva"
-              onClick={() =>
-                updateConfig(
-                  (prev) => ({
-                    ...prev,
-                    layoutGrid: { ...prev.layoutGrid, enabled: !prev.layoutGrid.enabled },
-                  }),
-                  false,
-                )
-              }
-              className={cn(
-                "h-7 rounded-md border px-2 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors duration-150",
-                config.layoutGrid.enabled
-                  ? "border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300"
-                  : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300",
-              )}
-            >
-              <Columns3 size={12} />
-              <span className="hidden sm:inline">12 Col</span>
-            </button>
-
-            {/* Snap Grid Cycle Button */}
-            <button
-              type="button"
-              title="Alternar Passo da Grade Magnética (Snap)"
-              onClick={() => {
-                const cycle = [1, 4, 8, 16, 24];
-                const next = cycle[(cycle.indexOf(config.snapGrid) + 1) % cycle.length] || 8;
-                updateConfig((prev) => ({ ...prev, snapGrid: next }), false);
-              }}
-              className="h-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2 text-[11px] font-mono text-zinc-700 dark:text-zinc-300 inline-flex items-center gap-1 cursor-pointer hover:border-indigo-400"
-            >
-              <Grid3X3 size={12} className="text-indigo-500" />
-              <span>{config.snapGrid}px</span>
-            </button>
-
-            {/* Zoom Controls */}
-            <div className="inline-flex items-center rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-              <button
-                type="button"
-                title="Reduzir Zoom (Ctrl -)"
-                onClick={() => setZoom((z) => Math.max(0.25, Number((z - 0.1).toFixed(2))))}
-                className="h-7 w-6 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
-              >
-                <Minus size={12} />
-              </button>
-              <button
-                type="button"
-                title="Clique para ajustar à janela (Ctrl+0) · Duplo-clique para 100%"
-                onClick={fitZoomToViewport}
-                onDoubleClick={() => setZoom(1)}
-                className="h-7 px-1.5 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-200 hover:text-indigo-600 cursor-pointer"
-              >
-                {Math.round(zoom * 100)}%
-              </button>
-              <button
-                type="button"
-                title="Ampliar Zoom (Ctrl +)"
-                onClick={() => setZoom((z) => Math.min(5, Number((z + 0.1).toFixed(2))))}
-                className="h-7 w-6 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
-              >
-                <Plus size={12} />
-              </button>
-            </div>
-
-            {/* Shortcuts Reference Trigger */}
-            <button
-              type="button"
-              title="Atalhos de Teclado (? ou F1)"
-              onClick={() => setShowShortcutsModal(true)}
-              className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-indigo-600 cursor-pointer"
-            >
-              <HelpCircle size={13} />
-            </button>
-          </div>
-        </div>
-      )}
+      {/* 2. SECONDARY TOOLBAR (PAINT EASY BAR vs PRO CAD TOOLBAR) */}
+      <StudioSubToolbar
+        mode={mode}
+        isEasyMode={isEasyMode}
+        config={config}
+        history={history}
+        activeTool={activeTool}
+        drawToolType={drawToolType}
+        isDrawMode={isDrawMode}
+        keepDrawTool={keepDrawTool}
+        spacePressed={spacePressed}
+        isPanMode={isPanMode}
+        showFloatingLayers={showFloatingLayers}
+        selectedIds={selectedIds}
+        showWireframe={showWireframe}
+        zoom={zoom}
+        setActiveTool={setActiveTool}
+        setDrawToolType={setDrawToolType}
+        setKeepDrawTool={setKeepDrawTool}
+        setShowFloatingLayers={setShowFloatingLayers}
+        setShowWireframe={setShowWireframe}
+        setShowShortcutsModal={setShowShortcutsModal}
+        setZoom={setZoom}
+        updateConfig={updateConfig}
+        handleUndo={handleUndo}
+        handleRedo={handleRedo}
+        handleSelectDrawTool={handleSelectDrawTool}
+        handleAddComponentAt={handleAddComponentAt}
+        handleAlign={handleAlign}
+        handleDistribute={handleDistribute}
+        handleGroup={handleGroup}
+        handleDuplicateSelected={handleDuplicateSelected}
+        handleDeleteSelected={handleDeleteSelected}
+        fitZoomToViewport={fitZoomToViewport}
+      />
 
       {/* ═════════════════════════════════════════════════════════════════════
           3. MAIN WORKSPACE AREA (CANVAS 2D | PREVIEW INTERATIVO | CÓDIGO TSX)
@@ -2244,156 +1283,33 @@ function UIBuilderStudioCore() {
               >
                 {/* Sticky Top Row: Corner 'px' Box + Horizontal X Ruler (Pro mode only) */}
                 {!isEasyMode && (
-                <div className="sticky top-0 z-30 flex h-6 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xs border-b border-zinc-200 dark:border-zinc-800 select-none">
-                  <div
-                    style={{ width: RULER_SIZE, height: RULER_SIZE }}
-                    className="sticky left-0 z-40 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center font-mono text-[9px] font-bold text-zinc-500"
-                  >
-                    px
-                  </div>
-                  <div
-                    title="Arraste da régua superior para criar uma linha-guia horizontal ciano"
-                    onMouseDown={(e) => {
-                      if (e.button !== 0) return;
-                      e.stopPropagation();
-                      const pt = clientToCanvas(e.clientX, e.clientY);
-                      const newIdx = config.guides.y.length;
-                      setConfig((prev) => ({
-                        ...prev,
-                        guides: { ...prev.guides, y: [...prev.guides.y, Math.max(0, pt.y)] },
-                      }));
-                      sessionRef.current = {
-                        kind: "guide",
-                        guideAxis: "y",
-                        guideIndex: newIdx,
-                        startClientX: e.clientX,
-                        startClientY: e.clientY,
-                        startCanvasX: pt.x,
-                        startCanvasY: pt.y,
-                        initialElements: config.elements,
-                        hasMoved: true,
-                      };
-                    }}
-                    style={{ width: (config.width + CANVAS_PAD * 2) * zoom }}
-                    className="relative h-full shrink-0 overflow-hidden cursor-row-resize"
-                  >
-                    {/* Selection Projection Band on X Ruler */}
-                    {selectionBounds && (
-                      <div
-                        style={{
-                          left: (CANVAS_PAD + selectionBounds.minX) * zoom,
-                          width: Math.max(2, selectionBounds.width * zoom),
-                        }}
-                        className="absolute inset-y-0 bg-sky-500/20 border-x border-sky-500 pointer-events-none"
-                      />
-                    )}
-                    {/* Tick Marks */}
-                    {xRulerTicks.map((t) => {
-                      const leftPx = (CANVAS_PAD + t.pos) * zoom;
-                      return (
-                        <div
-                          key={t.pos}
-                          style={{ left: leftPx }}
-                          className="absolute bottom-0 pointer-events-none"
-                        >
-                          <div
-                            className={cn(
-                              "w-px bg-zinc-300 dark:bg-zinc-700",
-                              t.major ? "h-3.5 bg-zinc-400 dark:bg-zinc-500" : t.medium ? "h-2" : "h-1",
-                            )}
-                          />
-                          {t.major && zoom >= 0.45 && (
-                            <span className="absolute -top-2.5 left-1 font-mono text-[9px] text-zinc-400">
-                              {t.pos}
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                    {/* Live Cursor Hairline on X Ruler */}
-                    {mousePos && (
-                      <div
-                        style={{ left: (CANVAS_PAD + mousePos.x) * zoom }}
-                        className="absolute inset-y-0 w-px bg-rose-500 pointer-events-none"
-                      />
-                    )}
-                  </div>
-                </div>
+                  <CanvasXRuler
+                    config={config}
+                    zoom={zoom}
+                    xRulerTicks={xRulerTicks}
+                    selectionBounds={selectionBounds}
+                    mousePos={mousePos}
+                    clientToCanvas={clientToCanvas}
+                    setConfig={setConfig}
+                    sessionRef={sessionRef}
+                  />
                 )}
 
                 {/* Body Row: Optional Sticky Left Vertical Y Ruler + Scaled Artboard */}
                 <div className={cn("flex min-w-fit", isEasyMode && "justify-center")}>
                   {/* Sticky Vertical Y Ruler (Pro mode only) */}
                   {!isEasyMode && (
-                  <div
-                    title="Arraste da régua lateral para criar uma linha-guia vertical ciano"
-                    onMouseDown={(e) => {
-                      if (e.button !== 0) return;
-                      e.stopPropagation();
-                      const pt = clientToCanvas(e.clientX, e.clientY);
-                      const newIdx = config.guides.x.length;
-                      setConfig((prev) => ({
-                        ...prev,
-                        guides: { ...prev.guides, x: [...prev.guides.x, Math.max(0, pt.x)] },
-                      }));
-                      sessionRef.current = {
-                        kind: "guide",
-                        guideAxis: "x",
-                        guideIndex: newIdx,
-                        startClientX: e.clientX,
-                        startClientY: e.clientY,
-                        startCanvasX: pt.x,
-                        startCanvasY: pt.y,
-                        initialElements: config.elements,
-                        hasMoved: true,
-                      };
-                    }}
-                    style={{
-                      width: RULER_SIZE,
-                      height: (effectiveHeight + CANVAS_PAD * 2) * zoom,
-                    }}
-                    className="sticky left-0 z-20 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xs overflow-hidden select-none cursor-col-resize"
-                  >
-                    {/* Selection Projection Band on Y Ruler */}
-                    {selectionBounds && (
-                      <div
-                        style={{
-                          top: (CANVAS_PAD + selectionBounds.minY) * zoom,
-                          height: Math.max(2, selectionBounds.height * zoom),
-                        }}
-                        className="absolute inset-x-0 bg-sky-500/20 border-y border-sky-500 pointer-events-none"
-                      />
-                    )}
-                    {yRulerTicks.map((t) => {
-                      const topPx = (CANVAS_PAD + t.pos) * zoom;
-                      return (
-                        <div
-                          key={t.pos}
-                          style={{ top: topPx }}
-                          className="absolute right-0 pointer-events-none"
-                        >
-                          <div
-                            className={cn(
-                              "h-px bg-zinc-300 dark:bg-zinc-700",
-                              t.major ? "w-3.5 bg-zinc-400 dark:bg-zinc-500" : t.medium ? "w-2" : "w-1",
-                            )}
-                          />
-                          {t.major && zoom >= 0.45 && (
-                            <span className="absolute right-1.5 -top-3 font-mono text-[8px] text-zinc-400">
-                              {t.pos}
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                    {/* Live Cursor Hairline on Y Ruler */}
-                    {mousePos && (
-                      <div
-                        style={{ top: (CANVAS_PAD + mousePos.y) * zoom }}
-                        className="absolute inset-x-0 h-px bg-rose-500 pointer-events-none"
-                      />
-                    )}
-                  </div>
+                    <CanvasYRuler
+                      config={config}
+                      effectiveHeight={effectiveHeight}
+                      zoom={zoom}
+                      yRulerTicks={yRulerTicks}
+                      selectionBounds={selectionBounds}
+                      mousePos={mousePos}
+                      clientToCanvas={clientToCanvas}
+                      setConfig={setConfig}
+                      sessionRef={sessionRef}
+                    />
                   )}
 
                   {/* Scroll-Safe Zoom Sizing Envelope */}
@@ -2643,7 +1559,7 @@ function UIBuilderStudioCore() {
                                         setSelectedIds([]);
                                         toast.success(`Modelo "${preset.name}" carregado!`);
                                       }}
-                                      className="flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 p-2.5 text-left transition-all cursor-pointer active:scale-95"
+                                      className="flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 p-2.5 text-left transition-colors cursor-pointer active:scale-95"
                                     >
                                       <span className="h-7 w-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                                         <PIcon size={14} />
@@ -2890,136 +1806,20 @@ function UIBuilderStudioCore() {
                           );
                         })}
 
-                        {/* ═══ MULTI-SELECTION GROUP BOUNDING BOX + 4-CORNER PROPORTIONAL RESIZE + FLOATING BAR ═══ */}
-                        {selectedIds.length >= 2 && selectionBounds && (
-                          <div
-                            style={{
-                              left: selectionBounds.minX,
-                              top: selectionBounds.minY,
-                              width: selectionBounds.width,
-                              height: selectionBounds.height,
-                            }}
-                            className="absolute z-[950] border-2 border-dashed border-sky-500 bg-sky-500/[0.03] pointer-events-none"
-                          >
-                            {/* Floating Dark Quick-Action Toolbar Above Group */}
-                            <div
-                              onMouseDown={(e) => e.stopPropagation()}
-                              className="pointer-events-auto absolute -top-10 left-0 flex items-center gap-1 rounded-xl bg-zinc-900 text-white px-2.5 py-1 shadow-xl border border-zinc-700 whitespace-nowrap"
-                            >
-                              <span className="text-[10px] font-mono font-bold text-sky-400 pr-1">
-                                {selectedIds.length} itens · {selectionBounds.width}×{selectionBounds.height}
-                              </span>
-                              <button
-                                type="button"
-                                title="Alinhar Topo"
-                                onClick={() => handleAlign("top")}
-                                className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
-                              >
-                                <AlignStartHorizontal size={12} />
-                              </button>
-                              <button
-                                type="button"
-                                title="Centralizar Vertical"
-                                onClick={() => handleAlign("middle")}
-                                className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
-                              >
-                                <AlignCenterHorizontal size={12} />
-                              </button>
-                              <button
-                                type="button"
-                                title="Alinhar Base"
-                                onClick={() => handleAlign("bottom")}
-                                className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
-                              >
-                                <AlignEndHorizontal size={12} />
-                              </button>
-                              <button
-                                type="button"
-                                title="Auto-Organizar em Linha (Gap 16px)"
-                                onClick={() => handleAutoArrange("row", 16, false)}
-                                className="h-6 px-1.5 rounded hover:bg-zinc-800 text-[10px] font-semibold text-indigo-300 cursor-pointer"
-                              >
-                                Auto-Linha
-                              </button>
-                              <div className="h-3.5 w-px bg-zinc-700 mx-0.5" />
-                              <button
-                                type="button"
-                                title="Agrupar (Ctrl+G)"
-                                onClick={handleGroup}
-                                className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
-                              >
-                                <Group size={12} />
-                              </button>
-                              <button
-                                type="button"
-                                title="Desagrupar (Ctrl+Shift+G)"
-                                onClick={handleUngroup}
-                                className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
-                              >
-                                <Ungroup size={12} />
-                              </button>
-                              <button
-                                type="button"
-                                title="Duplicar Lote"
-                                onClick={handleDuplicateSelected}
-                                className="h-6 w-6 rounded hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
-                              >
-                                <Copy size={12} />
-                              </button>
-                              <button
-                                type="button"
-                                title="Excluir Lote"
-                                onClick={handleDeleteSelected}
-                                className="h-6 w-6 rounded hover:bg-rose-900/70 text-rose-400 flex items-center justify-center cursor-pointer"
-                              >
-                                <Trash2 size={12} />
-                              </button>
-                            </div>
-
-                            {/* 4-Corner Proportional Group Resize Handles */}
-                            {(["nw", "ne", "sw", "se"] as const).map((corner) => {
-                              const posCls =
-                                corner === "nw"
-                                  ? "-left-1.5 -top-1.5 cursor-nwse-resize"
-                                  : corner === "ne"
-                                    ? "-right-1.5 -top-1.5 cursor-nesw-resize"
-                                    : corner === "sw"
-                                      ? "-left-1.5 -bottom-1.5 cursor-nesw-resize"
-                                      : "-right-1.5 -bottom-1.5 cursor-nwse-resize";
-                              return (
-                                <div
-                                  key={corner}
-                                  onMouseDown={(e) => {
-                                    e.stopPropagation();
-                                    e.preventDefault();
-                                    const pt = clientToCanvas(e.clientX, e.clientY);
-                                    sessionRef.current = {
-                                      kind: "group_resize",
-                                      resizeDir: corner,
-                                      startClientX: e.clientX,
-                                      startClientY: e.clientY,
-                                      startCanvasX: pt.x,
-                                      startCanvasY: pt.y,
-                                      targetIds: selectedIds,
-                                      initialElements: deepClone(config.elements),
-                                      initialBounds: {
-                                        minX: selectionBounds.minX,
-                                        minY: selectionBounds.minY,
-                                        width: selectionBounds.width,
-                                        height: selectionBounds.height,
-                                      },
-                                      hasMoved: false,
-                                    };
-                                  }}
-                                  className={cn(
-                                    "pointer-events-auto absolute h-3.5 w-3.5 rounded-full border-2 border-sky-600 bg-white shadow-sm",
-                                    posCls,
-                                  )}
-                                />
-                              );
-                            })}
-                          </div>
-                        )}
+                        {/* Multi-Selection Group Bounding Box + Resize + Floating Bar */}
+                        <MultiSelectOverlay
+                          config={config}
+                          selectedIds={selectedIds}
+                          selectionBounds={selectionBounds}
+                          clientToCanvas={clientToCanvas}
+                          sessionRef={sessionRef}
+                          handleAlign={handleAlign}
+                          handleAutoArrange={handleAutoArrange}
+                          handleGroup={handleGroup}
+                          handleUngroup={handleUngroup}
+                          handleDuplicateSelected={handleDuplicateSelected}
+                          handleDeleteSelected={handleDeleteSelected}
+                        />
 
                         {/* Fixed Draggable Cyan Ruler Guides */}
                         {config.guides.x.map((gx, idx) => (
@@ -3163,50 +1963,18 @@ function UIBuilderStudioCore() {
                 </div>
               </div>
 
-              {/* Bottom Status Bar (Friendly Tip in Easy Mode, Precision Telemetry in Pro Mode) */}
-              {isEasyMode ? (
-                <footer className="h-7 shrink-0 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 select-none">
-                  <span className="truncate">
-                    {isDrawMode && drawToolType
-                      ? `Modo Desenho: clique e arraste na tela para criar ${getFriendlyTypeName(drawToolType)}.`
-                      : "Dica: clique 2 vezes em um bloco para mudar o texto, ou puxe as bolinhas azuis para mudar o tamanho."}
-                  </span>
-                  <span className="shrink-0 text-emerald-600 dark:text-emerald-400 font-medium pl-3">
-                    ● Salvo automaticamente
-                  </span>
-                </footer>
-              ) : (
-                <footer className="h-7 shrink-0 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 select-none">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1 font-medium text-zinc-700 dark:text-zinc-300">
-                      {isPanMode ? <Hand size={11} /> : <MousePointer2 size={11} />}
-                      <span>{isPanMode ? "Panorâmica" : "Seleção 2D"}</span>
-                    </span>
-                    <span className="font-mono">
-                      X: <strong>{mousePos?.x ?? "—"}</strong> · Y:{" "}
-                      <strong>{mousePos?.y ?? "—"}</strong> px
-                    </span>
-                    <span className="hidden md:inline font-mono">
-                      Prancheta: {config.width}×{effectiveHeight}px
-                    </span>
-                    {selectionBounds && (
-                      <span className="hidden lg:inline font-mono text-indigo-600 dark:text-indigo-400">
-                        Seleção: {selectionBounds.width}×{selectionBounds.height}px
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <span className="hidden sm:inline text-emerald-600 dark:text-emerald-400 font-medium">
-                      ● Salvo automaticamente
-                    </span>
-                    <span className="font-mono">Snap {config.snapGrid}px</span>
-                    <span className="font-mono font-semibold text-zinc-700 dark:text-zinc-200">
-                      {Math.round(zoom * 100)}%
-                    </span>
-                  </div>
-                </footer>
-              )}
+              {/* Bottom Status Bar */}
+              <StudioStatusBar
+                isEasyMode={isEasyMode}
+                isDrawMode={isDrawMode}
+                drawToolType={drawToolType}
+                isPanMode={isPanMode}
+                mousePos={mousePos}
+                config={config}
+                effectiveHeight={effectiveHeight}
+                selectionBounds={selectionBounds}
+                zoom={zoom}
+              />
             </div>
 
             {showRightInspector && (
@@ -3241,451 +2009,48 @@ function UIBuilderStudioCore() {
           </>
         )}
 
-        {/* ─── MODE B: INTERACTIVE LIVE PREVIEW (DocumentCanvasPreview Style) ─── */}
+        {/* MODE B: INTERACTIVE LIVE PREVIEW */}
         {mode === "preview" && (
-          <div className="flex-1 min-h-0 flex flex-col bg-zinc-100 dark:bg-zinc-950 overflow-hidden">
-            {/* Preview Sub-Toolbar */}
-            <div className="h-10 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 flex items-center justify-between gap-2 select-none">
-              <div className="flex items-center gap-2 text-xs">
-                <Badge
-                  label="Preview Interativo Ao Vivo"
-                  tone="success"
-                  size="xs"
-                  dot
-                  pulse
-                />
-                <span className="hidden sm:inline text-zinc-500 dark:text-zinc-400">
-                  Todos os campos, abas, filtros, tabelas ordenáveis, modais e drawers respondem em tempo real.
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setZoom((z) => Math.max(0.25, Number((z - 0.1).toFixed(2))))}
-                  className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                >
-                  <ZoomOut size={13} />
-                </button>
-                {ZOOM_STEPS.filter((s) => s >= 0.5 && s <= 1.5).map((step) => (
-                  <button
-                    key={step}
-                    type="button"
-                    onClick={() => setZoom(step)}
-                    className={cn(
-                      "hidden md:inline-flex h-7 items-center rounded-md px-2 font-mono text-[11px] cursor-pointer",
-                      Math.abs(zoom - step) < 0.03
-                        ? "bg-indigo-600 text-white font-bold"
-                        : "border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
-                    )}
-                  >
-                    {Math.round(step * 100)}%
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => setZoom((z) => Math.min(3, Number((z + 0.1).toFixed(2))))}
-                  className="h-7 w-7 rounded-md border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                >
-                  <ZoomIn size={13} />
-                </button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  leftIcon={<RotateCcw size={12} />}
-                  onClick={() => setZoom(1)}
-                >
-                  100%
-                </Button>
-              </div>
-            </div>
-
-            <div className="flex-1 min-h-0 overflow-auto p-6 flex justify-center">
-              <div
-                style={{
-                  width: config.width * zoom,
-                  height: effectiveHeight * zoom,
-                }}
-                className="relative shrink-0"
-              >
-                <div
-                  style={{
-                    width: config.width,
-                    height: effectiveHeight,
-                    transform: `scale(${zoom})`,
-                    transformOrigin: "top left",
-                  }}
-                  className={cn(
-                    "relative rounded-2xl shadow-2xl ring-1 ring-zinc-200 dark:ring-zinc-800 overflow-hidden",
-                    artboardBgCls,
-                  )}
-                >
-                  {config.elements.map((el, zIdx) => {
-                    if (el.hidden) return null;
-                    return (
-                      <div
-                        key={el.id}
-                        style={{
-                          left: el.x,
-                          top: el.y,
-                          width: el.width,
-                          height: el.height,
-                          zIndex: 10 + zIdx,
-                        }}
-                        className="absolute"
-                      >
-                        <ElementRenderer element={el} interactive />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
+          <StudioPreviewMode
+            config={config}
+            effectiveHeight={effectiveHeight}
+            zoom={zoom}
+            artboardBgCls={artboardBgCls}
+            setZoom={setZoom}
+          />
         )}
 
-        {/* ─── MODE C: PRODUCTION TSX CODE GENERATOR ──────────────────────── */}
+        {/* MODE C: PRODUCTION TSX CODE GENERATOR */}
         {mode === "code" && (
-          <div className="flex-1 min-h-0 flex flex-col bg-zinc-50 dark:bg-zinc-950 p-4 gap-3 overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2.5">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-zinc-800 dark:text-zinc-100">
-                  Estratégia de Layout TSX:
-                </span>
-                <div className="inline-flex rounded-lg bg-zinc-100 dark:bg-zinc-800 p-0.5 text-xs font-semibold">
-                  <button
-                    type="button"
-                    onClick={() => setCodeExportMode("responsive")}
-                    className={cn(
-                      "rounded-md px-3 py-1 transition-colors duration-150 cursor-pointer",
-                      codeExportMode === "responsive"
-                        ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
-                        : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200",
-                    )}
-                  >
-                    Auto-Grid 12 Colunas Responsivo
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCodeExportMode("canvas2d")}
-                    className={cn(
-                      "rounded-md px-3 py-1 transition-colors duration-150 cursor-pointer",
-                      codeExportMode === "canvas2d"
-                        ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
-                        : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200",
-                    )}
-                  >
-                    Canvas 2D Pixel-Perfect (X, Y)
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  leftIcon={<Copy size={13} />}
-                  onClick={() => {
-                    navigator.clipboard.writeText(generatedTsx);
-                    toast.success("Código TSX copiado para a área de transferência!");
-                  }}
-                >
-                  Copiar TSX
-                </Button>
-                <Button
-                  size="sm"
-                  variant="primary"
-                  leftIcon={<Download size={13} />}
-                  onClick={handleDownloadTsx}
-                >
-                  Baixar {config.exportName || "Page"}.tsx
-                </Button>
-              </div>
-            </div>
-
-            <div className="flex-1 min-h-0">
-              <CodeEditor
-                value={generatedTsx}
-                readOnly
-                language="typescript"
-                allowLanguageChange={false}
-                title={`app${config.route}/page.tsx — ${config.elements.filter((e) => !e.hidden).length} componentes Lopes UI`}
-                filename={`${config.exportName || "LopesScreenPage"}.tsx`}
-                height="100%"
-                showToolbar
-                showStatusBar
-                showLineNumbers
-                showCopy
-                showSearch
-              />
-            </div>
-          </div>
+          <StudioCodeMode
+            config={config}
+            codeExportMode={codeExportMode}
+            generatedTsx={generatedTsx}
+            setCodeExportMode={setCodeExportMode}
+            handleDownloadTsx={handleDownloadTsx}
+          />
         )}
       </div>
 
-      {/* ═════════════════════════════════════════════════════════════════════
-          4. RIGHT-CLICK CONTEXT MENU PORTAL (Element & Empty Artboard)
-         ═════════════════════════════════════════════════════════════════════ */}
-      {contextMenu &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            style={{
-              left: Math.min(contextMenu.clientX, window.innerWidth - 248),
-              top: Math.min(contextMenu.clientY, window.innerHeight - 340),
-            }}
-            onMouseDown={(e) => e.stopPropagation()}
-            className="fixed z-[6600] w-60 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl p-1.5 text-xs select-none"
-          >
-            {contextMenu.targetId ? (
-              <>
-                {(() => {
-                  const targetEl = config.elements.find((e) => e.id === contextMenu.targetId);
-                  if (!targetEl) return null;
-                  const canEditInline = Boolean(getEditablePrimaryPropKey(targetEl.type));
-                  return (
-                    <>
-                      <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 truncate border-b border-zinc-100 dark:border-zinc-800 mb-1">
-                        {targetEl.name}
-                      </div>
-                      {canEditInline && !targetEl.locked && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setInlineEditId(targetEl.id);
-                            setContextMenu(null);
-                          }}
-                          className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                        >
-                          <span className="inline-flex items-center gap-2">
-                            <Edit3 size={13} className="text-indigo-500" />
-                            Editar Texto Inline
-                          </span>
-                          <span className="text-[10px] text-zinc-400">2×Clique</span>
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          handleDuplicateSelected();
-                          setContextMenu(null);
-                        }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <Copy size={13} />
-                          Duplicar
-                        </span>
-                        <span className="font-mono text-[10px] text-zinc-400">Ctrl+D</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const set = new Set(selectedIds);
-                          setClipboard(deepClone(config.elements.filter((el) => set.has(el.id))));
-                          handleDeleteSelected();
-                          setContextMenu(null);
-                        }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <Scissors size={13} />
-                          Recortar
-                        </span>
-                        <span className="font-mono text-[10px] text-zinc-400">Ctrl+X</span>
-                      </button>
-
-                      {selectedIds.length >= 2 && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            handleGroup();
-                            setContextMenu(null);
-                          }}
-                          className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                        >
-                          <span className="inline-flex items-center gap-2">
-                            <Group size={13} />
-                            Agrupar Seleção
-                          </span>
-                          <span className="font-mono text-[10px] text-zinc-400">Ctrl+G</span>
-                        </button>
-                      )}
-                      {targetEl.groupId && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            handleUngroup();
-                            setContextMenu(null);
-                          }}
-                          className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                        >
-                          <span className="inline-flex items-center gap-2">
-                            <Ungroup size={13} />
-                            Desagrupar
-                          </span>
-                          <span className="font-mono text-[10px] text-zinc-400">Ctrl+⇧+G</span>
-                        </button>
-                      )}
-
-                      <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          handleMoveLayer("UP", true);
-                          setContextMenu(null);
-                        }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                      >
-                        <span>Trazer para a Frente</span>
-                        <span className="font-mono text-[10px] text-zinc-400">Ctrl+Alt+]</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          handleMoveLayer("DOWN", true);
-                          setContextMenu(null);
-                        }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                      >
-                        <span>Enviar para Trás</span>
-                        <span className="font-mono text-[10px] text-zinc-400">Ctrl+Alt+[</span>
-                      </button>
-
-                      <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          updateConfig((prev) => ({
-                            ...prev,
-                            elements: prev.elements.map((el) =>
-                              el.id === targetEl.id ? { ...el, locked: !el.locked } : el,
-                            ),
-                          }));
-                          setContextMenu(null);
-                        }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                      >
-                        {targetEl.locked ? <Unlock size={13} /> : <Lock size={13} />}
-                        <span>{targetEl.locked ? "Desbloquear Camada" : "Bloquear Camada"}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          updateConfig((prev) => ({
-                            ...prev,
-                            elements: prev.elements.map((el) =>
-                              el.id === targetEl.id ? { ...el, hidden: true } : el,
-                            ),
-                          }));
-                          setSelectedIds((prev) => prev.filter((id) => id !== targetEl.id));
-                          setContextMenu(null);
-                        }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                      >
-                        <EyeOff size={13} />
-                        <span>Ocultar Camada</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          handleDeleteSelected();
-                          setContextMenu(null);
-                        }}
-                        className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <Trash2 size={13} />
-                          Excluir
-                        </span>
-                        <span className="font-mono text-[10px]">Del</span>
-                      </button>
-                    </>
-                  );
-                })()}
-              </>
-            ) : (
-              <>
-                <div className="px-2.5 py-1 text-[10px] font-mono text-zinc-400 border-b border-zinc-100 dark:border-zinc-800 mb-1">
-                  Prancheta ({contextMenu.canvasX}, {contextMenu.canvasY} px)
-                </div>
-                {clipboard.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handlePasteAt(contextMenu.canvasX, contextMenu.canvasY);
-                      setContextMenu(null);
-                    }}
-                    className="w-full rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <Check size={13} />
-                      Colar Aqui ({clipboard.length})
-                    </span>
-                    <span className="font-mono text-[10px]">Ctrl+V</span>
-                  </button>
-                )}
-
-                <div className="px-2.5 pt-1.5 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                  Inserir nesta coordenada
-                </div>
-                {QUICK_PRIMITIVES.slice(0, 6).map((qp) => {
-                  const QIcon = resolveIcon(qp.icon);
-                  return (
-                    <button
-                      key={qp.type}
-                      type="button"
-                      onClick={() => {
-                        handleAddComponentAt(qp.type, contextMenu.canvasX, contextMenu.canvasY);
-                        setContextMenu(null);
-                      }}
-                      className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                    >
-                      <QIcon size={13} className="text-indigo-500" />
-                      <span>{CATALOG_BY_TYPE[qp.type].label}</span>
-                    </button>
-                  );
-                })}
-
-                <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
-                <button
-                  type="button"
-                  onClick={() => {
-                    updateConfig((prev) => ({
-                      ...prev,
-                      guides: {
-                        ...prev.guides,
-                        x: [...prev.guides.x, Math.max(0, contextMenu.canvasX)],
-                      },
-                    }));
-                    setContextMenu(null);
-                  }}
-                  className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 text-cyan-600 dark:text-cyan-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                >
-                  <span>+ Guia Vertical X = {contextMenu.canvasX}px</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    updateConfig((prev) => ({
-                      ...prev,
-                      guides: {
-                        ...prev.guides,
-                        y: [...prev.guides.y, Math.max(0, contextMenu.canvasY)],
-                      },
-                    }));
-                    setContextMenu(null);
-                  }}
-                  className="w-full rounded-lg px-2.5 py-1.5 flex items-center gap-2 text-cyan-600 dark:text-cyan-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                >
-                  <span>+ Guia Horizontal Y = {contextMenu.canvasY}px</span>
-                </button>
-              </>
-            )}
-          </div>,
-          document.body,
-        )}
+      {/* 4. RIGHT-CLICK CONTEXT MENU PORTAL */}
+      <StudioContextMenu
+        contextMenu={contextMenu}
+        config={config}
+        selectedIds={selectedIds}
+        clipboard={clipboard}
+        setContextMenu={setContextMenu}
+        setInlineEditId={setInlineEditId}
+        setClipboard={setClipboard}
+        setSelectedIds={setSelectedIds}
+        updateConfig={updateConfig}
+        handleDuplicateSelected={handleDuplicateSelected}
+        handleDeleteSelected={handleDeleteSelected}
+        handleGroup={handleGroup}
+        handleUngroup={handleUngroup}
+        handleMoveLayer={handleMoveLayer}
+        handlePasteAt={handlePasteAt}
+        handleAddComponentAt={handleAddComponentAt}
+      />
 
       {/* ═════════════════════════════════════════════════════════════════════
           5. MODALS: AST JSON EDITOR, SHORTCUTS & CLEAR CONFIRMATION

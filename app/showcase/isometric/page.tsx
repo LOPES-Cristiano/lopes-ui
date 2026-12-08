@@ -118,7 +118,7 @@ function createDemoScene() {
     ],
     callouts: [
       { id: "c0", part: "pdv-card", text: "Pedido #4821", tone: "brand", steps: [0], stem: 28 },
-      { id: "c1", part: "cd-box5", text: "Reserva CD Manaus", tone: "warn", steps: [1], stem: 28 },
+      { id: "c1", part: "cd-box5", text: "Reserva CD Curitiba", tone: "warn", steps: [1], stem: 28 },
       { id: "c2", part: "sfz-lamp1", text: "NF-e autorizada", tone: "ok", steps: [2], stem: 30 },
       { id: "c3", part: "cx-coin4", text: "Caixa conciliado", tone: "ok", steps: [3], stem: 28 },
     ],

@@ -342,7 +342,7 @@ O catálogo canônico é `app/components/registry.ts` (158 entradas). Resumo por
 
 - **Formulários** — `TextField`, `TextareaField`, `NumberField`, `PriceInput`/`CurrencyField`, `InputGroup`, `OTPInput`, `PasswordStrength`, `InlineEdit`, `MentionsField`; `SelectField`, `NativeSelect`, `AutocompleteField`, `MultiSelectField`, `CascaderField`, `TreeSelectField`, `RadioGroupField`, `Checkbox`, `CheckboxGroup`, `Switch`, `SegmentedControl`, `ToggleGroup`, `TransferList`, `ScopeSelector`; `DateField`, `DatePickerField`, `DateRangePickerField`, `MonthPickerField`, `TimeField`, `TimePickerField`; `TagInputField`, `TagsInput`, `FilterChips`, `ColorPickerField`, `SliderField`, `RatingField`, `FileField`, `FileDropzone`, `SignaturePad`; `FieldWrapper`, `Form`, `ZodForm`.
 - **Dados e analytics** — `DataTable` (ordenação, seleção, paginação, ações em lote, expansão, exportação, `DataTableMobileCard`), `ExpandableDataCard`, `Table`, `Spreadsheet`, `FilterBar`, `Pagination`; `StatCard`, `KpiCarousel`, `AnimatedNumber`, `LeaderboardPodium`, `Chart`, `TouchChartCard`; `DescriptionList`, `DetailLayout`, `TreeView`, `KanbanBoard`, `SortableList`, `Timeline`, `ActivityFeed`, `Agenda`, `Calendar`, `SmartObject`, `JsonViewer`, `Diff`, `CodeBlock`, `CodeEditor`; `Barcode` (EAN-13/Code128), `QRCode` (PIX/etiquetas), `Map`, `HighlightText`.
-- **Navegação e layout** — `ShellProvider`, `Sidebar`, `Header`, `HeaderWrapper`, `Footer`, `PageHeader`, `Breadcrumb`, `AppLauncher`, `TenantSwitcherModal` (seletor multi-filial RO/AM); `CommandMenu` (`Ctrl+K`), `ContextMenu`, `Tabs`, `Stepper`, `TableOfContents`, `Dock`, `SpeedDial`, `FloatButton`, `QuickActions`, `ActionGridCard`; `Card`, `BentoGrid`, `SplitPane`, `Accordion`, `Collapsible`, `MotionCollapse`, `StaggerList`, `ScrollArea`, `Separator`, `Stack`, `AspectRatio`, `Masonry`, `Carousel`, `Watermark`.
+- **Navegação e layout** — `ShellProvider`, `Sidebar`, `Header`, `HeaderWrapper`, `Footer`, `PageHeader`, `Breadcrumb`, `AppLauncher`, `TenantSwitcherModal` (seletor multi-filial); `CommandMenu` (`Ctrl+K`), `ContextMenu`, `Tabs`, `Stepper`, `TableOfContents`, `Dock`, `SpeedDial`, `FloatButton`, `QuickActions`, `ActionGridCard`; `Card`, `BentoGrid`, `SplitPane`, `Accordion`, `Collapsible`, `MotionCollapse`, `StaggerList`, `ScrollArea`, `Separator`, `Stack`, `AspectRatio`, `Masonry`, `Carousel`, `Watermark`.
 - **Modais e feedback** — `Modal`, `FormModal`, `CompoundFormModal`/`FormDialog`, `Drawer`, `CnpjLookupModal`, `CameraCaptureModal`; `Confirm` (`mode="dialog" | "popover" | "password"`); `State` (`kind="empty" | "result" | "page"`, inclui páginas 401/403/404/500), `Alert`, `Toast`, `ErrorBoundary`, `CookieBanner`; `Badge` (`dot`, `pulse`), `Indicator`, `SplitCounterBadge`, `Progress`, `Loading`, `Skeleton*`, `ServiceStatusCard`, `Countdown`, `ActiveTimerWidget`, `PullToRefresh`, `Tour`.
 - **Comunicação, mídia e tema** — `ChatWindow`, `ChatMessage`, `ChatComposer`, `ChatConversationItem`, `InboxList`, `EmailComposer`, `RichTextEditor`/`RichTextField`/`RichTextViewer`, `NotificationBell`, `EmojiPicker`; `Avatar`, `HoverCard`, `HoverGallery`, `ImageLightbox`, `Snippet`, `Kbd`, `ShortcutHint`, `Spoiler`, `Swap`, `TextRotate`, `Marquee`, `Mask`, `Mockup`, `ThemeProvider`/`ThemeScript`/`useTheme`, `ThemeToggle`, `LoginForm`.
 - **Isométrico** (`lopes-ui/isometric`) — `IsometricBench`, `IsometricShowcase`, presets e primitivas de cena.
@@ -351,14 +351,14 @@ O catálogo canônico é `app/components/registry.ts` (158 entradas). Resumo por
 
 ## 12. Exemplos de uso
 
-### Campos monetários (móveis & eletro)
+### Campos monetários
 
 ```tsx
 import { NumberField, PriceInput } from "lopes-ui";
 
-<PriceInput label="Preço à vista — Roupeiro Casal 6 Portas (Porto Velho - RO)"
+<PriceInput label="Preço à vista — Plano Corporativo Anual"
   value={preco} onChange={setPreco} currency="BRL" locale="pt-BR" />
-<NumberField label="Garantia de fábrica" value={meses ?? ""} onValueChange={setMeses}
+<NumberField label="Garantia estendida" value={meses ?? ""} onValueChange={setMeses}
   suffix="meses" min={3} max={60} step={3} />
 ```
 
@@ -368,16 +368,16 @@ import { NumberField, PriceInput } from "lopes-ui";
 import { KpiCarousel, ExpandableDataCard } from "lopes-ui";
 
 <KpiCarousel desktopColumns={3} items={[
-  { id: "fat-ro", title: "Faturamento Rondônia (RO)", numericValue: 1485200.5, numberFormat: "currency",
+  { id: "fat-sp", title: "Faturamento Regional — Sudeste", numericValue: 1485200.5, numberFormat: "currency",
     trend: { value: 12.4, label: "vs. mês anterior" } },
-  { id: "fat-am", title: "Faturamento Amazonas (AM)", numericValue: 1920450, numberFormat: "currency" },
-  { id: "crediario", title: "Aprovação Crediário Próprio", numericValue: 84.6, numberFormat: "percent" },
+  { id: "fat-sul", title: "Faturamento Regional — Sul", numericValue: 1920450, numberFormat: "currency" },
+  { id: "aprovacao", title: "Taxa de Aprovação", numericValue: 84.6, numberFormat: "percent" },
 ]} />
 
-<ExpandableDataCard code="FIL-01" tone="brand" title="Loja 01 — Porto Velho Centro (RO)"
-  subtitle="Móveis, Estofados, Colchões e Eletrodomésticos · (69) 3221-0000"
+<ExpandableDataCard code="FIL-01" tone="brand" title="Unidade 01 — Matriz Centro (SP)"
+  subtitle="Operações & Atendimento · (11) 3221-0000"
   primaryLabel="Meta mensal atingida" primaryValue={{ value: 96.4, format: "percent" }}
-  metrics={[{ label: "Sala & Estofados", value: "R$ 540.200,00" }, { label: "Eletro & Lavanderia", value: "R$ 612.800,00" }]} />
+  metrics={[{ label: "Vendas Diretas", value: "R$ 540.200,00" }, { label: "Contratos Recorrentes", value: "R$ 612.800,00" }]} />
 ```
 
 ### Confirmação e estado unificados
@@ -385,14 +385,14 @@ import { KpiCarousel, ExpandableDataCard } from "lopes-ui";
 ```tsx
 import { Confirm, State, Button } from "lopes-ui";
 
-<Confirm mode="popover" tone="warning" title="Liberar romaneio de entrega?"
-  description="O caminhão da filial Manaus (AM) será confirmado para expedição."
+<Confirm mode="popover" tone="warning" title="Liberar remessa de pedidos?"
+  description="O lote da unidade Campinas (SP) será confirmado para expedição."
   confirmLabel="Confirmar expedição" onConfirm={confirmarExpedicao}>
   <Button variant="primary">Liberar expedição</Button>
 </Confirm>
 
-<State kind="empty" title="Nenhuma entrega programada para Manaus (AM)"
-  description="Selecione outra praça ou crie um novo romaneio." />
+<State kind="empty" title="Nenhuma remessa programada para Campinas (SP)"
+  description="Selecione outra unidade ou crie um novo lote." />
 ```
 
 ### Modal de formulário
@@ -400,12 +400,12 @@ import { Confirm, State, Button } from "lopes-ui";
 ```tsx
 import { FormModal, FormSection, TextField, SelectField } from "lopes-ui";
 
-<FormModal open={open} onClose={() => setOpen(false)} title="Cadastrar loja / depósito"
-  subtitle="Unidades de Rondônia (69) e Amazonas (92)" onSave={salvar} saveLabel="Salvar filial">
+<FormModal open={open} onClose={() => setOpen(false)} title="Cadastrar unidade / depósito"
+  subtitle="Unidades de São Paulo (11) e Paraná (41)" onSave={salvar} saveLabel="Salvar unidade">
   <FormSection title="Identificação">
-    <TextField label="Nome da filial" placeholder="Ex.: Loja 04 — Ji-Paraná (RO)" required />
-    <TextField label="Telefone comercial" placeholder="(69) 3421-0000" />
-    <SelectField label="UF" options={[{ label: "Rondônia (RO)", value: "RO" }, { label: "Amazonas (AM)", value: "AM" }]} />
+    <TextField label="Nome da unidade" placeholder="Ex.: Unidade 04 — Curitiba (PR)" required />
+    <TextField label="Telefone comercial" placeholder="(11) 3421-0000" />
+    <SelectField label="UF" options={[{ label: "São Paulo (SP)", value: "SP" }, { label: "Paraná (PR)", value: "PR" }]} />
   </FormSection>
 </FormModal>
 ```

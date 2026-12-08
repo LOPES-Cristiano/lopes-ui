@@ -4,8 +4,6 @@ import React from "react";
 import Form, { FormSection, FormRow } from "@/components/form/Form";
 import TextField from "@/components/form/TextField";
 import NumberField from "@/components/form/NumberField";
-import DateField from "@/components/form/DateField";
-import TimeField from "@/components/form/TimeField";
 import CheckboxGroup from "@/components/form/CheckboxGroup";
 import AutocompleteField from "@/components/form/AutocompleteField";
 import MultiSelectField from "@/components/form/MultiSelectField";
@@ -267,7 +265,7 @@ export function useFormsSections(): Record<string, React.ReactNode> {
                 <TextField
                   variant="contained"
                   label="Contained (Label interno ao card)"
-                  defaultValue="Showroom Cidade Nova — Manaus (AM)"
+                  defaultValue="Showroom Cidade Nova — Curitiba (PR)"
                 />
                 <TextField
                   variant="floating"
@@ -284,7 +282,7 @@ export function useFormsSections(): Record<string, React.ReactNode> {
                 <TextField
                   label="Ícone esquerdo"
                   leftIcon={<Search />}
-                  placeholder="Buscar estofados, colchões ou eletro..."
+                  placeholder="Buscar eletrônicos, periféricos ou eletro..."
                 />
                 <TextField
                   label="Ícone direito"
@@ -313,7 +311,7 @@ export function useFormsSections(): Record<string, React.ReactNode> {
                 <TextField
                   label="Código de Rastreio c/ Addon"
                   addonBefore="ROTA-NORTE"
-                  addonAfter="RO/AM"
+                  addonAfter="SP/PR"
                   defaultValue="69042"
                 />
               </div>
@@ -1593,7 +1591,7 @@ import FileField   from "@/components/form/FileField";
               toolbarPreset="document"
               showCount
               allowSourceView
-              defaultValue="<h2>Termo de Entrega e Montagem — Móveis &amp; Eletro</h2><p>Confirmamos o agendamento da entrega e montagem especializada para <span data-merge-tag='cliente_nome'>{{cliente_nome}}</span> na unidade <strong>Porto Velho — RO</strong>.</p><div data-callout='' data-type='info'><p><strong>Conforto e qualidade para o seu lar:</strong> Nossa equipe técnica realizará a montagem completa dos móveis e o teste funcional dos eletrodomésticos no ato da entrega.</p></div><table><tbody><tr><th>Item do Pedido</th><th>Ambiente</th><th>Prazo</th></tr><tr><td>Sofá Retrátil &amp; Reclinável 3 Lugares</td><td>Sala de Estar</td><td>Imediato</td></tr><tr><td>Guarda-Roupa Casal 6 Portas c/ Espelho</td><td>Quarto</td><td>Montagem inclusa</td></tr></tbody></table>"
+              defaultValue="<h2>Termo de Entrega e Montagem — Produtos &amp; Eletro</h2><p>Confirmamos o agendamento da entrega e montagem especializada para <span data-merge-tag='cliente_nome'>{{cliente_nome}}</span> na unidade <strong>São Paulo — RO</strong>.</p><div data-callout='' data-type='info'><p><strong>Conforto e qualidade para o seu lar:</strong> Nossa equipe técnica realizará a montagem completa dos produtos e o teste funcional dos acessórios no ato da entrega.</p></div><table><tbody><tr><th>Item do Pedido</th><th>Ambiente</th><th>Prazo</th></tr><tr><td>Sofá Retrátil &amp; Reclinável 3 Lugares</td><td>Sala de Estar</td><td>Imediato</td></tr><tr><td>Guarda-Roupa Casal 6 Portas c/ Espelho</td><td>Quarto</td><td>Montagem inclusa</td></tr></tbody></table>"
             />
           </DemoCard>
 
@@ -1605,7 +1603,7 @@ import FileField   from "@/components/form/FileField";
               minHeight="7rem"
               showCount
               maxLength={800}
-              defaultValue="<p>Verificar nivelamento do piso antes de instalar o <strong>Guarda-Roupa Casal</strong> e confirmar tensão 127V da lavanderia em <em>Manaus - AM</em>.</p>"
+              defaultValue="<p>Verificar nivelamento do piso antes de instalar o <strong>Guarda-Roupa Casal</strong> e confirmar tensão 127V da lavanderia em <em>Curitiba / PR</em>.</p>"
               helpText="Normaliza HTML vazio (<p></p>) automaticamente para validação obrigatória no ZodForm."
             />
           </DemoCard>
@@ -2000,7 +1998,7 @@ import FileField   from "@/components/form/FileField";
             description="Seletor multi-nível em colunas encadeadas com suporte a seleção única ou múltipla (checkboxes), busca instantânea sem acentos em toda a árvore e abertura por clique ou hover."
           />
 
-          <DemoCard id="cascader-demo" title="Praça → Cidade → Filial (RO/AM) & Seleção Múltipla de Ambientes">
+          <DemoCard id="cascader-demo" title="Praça → Cidade → Filial (SP/PR) & Seleção Múltipla de Ambientes">
             <CascaderShowcaseDemo />
           </DemoCard>
         </section>
@@ -2157,7 +2155,7 @@ function RadioGroupShowcaseDemo() {
           value={voltagem}
           onChange={setVoltagem}
           options={[
-            { value: "127v", label: "127V (RO / AM)" },
+            { value: "127v", label: "127V (SP/PR)" },
             { value: "220v", label: "220V" },
             { value: "bivolt", label: "Bivolt Automático" },
           ]}
@@ -2349,23 +2347,23 @@ function TextFieldMasksDemo() {
       />
       <TextField
         variant="contained"
-        label="WhatsApp Rondônia"
+        label="WhatsApp São Paulo"
         mask="phone"
         value={foneRo}
         onValueChange={(formatted) => setFoneRo(formatted)}
-        placeholder="(69) 99999-9999"
+        placeholder="(11) 99999-9999"
       />
       <TextField
         variant="contained"
-        label="WhatsApp Amazonas"
+        label="WhatsApp Paraná"
         mask="phone"
         value={foneAm}
         onValueChange={(formatted) => setFoneAm(formatted)}
-        placeholder="(92) 99999-9999"
+        placeholder="(41) 99999-9999"
       />
       <TextField
         variant="contained"
-        label="CEP de Entrega (RO)"
+        label="CEP de Entrega (SP)"
         mask="cep"
         value={cep}
         onValueChange={(formatted) => setCep(formatted)}
@@ -2391,7 +2389,7 @@ function CurrencyFieldShowcaseDemo() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
       <CurrencyField
-        label="Valor do Conjunto de Estofados (Multi-Moedas)"
+        label="Valor do Conjunto de Eletrônicos (Multi-Moedas)"
         value={valorEstofado}
         onChange={setValorEstofado}
         currency={moeda}
@@ -2429,7 +2427,7 @@ function ColorPickerShowcaseDemo() {
         helpText="Clique nos swatches rápidos ou no conta-gotas para escolher uma cor customizada."
       />
       <ColorPickerField
-        label="Cor do Selo de Pronta Entrega (RO / AM)"
+        label="Cor do Selo de Pronta Entrega (SP/PR)"
         value={badgeColor}
         onChange={setBadgeColor}
         helpText="Validação HEX automática e botão de cópia rápida."
@@ -2459,7 +2457,7 @@ function TagsInputShowcaseDemo() {
           value={projectTags}
           onChange={setProjectTags}
           maxTags={6}
-          suggestions={["Porto Velho (RO)", "Manaus (AM)", "Pronta Entrega", "Garantia 12m", "Frete Próprio"]}
+          suggestions={["São Paulo (SP)", "Curitiba (PR)", "Pronta Entrega", "Garantia 12m", "Frete Próprio"]}
           helpText="Digite e pressione Enter ou vírgula, ou clique nas sugestões abaixo."
         />
 
@@ -2484,7 +2482,7 @@ function TagsInputShowcaseDemo() {
           onChange={setAmbientes}
           options={[
             { value: "sala", label: "Sala de Estar" },
-            { value: "quarto", label: "Quarto & Colchões" },
+            { value: "quarto", label: "Quarto & Periféricos" },
             { value: "cozinha", label: "Cozinha" },
             { value: "lavanderia", label: "Lavanderia" },
             { value: "eletro", label: "Eletroportáteis" },
@@ -2500,7 +2498,7 @@ function TagsInputShowcaseDemo() {
 
 function MentionsShowcaseDemo() {
   const [note, setNote] = React.useState(
-    "Favor priorizar agendamento de montagem com @rafael.manaus referente ao pedido #PED-69042 (Sofá Retrátil + Geladeira 127V)."
+    "Favor priorizar agendamento de montagem com @rafael.curitiba referente ao pedido #PED-69042 (Sofá Retrátil + Geladeira 127V)."
   );
 
   return (
@@ -2513,14 +2511,14 @@ function MentionsShowcaseDemo() {
       maxLength={280}
       options={{
         "@": [
-          { value: "rafael.manaus", label: "Rafael Nascimento", description: "Consultor Sênior · Manaus (AM)", badge: "DDD 92" },
-          { value: "mariana.pvh", label: "Mariana Costa", description: "Supervisora Showroom · Porto Velho (RO)", badge: "DDD 69" },
-          { value: "equipe.montagem", label: "Equipe de Montagem", description: "Rota Norte RO/AM", badge: "Logística" },
+          { value: "rafael.curitiba", label: "Rafael Nascimento", description: "Consultor Sênior · Curitiba (PR)", badge: "DDD 92" },
+          { value: "mariana.pvh", label: "Mariana Costa", description: "Supervisora Showroom · São Paulo (SP)", badge: "DDD 69" },
+          { value: "equipe.montagem", label: "Equipe de Montagem", description: "Rota Norte SP/PR", badge: "Logística" },
         ],
         "#": [
-          { value: "PED-69042", label: "PED-69042 — Sofá Retrátil 3L + Geladeira 450L", description: "Porto Velho (RO) · R$ 7.789,90" },
-          { value: "PED-92115", label: "PED-92115 — Colchão King Pocket + Guarda-Roupa", description: "Manaus (AM) · R$ 6.190,00" },
-          { value: "PED-69055", label: "PED-69055 — Cozinha Modulada + Fogão 5 Bocas", description: "Ji-Paraná (RO) · R$ 4.580,00" },
+          { value: "PED-69042", label: "PED-69042 — Sofá Retrátil 3L + Geladeira 450L", description: "São Paulo (SP) · R$ 7.789,90" },
+          { value: "PED-92115", label: "PED-92115 — Colchão King Pocket + Guarda-Roupa", description: "Curitiba (PR) · R$ 6.190,00" },
+          { value: "PED-69055", label: "PED-69055 — Cozinha Modulada + Fogão 5 Bocas", description: "Campinas (SP) · R$ 4.580,00" },
         ],
       }}
     />
@@ -2535,21 +2533,21 @@ function RichTextNextGenDemo() {
       stickyToolbar
       variables={[
         { key: "cliente_nome", label: "Nome do Cliente", category: "Cliente", example: "Mariana Oliveira" },
-        { key: "filial_praça", label: "Filial / Praça", category: "Unidade", example: "Porto Velho - RO" },
+        { key: "filial_praça", label: "Filial / Praça", category: "Unidade", example: "São Paulo / SP" },
         { key: "pedido_codigo", label: "Código do Pedido", category: "Pedido", example: "PED-69042" },
         { key: "data_entrega", label: "Data da Entrega", category: "Logística", example: "05/11/2026" },
       ]}
       snippets={[
         {
           id: "garantia-estofado",
-          title: "Cláusula de Garantia — Estofados & Colchões",
+          title: "Cláusula de Garantia — Eletrônicos & Periféricos",
           category: "Pós-Venda",
           description: "Cobertura estrutural e orientações de conservação",
-          html: "<div data-callout='' data-type='success'><p><strong>Garantia Oficial Móveis &amp; Eletro:</strong> Cobertura integral de estrutura e espuma conforme certificado do fabricante, com assistência técnica dedicada em Rondônia e Amazonas.</p></div>",
+          html: "<div data-callout='' data-type='success'><p><strong>Garantia Oficial Produtos &amp; Eletro:</strong> Cobertura integral de estrutura e espuma conforme certificado do fabricante, com assistência técnica dedicada em São Paulo e Paraná.</p></div>",
         },
         {
           id: "checklist-eletro",
-          title: "Checklist de Entrega — Eletrodomésticos",
+          title: "Checklist de Entrega — Acessórios",
           category: "Logística",
           description: "Conferência de voltagem e desembalagem assistida",
           html: "<ul data-type='taskList'><li data-type='taskItem' data-checked='true'><p>Conferir integridade da embalagem no ato do recebimento</p></li><li data-type='taskItem' data-checked='false'><p>Validar tensão elétrica local (127V / 220V) antes de ligar</p></li></ul>",
@@ -2562,7 +2560,7 @@ function RichTextNextGenDemo() {
 }
 
 function SegmentedControlShowcaseDemo() {
-  const [depto, setDepto] = React.useState("estofados");
+  const [depto, setDepto] = React.useState("eletrônicos");
   const [periodo, setPeriodo] = React.useState("30d");
 
   return (
@@ -2576,9 +2574,9 @@ function SegmentedControlShowcaseDemo() {
           value={depto}
           onChange={setDepto}
           data={[
-            { value: "estofados", label: "Salas & Estofados", badge: "48" },
-            { value: "quartos", label: "Colchões & Quartos", badge: "36" },
-            { value: "eletro", label: "Eletrodomésticos", badge: "64" },
+            { value: "eletrônicos", label: "Salas & Eletrônicos", badge: "48" },
+            { value: "quartos", label: "Periféricos & Quartos", badge: "36" },
+            { value: "eletro", label: "Acessórios", badge: "64" },
             { value: "cozinhas", label: "Cozinhas & Lavanderia", badge: "29" },
           ]}
         />
@@ -2654,7 +2652,7 @@ function SignaturePadShowcaseDemo() {
         value={assinatura}
         onChange={setAssinatura}
         signerName="Mariana Oliveira"
-        signerDocument="Pedido #PED-69042 · Porto Velho - RO"
+        signerDocument="Pedido #PED-69042 · São Paulo / SP"
         helpText="Assine utilizando o mouse, caneta stylus ou tela sensível ao toque."
       />
 
@@ -2693,10 +2691,10 @@ function InlineEditShowcaseDemo() {
   const [obs, setObs] = React.useState("Entrega agendada para sábado pela manhã com montagem inclusa.");
 
   const filialLabels: Record<string, string> = {
-    pvh: "Porto Velho — Centro (RO)",
-    jpr: "Ji-Paraná — Dom Bosco (RO)",
-    mao: "Manaus — Cidade Nova (AM)",
-    itc: "Itacoatiara — Centro (AM)",
+    pvh: "São Paulo — Centro (SP)",
+    jpr: "Campinas — Dom Bosco (SP)",
+    mao: "Curitiba — Cidade Nova (PR)",
+    itc: "Itacoatiara — Centro (PR)",
   };
 
   return (
@@ -2742,10 +2740,10 @@ function InlineEditShowcaseDemo() {
           type="select"
           value={filial}
           options={[
-            { value: "pvh", label: "Porto Velho — Centro (RO)" },
-            { value: "jpr", label: "Ji-Paraná — Dom Bosco (RO)" },
-            { value: "mao", label: "Manaus — Cidade Nova (AM)" },
-            { value: "itc", label: "Itacoatiara — Centro (AM)" },
+            { value: "pvh", label: "São Paulo — Centro (SP)" },
+            { value: "jpr", label: "Campinas — Dom Bosco (SP)" },
+            { value: "mao", label: "Curitiba — Cidade Nova (PR)" },
+            { value: "itc", label: "Itacoatiara — Centro (PR)" },
           ]}
           formatDisplay={(v) => filialLabels[v] ?? v}
           onSave={setFilial}
@@ -2765,20 +2763,20 @@ function InlineEditShowcaseDemo() {
 const REGIONAL_BRANCH_OPTIONS: CascaderOption[] = [
   {
     value: "ro",
-    label: "Rondônia (RO · DDD 69)",
+    label: "São Paulo (RO · DDD 69)",
     children: [
       {
         value: "pvh",
-        label: "Porto Velho",
+        label: "São Paulo",
         children: [
-          { value: "pvh-centro", label: "Showroom Centro — Sete de Setembro", description: "Móveis & Eletro Completo" },
-          { value: "pvh-jatuarana", label: "Unidade Sul — Jatuarana", description: "Estofados & Colchões" },
-          { value: "cd-pvh", label: "CD Logístico Porto Velho", description: "Expedição & Montagem" },
+          { value: "pvh-centro", label: "Showroom Centro — Sete de Setembro", description: "Produtos & Serviços Completo" },
+          { value: "pvh-jatuarana", label: "Unidade Sul — Jatuarana", description: "Eletrônicos & Periféricos" },
+          { value: "cd-pvh", label: "CD Logístico São Paulo", description: "Expedição & Montagem" },
         ],
       },
       {
         value: "jpr",
-        label: "Ji-Paraná",
+        label: "Campinas",
         children: [
           { value: "jpr-centro", label: "Filial Centro — 1º Distrito" },
           { value: "jpr-dombosco", label: "Filial Dom Bosco — 2º Distrito" },
@@ -2786,7 +2784,7 @@ const REGIONAL_BRANCH_OPTIONS: CascaderOption[] = [
       },
       {
         value: "ari",
-        label: "Ariquemes",
+        label: "Ribeirão Preto",
         children: [
           { value: "ari-jamari", label: "Filial Av. Jamari" },
         ],
@@ -2795,15 +2793,15 @@ const REGIONAL_BRANCH_OPTIONS: CascaderOption[] = [
   },
   {
     value: "am",
-    label: "Amazonas (AM · DDD 92)",
+    label: "Paraná (AM · DDD 92)",
     children: [
       {
         value: "mao",
-        label: "Manaus",
+        label: "Curitiba",
         children: [
           { value: "mao-cidadenova", label: "Megaloja Cidade Nova", description: "Showroom 2 Andares" },
           { value: "mao-centro", label: "Filial Eduardo Ribeiro" },
-          { value: "cd-mao", label: "CD Distrital Manaus", description: "Linha Branca & Dormitórios" },
+          { value: "cd-mao", label: "CD Distrital Curitiba", description: "Linha Branca & Dormitórios" },
         ],
       },
       {
@@ -2820,7 +2818,7 @@ const REGIONAL_BRANCH_OPTIONS: CascaderOption[] = [
 const CATALOG_CASCADER_OPTIONS: CascaderOption[] = [
   {
     value: "moveis",
-    label: "Móveis & Ambientes",
+    label: "Produtos & Ambientes",
     children: [
       {
         value: "salas",
@@ -2832,7 +2830,7 @@ const CATALOG_CASCADER_OPTIONS: CascaderOption[] = [
       },
       {
         value: "quartos",
-        label: "Quarto & Colchões",
+        label: "Quarto & Periféricos",
         children: [
           { value: "colchao-molas", label: "Colchão Molas Ensacadas" },
           { value: "guarda-roupa", label: "Guarda-Roupa 6 Portas" },
@@ -2842,7 +2840,7 @@ const CATALOG_CASCADER_OPTIONS: CascaderOption[] = [
   },
   {
     value: "eletro",
-    label: "Eletrodomésticos",
+    label: "Acessórios",
     children: [
       {
         value: "cozinha",
@@ -2877,7 +2875,7 @@ function CascaderShowcaseDemo() {
         options={REGIONAL_BRANCH_OPTIONS}
         value={filialPath}
         onChange={(next) => setFilialPath(next)}
-        helpText="Navegue pelas colunas ou pesquise sem acentos (ex: 'manaus', 'jatuarana')."
+        helpText="Navegue pelas colunas ou pesquise sem acentos (ex: 'curitiba', 'jatuarana')."
       />
 
       <CascaderField
@@ -2901,8 +2899,8 @@ const COST_CENTER_TREE_DATA: TreeSelectNode[] = [
     selectable: false,
     children: [
       {
-        value: "dept-estofados",
-        label: "Salas & Estofados",
+        value: "dept-eletrônicos",
+        label: "Salas & Eletrônicos",
         children: [
           { value: "cc-sofas", label: "CC-101 · Sofás Retráteis & Poltronas" },
           { value: "cc-paineis", label: "CC-102 · Painéis Ripados & Mesas de Jantar" },
@@ -2910,15 +2908,15 @@ const COST_CENTER_TREE_DATA: TreeSelectNode[] = [
       },
       {
         value: "dept-dormitorios",
-        label: "Colchões & Dormitórios",
+        label: "Periféricos & Dormitórios",
         children: [
-          { value: "cc-colchoes", label: "CC-201 · Colchões Pocket & Box Conjugado" },
+          { value: "cc-colchoes", label: "CC-201 · Periféricos Pocket & Box Conjugado" },
           { value: "cc-roupeiros", label: "CC-202 · Guarda-Roupas & Cômodas" },
         ],
       },
       {
         value: "dept-eletro",
-        label: "Eletrodomésticos & Linha Branca",
+        label: "Acessórios & Linha Branca",
         children: [
           { value: "cc-refrigeracao", label: "CC-301 · Refrigeradores & Freezers" },
           { value: "cc-lavanderia", label: "CC-302 · Lavadoras & Lava e Seca" },
@@ -2928,11 +2926,11 @@ const COST_CENTER_TREE_DATA: TreeSelectNode[] = [
   },
   {
     value: "logistica",
-    label: "Operações & Montagem (RO / AM)",
+    label: "Operações & Montagem (SP/PR)",
     selectable: false,
     children: [
-      { value: "frota-ro", label: "CC-401 · Frota & Montadores Rondônia (69)" },
-      { value: "frota-am", label: "CC-402 · Frota & Montadores Amazonas (92)" },
+      { value: "frota-ro", label: "CC-401 · Frota & Montadores São Paulo (11)" },
+      { value: "frota-am", label: "CC-402 · Frota & Montadores Paraná (41)" },
     ],
   },
 ];
@@ -2952,7 +2950,7 @@ function TreeSelectShowcaseDemo() {
         treeData={COST_CENTER_TREE_DATA}
         value={singleNode}
         onChange={(val) => setSingleNode(val)}
-        treeDefaultExpandedKeys={["comercial", "dept-estofados"]}
+        treeDefaultExpandedKeys={["comercial", "dept-eletrônicos"]}
         helpText="Pastas intermediárias com selectable=false expandem ao clicar."
       />
 

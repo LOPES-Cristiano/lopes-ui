@@ -17,7 +17,7 @@ export type ComposerReplyTo = {
   onCancel: () => void;
 };
 
-/** A suggestable entity e.g. { ref_id: "VENDA123", label: "Venda #123 – Filial Porto Velho" } */
+/** A suggestable entity e.g. { ref_id: "VENDA123", label: "Venda #123 – Filial Centro" } */
 export type EntitySuggestion = {
   ref_id: string;
   label: string;
