@@ -69,13 +69,13 @@ const TONE_STYLES: Record<
     Icon: ShieldCheck,
   },
   warning: {
-    iconBg: "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400",
-    btnCls: "bg-amber-600 hover:bg-amber-500 text-white",
+    iconBg: "bg-warning-soft text-warning",
+    btnCls: "bg-warning hover:bg-warning-hover text-warning-foreground",
     Icon: ShieldAlert,
   },
   danger: {
-    iconBg: "bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-400",
-    btnCls: "bg-red-600 hover:bg-red-500 text-white",
+    iconBg: "bg-danger-soft text-danger",
+    btnCls: "bg-danger hover:bg-danger-hover text-danger-foreground",
     Icon: ShieldAlert,
   },
 };
@@ -195,7 +195,7 @@ export default function PasswordConfirmDialog({
 
         {/* Operator identity chip */}
         {userBadge && !requireUsername && (
-          <div className="flex items-center gap-2 rounded-xl border border-border bg-muted/50 px-3 py-2 text-xs text-foreground">
+          <div className="flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-muted/50 px-3 py-2 text-xs text-foreground">
             <UserCheck size={15} className="shrink-0 text-primary" />
             <span className="truncate font-medium">{userBadge}</span>
           </div>
@@ -219,7 +219,7 @@ export default function PasswordConfirmDialog({
               placeholder={usernamePlaceholder}
               disabled={isBusy}
               autoComplete="username"
-              className="w-full rounded-xl border border-input-border bg-input px-3.5 py-2.5 text-sm text-input-foreground placeholder:text-input-placeholder focus:outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
+              className="w-full rounded-[var(--radius-control)] border border-input-border bg-input px-3.5 py-2.5 text-sm text-input-foreground placeholder:text-input-placeholder focus:outline-none focus:border-ring focus:ring-2 focus:ring-ring/40"
             />
           </div>
         )}
@@ -252,10 +252,10 @@ export default function PasswordConfirmDialog({
               disabled={isBusy}
               autoComplete="current-password"
               className={twMerge(
-                "w-full rounded-xl border bg-input pl-9 pr-10 py-2.5 text-sm text-input-foreground placeholder:text-input-placeholder focus:outline-none focus:ring-2",
+                "w-full rounded-[var(--radius-control)] border bg-input pl-9 pr-10 py-2.5 text-sm text-input-foreground placeholder:text-input-placeholder focus:outline-none focus:ring-2",
                 activeError
-                  ? "border-danger focus:border-danger focus:ring-danger/20"
-                  : "border-input-border focus:border-ring focus:ring-ring/20",
+                  ? "border-danger focus:border-danger focus:ring-danger/40"
+                  : "border-input-border focus:border-ring focus:ring-ring/40",
               )}
             />
             <button
@@ -263,14 +263,14 @@ export default function PasswordConfirmDialog({
               tabIndex={-1}
               aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute inset-y-0 right-3 flex items-center text-muted-foreground hover:text-foreground cursor-pointer"
+              className="absolute inset-y-0 right-3 flex items-center rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             >
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
 
           {capsLock && (
-            <p className="flex items-center gap-1.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+            <p className="flex items-center gap-1.5 text-[11px] font-medium text-warning">
               <AlertTriangle size={12} />
               Caps Lock está ativado
             </p>
@@ -293,7 +293,7 @@ export default function PasswordConfirmDialog({
               onChange={(e) => setReason(e.target.value)}
               placeholder={reasonPlaceholder}
               disabled={isBusy}
-              className="w-full resize-none rounded-xl border border-input-border bg-input px-3.5 py-2 text-sm text-input-foreground placeholder:text-input-placeholder focus:outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
+              className="w-full resize-none rounded-[var(--radius-control)] border border-input-border bg-input px-3.5 py-2 text-sm text-input-foreground placeholder:text-input-placeholder focus:outline-none focus:border-ring focus:ring-2 focus:ring-ring/40"
             />
           </div>
         )}
@@ -302,7 +302,7 @@ export default function PasswordConfirmDialog({
         {activeError && (
           <div
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300"
+            className="rounded-[var(--radius-control)] border border-danger-border bg-danger-soft px-3 py-2 text-xs font-medium text-danger-soft-foreground"
           >
             {activeError}
           </div>
@@ -314,7 +314,7 @@ export default function PasswordConfirmDialog({
             type="button"
             onClick={onClose}
             disabled={isBusy}
-            className="rounded-xl border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground hover:bg-surface-hover transition-colors disabled:opacity-50 cursor-pointer"
+            className="rounded-[var(--radius-control)] border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground hover:bg-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -322,7 +322,7 @@ export default function PasswordConfirmDialog({
             type="submit"
             disabled={!canSubmit || isBusy}
             className={twMerge(
-              "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold shadow-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
+              "inline-flex items-center gap-2 rounded-[var(--radius-control)] px-4 py-2 text-xs font-semibold shadow-[var(--shadow-control)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
               cfg.btnCls,
             )}
           >

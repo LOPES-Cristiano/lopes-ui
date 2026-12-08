@@ -117,12 +117,12 @@ const toastProgressColors: Record<ToastType, string> = {
 };
 
 const toastAnimatedProgressColors: Record<ToastType, string> = {
-  default: "bg-zinc-600 dark:bg-zinc-400",
-  success: "bg-emerald-500",
-  error: "bg-red-500",
-  loading: "bg-zinc-800 dark:bg-zinc-200",
-  warning: "bg-amber-500",
-  info: "bg-sky-500",
+  default: "bg-muted-foreground",
+  success: "bg-success",
+  error: "bg-danger",
+  loading: "bg-foreground",
+  warning: "bg-warning",
+  info: "bg-info",
 };
 
 function AnimatedToastIcon({
@@ -136,7 +136,7 @@ function AnimatedToastIcon({
 
   if (type === "loading") {
     return (
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center text-zinc-800 dark:text-zinc-200">
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center text-foreground">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle
             cx="12"
@@ -164,10 +164,10 @@ function AnimatedToastIcon({
   }
 
   const circleFill: Record<Exclude<ToastType, "default" | "loading">, string> = {
-    success: "fill-emerald-500",
-    error: "fill-red-500",
-    warning: "fill-amber-500",
-    info: "fill-sky-500",
+    success: "fill-success",
+    error: "fill-danger",
+    warning: "fill-warning",
+    info: "fill-info",
   };
 
   return (
@@ -741,7 +741,7 @@ export function Toaster({
                         className={twMerge(
                           "pointer-events-none absolute inset-x-0 bottom-0",
                           isAnimated
-                            ? "h-[3px] bg-zinc-200/70 dark:bg-zinc-800/80"
+                            ? "h-[3px] bg-muted"
                             : "h-[2.5px]",
                         )}
                       >

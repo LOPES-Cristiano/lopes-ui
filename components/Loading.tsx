@@ -42,12 +42,12 @@ const SIZE_PX: Record<LoadingSize, number> = {
 };
 
 const TONE_CLS: Record<LoadingTone, string> = {
-  default: "text-zinc-700 dark:text-zinc-300",
-  primary: "text-zinc-800 dark:text-zinc-200",
-  success: "text-emerald-500",
-  warning: "text-amber-500",
-  danger: "text-rose-500",
-  info: "text-sky-500",
+  default: "text-muted-foreground",
+  primary: "text-primary",
+  success: "text-success",
+  warning: "text-warning",
+  danger: "text-danger",
+  info: "text-info",
 };
 
 export default function Loading({
@@ -323,7 +323,7 @@ export default function Loading({
     >
       {renderGraphic()}
       {label ? (
-        <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
+        <span className="text-xs font-medium text-muted-foreground">
           {label}
         </span>
       ) : (
@@ -334,7 +334,7 @@ export default function Loading({
 
   if (fullScreenOverlay) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/75 dark:bg-zinc-950/75 backdrop-blur-xs">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/75 backdrop-blur-xs">
         {content}
       </div>
     );
@@ -463,7 +463,7 @@ export function Spin({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 4 }}
                 transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                className="rounded-xl border border-border/80 bg-surface/95 px-4 py-3 shadow-[var(--shadow-floating)]"
+                className="rounded-[var(--radius-card)] border border-border/80 bg-surface/95 px-4 py-3 shadow-[var(--shadow-floating)]"
               >
                 <Loading
                   variant={variant}
@@ -480,7 +480,7 @@ export function Spin({
         showSpinner && (
           <div
             className={cn(
-              "absolute inset-0 z-20 flex items-center justify-center rounded-[inherit] bg-white/55 dark:bg-zinc-950/55",
+              "absolute inset-0 z-20 flex items-center justify-center rounded-[inherit] bg-surface/60",
               blur && "backdrop-blur-[1.5px]",
               className,
             )}

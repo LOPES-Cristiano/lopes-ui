@@ -183,10 +183,10 @@ export default function PullToRefresh({
         style={{
           transform: `scale(${0.5 + progress * 0.5})`,
         }}
-        className={`flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-zinc-900 border shadow-xl transition-colors duration-150 ${
+        className={`flex h-10 w-10 items-center justify-center rounded-full bg-surface border shadow-[var(--shadow-floating)] transition-colors duration-150 ${
           isReadyToRelease || isRefreshing
-            ? 'border-blue-500 text-blue-600 dark:text-blue-400 ring-2 ring-blue-500/20'
-            : 'border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400'
+            ? 'border-brand text-brand ring-2 ring-brand/20'
+            : 'border-border text-muted-foreground'
         }`}
       >
         <RotateCw

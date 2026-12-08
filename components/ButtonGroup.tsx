@@ -33,7 +33,7 @@ export function ButtonGroup({
             "[&>*:not(:first-child)]:!rounded-l-none",
             "[&>*:not(:last-child)]:!rounded-r-none",
             "[&>*:not(:first-child)]:-ml-px",
-            "[&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-l-zinc-300/60 dark:[&>*:not(:first-child)]:border-l-zinc-700/60",
+            "[&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-l-border-strong/60",
             "[&>*:focus-visible]:z-10",
           ],
         attached &&
@@ -62,7 +62,7 @@ export function ButtonGroupSeparator({
       role="none"
       data-slot="button-group-separator"
       className={cn(
-        "shrink-0 bg-zinc-200 dark:bg-zinc-700",
+        "shrink-0 bg-border",
         orientation === "vertical" ? "w-px self-stretch" : "h-px w-full",
         className,
       )}
@@ -80,7 +80,7 @@ export function ButtonGroupText({
     <span
       data-slot="button-group-text"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 select-none",
+        "inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface-muted px-3 py-1.5 text-xs font-medium text-muted-foreground select-none",
         className,
       )}
       {...props}

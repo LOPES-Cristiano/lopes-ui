@@ -217,7 +217,7 @@ export function FormModal({
                   disabled={isFirstTab || loading || saving}
                   onClick={onBack}
                   leftIcon={<ChevronLeft size={15} />}
-                  className={`rounded-lg text-xs font-semibold w-full sm:w-auto ${
+                  className={`rounded-[var(--radius-control)] text-xs font-semibold w-full sm:w-auto ${
                     isFirstTab ? 'opacity-40 cursor-not-allowed' : ''
                   }`}
                 >
@@ -237,7 +237,7 @@ export function FormModal({
                   disabled={loading || saving}
                   onClick={onNext}
                   rightIcon={<ChevronRight size={15} />}
-                  className="!bg-primary hover:!bg-primary/90 !text-primary-foreground font-bold rounded-lg shadow-xs px-4 text-xs flex-1 sm:flex-none"
+                  className="!bg-primary hover:!bg-primary/90 !text-primary-foreground font-bold rounded-[var(--radius-control)] shadow-[var(--shadow-control)] px-4 text-xs flex-1 sm:flex-none"
                 >
                   {nextLabel}
                 </Button>
@@ -252,7 +252,7 @@ export function FormModal({
                   disabled={loading}
                   onClick={onSave}
                   leftIcon={<Check size={15} className="!text-primary-foreground stroke-[3]" />}
-                  className="!bg-primary hover:!bg-primary/90 !text-primary-foreground font-bold px-6 rounded-lg shadow-xs text-xs flex-1 sm:flex-none"
+                  className="!bg-primary hover:!bg-primary/90 !text-primary-foreground font-bold px-6 rounded-[var(--radius-control)] shadow-[var(--shadow-control)] text-xs flex-1 sm:flex-none"
                 >
                   {saveLabel || (isEditing ? 'Salvar Alterações' : 'Salvar e Concluir')}
                 </Button>
@@ -522,7 +522,7 @@ export function FormSection({
 
 export function FormEmptyLine({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-border py-6 text-center text-xs text-muted-foreground">
+    <div className="rounded-[var(--radius-control)] border border-dashed border-border py-6 text-center text-xs text-muted-foreground">
       {children}
     </div>
   );

@@ -28,8 +28,8 @@ const variantStyles: Record<
     accentText: 'text-warning',
   },
   '404': {
-    codeGradient: 'from-indigo-400 to-blue-500 dark:from-indigo-300 dark:to-blue-400',
-    iconGradient: 'from-indigo-500 to-blue-600',
+    codeGradient: 'from-brand to-info',
+    iconGradient: 'from-brand to-info',
     pillBg: 'bg-brand-soft',
     pillText: 'text-brand-soft-foreground',
     pillBorder: 'border-brand-border',
@@ -64,8 +64,8 @@ const variantStyles: Record<
     accentText: 'text-info',
   },
   custom: {
-    codeGradient: 'from-zinc-400 to-slate-600 dark:from-zinc-300 dark:to-slate-400',
-    iconGradient: 'from-zinc-500 to-slate-600',
+    codeGradient: 'from-muted-foreground to-foreground/80',
+    iconGradient: 'from-muted-foreground to-foreground',
     pillBg: 'bg-surface-muted',
     pillText: 'text-muted-foreground',
     pillBorder: 'border-border',
@@ -306,7 +306,7 @@ export function StatusPage({
             {actions ?? (
               <a
                 href={homeHref}
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:bg-primary-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-control)] transition-[color,background-color,transform] hover:bg-primary-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
               >
                 ← Voltar para Início
               </a>
@@ -350,7 +350,7 @@ export function StatusPage({
         ) : icon ? (
           <div
             className={twMerge(
-              'flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br shadow-lg',
+              'flex h-16 w-16 items-center justify-center rounded-[var(--radius-overlay)] bg-gradient-to-br shadow-[var(--shadow-floating)]',
               s.iconGradient,
             )}
           >

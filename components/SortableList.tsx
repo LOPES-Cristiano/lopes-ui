@@ -91,7 +91,7 @@ export default function SortableList<T>({
         variant === "cards" && "gap-2.5",
         variant === "compact" && "gap-1.5",
         variant === "divided" &&
-          "divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface",
+          "divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface",
         isDisabled && "opacity-60",
         className,
       )}
@@ -154,16 +154,16 @@ export default function SortableList<T>({
                 : "Arraste para reordenar ou use Alt+Seta Acima/Abaixo"
             }
             className={twMerge(
-              "group/sortable relative flex items-center gap-3 transition-[color,background-color,border-color,box-shadow,opacity] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "group/sortable relative flex items-center gap-3 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
               variant === "cards" &&
-                "rounded-xl border border-border bg-surface px-3.5 py-3 shadow-2xs hover:border-border-strong",
+                "rounded-[var(--radius-card)] border border-border bg-surface px-3.5 py-3 shadow-[var(--shadow-control)] hover:border-border-strong",
               variant === "compact" &&
-                "rounded-lg border border-border bg-surface px-3 py-2 hover:border-border-strong",
+                "rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 hover:border-border-strong",
               variant === "divided" && "bg-surface px-4 py-3 hover:bg-surface-hover/50",
               !isDisabled && "cursor-grab active:cursor-grabbing",
               isDragging && "opacity-45 scale-[0.99] ring-2 ring-primary/40",
               isOver &&
-                "border-primary bg-primary/5 ring-2 ring-primary/30 -translate-y-0.5 shadow-md",
+                "border-primary bg-primary/5 ring-2 ring-primary/30 -translate-y-0.5 shadow-[var(--shadow-floating)]",
               itemClassName,
             )}
           >
@@ -205,7 +205,7 @@ export default function SortableList<T>({
                     e.stopPropagation();
                     moveUp();
                   }}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30 cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ArrowUp size={14} />
                 </button>
@@ -217,7 +217,7 @@ export default function SortableList<T>({
                     e.stopPropagation();
                     moveDown();
                   }}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30 cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ArrowDown size={14} />
                 </button>

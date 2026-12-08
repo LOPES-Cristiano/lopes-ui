@@ -79,7 +79,7 @@ export default function UnsavedChangesDialog({
         }}
         data-component-id={componentId ? `${componentId}.unsaved-dialog` : "erp.unsaved-changes-dialog"}
         className={cn(
-          "w-[calc(100vw-2rem)] sm:w-full bg-card border border-border text-card-foreground shadow-[var(--shadow-overlay)] rounded-2xl p-6 flex flex-col gap-0 overflow-hidden",
+          "w-[calc(100vw-2rem)] sm:w-full bg-card border border-border text-card-foreground shadow-[var(--shadow-overlay)] rounded-[var(--radius-overlay)] p-6 flex flex-col gap-0 overflow-hidden",
           hasSaveOption ? "sm:max-w-[540px]" : "sm:max-w-[480px]",
           className
         )}

@@ -57,48 +57,48 @@ const STATUS_META: Record<
 > = {
   success: {
     Icon: CheckCircle2,
-    outerRing: "bg-emerald-500/10 ring-8 ring-emerald-500/5",
-    innerBg: "bg-emerald-500 text-white shadow-emerald-500/25",
-    iconCls: "text-white",
+    outerRing: "bg-success/10 ring-8 ring-success/5",
+    innerBg: "bg-success text-success-foreground shadow-success/25",
+    iconCls: "text-success-foreground",
   },
   info: {
     Icon: Info,
-    outerRing: "bg-sky-500/10 ring-8 ring-sky-500/5",
-    innerBg: "bg-sky-500 text-white shadow-sky-500/25",
-    iconCls: "text-white",
+    outerRing: "bg-info/10 ring-8 ring-info/5",
+    innerBg: "bg-info text-info-foreground shadow-info/25",
+    iconCls: "text-info-foreground",
   },
   warning: {
     Icon: AlertTriangle,
-    outerRing: "bg-amber-500/10 ring-8 ring-amber-500/5",
-    innerBg: "bg-amber-500 text-white shadow-amber-500/25",
-    iconCls: "text-white",
+    outerRing: "bg-warning/10 ring-8 ring-warning/5",
+    innerBg: "bg-warning text-warning-foreground shadow-warning/25",
+    iconCls: "text-warning-foreground",
   },
   error: {
     Icon: XCircle,
-    outerRing: "bg-red-500/10 ring-8 ring-red-500/5",
-    innerBg: "bg-red-600 text-white shadow-red-600/25",
-    iconCls: "text-white",
+    outerRing: "bg-danger/10 ring-8 ring-danger/5",
+    innerBg: "bg-danger text-danger-foreground shadow-danger/25",
+    iconCls: "text-danger-foreground",
   },
   "403": {
     Icon: ShieldAlert,
     badgeCode: "403",
-    outerRing: "bg-amber-500/10 ring-8 ring-amber-500/5",
-    innerBg: "bg-amber-600 text-white shadow-amber-600/25",
-    iconCls: "text-white",
+    outerRing: "bg-warning/10 ring-8 ring-warning/5",
+    innerBg: "bg-warning text-warning-foreground shadow-warning/25",
+    iconCls: "text-warning-foreground",
   },
   "404": {
     Icon: FileQuestion,
     badgeCode: "404",
-    outerRing: "bg-indigo-500/10 ring-8 ring-indigo-500/5",
-    innerBg: "bg-indigo-600 text-white shadow-indigo-600/25",
-    iconCls: "text-white",
+    outerRing: "bg-brand/10 ring-8 ring-brand/5",
+    innerBg: "bg-brand text-brand-foreground shadow-brand/25",
+    iconCls: "text-brand-foreground",
   },
   "500": {
     Icon: ServerCrash,
     badgeCode: "500",
-    outerRing: "bg-rose-500/10 ring-8 ring-rose-500/5",
-    innerBg: "bg-rose-600 text-white shadow-rose-600/25",
-    iconCls: "text-white",
+    outerRing: "bg-danger/10 ring-8 ring-danger/5",
+    innerBg: "bg-danger text-danger-foreground shadow-danger/25",
+    iconCls: "text-danger-foreground",
   },
 };
 
@@ -253,7 +253,7 @@ export default function Result({
           {renderAnimatedStatusSvg()}
         </div>
         {meta.badgeCode && (
-          <span className="absolute -bottom-1.5 rounded-full border border-white dark:border-zinc-900 bg-zinc-900 dark:bg-zinc-100 px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:text-zinc-900 shadow-xs">
+          <span className="absolute -bottom-1.5 rounded-full border border-surface bg-primary px-2 py-0.5 font-mono text-[10px] font-bold text-primary-foreground shadow-[var(--shadow-control)]">
             {meta.badgeCode}
           </span>
         )}
@@ -267,7 +267,7 @@ export default function Result({
       className={twMerge(
         "flex w-full flex-col items-center text-center",
         sz.pad,
-        bordered && "rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs",
+        bordered && "rounded-[var(--radius-card)] border border-border bg-surface shadow-[var(--shadow-card)]",
         className
       )}
     >
@@ -275,7 +275,7 @@ export default function Result({
 
       <h3
         style={{ ["--row-enter-delay" as string]: "60ms" }}
-        className={twMerge("lopes-skeleton-row-in mt-4 font-bold tracking-tight text-zinc-900 dark:text-zinc-100", sz.title)}
+        className={twMerge("lopes-skeleton-row-in mt-4 font-bold tracking-tight text-foreground", sz.title)}
       >
         {title}
       </h3>
@@ -283,7 +283,7 @@ export default function Result({
       {subTitle && (
         <p
           style={{ ["--row-enter-delay" as string]: "110ms" }}
-          className={twMerge("lopes-skeleton-row-in mt-1.5 max-w-lg leading-relaxed text-zinc-500 dark:text-zinc-400", sz.sub)}
+          className={twMerge("lopes-skeleton-row-in mt-1.5 max-w-lg leading-relaxed text-muted-foreground", sz.sub)}
         >
           {subTitle}
         </p>
@@ -301,7 +301,7 @@ export default function Result({
       {children && (
         <div
           style={{ ["--row-enter-delay" as string]: "200ms" }}
-          className="lopes-skeleton-row-in mt-6 w-full max-w-2xl rounded-xl border border-zinc-200/70 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-800/40 p-4 sm:p-5 text-left text-xs sm:text-sm text-zinc-700 dark:text-zinc-300"
+          className="lopes-skeleton-row-in mt-6 w-full max-w-2xl rounded-[var(--radius-card)] border border-border bg-surface-muted/70 p-4 sm:p-5 text-left text-xs sm:text-sm text-foreground"
         >
           {children}
         </div>

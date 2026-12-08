@@ -47,27 +47,27 @@ const VARIANT_CONFIG: Record<
 > = {
   warning: {
     DefaultIcon: AlertTriangle,
-    iconCls: "text-amber-500 dark:text-amber-400",
-    iconBg: "bg-amber-50 dark:bg-amber-950/50",
-    confirmCls: "bg-amber-500 text-white hover:bg-amber-600 focus-visible:ring-amber-500/30",
+    iconCls: "text-warning",
+    iconBg: "bg-warning-soft",
+    confirmCls: "bg-warning text-warning-foreground hover:bg-warning-hover focus-visible:ring-warning/40",
   },
   danger: {
     DefaultIcon: OctagonAlert,
-    iconCls: "text-red-500 dark:text-red-400",
-    iconBg: "bg-red-50 dark:bg-red-950/50",
-    confirmCls: "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500/30",
+    iconCls: "text-danger",
+    iconBg: "bg-danger-soft",
+    confirmCls: "bg-danger text-danger-foreground hover:bg-danger-hover focus-visible:ring-danger/40",
   },
   info: {
     DefaultIcon: Info,
-    iconCls: "text-sky-500 dark:text-sky-400",
-    iconBg: "bg-sky-50 dark:bg-sky-950/50",
-    confirmCls: "bg-sky-500 text-white hover:bg-sky-600 focus-visible:ring-sky-500/30",
+    iconCls: "text-info",
+    iconBg: "bg-info-soft",
+    confirmCls: "bg-info text-info-foreground hover:bg-info-hover focus-visible:ring-info/40",
   },
   primary: {
     DefaultIcon: HelpCircle,
     iconCls: "text-primary",
     iconBg: "bg-primary/10",
-    confirmCls: "bg-primary text-primary-foreground hover:bg-primary-hover focus-visible:ring-primary/30",
+    confirmCls: "bg-primary text-primary-foreground hover:bg-primary-hover focus-visible:ring-ring/40",
   },
 };
 
@@ -168,7 +168,7 @@ export default function Popconfirm({
         sideOffset={8}
         data-component-id={componentId}
         className={twMerge(
-          "w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 shadow-xl",
+          "w-72 max-w-[calc(100vw-1.5rem)] rounded-[var(--radius-overlay)] border border-border bg-surface text-surface-foreground p-3.5 shadow-[var(--shadow-floating)]",
           className
         )}
       >
@@ -176,7 +176,7 @@ export default function Popconfirm({
           {iconNode && (
             <span
               className={twMerge(
-                "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg",
+                "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-control)]",
                 cfg.iconBg
               )}
             >
@@ -185,11 +185,11 @@ export default function Popconfirm({
           )}
 
           <div className="min-w-0 flex-1">
-            <div className="text-xs sm:text-sm font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
+            <div className="text-xs sm:text-sm font-semibold leading-snug text-foreground">
               {title}
             </div>
             {description && (
-              <div className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <div className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 {description}
               </div>
             )}
@@ -202,7 +202,7 @@ export default function Popconfirm({
               type="button"
               disabled={loading}
               onClick={handleCancel}
-              className="inline-flex h-7 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-7 items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface px-2.5 text-xs font-medium text-foreground hover:bg-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 cursor-pointer"
             >
               {cancelLabel}
             </button>
@@ -212,7 +212,7 @@ export default function Popconfirm({
             disabled={loading}
             onClick={handleConfirm}
             className={twMerge(
-              "inline-flex h-7 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:ring-2 disabled:opacity-60 cursor-pointer",
+              "inline-flex h-7 items-center justify-center gap-1.5 rounded-[var(--radius-control)] px-3 text-xs font-semibold shadow-[var(--shadow-control)] transition-[color,background-color,border-color,box-shadow,opacity] focus-visible:outline-none focus-visible:ring-2 disabled:opacity-60 cursor-pointer",
               cfg.confirmCls
             )}
           >

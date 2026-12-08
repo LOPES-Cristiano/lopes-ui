@@ -515,10 +515,10 @@ export default function Modal({
             isFullscreen
               ? 'rounded-none'
               : isFullscreenMobile
-                ? 'rounded-none sm:rounded-b-2xl'
+                ? 'rounded-none sm:rounded-b-[var(--radius-overlay)]'
                 : variant === 'square'
                   ? 'rounded-none'
-                  : 'rounded-b-2xl',
+                  : 'rounded-b-[var(--radius-overlay)]',
             footerClassName
           )}
         >

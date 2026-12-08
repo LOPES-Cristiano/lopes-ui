@@ -71,43 +71,43 @@ type PresetConfig = {
 const PRESETS: Record<Exclude<EmptyStatePreset, "custom">, PresetConfig> = {
   empty: {
     icon: Inbox,
-    iconBg: "bg-zinc-100 dark:bg-zinc-800",
-    iconCls: "text-zinc-400 dark:text-zinc-500",
+    iconBg: "bg-surface-muted",
+    iconCls: "text-muted-foreground",
     title: "Nenhum item encontrado",
     description: "Ainda não há dados para exibir aqui.",
   },
   search: {
     icon: FileSearch,
-    iconBg: "bg-blue-50 dark:bg-blue-950/40",
-    iconCls: "text-blue-500 dark:text-blue-400",
+    iconBg: "bg-info-soft",
+    iconCls: "text-info",
     title: "Nenhum resultado",
     description: "Nenhum item corresponde à sua busca. Tente outros termos.",
   },
   error: {
     icon: AlertTriangle,
-    iconBg: "bg-red-50 dark:bg-red-950/40",
-    iconCls: "text-red-500 dark:text-red-400",
+    iconBg: "bg-danger-soft",
+    iconCls: "text-danger",
     title: "Algo deu errado",
     description: "Ocorreu um erro ao carregar os dados. Tente novamente.",
   },
   "no-access": {
     icon: Lock,
-    iconBg: "bg-amber-50 dark:bg-amber-950/40",
-    iconCls: "text-amber-500 dark:text-amber-400",
+    iconBg: "bg-warning-soft",
+    iconCls: "text-warning",
     title: "Acesso negado",
     description: "Você não tem permissão para visualizar este conteúdo.",
   },
   offline: {
     icon: WifiOff,
-    iconBg: "bg-zinc-100 dark:bg-zinc-800",
-    iconCls: "text-zinc-500 dark:text-zinc-400",
+    iconBg: "bg-surface-muted",
+    iconCls: "text-muted-foreground",
     title: "Sem conexão",
     description: "Verifique sua conexão com a internet e tente novamente.",
   },
   "not-found": {
     icon: PackageOpen,
-    iconBg: "bg-zinc-100 dark:bg-zinc-800",
-    iconCls: "text-zinc-400 dark:text-zinc-500",
+    iconBg: "bg-surface-muted",
+    iconCls: "text-muted-foreground",
     title: "Não encontrado",
     description: "O item que você procura não existe ou foi removido.",
   },
@@ -156,12 +156,12 @@ function ActionBtn({ action, size }: { action: EmptyStateAction; size: NonNullab
 
   const isDisabled = Boolean(action.disabled || action.loading || !hasPermission);
   const cls = twMerge(
-    "inline-flex items-center gap-1.5 rounded-lg font-medium transition-colors",
+    "inline-flex items-center gap-1.5 rounded-[var(--radius-control)] font-medium transition-colors shadow-[var(--shadow-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
     size === "sm" ? "px-3 py-1.5 text-xs" : size === "md" ? "px-4 py-2 text-sm" : "px-5 py-2.5 text-sm",
     isDisabled ? "opacity-60 cursor-not-allowed pointer-events-none" : "cursor-pointer",
     action.variant === "secondary"
-      ? "border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
-      : "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-300",
+      ? "border border-border bg-surface text-foreground hover:bg-surface-hover"
+      : "bg-primary text-primary-foreground hover:bg-primary-hover",
   );
 
   const inner = (
@@ -221,8 +221,8 @@ export default function EmptyState({
   const resolvedTitle       = title       ?? config?.title       ?? "Sem dados";
   const resolvedDescription = description ?? config?.description ?? "";
 
-  const iconBg  = config?.iconBg  ?? "bg-zinc-100 dark:bg-zinc-800";
-  const iconCls = config?.iconCls ?? "text-zinc-400 dark:text-zinc-500";
+  const iconBg  = config?.iconBg  ?? "bg-surface-muted";
+  const iconCls = config?.iconCls ?? "text-muted-foreground";
 
   const renderIcon = () => {
     if (!CustomIcon) {
@@ -244,7 +244,7 @@ export default function EmptyState({
       <div
         {...(componentId ? { "data-component-id": componentId } : {})}
         className={twMerge(
-          "flex flex-col sm:flex-row items-center justify-between gap-4 rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 p-4 text-left",
+          "flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[var(--radius-card)] border border-dashed border-border p-4 text-left",
           fill && "h-full",
           className,
         )}
@@ -253,7 +253,7 @@ export default function EmptyState({
           {illustration ?? (
             <div
               className={twMerge(
-                "flex items-center justify-center rounded-xl shrink-0",
+                "flex items-center justify-center rounded-[var(--radius-card)] shrink-0",
                 WRAP_SIZE[size],
                 iconBg,
               )}
@@ -262,11 +262,11 @@ export default function EmptyState({
             </div>
           )}
           <div className="min-w-0">
-            <p className={twMerge(TITLE_CLS[size], "text-zinc-800 dark:text-zinc-200")}>
+            <p className={twMerge(TITLE_CLS[size], "text-foreground")}>
               {resolvedTitle}
             </p>
             {resolvedDescription && (
-              <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">
                 {resolvedDescription}
               </p>
             )}
@@ -298,7 +298,7 @@ export default function EmptyState({
       {illustration ?? (
         <div
           className={twMerge(
-            "lopes-pop-in flex items-center justify-center rounded-2xl shrink-0",
+            "lopes-pop-in flex items-center justify-center rounded-[var(--radius-overlay)] shrink-0",
             WRAP_SIZE[size],
             iconBg,
           )}
@@ -312,11 +312,11 @@ export default function EmptyState({
         style={{ ["--row-enter-delay" as string]: "60ms" }}
         className="lopes-skeleton-row-in space-y-1.5"
       >
-        <p className={twMerge(TITLE_CLS[size], "text-zinc-800 dark:text-zinc-200")}>
+        <p className={twMerge(TITLE_CLS[size], "text-foreground")}>
           {resolvedTitle}
         </p>
         {resolvedDescription && (
-          <p className={twMerge(DESC_CLS[size], "text-zinc-500 dark:text-zinc-400 leading-relaxed mx-auto")}>
+          <p className={twMerge(DESC_CLS[size], "text-muted-foreground leading-relaxed mx-auto")}>
             {resolvedDescription}
           </p>
         )}

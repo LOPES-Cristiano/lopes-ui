@@ -94,24 +94,24 @@ const ACTION_SIZE_CLS = {
 
 const MAIN_VARIANT_CLS = {
   primary:
-    "bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 hover:bg-indigo-500",
+    "bg-brand text-brand-foreground shadow-[var(--shadow-floating)] hover:bg-brand-hover active:bg-brand-active",
   dark:
-    "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-lg hover:bg-zinc-800 dark:hover:bg-zinc-200",
+    "bg-primary text-primary-foreground shadow-[var(--shadow-floating)] hover:bg-primary-hover active:bg-primary-active",
   light:
-    "bg-white text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 shadow-md hover:bg-zinc-50 dark:hover:bg-zinc-700",
+    "bg-surface text-foreground border border-border shadow-[var(--shadow-floating)] hover:bg-surface-hover hover:border-border-strong",
 };
 
 const ACTION_TONE_CLS: Record<NonNullable<SpeedDialAction["tone"]>, string> = {
   default:
-    "bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-700",
+    "bg-surface text-foreground border border-border hover:bg-surface-hover hover:border-border-strong",
   primary:
-    "bg-indigo-600 text-white border border-indigo-500 hover:bg-indigo-500",
+    "bg-brand text-brand-foreground border border-brand-border hover:bg-brand-hover",
   success:
-    "bg-emerald-600 text-white border border-emerald-500 hover:bg-emerald-500",
+    "bg-success text-success-foreground border border-success-border hover:bg-success-hover",
   warning:
-    "bg-amber-500 text-white border border-amber-400 hover:bg-amber-400",
+    "bg-warning text-warning-foreground border border-warning-border hover:bg-warning-hover",
   danger:
-    "bg-rose-600 text-white border border-rose-500 hover:bg-rose-500",
+    "bg-danger text-danger-foreground border border-danger-border hover:bg-danger-hover",
 };
 
 function renderIconNode(
@@ -200,7 +200,7 @@ export default function SpeedDial({
     <div
       ref={rootRef}
       {...(componentId ? { "data-component-id": componentId } : {})}
-      className={cn(POSITION_CLS[position], " inline-flex items-center", className)}
+      className={cn(POSITION_CLS[position], "inline-flex items-center", className)}
       onMouseEnter={
         trigger === "hover" && !effectiveDisabled ? () => setOpen(true) : undefined
       }
@@ -251,7 +251,7 @@ export default function SpeedDial({
               {action.label && (
                 <span
                   className={cn(
-                    "pointer-events-none whitespace-nowrap rounded-lg bg-zinc-900/95 px-2.5 py-1 text-xs font-medium text-white shadow-md dark:bg-zinc-100 dark:text-zinc-900 transition-opacity duration-150",
+                    "pointer-events-none whitespace-nowrap rounded-[var(--radius-control)] bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground shadow-[var(--shadow-floating)] transition-opacity duration-150",
                     isVertical
                       ? labelLeft
                         ? "absolute right-full mr-2.5"
@@ -268,6 +268,7 @@ export default function SpeedDial({
                 type="button"
                 role="menuitem"
                 aria-label={action.label}
+                tabIndex={isOpen ? 0 : -1}
                 disabled={actionDisabled}
                 {...(action.componentId ? { "data-component-id": action.componentId } : {})}
                 onClick={() => {
@@ -279,12 +280,12 @@ export default function SpeedDial({
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex items-center justify-center rounded-full shadow-md transition-[color,background-color,border-color,box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+                  "flex items-center justify-center rounded-full shadow-[var(--shadow-floating)] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   ACTION_SIZE_CLS[size],
                   ACTION_TONE_CLS[tone],
                   actionDisabled
                     ? "opacity-45 cursor-not-allowed"
-                    : "hover:scale-105 active:scale-95"
+                    : "cursor-pointer hover:scale-105 active:scale-95"
                 )}
               >
                 {renderIconNode(action.icon, null, iconPx - 2)}
@@ -306,12 +307,12 @@ export default function SpeedDial({
           setOpen(!isOpen);
         }}
         className={cn(
-          "inline-flex items-center justify-center rounded-full font-semibold transition-[color,background-color,border-color,box-shadow,opacity] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2",
+          "inline-flex items-center justify-center rounded-full font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           label ? EXTENDED_SIZE_CLS[size] : MAIN_SIZE_CLS[size],
           MAIN_VARIANT_CLS[variant],
           effectiveDisabled
             ? "opacity-50 cursor-not-allowed"
-            : "hover:scale-[1.03] active:scale-95"
+            : "cursor-pointer hover:scale-[1.03] active:scale-95"
         )}
       >
         <span

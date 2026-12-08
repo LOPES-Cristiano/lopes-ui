@@ -79,10 +79,10 @@ export type BackTopProps = Omit<FloatButtonProps, "onClick"> & {
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 const BADGE_COLOR_CLS = {
-  danger: "bg-red-600 text-white",
+  danger: "bg-danger text-danger-foreground",
   primary: "bg-primary text-primary-foreground",
-  success: "bg-emerald-600 text-white",
-  warning: "bg-amber-500 text-white",
+  success: "bg-success text-success-foreground",
+  warning: "bg-warning text-warning-foreground",
 } as const;
 
 function renderFloatIcon(
@@ -127,13 +127,17 @@ function FloatButtonBase({
   const effectiveDisabled = disabled || !hasPermission;
 
   const baseCls = twMerge(
-    "relative inline-flex flex-col items-center justify-center select-none transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer",
-    shape === "circle" ? "h-11 w-11 rounded-full" : "min-h-11 min-w-11 rounded-2xl px-2.5 py-1.5",
+    "relative inline-flex flex-col items-center justify-center select-none transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-[var(--shadow-floating)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    shape === "circle" ? "h-11 w-11 rounded-full" : "min-h-11 min-w-11 rounded-[var(--radius-card)] px-2.5 py-1.5",
     type === "primary"
       ? "bg-primary text-primary-foreground hover:bg-primary-hover active:scale-95"
-      : "border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-primary active:scale-95",
+      : "border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-border-strong hover:text-primary active:scale-95",
     floating && "fixed z-40",
-    effectiveDisabled && "opacity-50 pointer-events-none cursor-not-allowed",
+    effectiveDisabled
+      ? href
+        ? "opacity-50 pointer-events-none cursor-not-allowed"
+        : "opacity-50 cursor-not-allowed"
+      : "cursor-pointer",
     className
   );
 
@@ -150,7 +154,7 @@ function FloatButtonBase({
       {badge && (badge.dot || (badge.count !== undefined && badge.count > 0)) && (
         <span
           className={twMerge(
-            "absolute -right-1 -top-1 flex items-center justify-center rounded-full font-bold ring-2 ring-white dark:ring-zinc-950",
+            "absolute -right-1 -top-1 flex items-center justify-center rounded-full font-bold ring-2 ring-background",
             BADGE_COLOR_CLS[badge.color ?? "danger"],
             badge.dot ? "h-2.5 w-2.5" : "min-w-4.5 h-4.5 px-1 text-[10px]"
           )}
@@ -242,7 +246,7 @@ export function FloatButtonGroup({
     >
       <div
         className={twMerge(
-          "flex items-center gap-2.5 transition-[color,background-color,border-color,box-shadow,opacity] duration-200",
+          "flex items-center gap-2.5 transition-[transform,opacity] duration-200",
           direction === "up" ? "flex-col" : "flex-row",
           trigger
             ? isOpen
@@ -381,7 +385,7 @@ export function BackTop({
               strokeDasharray={circumference}
               strokeDashoffset={dashOffset}
               strokeLinecap="round"
-              className="text-primary transition-[color,background-color,border-color,box-shadow,opacity] duration-150"
+              className="text-primary transition-[stroke-dashoffset] duration-150"
             />
           </svg>
         )}

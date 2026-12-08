@@ -77,10 +77,10 @@ export default function Swap({
       onClick={handleToggle}
       style={effect === "flip" ? { perspective: "400px" } : undefined}
       className={cn(
-        "relative inline-grid place-content-center select-none rounded-lg p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+        "relative inline-grid place-content-center select-none rounded-[var(--radius-control)] p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         effectiveDisabled
           ? "opacity-50 cursor-not-allowed"
-          : "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800/70",
+          : "cursor-pointer hover:bg-surface-hover",
         className
       )}
       {...props}

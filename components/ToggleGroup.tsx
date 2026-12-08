@@ -25,16 +25,16 @@ const SIZE_CLS: Record<ToggleSize, string> = {
 
 const VARIANT_CLS: Record<ToggleVariant, { base: string; active: string }> = {
   default: {
-    base: "rounded-lg bg-transparent text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100",
-    active: "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-semibold shadow-2xs",
+    base: "rounded-[var(--radius-control)] bg-transparent text-muted-foreground hover:bg-surface-hover hover:text-foreground",
+    active: "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground font-semibold shadow-[var(--shadow-control)]",
   },
   outline: {
-    base: "rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100",
-    active: "border-indigo-500/60 bg-indigo-50/80 text-indigo-700 dark:border-indigo-500/60 dark:bg-indigo-950/50 dark:text-indigo-300 font-semibold shadow-2xs",
+    base: "rounded-[var(--radius-control)] border border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground hover:border-border-strong",
+    active: "border-brand-border bg-brand-soft text-brand-soft-foreground hover:bg-brand-soft hover:text-brand-soft-foreground hover:border-brand-border font-semibold shadow-[var(--shadow-control)]",
   },
   pills: {
-    base: "rounded-full bg-transparent text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100",
-    active: "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-zinc-100 font-semibold",
+    base: "rounded-full bg-transparent text-muted-foreground hover:bg-surface-hover hover:text-foreground",
+    active: "bg-surface text-foreground hover:bg-surface hover:text-foreground shadow-[var(--shadow-control)] font-semibold",
   },
 };
 
@@ -77,7 +77,7 @@ export function Toggle({
       disabled={effectiveDisabled}
       onClick={handleClick}
       className={cn(
-        "inline-flex items-center justify-center font-medium transition-[color,background-color,border-color,box-shadow,opacity] outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
+        "inline-flex items-center justify-center font-medium transition-[color,background-color,border-color,box-shadow,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer select-none",
         SIZE_CLS[size],
         VARIANT_CLS[variant].base,
         isPressed && VARIANT_CLS[variant].active,
@@ -227,7 +227,7 @@ export default function ToggleGroup({
         data-component-id={componentId}
         className={cn(
           "inline-flex flex-wrap items-center gap-1 max-w-full",
-          variant === "pills" && "rounded-2xl sm:rounded-full bg-zinc-100 dark:bg-zinc-800/80 p-1",
+          variant === "pills" && "rounded-2xl sm:rounded-full bg-surface-muted p-1",
           className,
         )}
       >
