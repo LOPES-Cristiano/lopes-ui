@@ -20,9 +20,11 @@ import {
   Eye,
   EyeOff,
   Group,
+  Laptop,
   Layers,
   Lock,
   Maximize2,
+  Monitor,
   Palette,
   Plus,
   RotateCcw,
@@ -30,6 +32,8 @@ import {
   Settings2,
   ShieldCheck,
   Sliders,
+  Smartphone,
+  Tablet,
   Trash2,
   Ungroup,
   Unlock,
@@ -54,6 +58,11 @@ import {
   ICON_SELECT_OPTIONS,
   resolveIcon,
 } from "./catalog-and-defaults";
+import {
+  EASY_DEVICE_PRESETS,
+  PAINT_BG_SWATCHES,
+  PAINT_BORDER_SWATCHES,
+} from "./easy-mode-config";
 import type {
   UIArtboardPresetId,
   UICanvasConfig,
@@ -81,6 +90,7 @@ function asBool(v: unknown, fallback = false): boolean {
 export interface UIBuilderInspectorProps {
   config: UICanvasConfig;
   selectedIds: string[];
+  experienceMode?: "easy" | "pro";
   onUpdateConfig: (updater: (prev: UICanvasConfig) => UICanvasConfig, commitHistory?: boolean) => void;
   onSelectIds: (ids: string[]) => void;
   onAlign: (mode: AlignMode, forceArtboard?: boolean) => void;
@@ -99,6 +109,7 @@ export interface UIBuilderInspectorProps {
 export default function UIBuilderInspector({
   config,
   selectedIds,
+  experienceMode = "pro",
   onUpdateConfig,
   onSelectIds,
   onAlign,
@@ -160,10 +171,149 @@ export default function UIBuilderInspector({
     });
   };
 
+  const isEasy = experienceMode === "easy";
+  const effectiveSingleTab = isEasy && singleTab === "geometry" ? "props" : singleTab;
+
   // ═══════════════════════════════════════════════════════════════════════════
-  // CASE 1: NO ELEMENT SELECTED -> ARTBOARD / LAYERS / PROJECT INSPECTOR
+  // CASE 1: NO ELEMENT SELECTED -> EASY PAGE SETTINGS or PRO ARTBOARD INSPECTOR
   // ═══════════════════════════════════════════════════════════════════════════
   if (selectedElements.length === 0) {
+    if (isEasy) {
+      const deviceIcons = {
+        desktop_erp: Monitor,
+        laptop: Laptop,
+        tablet: Tablet,
+        mobile: Smartphone,
+      } as const;
+
+      return (
+        <aside className="w-[88vw] max-w-80 lg:w-80 shrink-0 border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col h-full select-none">
+          <div className="p-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="h-6 w-6 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <Settings2 size={14} />
+              </span>
+              <div>
+                <h2 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 leading-none">
+                  Ajustes da Tela
+                </h2>
+                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  Clique em um bloco para editá-lo
+                </p>
+              </div>
+            </div>
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Fechar painel de ajustes"
+                className="h-7 w-7 rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+
+          <div className="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-5 text-xs">
+            {/* Device size visual cards */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+                Tamanho da Tela
+              </span>
+              <div className="grid grid-cols-2 gap-2">
+                {EASY_DEVICE_PRESETS.map((dev) => {
+                  const DevIcon = deviceIcons[dev.id as keyof typeof deviceIcons] || Monitor;
+                  const active = config.preset === dev.id;
+                  return (
+                    <button
+                      key={dev.id}
+                      type="button"
+                      onClick={() =>
+                        onUpdateConfig((prev) => ({
+                          ...prev,
+                          preset: dev.id,
+                          width: dev.width,
+                          height: dev.height,
+                        }))
+                      }
+                      className={cn(
+                        "rounded-xl border p-2.5 flex flex-col items-center gap-1 text-center transition-all cursor-pointer active:scale-95",
+                        active
+                          ? "border-indigo-500 bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-500/30"
+                          : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-indigo-300",
+                      )}
+                    >
+                      <DevIcon size={18} />
+                      <span className="text-xs font-semibold">{dev.label}</span>
+                      <span className="text-[10px] text-zinc-400">{dev.shortDesc}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Background color visual buttons */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+                Cor do Fundo da Tela
+              </span>
+              <div className="grid grid-cols-3 gap-2">
+                {(
+                  [
+                    { id: "white", label: "Branco", dotCls: "bg-white border-zinc-300" },
+                    { id: "slate", label: "Cinza Suave", dotCls: "bg-slate-100 border-slate-300" },
+                    { id: "zinc", label: "Cinza Claro", dotCls: "bg-zinc-200 border-zinc-400" },
+                  ] as const
+                ).map((bg) => {
+                  const active = config.background === bg.id;
+                  return (
+                    <button
+                      key={bg.id}
+                      type="button"
+                      onClick={() =>
+                        onUpdateConfig((prev) => ({ ...prev, background: bg.id }), false)
+                      }
+                      className={cn(
+                        "rounded-xl border p-2 flex flex-col items-center gap-1.5 transition-all cursor-pointer active:scale-95",
+                        active
+                          ? "border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-bold"
+                          : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-300",
+                      )}
+                    >
+                      <span className={cn("h-5 w-5 rounded-full border", bg.dotCls)} />
+                      <span className="text-[10px]">{bg.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Friendly guide box */}
+            <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/60 p-3 space-y-1.5 text-[11px] text-zinc-600 dark:text-zinc-300">
+              <p className="font-bold text-zinc-800 dark:text-zinc-100">Como montar sua tela:</p>
+              <p>1. Arraste blocos da esquerda para a tela.</p>
+              <p>2. Ou escolha uma forma na barra de cima e desenhe direto na tela.</p>
+              <p>3. Clique em qualquer bloco para mudar cor, texto ou tamanho.</p>
+            </div>
+
+            {config.elements.length > 0 && (
+              <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  fullWidth
+                  leftIcon={<Trash2 size={13} />}
+                  onClick={onClearCanvas}
+                >
+                  Limpar toda a tela ({config.elements.length})
+                </Button>
+              </div>
+            )}
+          </div>
+        </aside>
+      );
+    }
+
     const lockedCount = config.elements.filter((e) => e.locked).length;
     const hiddenCount = config.elements.filter((e) => e.hidden).length;
     const groupCount = new Set(config.elements.map((e) => e.groupId).filter(Boolean)).size;
@@ -1191,14 +1341,23 @@ export default function UIBuilderInspector({
           </div>
         </div>
 
-        {/* 3 Tabs */}
-        <div className="grid grid-cols-3 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 p-0.5 text-[11px] font-semibold">
-          {(
-            [
-              { id: "props", label: "Props & Dados", icon: Sliders },
-              { id: "geometry", label: "Geometria", icon: Maximize2 },
-              { id: "style", label: "Estilo", icon: Palette },
-            ] as const
+        {/* Tabs: 2 friendly tabs in Easy Mode, 3 full tabs in Pro Mode */}
+        <div
+          className={cn(
+            "grid rounded-lg bg-zinc-100 dark:bg-zinc-800/80 p-0.5 text-[11px] font-semibold",
+            isEasy ? "grid-cols-2" : "grid-cols-3",
+          )}
+        >
+          {(isEasy
+            ? ([
+                { id: "props", label: "Conteúdo", icon: Sliders },
+                { id: "style", label: "Aparência", icon: Palette },
+              ] as const)
+            : ([
+                { id: "props", label: "Props & Dados", icon: Sliders },
+                { id: "geometry", label: "Geometria", icon: Maximize2 },
+                { id: "style", label: "Estilo", icon: Palette },
+              ] as const)
           ).map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -1206,7 +1365,7 @@ export default function UIBuilderInspector({
               onClick={() => setSingleTab(id)}
               className={cn(
                 "rounded-md py-1.5 flex items-center justify-center gap-1 transition-colors duration-150 cursor-pointer",
-                singleTab === id
+                effectiveSingleTab === id
                   ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs"
                   : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
               )}
@@ -1220,17 +1379,19 @@ export default function UIBuilderInspector({
 
       {/* Scrollable Inspector Content */}
       <div className="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-4 text-xs">
-        {/* ─── TAB 1: PROPS & DADOS ───────────────────────────────────────── */}
-        {singleTab === "props" && (
+        {/* ─── TAB 1: PROPS & DADOS / CONTEÚDO ────────────────────────────── */}
+        {effectiveSingleTab === "props" && (
           <>
-            {/* RBAC Identifier */}
-            <TextField
-              size="sm"
-              label="Identificador RBAC (componentId)"
-              placeholder="app.modulo.acao"
-              value={el.componentId || ""}
-              onChange={(e) => updateSingleElement({ componentId: e.target.value }, false)}
-            />
+            {/* RBAC Identifier (Pro mode only) */}
+            {!isEasy && (
+              <TextField
+                size="sm"
+                label="Identificador RBAC (componentId)"
+                placeholder="app.modulo.acao"
+                value={el.componentId || ""}
+                onChange={(e) => updateSingleElement({ componentId: e.target.value }, false)}
+              />
+            )}
 
             {/* Type-specific Rich Editors */}
             {el.type === "container_panel" && (
@@ -3668,7 +3829,8 @@ export default function UIBuilderInspector({
               />
             )}
 
-            {/* Collapsible Power-User Raw Props JSON Editor (great for Kanban, TreeView, Table rows, etc.) */}
+            {/* Collapsible Power-User Raw Props JSON Editor (Pro mode only) */}
+            {!isEasy && (
             <div className="border-t border-zinc-100 dark:border-zinc-800 pt-3">
               <button
                 type="button"
@@ -3713,11 +3875,12 @@ export default function UIBuilderInspector({
                 </div>
               )}
             </div>
+            )}
           </>
         )}
 
         {/* ─── TAB 2: GEOMETRIA 2D ────────────────────────────────────────── */}
-        {singleTab === "geometry" && (
+        {effectiveSingleTab === "geometry" && (
           <>
             <div className="space-y-2.5">
               <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
@@ -3898,8 +4061,166 @@ export default function UIBuilderInspector({
           </>
         )}
 
-        {/* ─── TAB 3: ESTILO DO CONTAINER ─────────────────────────────────── */}
-        {singleTab === "style" && (
+        {/* ─── TAB 3: ESTILO DO CONTAINER / APARÊNCIA ─────────────────────── */}
+        {effectiveSingleTab === "style" && isEasy && (
+          <div className="space-y-5">
+            {/* Paint Background Swatches */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+                Cor de Fundo
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {PAINT_BG_SWATCHES.map((sw) => {
+                  const active = (st.background || "") === sw.value;
+                  return (
+                    <button
+                      key={sw.label}
+                      type="button"
+                      title={sw.label}
+                      aria-label={`Cor de fundo: ${sw.label}`}
+                      onClick={() => updateSingleStyle({ background: sw.value || undefined })}
+                      className={cn(
+                        "h-8 w-8 rounded-full border transition-transform hover:scale-110 cursor-pointer",
+                        sw.previewCls,
+                        active
+                          ? "ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-zinc-900 border-indigo-500"
+                          : "border-zinc-300 dark:border-zinc-600",
+                      )}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Paint Border Swatches */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+                Cor da Borda
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {PAINT_BORDER_SWATCHES.map((sw) => {
+                  const active = (st.borderColor || "") === sw.value;
+                  return (
+                    <button
+                      key={sw.label}
+                      type="button"
+                      title={sw.label}
+                      aria-label={`Cor da borda: ${sw.label}`}
+                      onClick={() =>
+                        updateSingleStyle({
+                          borderColor: sw.value || undefined,
+                          borderStyle: sw.value ? "solid" : "none",
+                          borderWidth: sw.value ? Math.max(1, st.borderWidth || 1) : 0,
+                        })
+                      }
+                      className={cn(
+                        "h-7 w-7 rounded-full border transition-transform hover:scale-110 cursor-pointer",
+                        sw.previewCls,
+                        active
+                          ? "ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-zinc-900 border-indigo-500"
+                          : "border-zinc-300 dark:border-zinc-600",
+                      )}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Rounded corners visual presets */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+                Cantos Arredondados
+              </span>
+              <div className="grid grid-cols-4 gap-1.5">
+                {[
+                  { label: "Reto", val: 0 },
+                  { label: "Suave", val: 8 },
+                  { label: "Redondo", val: 16 },
+                  { label: "Pílula", val: 28 },
+                ].map((opt) => (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    onClick={() => updateSingleStyle({ borderRadius: opt.val })}
+                    className={cn(
+                      "rounded-lg border py-1.5 text-[11px] font-semibold transition-all cursor-pointer active:scale-95",
+                      (st.borderRadius ?? 0) === opt.val
+                        ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300"
+                        : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-300",
+                    )}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Shadow visual presets */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200">
+                Sombra
+              </span>
+              <div className="grid grid-cols-4 gap-1.5">
+                {(
+                  [
+                    { label: "Sem", val: "none" },
+                    { label: "Leve", val: "sm" },
+                    { label: "Média", val: "md" },
+                    { label: "Forte", val: "xl" },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    onClick={() => updateSingleStyle({ shadow: opt.val })}
+                    className={cn(
+                      "rounded-lg border py-1.5 text-[11px] font-semibold transition-all cursor-pointer active:scale-95",
+                      (st.shadow || "none") === opt.val
+                        ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300"
+                        : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-300",
+                    )}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+              <Button
+                size="sm"
+                variant="ghost"
+                fullWidth
+                leftIcon={<RotateCcw size={13} />}
+                onClick={() => updateSingleElement({ style: undefined })}
+              >
+                Restaurar aparência padrão
+              </Button>
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  fullWidth
+                  leftIcon={<Copy size={13} />}
+                  onClick={onDuplicateSelected}
+                >
+                  Duplicar
+                </Button>
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  fullWidth
+                  leftIcon={<Trash2 size={13} />}
+                  onClick={onDeleteSelected}
+                >
+                  Apagar
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {effectiveSingleTab === "style" && !isEasy && (
           <>
             <div className="space-y-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
