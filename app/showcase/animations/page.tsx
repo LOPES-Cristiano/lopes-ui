@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { DemoCard, HR, PropsTable, SectionHeader } from "@/app/showcase/_shared";
+import { DemoCard, HR, PropsTable } from "@/app/showcase/_shared";
 import Accordion from "@/components/Accordion";
 import Alert from "@/components/Alert";
 import Badge from "@/components/Badge";
@@ -251,13 +251,7 @@ export default function AnimationsShowcasePage() {
   const currentTabIdx = FORM_MODAL_TABS.findIndex((t) => t.id === modalTab);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
-      <SectionHeader
-        label="Laboratório · Animações"
-        title="Animações Padrão (v1.5.0)"
-        description="A variante animated é o padrão da Lopes UI em Toast, Loading/Spin, DataTable, Drawer, Modal/FormModal, Button, Switch/Checkbox, Tabs, Progress, Accordion, ConfirmDialog, CommandMenu, Alert, Badge, Stepper e StatCard — com física de mola (motion/react), ícones vetoriais desenhados ao vivo, shimmers em onda diagonal e suporte completo a prefers-reduced-motion."
-      />
-
+    <div className="space-y-6">
       {/* ═══════════════════════════════════════════════════════════════════════
           1. TOASTS · ANIMATED
           ═══════════════════════════════════════════════════════════════════════ */}
