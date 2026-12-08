@@ -163,7 +163,7 @@ export default function Diff({
         }
       }}
       className={cn(
-        "group relative w-full overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+        "group relative w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-muted select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         aspectClassName,
         !effectiveDisabled &&
           (isHorizontal ? "cursor-ew-resize" : "cursor-ns-resize"),
@@ -192,14 +192,14 @@ export default function Diff({
 
       {/* Labels */}
       {beforeLabel && (
-        <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-md bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
+        <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-[var(--radius-control)] bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
           {beforeLabel}
         </span>
       )}
       {afterLabel && (
         <span
           className={cn(
-            "pointer-events-none absolute z-10 rounded-md bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs",
+            "pointer-events-none absolute z-10 rounded-[var(--radius-control)] bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs",
             isHorizontal ? "top-3 right-3" : "bottom-3 left-3"
           )}
         >
@@ -224,7 +224,7 @@ export default function Diff({
       >
         <div
           className={cn(
-            "flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-lg transition-transform duration-150 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200",
+            "flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-[var(--shadow-floating)] transition-transform duration-150",
             dragging ? "scale-110" : "group-hover:scale-105"
           )}
         >

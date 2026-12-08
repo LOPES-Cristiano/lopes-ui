@@ -64,10 +64,10 @@ const SIZE_CLS: Record<
 };
 
 const STATUS_DOT: Record<AvatarStatus, string> = {
-  online:  "bg-emerald-500",
-  away:    "bg-amber-400",
-  busy:    "bg-red-500",
-  offline: "bg-zinc-400",
+  online:  "bg-success",
+  away:    "bg-warning",
+  busy:    "bg-danger",
+  offline: "bg-muted-foreground/60",
 };
 
 // Consistent color from name/initials string
@@ -151,8 +151,8 @@ export default function Avatar({
           "flex items-center justify-center overflow-hidden font-semibold select-none",
           s.root,
           shapeCls,
-          ring && twMerge(s.ring, ringColor, "ring-offset-2 ring-offset-white dark:ring-offset-zinc-950"),
-          showImg ? "bg-zinc-100 dark:bg-zinc-800" : auto,
+          ring && twMerge(s.ring, ringColor, "ring-offset-2 ring-offset-background"),
+          showImg ? "bg-surface-muted" : auto,
           onClick && "cursor-pointer",
         )}
       >
@@ -175,7 +175,7 @@ export default function Avatar({
       {badge ? (
         <span
           className={twMerge(
-            "absolute flex items-center justify-center rounded-full ring-2 ring-white dark:ring-zinc-950",
+            "absolute flex items-center justify-center rounded-full ring-2 ring-background",
             s.statusPos,
           )}
         >
@@ -188,7 +188,7 @@ export default function Avatar({
             s.statusDot,
             s.statusPos,
             STATUS_DOT[status],
-            "ring-2 ring-white dark:ring-zinc-950",
+            "ring-2 ring-background",
           )}
           aria-label={status}
         />
@@ -210,7 +210,7 @@ export function AvatarGroup({ avatars, size = "md", shape = "circle", max = 4, c
       {visible.map((av, i) => (
         <div
           key={i}
-          className={twMerge("-ml-2 first:ml-0", s.ring, "ring-white dark:ring-zinc-950", shapeCls)}
+          className={twMerge("-ml-2 first:ml-0", s.ring, "ring-background", shapeCls)}
           style={{ zIndex: visible.length - i }}
         >
           <Avatar {...av} size={size} shape={av.shape ?? shape} />
@@ -239,7 +239,7 @@ export function AvatarGroupCount({
   return (
     <div
       className={twMerge(
-        "-ml-2 flex items-center justify-center font-bold bg-zinc-800 text-zinc-100 ring-2 ring-white dark:ring-zinc-950 select-none shadow-xs",
+        "-ml-2 flex items-center justify-center font-bold bg-primary text-primary-foreground ring-2 ring-background select-none shadow-[var(--shadow-control)]",
         s.root,
         s.text,
         shapeCls,

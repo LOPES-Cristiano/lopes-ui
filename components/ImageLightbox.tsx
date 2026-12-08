@@ -246,7 +246,7 @@ export default function ImageLightbox({
   };
 
   const toolbarBtnClass =
-    "inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 disabled:opacity-40 transition-colors cursor-pointer";
+    "inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer";
 
   const viewerContent = (
     <div
@@ -258,7 +258,7 @@ export default function ImageLightbox({
       className={twMerge(
         "flex flex-col text-zinc-100 overscroll-contain",
         inline
-          ? "relative h-[480px] w-full overflow-hidden rounded-2xl border border-border bg-zinc-950"
+          ? "relative h-[480px] w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-zinc-950"
           : "fixed inset-0 z-[9500] bg-zinc-950/92 backdrop-blur-md",
         !hasPermission && "opacity-60 pointer-events-none",
         className,
@@ -301,7 +301,7 @@ export default function ImageLightbox({
                 type="button"
                 aria-label="Redefinir zoom"
                 onClick={resetTransform}
-                className="min-w-13 rounded-lg px-2 py-1 font-mono text-xs font-semibold tabular-nums text-zinc-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 transition-colors cursor-pointer"
+                className="min-w-13 rounded-[var(--radius-control)] px-2 py-1 font-mono text-xs font-semibold tabular-nums text-zinc-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 transition-colors cursor-pointer"
               >
                 {Math.round(zoom * 100)}%
               </button>
@@ -366,7 +366,7 @@ export default function ImageLightbox({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Baixar arquivo"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 transition-colors cursor-pointer"
             >
               <Download size={16} />
             </a>
@@ -390,7 +390,7 @@ export default function ImageLightbox({
                 type="button"
                 aria-label="Fechar visualizador"
                 onClick={onClose}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 transition-colors cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -458,7 +458,7 @@ export default function ImageLightbox({
             <iframe
               src={safeCurrentSrc}
               title={currentItem.title || "Visualizador PDF"}
-              className="h-full w-full max-w-5xl rounded-xl border border-white/15 bg-white"
+              className="h-full w-full max-w-5xl rounded-[var(--radius-card)] border border-white/15 bg-white"
             />
           ) : null
         ) : safeCurrentSrc ? (
@@ -470,7 +470,7 @@ export default function ImageLightbox({
               transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom}) rotate(${rotation}deg) scaleX(${flippedX ? -1 : 1})`,
               transition: isDragging ? "none" : "transform 180ms cubic-bezier(0.22, 1, 0.36, 1)",
             }}
-            className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
+            className="max-h-full max-w-full rounded-[var(--radius-control)] object-contain shadow-[var(--shadow-overlay)]"
           />
         ) : null}
       </div>
@@ -490,9 +490,9 @@ export default function ImageLightbox({
                 aria-current={active ? "true" : undefined}
                 onClick={() => goTo(idx)}
                 className={twMerge(
-                  "relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 cursor-pointer",
+                  "relative h-12 w-16 shrink-0 overflow-hidden rounded-[var(--radius-control)] border-2 transition-[border-color,box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 cursor-pointer",
                   active
-                    ? "border-primary ring-2 ring-primary/40 opacity-100 scale-105"
+                    ? "border-brand ring-2 ring-brand/40 opacity-100 scale-105"
                     : "border-white/15 opacity-55 hover:opacity-90",
                 )}
               >

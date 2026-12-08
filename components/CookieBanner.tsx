@@ -190,13 +190,13 @@ export function CookieBanner({
       data-component-id={componentId || undefined}
       className={cn(
         'fixed bottom-4 left-4 right-4 md:left-6 md:right-6 lg:left-auto lg:right-6 lg:max-w-2xl z-[6000]',
-        'rounded-2xl border border-border bg-popover/95 text-popover-foreground backdrop-blur-xl shadow-2xl p-5',
+        'rounded-[var(--radius-overlay)] border border-border bg-popover/95 text-popover-foreground backdrop-blur-xl shadow-[var(--shadow-overlay)] p-5',
         'animate-in fade-in slide-in-from-bottom-3 duration-200 motion-reduce:animate-none',
         className,
       )}
     >
       <div className="flex items-start gap-3.5">
-        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-primary/10 text-primary">
           <Cookie size={20} />
         </div>
 
@@ -209,7 +209,7 @@ export function CookieBanner({
               type="button"
               onClick={handleRejectOptional}
               aria-label="Apenas cookies essenciais e fechar"
-              className="inline-flex min-h-7 min-w-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+              className="inline-flex min-h-7 min-w-7 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
             >
               <X size={15} />
             </button>
@@ -222,7 +222,7 @@ export function CookieBanner({
                 href={safePolicyHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-primary underline underline-offset-2 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                className="font-medium text-primary underline underline-offset-2 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-sm"
               >
                 {policyLabel}
               </a>
@@ -230,7 +230,7 @@ export function CookieBanner({
           </p>
 
           {allowCustomize && customizing && (
-            <div className="mt-4 space-y-2.5 rounded-xl border border-border bg-muted/40 p-3.5">
+            <div className="mt-4 space-y-2.5 rounded-[var(--radius-card)] border border-border bg-muted/40 p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold text-foreground">Essenciais</p>
@@ -280,7 +280,7 @@ export function CookieBanner({
               <button
                 type="button"
                 onClick={() => setCustomizing((prev) => !prev)}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--radius-control)] px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 <Settings2 size={14} />
                 {customizing ? 'Ocultar opções' : 'Personalizar'}
@@ -290,7 +290,7 @@ export function CookieBanner({
             <button
               type="button"
               onClick={handleRejectOptional}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
             >
               <ShieldOff size={14} />
               Apenas essenciais
@@ -300,7 +300,7 @@ export function CookieBanner({
               <button
                 type="button"
                 onClick={handleSaveCustom}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-opacity cursor-pointer"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--radius-control)] bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-[var(--shadow-control)] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-opacity cursor-pointer"
               >
                 <ShieldCheck size={14} />
                 Salvar preferências
@@ -309,7 +309,7 @@ export function CookieBanner({
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-opacity cursor-pointer"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--radius-control)] bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-[var(--shadow-control)] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-opacity cursor-pointer"
               >
                 <ShieldCheck size={14} />
                 Aceitar tudo

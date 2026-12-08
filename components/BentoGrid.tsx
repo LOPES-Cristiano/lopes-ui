@@ -105,10 +105,10 @@ export function BentoCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 sm:p-6 transition-[color,background-color,border-color,box-shadow,opacity] duration-300",
+        "group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border p-4 sm:p-6 transition-[color,background-color,border-color,box-shadow,opacity] duration-300",
         featured
-          ? "border-indigo-500/40 bg-gradient-to-br from-indigo-50/60 via-white to-white dark:from-indigo-950/30 dark:via-zinc-900 dark:to-zinc-900 shadow-sm hover:shadow-md hover:border-indigo-500/70"
-          : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm",
+          ? "border-brand-border bg-gradient-to-br from-brand-soft/60 via-surface to-surface shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-floating)] hover:border-brand/60"
+          : "border-border bg-surface text-surface-foreground hover:border-border-strong hover:shadow-[var(--shadow-card)]",
         COL_SPAN_MAP[colSpan],
         ROW_SPAN_MAP[rowSpan],
         className
@@ -116,7 +116,7 @@ export function BentoCard({
       {...props}
     >
       {/* Top visual slot */}
-      {header && <div className="mb-4 flex-1 min-h-0 overflow-hidden rounded-xl">{header}</div>}
+      {header && <div className="mb-4 flex-1 min-h-0 overflow-hidden rounded-[var(--radius-control)]">{header}</div>}
 
       {/* Content */}
       <div className="flex flex-col gap-2">
@@ -125,10 +125,10 @@ export function BentoCard({
             {Icon ? (
               <div
                 className={cn(
-                  "flex size-9 items-center justify-center rounded-lg border transition-transform duration-300 group-hover:scale-105",
+                  "flex size-9 items-center justify-center rounded-[var(--radius-control)] border transition-transform duration-300 group-hover:scale-105",
                   featured
-                    ? "border-indigo-200 bg-indigo-600 text-white dark:border-indigo-800"
-                    : "border-zinc-200/80 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200"
+                    ? "border-brand-border bg-brand text-brand-foreground"
+                    : "border-border bg-surface-muted text-foreground"
                 )}
               >
                 <Icon size={18} />
@@ -140,12 +140,12 @@ export function BentoCard({
           </div>
         )}
 
-        <h3 className="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h3 className="text-base font-bold tracking-tight text-foreground">
           {title}
         </h3>
 
         {description && (
-          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
             {description}
           </p>
         )}
@@ -158,7 +158,7 @@ export function BentoCard({
               <a
                 href={href}
                 onClick={onCtaClick}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-brand hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 <span>{cta ?? "Saiba mais"}</span>
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
@@ -167,7 +167,7 @@ export function BentoCard({
               <button
                 type="button"
                 onClick={onCtaClick}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-brand hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 <span>{cta ?? "Explorar"}</span>
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />

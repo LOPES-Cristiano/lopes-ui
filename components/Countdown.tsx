@@ -69,23 +69,23 @@ const SIZE_CLS: Record<
 
 const TONE_BOX_CLS: Record<CountdownTone, string> = {
   default:
-    "bg-zinc-50 text-zinc-900 dark:bg-zinc-800/80 dark:text-zinc-100 border border-zinc-200/90 dark:border-zinc-700/80 shadow-2xs",
+    "bg-surface-muted text-foreground border border-border shadow-[var(--shadow-control)]",
   primary:
-    "bg-indigo-50/80 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 shadow-2xs",
+    "bg-brand-soft text-brand-soft-foreground border border-brand-border shadow-[var(--shadow-control)]",
   success:
-    "bg-emerald-50/80 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70 shadow-2xs",
+    "bg-success-soft text-success-soft-foreground border border-success-border shadow-[var(--shadow-control)]",
   warning:
-    "bg-amber-50/80 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 shadow-2xs",
+    "bg-warning-soft text-warning-soft-foreground border border-warning-border shadow-[var(--shadow-control)]",
   danger:
-    "bg-rose-50/80 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/70 shadow-2xs",
+    "bg-danger-soft text-danger-soft-foreground border border-danger-border shadow-[var(--shadow-control)]",
 };
 
 const TONE_TEXT_CLS: Record<CountdownTone, string> = {
-  default: "text-zinc-900 dark:text-zinc-100",
-  primary: "text-indigo-600 dark:text-indigo-400",
-  success: "text-emerald-600 dark:text-emerald-400",
-  warning: "text-amber-600 dark:text-amber-400",
-  danger: "text-rose-600 dark:text-rose-400",
+  default: "text-foreground",
+  primary: "text-brand",
+  success: "text-success",
+  warning: "text-warning",
+  danger: "text-danger",
 };
 
 function computeParts(totalSec: number): CountdownTimeParts {
@@ -354,7 +354,7 @@ export default function Countdown({
               value={u.value}
               className={cn(s.digit, TONE_TEXT_CLS[tone])}
             />
-            <span className={cn("font-medium text-zinc-500 dark:text-zinc-400", s.label)}>
+            <span className={cn("font-medium text-muted-foreground", s.label)}>
               {u.label}
             </span>
           </span>
@@ -373,10 +373,10 @@ export default function Countdown({
         <div
           key={u.key}
           className={cn(
-            "flex flex-col items-center justify-center rounded-xl text-center transition-colors",
+            "flex flex-col items-center justify-center rounded-[var(--radius-card)] text-center transition-colors",
             s.box,
             variant === "cards"
-              ? "bg-zinc-900 text-white dark:bg-zinc-950 dark:text-zinc-50 shadow-md border border-zinc-800"
+              ? "bg-primary text-primary-foreground shadow-[var(--shadow-card)] border border-primary/80"
               : TONE_BOX_CLS[tone]
           )}
         >

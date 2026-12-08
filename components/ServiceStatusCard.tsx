@@ -70,35 +70,35 @@ const STATUS_CONFIG: Record<
 > = {
   operational: {
     label: "Operacional",
-    dot: "bg-emerald-500",
-    text: "text-emerald-600 dark:text-emerald-400",
+    dot: "bg-success",
+    text: "text-success",
     icon: CheckCircle2,
-    bar: "bg-emerald-400 dark:bg-emerald-500",
+    bar: "bg-success/80",
   },
   degraded: {
     label: "Degradado",
-    dot: "bg-amber-500",
-    text: "text-amber-600 dark:text-amber-400",
+    dot: "bg-warning",
+    text: "text-warning",
     icon: AlertTriangle,
-    bar: "bg-amber-400 dark:bg-amber-500",
+    bar: "bg-warning/80",
   },
   outage: {
     label: "Fora do ar",
-    dot: "bg-red-500",
-    text: "text-red-600 dark:text-red-400",
+    dot: "bg-danger",
+    text: "text-danger",
     icon: XCircle,
-    bar: "bg-red-400 dark:bg-red-500",
+    bar: "bg-danger/80",
   },
   maintenance: {
     label: "Manutenção",
-    dot: "bg-blue-400",
-    text: "text-blue-600 dark:text-blue-400",
+    dot: "bg-info",
+    text: "text-info",
     icon: Clock,
-    bar: "bg-blue-300 dark:bg-blue-600",
+    bar: "bg-info/70",
   },
   unknown: {
     label: "Desconhecido",
-    dot: "bg-zinc-400",
+    dot: "bg-muted-foreground/60",
     text: "text-muted-foreground",
     icon: AlertTriangle,
     bar: "bg-muted",
@@ -170,7 +170,7 @@ export function UptimeBar({
                     type="button"
                     aria-label={`${day.date}: ${cfg.label}${day.note ? ` — ${day.note}` : ""}`}
                     className={twMerge(
-                      "flex-1 h-5 rounded-[2px] transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border-none p-0",
+                      "flex-1 h-5 rounded-[2px] transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 border-none p-0 cursor-pointer",
                       cfg.bar,
                     )}
                   />
@@ -197,10 +197,10 @@ export function UptimeBar({
 function LatencyBadge({ ms }: { ms: number }) {
   const cls =
     ms < 200
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-success"
       : ms < 500
-      ? "text-amber-600 dark:text-amber-400"
-      : "text-red-600 dark:text-red-400";
+      ? "text-warning"
+      : "text-danger";
   return (
     <span className={twMerge("text-xs font-mono font-semibold tabular-nums", cls)}>
       {ms < 1000 ? `${ms}ms` : `${(ms / 1000).toFixed(1)}s`}
@@ -267,7 +267,7 @@ export default function ServiceStatusCard({
     <div
       data-component-id={componentId || undefined}
       className={twMerge(
-        "flex flex-col gap-4 rounded-2xl border border-border",
+        "flex flex-col gap-4 rounded-[var(--radius-card)] border border-border shadow-[var(--shadow-card)]",
         "bg-card text-card-foreground p-4 sm:p-5",
         className,
       )}
@@ -276,7 +276,7 @@ export default function ServiceStatusCard({
       <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2.5 sm:gap-3">
         <div className="flex items-center gap-3 min-w-0">
           {Icon && (
-            <div className="h-9 w-9 rounded-xl bg-muted flex items-center justify-center shrink-0 text-muted-foreground">
+            <div className="h-9 w-9 rounded-[var(--radius-control)] bg-muted flex items-center justify-center shrink-0 text-muted-foreground">
               <Icon size={18} strokeWidth={1.75} />
             </div>
           )}
@@ -289,7 +289,7 @@ export default function ServiceStatusCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Abrir status de ${name}`}
-                  className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+                  className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors"
                 >
                   <ExternalLink size={12} />
                 </a>
@@ -325,7 +325,7 @@ export default function ServiceStatusCard({
               aria-label="Atualizar status do serviço"
               onClick={handleRefresh}
               disabled={refreshing}
-              className="h-7 w-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors disabled:opacity-40 cursor-pointer"
+              className="h-7 w-7 flex items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <RefreshCw size={13} className={refreshing ? "animate-spin" : ""} />
             </button>
@@ -353,10 +353,10 @@ export default function ServiceStatusCard({
                 className={twMerge(
                   "text-xs font-mono font-semibold tabular-nums",
                   uptimePct >= 99.9
-                    ? "text-emerald-600 dark:text-emerald-400"
+                    ? "text-success"
                     : uptimePct >= 99
-                    ? "text-amber-600 dark:text-amber-400"
-                    : "text-red-600 dark:text-red-400",
+                    ? "text-warning"
+                    : "text-danger",
                 )}
               >
                 {uptimePct.toFixed(2)}%
@@ -383,7 +383,7 @@ export default function ServiceStatusCard({
                   <span
                     className={twMerge(
                       "mt-1 h-1.5 w-1.5 rounded-full shrink-0",
-                      resolved ? "bg-emerald-400" : "bg-amber-400 animate-pulse",
+                      resolved ? "bg-success" : "bg-warning animate-pulse",
                     )}
                   />
                   <div className="min-w-0">

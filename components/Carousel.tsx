@@ -54,10 +54,10 @@ function Dot({ active, onClick }: { active: boolean; onClick: () => void }) {
       onClick={onClick}
       aria-label={active ? "Slide atual" : "Ir para slide"}
       className={twMerge(
-        "rounded-full transition-[color,background-color,border-color,box-shadow,opacity] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 cursor-pointer",
+        "rounded-full transition-[width,background-color,box-shadow,opacity] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
         active
-          ? "w-5 h-2 bg-indigo-500"
-          : "w-2 h-2 bg-zinc-300 dark:bg-zinc-700 hover:bg-zinc-400",
+          ? "w-5 h-2 bg-brand"
+          : "w-2 h-2 bg-border-strong hover:bg-muted-foreground",
       )}
     />
   );
@@ -86,11 +86,11 @@ function Arrow({
       aria-label={dir === "prev" ? "Slide anterior" : "Próximo slide"}
       className={twMerge(
         "absolute z-10 flex h-9 w-9 items-center justify-center rounded-full cursor-pointer",
-        "bg-white/90 dark:bg-zinc-800/90 shadow-md border border-zinc-200 dark:border-zinc-700",
-        "text-zinc-600 dark:text-zinc-300 transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
-        "hover:bg-white dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 hover:shadow-lg",
+        "bg-surface/90 shadow-[var(--shadow-floating)] border border-border",
+        "text-muted-foreground transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
+        "hover:bg-surface hover:text-foreground",
         "disabled:opacity-30 disabled:cursor-not-allowed",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         isVert
           ? dir === "prev"
             ? "top-2 left-1/2 -translate-x-1/2"
@@ -219,7 +219,7 @@ export default function Carousel({
       tabIndex={0}
       onKeyDown={handleKeyDown}
       className={twMerge(
-        "relative w-full select-none outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded-xl",
+        "relative w-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-[var(--radius-card)]",
         className,
       )}
       aria-label={ariaLabel}
@@ -282,9 +282,9 @@ export default function Carousel({
 
       {/* Progress bar */}
       {showProgress && total > 1 && (
-        <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+        <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-surface-muted">
           <div
-            className="h-full rounded-full bg-indigo-500 transition-[width,height,transform,opacity,background-color,border-color,color,box-shadow] duration-300"
+            className="h-full rounded-full bg-brand transition-[width] duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -299,9 +299,9 @@ export default function Carousel({
               type="button"
               onClick={() => go(i)}
               className={twMerge(
-                "shrink-0 overflow-hidden rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer",
+                "shrink-0 overflow-hidden rounded-[var(--radius-control)] border-2 transition-[border-color,box-shadow,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
                 i === current
-                  ? "border-indigo-500 ring-2 ring-indigo-500/20 opacity-100"
+                  ? "border-brand ring-2 ring-brand/20 opacity-100"
                   : "border-transparent opacity-60 hover:opacity-90",
               )}
             >
@@ -326,7 +326,7 @@ export default function Carousel({
             </div>
           )}
           {counter && (
-            <span className="text-xs font-medium text-zinc-400 tabular-nums">
+            <span className="text-xs font-medium text-muted-foreground tabular-nums">
               {current + 1} / {total}
             </span>
           )}

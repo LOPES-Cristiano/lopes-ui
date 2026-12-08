@@ -50,12 +50,12 @@ const POSITION_CLS: Record<IndicatorPosition, string> = {
 };
 
 const TONE_CLS: Record<IndicatorTone, string> = {
-  default: "bg-zinc-800 text-white dark:bg-zinc-200 dark:text-zinc-900",
-  primary: "bg-indigo-600 text-white",
-  success: "bg-emerald-500 text-white",
-  warning: "bg-amber-500 text-white",
-  danger: "bg-rose-500 text-white",
-  info: "bg-sky-500 text-white",
+  default: "bg-primary text-primary-foreground",
+  primary: "bg-brand text-brand-foreground",
+  success: "bg-success text-success-foreground",
+  warning: "bg-warning text-warning-foreground",
+  danger: "bg-danger text-danger-foreground",
+  info: "bg-info text-info-foreground",
 };
 
 export default function Indicator({
@@ -98,7 +98,7 @@ export default function Indicator({
               )}
               <span
                 className={cn(
-                  "relative inline-flex items-center justify-center rounded-full font-bold leading-none ring-2 ring-white dark:ring-zinc-950 shadow-xs",
+                  "relative inline-flex items-center justify-center rounded-full font-bold leading-none ring-2 ring-background shadow-[var(--shadow-control)]",
                   TONE_CLS[tone],
                   isDot
                     ? "h-2.5 w-2.5"

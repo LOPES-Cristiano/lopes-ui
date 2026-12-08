@@ -154,21 +154,21 @@ const MONTH_NAMES = [
 const DAY_NAMES_FULL = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 const EVENT_COLORS: Record<string, string> = {
-  primary: "bg-blue-600",
-  success: "bg-emerald-500",
-  warning: "bg-amber-400",
-  danger: "bg-red-500",
-  info: "bg-sky-500",
-  default: "bg-zinc-400",
+  primary: "bg-brand",
+  success: "bg-success",
+  warning: "bg-warning",
+  danger: "bg-danger",
+  info: "bg-info",
+  default: "bg-muted-foreground",
 };
 
 const EVENT_CHIP_COLORS: Record<string, string> = {
-  primary: "bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300",
-  success: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300",
-  warning: "bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300",
-  danger: "bg-red-100 text-red-700 dark:bg-red-900/60 dark:text-red-300",
-  info: "bg-sky-100 text-sky-700 dark:bg-sky-900/60 dark:text-sky-300",
-  default: "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300",
+  primary: "bg-brand-soft text-brand-soft-foreground",
+  success: "bg-success-soft text-success-soft-foreground",
+  warning: "bg-warning-soft text-warning-soft-foreground",
+  danger: "bg-danger-soft text-danger-soft-foreground",
+  info: "bg-info-soft text-info-soft-foreground",
+  default: "bg-surface-muted text-muted-foreground",
 };
 
 const SIZE = {
@@ -450,16 +450,16 @@ export default function Calendar({
           aria-haspopup="listbox"
           aria-expanded={monthOpen}
           className={twMerge(
-            "flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white px-2.5 py-1.5 text-left font-semibold text-zinc-800 outline-none transition-colors hover:border-zinc-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 cursor-pointer",
+            "flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1.5 text-left font-semibold text-foreground transition-colors hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
             compact ? "w-[108px] sm:w-[118px]" : "w-[116px] sm:w-[144px]",
             eff.header,
           )}
         >
           <span className="min-w-0 flex-1 truncate">{MONTH_NAMES[viewMonth]}</span>
-          <ChevronDown size={13} className={twMerge("shrink-0 text-zinc-400 transition-transform", monthOpen && "rotate-180")} />
+          <ChevronDown size={13} className={twMerge("shrink-0 text-muted-foreground transition-transform", monthOpen && "rotate-180")} />
         </button>
         {monthOpen && (
-          <div className="absolute left-0 top-full z-[60] mt-1 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-700 dark:bg-zinc-900">
+          <div className="absolute left-0 top-full z-[60] mt-1 overflow-hidden rounded-[var(--radius-overlay)] border border-border bg-surface shadow-[var(--shadow-floating)]">
             <div ref={monthContainerRef} className="max-h-56 overflow-y-auto p-1">
               {MONTH_NAMES.map((month, index) => (
                 <button
@@ -472,10 +472,10 @@ export default function Calendar({
                     setMonthOpen(false);
                   }}
                   className={twMerge(
-                    "flex w-full items-center rounded-lg px-3 py-1.5 text-left text-xs transition-colors cursor-pointer",
+                    "flex w-full items-center rounded-[var(--radius-control)] px-3 py-1.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
                     index === viewMonth
-                      ? "bg-blue-600 text-white font-bold"
-                      : "text-zinc-700 hover:bg-blue-50 hover:text-blue-700 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-zinc-50",
+                      ? "bg-brand text-brand-foreground font-bold"
+                      : "text-foreground hover:bg-surface-hover",
                   )}
                 >
                   {month}
@@ -497,16 +497,16 @@ export default function Calendar({
           aria-haspopup="listbox"
           aria-expanded={yearOpen}
           className={twMerge(
-            "flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white px-2.5 py-1.5 text-left font-semibold text-zinc-800 outline-none transition-colors hover:border-zinc-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 cursor-pointer",
+            "flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1.5 text-left font-semibold text-foreground transition-colors hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
             compact ? "w-[72px] sm:w-[78px]" : "w-[80px] sm:w-[92px]",
             eff.header,
           )}
         >
           <span className="min-w-0 flex-1 truncate">{viewYear}</span>
-          <ChevronDown size={13} className={twMerge("shrink-0 text-zinc-400 transition-transform", yearOpen && "rotate-180")} />
+          <ChevronDown size={13} className={twMerge("shrink-0 text-muted-foreground transition-transform", yearOpen && "rotate-180")} />
         </button>
         {yearOpen && (
-          <div className="absolute right-0 top-full z-[60] mt-1 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-700 dark:bg-zinc-900">
+          <div className="absolute right-0 top-full z-[60] mt-1 overflow-hidden rounded-[var(--radius-overlay)] border border-border bg-surface shadow-[var(--shadow-floating)]">
             <div ref={yearContainerRef} className="max-h-56 overflow-y-auto p-1">
               {yearOptions.map((year) => (
                 <button
@@ -519,10 +519,10 @@ export default function Calendar({
                     setYearOpen(false);
                   }}
                   className={twMerge(
-                    "flex w-full items-center rounded-lg px-3 py-1.5 text-left text-xs transition-colors cursor-pointer",
+                    "flex w-full items-center rounded-[var(--radius-control)] px-3 py-1.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
                     year === viewYear
-                      ? "bg-blue-600 text-white font-bold"
-                      : "text-zinc-700 hover:bg-blue-50 hover:text-blue-700 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-zinc-50",
+                      ? "bg-brand text-brand-foreground font-bold"
+                      : "text-foreground hover:bg-surface-hover",
                   )}
                 >
                   {year}
@@ -549,7 +549,7 @@ export default function Calendar({
                 data-component-id={componentId ? `${componentId}.prev-month` : "erp.calendar.prev-month"}
                 type="button"
                 onClick={prevMonth}
-                className="shrink-0 rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+                className="shrink-0 rounded-[var(--radius-control)] p-1.5 text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                 aria-label="Mês anterior"
               >
                 <ChevronLeft size={16} />
@@ -560,7 +560,7 @@ export default function Calendar({
                 type="button"
                 onClick={nextMonth}
                 className={twMerge(
-                  "shrink-0 rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer",
+                  "shrink-0 rounded-[var(--radius-control)] p-1.5 text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
                   isDual && "md:invisible md:pointer-events-none",
                 )}
                 aria-label="Próximo mês"
@@ -571,14 +571,14 @@ export default function Calendar({
           ) : (
             <>
               <span className="w-7 shrink-0" aria-hidden="true" />
-              <div className={twMerge("flex items-center justify-center font-semibold text-zinc-800 dark:text-zinc-100", eff.header)}>
-                {MONTH_NAMES[mMonth]} <span className="ml-1 text-zinc-400 dark:text-zinc-500 font-medium">{mYear}</span>
+              <div className={twMerge("flex items-center justify-center font-semibold text-foreground", eff.header)}>
+                {MONTH_NAMES[mMonth]} <span className="ml-1 text-muted-foreground font-medium">{mYear}</span>
               </div>
               <button
                 data-component-id={componentId ? `${componentId}.next-month-2` : "erp.calendar.next-month-2"}
                 type="button"
                 onClick={nextMonth}
-                className="shrink-0 rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+                className="shrink-0 rounded-[var(--radius-control)] p-1.5 text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                 aria-label="Próximo mês"
               >
                 <ChevronRight size={16} />
@@ -589,9 +589,9 @@ export default function Calendar({
 
         {/* ── Day headers ── */}
         <div className={twMerge("grid mb-1", showWeekNumbers ? "grid-cols-[auto_repeat(7,minmax(0,1fr))]" : "grid-cols-7")}>
-          {showWeekNumbers && <div className={twMerge("text-center font-medium text-zinc-300 dark:text-zinc-600 pb-1", eff.dayLabel)} />}
+          {showWeekNumbers && <div className={twMerge("text-center font-medium text-muted-foreground/60 pb-1", eff.dayLabel)} />}
           {dayHeaders.map((d) => (
-            <div key={d} className={twMerge("text-center font-bold text-zinc-400 dark:text-zinc-500 pb-1", eff.dayLabel)}>
+            <div key={d} className={twMerge("text-center font-bold text-muted-foreground pb-1", eff.dayLabel)}>
               {d}
             </div>
           ))}
@@ -607,7 +607,7 @@ export default function Calendar({
                 className={twMerge("grid gap-x-0", showWeekNumbers ? "grid-cols-[auto_repeat(7,minmax(0,1fr))]" : "grid-cols-7")}
               >
                 {showWeekNumbers && (
-                  <div className={twMerge("flex items-center justify-center pr-1 text-zinc-300 dark:text-zinc-600 font-mono", eff.dayLabel)}>
+                  <div className={twMerge("flex items-center justify-center pr-1 text-muted-foreground/60 font-mono", eff.dayLabel)}>
                     {weekNum}
                   </div>
                 )}
@@ -632,9 +632,9 @@ export default function Calendar({
                       className={twMerge(
                         "relative flex flex-col items-center px-0.5",
                         eventDisplay === "chip" ? "pb-1" : "",
-                        inRange && "bg-blue-50/90 dark:bg-blue-950/45",
-                        isEffectiveStart && !isSameStartAndEnd && (inRange || range[1] || hoverDate) && "bg-gradient-to-r from-transparent via-blue-50/90 to-blue-50/90 dark:via-blue-950/45 dark:to-blue-950/45 rounded-l-xl",
-                        isEffectiveEnd && !isSameStartAndEnd && "bg-gradient-to-l from-transparent via-blue-50/90 to-blue-50/90 dark:via-blue-950/45 dark:to-blue-950/45 rounded-r-xl",
+                        inRange && "bg-brand-soft",
+                        isEffectiveStart && !isSameStartAndEnd && (inRange || range[1] || hoverDate) && "bg-gradient-to-r from-transparent via-brand-soft to-brand-soft rounded-l-[var(--radius-control)]",
+                        isEffectiveEnd && !isSameStartAndEnd && "bg-gradient-to-l from-transparent via-brand-soft to-brand-soft rounded-r-[var(--radius-control)]",
                       )}
                       onMouseEnter={() => rangeMode && setHoverDate(date)}
                       onMouseLeave={() => rangeMode && setHoverDate(null)}
@@ -645,18 +645,18 @@ export default function Calendar({
                         onClick={() => handleDayClick(date)}
                         disabled={disabled}
                         className={twMerge(
-                          "relative z-10 flex aspect-square items-center justify-center rounded-xl font-bold transition-[color,background-color,border-color,box-shadow,opacity] tabular-nums",
+                          "relative z-10 flex aspect-square items-center justify-center rounded-[var(--radius-control)] font-bold transition-[color,background-color,border-color,box-shadow,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 tabular-nums",
                           fillWidth ? "w-full h-auto" : eff.cell,
                           disabled ? "opacity-25 cursor-not-allowed" : "cursor-pointer",
                           isHighlighted
-                            ? "bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm shadow-blue-500/25"
+                            ? "bg-brand text-brand-foreground shadow-[var(--shadow-control)]"
                             : isToday
-                              ? "border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-black"
+                              ? "border-2 border-brand text-brand font-black"
                               : inRange
-                                ? "text-blue-800 dark:text-blue-200 hover:bg-blue-100/80 dark:hover:bg-blue-900/50"
+                                ? "text-brand-soft-foreground hover:bg-brand-soft/80"
                                 : isCurrentMonth
-                                  ? "text-zinc-800 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                                  : "text-zinc-300 dark:text-zinc-600 hover:bg-zinc-50 dark:hover:bg-zinc-900",
+                                  ? "text-foreground hover:bg-surface-hover"
+                                  : "text-muted-foreground/45 hover:bg-surface-hover",
                         )}
                       >
                         {dayNum}
@@ -688,7 +688,7 @@ export default function Calendar({
                               </div>
                             ))}
                             {dayEvents.length > 2 && (
-                              <div className={twMerge("text-center text-zinc-400 font-medium", s.chip)}>
+                              <div className={twMerge("text-center text-muted-foreground font-medium", s.chip)}>
                                 +{dayEvents.length - 2}
                               </div>
                             )}
@@ -721,8 +721,8 @@ export default function Calendar({
     >
       {/* Optional Presets Sidebar */}
       {presets && presets.length > 0 && (
-        <div className="flex sm:flex-col gap-1 border-b sm:border-b-0 sm:border-r border-zinc-200 dark:border-zinc-800 pb-2 sm:pb-0 sm:pr-3 overflow-x-auto sm:min-w-[148px]">
-          <p className="hidden sm:block px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        <div className="flex sm:flex-col gap-1 border-b sm:border-b-0 sm:border-r border-border pb-2 sm:pb-0 sm:pr-3 overflow-x-auto sm:min-w-[148px]">
+          <p className="hidden sm:block px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
             Atalhos rápidos
           </p>
           {presets.map((preset, idx) => {
@@ -733,10 +733,10 @@ export default function Calendar({
                 type="button"
                 onClick={() => handlePresetClick(preset)}
                 className={twMerge(
-                  "whitespace-nowrap rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer",
+                  "whitespace-nowrap rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
                   active
-                    ? "bg-blue-50 text-blue-700 font-semibold border border-blue-200/80 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30"
-                    : "font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                    ? "bg-brand-soft text-brand-soft-foreground font-semibold border border-brand-border"
+                    : "font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground",
                 )}
               >
                 {preset.label}
@@ -755,22 +755,22 @@ export default function Calendar({
 
         {/* ── Range Selection Feedback Footer ── */}
         {rangeMode && showRangeFooter && (
-          <div className="mt-2.5 pt-2 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 px-1 text-[11px] text-zinc-500 dark:text-zinc-400">
+          <div className="mt-2.5 pt-2 border-t border-border flex items-center justify-between gap-2 px-1 text-[11px] text-muted-foreground">
             {range[0] && range[1] ? (
               <>
-                <span className="font-medium text-zinc-700 dark:text-zinc-200 tabular-nums">
-                  {formatPtBr(range[0])} <span className="text-zinc-400 mx-0.5">→</span> {formatPtBr(range[1])}
+                <span className="font-medium text-foreground tabular-nums">
+                  {formatPtBr(range[0])} <span className="text-muted-foreground mx-0.5">→</span> {formatPtBr(range[1])}
                 </span>
-                <span className="rounded-md bg-blue-50 dark:bg-blue-500/10 px-2 py-0.5 font-semibold text-blue-700 dark:text-blue-300 tabular-nums">
+                <span className="rounded-[var(--radius-control)] bg-brand-soft px-2 py-0.5 font-semibold text-brand-soft-foreground tabular-nums">
                   {diffDaysInclusive(range[0], range[1])} {diffDaysInclusive(range[0], range[1]) === 1 ? "dia" : "dias"}
                 </span>
               </>
             ) : range[0] ? (
               <>
-                <span className="font-medium text-blue-600 dark:text-blue-400 tabular-nums">
+                <span className="font-medium text-brand tabular-nums">
                   Início: {formatPtBr(range[0])}
                 </span>
-                <span className="animate-pulse font-medium text-amber-600 dark:text-amber-400">
+                <span className="animate-pulse font-medium text-warning-soft-foreground">
                   Selecione a data final
                 </span>
               </>

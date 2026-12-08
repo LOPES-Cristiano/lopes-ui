@@ -394,15 +394,15 @@ export type BadgeRibbonProps = {
 };
 
 const RIBBON_COLORS: Record<BadgeVariant, { bg: string; fold: string }> = {
-  default:   { bg: "bg-primary text-primary-foreground",       fold: "text-zinc-900" },
-  neutral:   { bg: "bg-primary text-primary-foreground",       fold: "text-zinc-900" },
-  secondary: { bg: "bg-secondary text-secondary-foreground",   fold: "text-zinc-500" },
-  outline:   { bg: "bg-zinc-800 text-white",                   fold: "text-zinc-950" },
-  primary:   { bg: "bg-brand text-brand-foreground",           fold: "text-indigo-900" },
-  success:   { bg: "bg-success text-success-foreground",       fold: "text-emerald-900" },
-  warning:   { bg: "bg-warning text-warning-foreground",       fold: "text-amber-900" },
-  danger:    { bg: "bg-destructive text-destructive-foreground", fold: "text-red-900" },
-  info:      { bg: "bg-info text-info-foreground",             fold: "text-sky-900" },
+  default:   { bg: "bg-primary text-primary-foreground",       fold: "text-foreground/75" },
+  neutral:   { bg: "bg-primary text-primary-foreground",       fold: "text-foreground/75" },
+  secondary: { bg: "bg-secondary text-secondary-foreground",   fold: "text-muted-foreground" },
+  outline:   { bg: "bg-primary text-primary-foreground",       fold: "text-foreground/75" },
+  primary:   { bg: "bg-brand text-brand-foreground",           fold: "text-brand-active" },
+  success:   { bg: "bg-success text-success-foreground",       fold: "text-success-hover" },
+  warning:   { bg: "bg-warning text-warning-foreground",       fold: "text-warning-hover" },
+  danger:    { bg: "bg-destructive text-destructive-foreground", fold: "text-danger-hover" },
+  info:      { bg: "bg-info text-info-foreground",             fold: "text-info-hover" },
   violet:    { bg: "bg-violet-600 text-white",                 fold: "text-violet-900" },
   pink:      { bg: "bg-pink-600 text-white",                   fold: "text-pink-900" },
   orange:    { bg: "bg-orange-500 text-white",                 fold: "text-orange-800" },
@@ -435,7 +435,7 @@ export function BadgeRibbon({
       >
         <div
           className={cn(
-            "px-2.5 py-1 text-[11px] font-semibold leading-none tracking-tight shadow-sm",
+            "px-2.5 py-1 text-[11px] font-semibold leading-none tracking-tight shadow-[var(--shadow-control)]",
             isStart ? "rounded-r-md rounded-tl-sm" : "rounded-l-md rounded-tr-sm",
             c.bg,
             ribbonClassName,

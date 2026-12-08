@@ -121,7 +121,7 @@ export default function Spoiler({
           onClick={toggle}
           disabled={!hasPermission}
           className={twMerge(
-            "mt-2 inline-flex w-fit items-center gap-1 rounded-md text-xs font-semibold text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer disabled:pointer-events-none",
+            "mt-2 inline-flex w-fit items-center gap-1 rounded-[var(--radius-control)] text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer disabled:cursor-not-allowed disabled:pointer-events-none",
             controlClassName,
           )}
         >

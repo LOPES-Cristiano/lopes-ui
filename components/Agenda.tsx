@@ -105,30 +105,30 @@ function formatGroupLabel(date: Date, today: Date, mode: AgendaProps["dateFormat
 }
 
 const COLOR_BAR: Record<AgendaEventColor, string> = {
-  primary: "bg-indigo-500",
-  success: "bg-emerald-500",
-  warning: "bg-amber-400",
-  danger:  "bg-red-500",
-  info:    "bg-sky-500",
-  default: "bg-zinc-300 dark:bg-zinc-600",
+  primary: "bg-brand",
+  success: "bg-success",
+  warning: "bg-warning",
+  danger:  "bg-danger",
+  info:    "bg-info",
+  default: "bg-border-strong",
 };
 
 const COLOR_BG: Record<AgendaEventColor, string> = {
-  primary: "bg-indigo-50 dark:bg-indigo-950/30 hover:bg-indigo-100/60 dark:hover:bg-indigo-950/50",
-  success: "bg-emerald-50 dark:bg-emerald-950/30 hover:bg-emerald-100/60 dark:hover:bg-emerald-950/50",
-  warning: "bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100/60 dark:hover:bg-amber-950/50",
-  danger:  "bg-red-50 dark:bg-red-950/30 hover:bg-red-100/60 dark:hover:bg-red-950/50",
-  info:    "bg-sky-50 dark:bg-sky-950/30 hover:bg-sky-100/60 dark:hover:bg-sky-950/50",
-  default: "bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800",
+  primary: "bg-brand-soft hover:bg-brand-soft/80",
+  success: "bg-success-soft hover:bg-success-soft/80",
+  warning: "bg-warning-soft hover:bg-warning-soft/80",
+  danger:  "bg-danger-soft hover:bg-danger-soft/80",
+  info:    "bg-info-soft hover:bg-info-soft/80",
+  default: "bg-surface hover:bg-surface-hover border-border/60",
 };
 
 const COLOR_ICON: Record<AgendaEventColor, string> = {
-  primary: "text-indigo-600 dark:text-indigo-400",
-  success: "text-emerald-600 dark:text-emerald-400",
-  warning: "text-amber-600 dark:text-amber-400",
-  danger:  "text-red-600 dark:text-red-400",
-  info:    "text-sky-600 dark:text-sky-400",
-  default: "text-zinc-500 dark:text-zinc-400",
+  primary: "text-brand",
+  success: "text-success",
+  warning: "text-warning",
+  danger:  "text-danger",
+  info:    "text-info",
+  default: "text-muted-foreground",
 };
 
 const STATUS_STYLE: Record<NonNullable<AgendaEventStatus>, string> = {
@@ -141,14 +141,14 @@ const STATUS_STYLE: Record<NonNullable<AgendaEventStatus>, string> = {
 
 function AttendeeAvatar({ att }: { att: AgendaAttendee }) {
   const rsvpRing =
-    att.status === "accepted"  ? "ring-2 ring-emerald-400" :
-    att.status === "declined"  ? "ring-2 ring-red-400" :
+    att.status === "accepted"  ? "ring-2 ring-success" :
+    att.status === "declined"  ? "ring-2 ring-danger" :
     "";
   return (
     <span
       title={att.name}
       className={twMerge(
-        "inline-flex items-center justify-center w-5 h-5 rounded-full bg-indigo-200 dark:bg-indigo-800 text-[9px] font-bold text-indigo-700 dark:text-indigo-200 shrink-0",
+        "inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-soft text-[9px] font-bold text-brand-soft-foreground shrink-0",
         rsvpRing,
       )}
     >
@@ -217,7 +217,7 @@ export default function Agenda({
     return (
       <div
         data-component-id={componentId}
-        className={twMerge("flex flex-col items-center justify-center py-12 text-zinc-400 dark:text-zinc-500 text-sm", className)}
+        className={twMerge("flex flex-col items-center justify-center py-12 text-muted-foreground text-sm", className)}
         >
         <Clock size={28} className="mb-2 opacity-40" />
         {emptyMessage}
@@ -235,11 +235,11 @@ export default function Agenda({
           {/* Day label */}
           <div className="flex items-center gap-2 mb-2">
             <div className={twMerge(
-              "flex-shrink-0 flex items-center justify-center rounded-lg font-bold tabular-nums",
+              "flex-shrink-0 flex items-center justify-center rounded-[var(--radius-control)] font-bold tabular-nums",
               size === "sm" ? "w-7 h-7 text-xs" : size === "lg" ? "w-10 h-10 text-base" : "w-8 h-8 text-sm",
               isSameDay(day, today)
-                ? "bg-indigo-600 text-white"
-                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200",
+                ? "bg-brand text-brand-foreground"
+                : "bg-surface-muted text-foreground",
             )}>
               {day.getDate()}
             </div>
@@ -247,12 +247,12 @@ export default function Agenda({
               "font-semibold",
               headerSize,
               isSameDay(day, today)
-                ? "text-indigo-600 dark:text-indigo-400"
-                : "text-zinc-500 dark:text-zinc-400",
+                ? "text-brand"
+                : "text-muted-foreground",
             )}>
               {formatGroupLabel(day, today, dateFormat)}
             </span>
-            <div className="flex-1 h-px bg-zinc-100 dark:bg-zinc-800" />
+            <div className="flex-1 h-px bg-border" />
           </div>
 
           {/* Events */}
@@ -278,10 +278,10 @@ export default function Agenda({
                     }
                   }}
                   className={twMerge(
-                    "flex items-start gap-3 rounded-xl border border-transparent transition-colors",
+                    "flex items-start gap-3 rounded-[var(--radius-card)] border border-transparent transition-colors",
                     padding,
                     COLOR_BG[color],
-                    ev.onClick ? "cursor-pointer" : "",
+                    ev.onClick ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40" : "",
                     statusClass,
                   )}
                 >
@@ -294,7 +294,7 @@ export default function Agenda({
                       <Icon size={size === "lg" ? 18 : 14} strokeWidth={1.75} />
                     </div>
                   ) : showTime && (ev.startTime || ev.allDay) ? (
-                    <div className={twMerge("shrink-0 tabular-nums text-zinc-400 dark:text-zinc-500 mt-px font-medium w-14 text-right", metaSize)}>
+                    <div className={twMerge("shrink-0 tabular-nums text-muted-foreground mt-px font-medium w-14 text-right", metaSize)}>
                       {ev.allDay ? "dia todo" : ev.startTime}
                     </div>
                   ) : null}
@@ -302,18 +302,18 @@ export default function Agenda({
                   {/* Content */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <span className={twMerge("font-semibold text-zinc-800 dark:text-zinc-100 leading-snug", titleSize)}>
+                      <span className={twMerge("font-semibold text-foreground leading-snug", titleSize)}>
                         {ev.title}
                       </span>
                       {showTime && ev.startTime && ev.endTime && (
-                        <span className={twMerge("shrink-0 text-zinc-400 dark:text-zinc-500 whitespace-nowrap", metaSize)}>
+                        <span className={twMerge("shrink-0 text-muted-foreground whitespace-nowrap", metaSize)}>
                           {ev.startTime}–{ev.endTime}
                         </span>
                       )}
                     </div>
 
                     {ev.description && (
-                      <p className={twMerge("text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug line-clamp-2", metaSize)}>
+                      <p className={twMerge("text-muted-foreground mt-0.5 leading-snug line-clamp-2", metaSize)}>
                         {ev.description}
                       </p>
                     )}
@@ -321,20 +321,20 @@ export default function Agenda({
                     {(showLocation && ev.location) || (showAttendees && ev.attendees?.length) ? (
                       <div className={twMerge("flex flex-wrap items-center gap-3 mt-1.5", metaSize)}>
                         {showLocation && ev.location && (
-                          <span className="flex items-center gap-1 text-zinc-400 dark:text-zinc-500">
+                          <span className="flex items-center gap-1 text-muted-foreground">
                             <MapPin size={10} strokeWidth={2} />
                             {ev.location}
                           </span>
                         )}
                         {showAttendees && ev.attendees && ev.attendees.length > 0 && (
-                          <span className="flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500">
+                          <span className="flex items-center gap-1.5 text-muted-foreground">
                             <Users size={10} strokeWidth={2} />
                             <span className="flex items-center -space-x-1">
                               {ev.attendees.slice(0, 4).map((att, i) => (
                                 <AttendeeAvatar key={i} att={att} />
                               ))}
                               {ev.attendees.length > 4 && (
-                                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-zinc-200 dark:bg-zinc-700 text-[9px] font-bold text-zinc-500 dark:text-zinc-300">
+                                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-surface-muted text-[9px] font-bold text-muted-foreground">
                                   +{ev.attendees.length - 4}
                                 </span>
                               )}

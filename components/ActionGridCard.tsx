@@ -59,7 +59,7 @@ const TILE_COLOR_CLS: Record<ActionTileColor, string> = {
   teal: "bg-teal-50 text-teal-600 dark:bg-teal-950/50 dark:text-teal-400",
   orange: "bg-orange-50 text-orange-600 dark:bg-orange-950/50 dark:text-orange-400",
   pink: "bg-pink-50 text-pink-600 dark:bg-pink-950/50 dark:text-pink-400",
-  zinc: "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400",
+  zinc: "bg-surface-muted text-muted-foreground",
 };
 
 const COLS_MAP: Record<2 | 3 | 4, string> = {
@@ -103,7 +103,7 @@ export default function ActionGridCard({
     <div
       {...(componentId ? { "data-component-id": componentId } : {})}
       className={twMerge(
-        "flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 text-surface-foreground shadow-xs",
+        "flex flex-col gap-4 rounded-[var(--radius-card)] border border-border bg-surface p-5 text-surface-foreground shadow-[var(--shadow-card)]",
         !hasRootPermission && "opacity-60 pointer-events-none",
         className,
       )}
@@ -125,11 +125,11 @@ export default function ActionGridCard({
           const tileInner = (
             <div
               className={twMerge(
-                "group/tile relative flex flex-col items-center justify-center rounded-xl border border-transparent bg-muted/45 text-center transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
+                "group/tile relative flex flex-col items-center justify-center rounded-[var(--radius-control)] border border-transparent bg-muted/45 text-center transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-150",
                 size === "sm" ? "gap-1.5 p-3" : "gap-2 p-4",
                 item.disabled
                   ? "opacity-45 cursor-not-allowed"
-                  : "cursor-pointer hover:border-border hover:bg-surface hover:shadow-md hover:shadow-zinc-900/5 dark:hover:shadow-black/25 hover:-translate-y-0.5 active:translate-y-0",
+                  : "cursor-pointer hover:border-border hover:bg-surface hover:shadow-[var(--shadow-card)] hover:-translate-y-0.5 active:translate-y-0",
               )}
             >
               {item.badge && (
@@ -140,7 +140,7 @@ export default function ActionGridCard({
 
               <div
                 className={twMerge(
-                  "flex items-center justify-center rounded-xl transition-transform duration-150 group-hover/tile:scale-105",
+                  "flex items-center justify-center rounded-[var(--radius-control)] transition-transform duration-150 group-hover/tile:scale-105",
                   size === "sm" ? "h-9 w-9" : "h-11 w-11",
                   TILE_COLOR_CLS[color],
                 )}
@@ -175,7 +175,7 @@ export default function ActionGridCard({
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
                 onClick={() => item.onClick?.()}
-                className="block rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="block rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 {tileInner}
               </a>
@@ -189,7 +189,7 @@ export default function ActionGridCard({
               {...(item.componentId ? { "data-component-id": item.componentId } : {})}
               disabled={item.disabled}
               onClick={item.disabled ? undefined : item.onClick}
-              className="block w-full rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="block w-full rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed"
             >
               {tileInner}
             </button>
@@ -268,7 +268,7 @@ export function SwitchesCard({
     <div
       {...(componentId ? { "data-component-id": componentId } : {})}
       className={twMerge(
-        "flex flex-col rounded-2xl border border-border bg-surface p-5 text-surface-foreground shadow-xs",
+        "flex flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5 text-surface-foreground shadow-[var(--shadow-card)]",
         !hasRootPermission && "opacity-60 pointer-events-none",
         className,
       )}
@@ -276,7 +276,7 @@ export function SwitchesCard({
       {/* Header */}
       <div className="flex items-start gap-3 pb-4">
         {HeaderIcon && (
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-primary/10 text-primary">
             <HeaderIcon size={18} />
           </div>
         )}
@@ -340,16 +340,16 @@ export function SwitchesCard({
                   handleToggle(item);
                 }}
                 className={twMerge(
-                  "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                  checked ? "bg-primary" : "bg-zinc-200 dark:bg-zinc-700",
+                  "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+                  checked ? "bg-primary" : "bg-border-strong",
                   isDisabled ? "cursor-not-allowed" : "cursor-pointer",
                 )}
               >
                 <span
                   aria-hidden="true"
                   className={twMerge(
-                    "pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-sm ring-0 transition-transform duration-150",
-                    checked ? "translate-x-5" : "translate-x-0",
+                    "pointer-events-none inline-block h-5 w-5 rounded-full shadow-[var(--shadow-control)] ring-0 transition-transform duration-150",
+                    checked ? "translate-x-5 bg-primary-foreground" : "translate-x-0 bg-surface",
                   )}
                 />
               </button>

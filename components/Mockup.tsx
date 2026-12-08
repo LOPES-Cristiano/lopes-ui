@@ -25,13 +25,13 @@ export function BrowserMockup({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm",
+        "overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface shadow-[var(--shadow-card)]",
         className
       )}
       {...props}
     >
       {/* Browser Top Toolbar */}
-      <div className="flex items-center gap-2 sm:gap-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-800/60 px-3 sm:px-4 py-2 sm:py-2.5">
+      <div className="flex items-center gap-2 sm:gap-3 border-b border-border bg-surface-muted px-3 sm:px-4 py-2 sm:py-2.5">
         <div className="flex items-center gap-1.5 shrink-0">
           <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-rose-400" />
           <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-400" />
@@ -39,11 +39,11 @@ export function BrowserMockup({
         </div>
 
         <div className="flex flex-1 min-w-0 items-center justify-center">
-          <div className="flex w-full max-w-md min-w-0 items-center gap-2 rounded-lg border border-zinc-200/80 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 sm:px-3 py-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex w-full max-w-md min-w-0 items-center gap-2 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 sm:px-3 py-1 text-xs text-muted-foreground">
             {secure ? (
-              <Lock size={12} className="text-emerald-500 shrink-0" />
+              <Lock size={12} className="text-success shrink-0" />
             ) : (
-              <Globe size={12} className="text-zinc-400 shrink-0" />
+              <Globe size={12} className="text-muted-foreground shrink-0" />
             )}
             <span className="truncate font-mono text-[11px]">{url}</span>
           </div>
@@ -77,19 +77,19 @@ export function WindowMockup({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm",
+        "overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface shadow-[var(--shadow-card)]",
         className
       )}
       {...props}
     >
-      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 px-3 sm:px-4 py-2 sm:py-2.5">
+      <div className="flex items-center justify-between border-b border-border bg-surface-muted px-3 sm:px-4 py-2 sm:py-2.5">
         <div className="flex items-center gap-1.5 shrink-0">
           <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-rose-400" />
           <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-400" />
           <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-400" />
         </div>
         {title && (
-          <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 truncate px-2">
+          <div className="text-xs font-medium text-muted-foreground truncate px-2">
             {title}
           </div>
         )}
@@ -119,21 +119,21 @@ export function PhoneMockup({
   return (
     <div
       className={cn(
-        "inline-flex flex-col items-center rounded-[38px] sm:rounded-[42px] border-[6px] sm:border-[8px] border-zinc-900 dark:border-zinc-800 bg-zinc-900 p-1 sm:p-1.5 shadow-2xl w-full max-w-[304px]",
+        "inline-flex flex-col items-center rounded-[38px] sm:rounded-[42px] border-[6px] sm:border-[8px] border-zinc-900 dark:border-zinc-800 bg-zinc-900 p-1 sm:p-1.5 shadow-[var(--shadow-floating)] w-full max-w-[304px]",
         className
       )}
       {...props}
     >
       <div
         className={cn(
-          "relative flex h-[500px] sm:h-[560px] w-full max-w-[280px] flex-col overflow-hidden rounded-[28px] sm:rounded-[32px] bg-white dark:bg-zinc-950",
+          "relative flex h-[500px] sm:h-[560px] w-full max-w-[280px] flex-col overflow-hidden rounded-[28px] sm:rounded-[32px] bg-surface text-foreground",
           screenClassName
         )}
       >
         {/* Top Notch / Dynamic Island */}
-        <div className="relative flex items-center justify-between px-5 pt-2.5 pb-2 text-[11px] font-semibold text-zinc-800 dark:text-zinc-200">
+        <div className="relative flex items-center justify-between px-5 pt-2.5 pb-2 text-[11px] font-semibold text-foreground">
           <span>{statusTime}</span>
-          <div className="h-4 w-20 rounded-full bg-zinc-900 dark:bg-black" />
+          <div className="h-4 w-20 rounded-full bg-zinc-950" />
           <div className="flex items-center gap-1">
             <span className="h-2 w-3 rounded-xs bg-current opacity-80" />
           </div>
@@ -144,7 +144,7 @@ export function PhoneMockup({
 
         {/* Bottom Home Indicator */}
         <div className="flex justify-center py-2">
-          <span className="h-1 w-24 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+          <span className="h-1 w-24 rounded-full bg-border-strong" />
         </div>
       </div>
     </div>
@@ -183,7 +183,7 @@ export function CodeMockup({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl bg-zinc-900 text-zinc-100 shadow-lg border border-zinc-800 font-mono text-xs",
+        "overflow-hidden rounded-[var(--radius-card)] bg-zinc-900 text-zinc-100 shadow-[var(--shadow-card)] border border-zinc-800 font-mono text-xs",
         className
       )}
       {...props}

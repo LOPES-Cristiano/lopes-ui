@@ -93,7 +93,7 @@ function animCls(active = true, animation: SkeletonAnimation = "wave"): string {
   return "animate-pulse";
 }
 
-const BASE_SURFACE = "bg-zinc-200/85 dark:bg-zinc-800";
+const BASE_SURFACE = "bg-muted";
 
 // ── Primitives ────────────────────────────────────────────────────────────────
 
@@ -116,7 +116,7 @@ export function SkeletonAvatar({
       className={twMerge(
         "inline-block shrink-0",
         BASE_SURFACE,
-        shape === "circle" ? "rounded-full" : "rounded-xl",
+        shape === "circle" ? "rounded-full" : "rounded-[var(--radius-control)]",
         animCls(active, animation),
         className
       )}
@@ -146,7 +146,7 @@ export function SkeletonButton({
           : "h-10 w-24";
 
   const radiusCls =
-    shape === "circle" || shape === "round" ? "rounded-full" : "rounded-xl";
+    shape === "circle" || shape === "round" ? "rounded-full" : "rounded-[var(--radius-control)]";
 
   return (
     <span
@@ -176,7 +176,7 @@ export function SkeletonInput({
     <span
       aria-hidden="true"
       className={twMerge(
-        "inline-block rounded-xl",
+        "inline-block rounded-[var(--radius-control)]",
         BASE_SURFACE,
         hCls,
         block ? "w-full block" : "w-48",
@@ -199,7 +199,7 @@ export function SkeletonImage({
       aria-hidden="true"
       style={{ width, height }}
       className={twMerge(
-        "flex items-center justify-center rounded-xl text-zinc-400 dark:text-zinc-600",
+        "flex items-center justify-center rounded-[var(--radius-control)] text-muted-foreground/50",
         BASE_SURFACE,
         animCls(active, animation),
         className
@@ -223,7 +223,7 @@ export function SkeletonCard({
     <div
       aria-hidden="true"
       className={twMerge(
-        "rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-4",
+        "rounded-[var(--radius-card)] border border-border bg-surface p-4 space-y-4",
         className
       )}
     >
@@ -235,7 +235,7 @@ export function SkeletonCard({
         paragraph={{ rows: lines }}
       />
       {hasFooter && (
-        <div className="flex items-center justify-between border-t border-zinc-100 dark:border-zinc-800 pt-3">
+        <div className="flex items-center justify-between border-t border-border pt-3">
           <SkeletonButton size="sm" active={active} animation={animation} />
           <SkeletonButton size="sm" active={active} animation={animation} />
         </div>
@@ -255,13 +255,13 @@ export function SkeletonTable({
     <div
       aria-hidden="true"
       className={twMerge(
-        "w-full overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900",
+        "w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface",
         className
       )}
     >
       <div
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
-        className="grid gap-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 px-4 py-3"
+        className="grid gap-4 border-b border-border bg-surface-muted/60 px-4 py-3"
       >
         {Array.from({ length: columns }).map((_, idx) => (
           <span
@@ -270,7 +270,7 @@ export function SkeletonTable({
           />
         ))}
       </div>
-      <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+      <div className="divide-y divide-border">
         {Array.from({ length: rows }).map((_, rIdx) => (
           <div
             key={`tr-${rIdx}`}

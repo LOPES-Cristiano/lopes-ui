@@ -30,21 +30,21 @@ export type ProgressProps = React.HTMLAttributes<HTMLDivElement> & {
 };
 
 const TONE_BAR_CLS: Record<ProgressTone, string> = {
-  default: "bg-zinc-900 dark:bg-zinc-100",
-  primary: "bg-indigo-600 dark:bg-indigo-500",
-  info: "bg-sky-500",
-  success: "bg-emerald-500",
-  warning: "bg-amber-500",
-  danger: "bg-rose-500",
+  default: "bg-primary",
+  primary: "bg-brand",
+  info: "bg-info",
+  success: "bg-success",
+  warning: "bg-warning",
+  danger: "bg-danger",
 };
 
 const TONE_STROKE_CLS: Record<ProgressTone, string> = {
-  default: "stroke-zinc-900 dark:stroke-zinc-100",
-  primary: "stroke-indigo-600 dark:stroke-indigo-400",
-  info: "stroke-sky-500",
-  success: "stroke-emerald-500",
-  warning: "stroke-amber-500",
-  danger: "stroke-rose-500",
+  default: "stroke-primary",
+  primary: "stroke-brand",
+  info: "stroke-info",
+  success: "stroke-success",
+  warning: "stroke-warning",
+  danger: "stroke-danger",
 };
 
 const LINEAR_HEIGHT_CLS: Record<ProgressSize, string> = {
@@ -115,7 +115,7 @@ export default function Progress({
             r={radius}
             fill="none"
             strokeWidth={stroke}
-            className="stroke-zinc-200 dark:stroke-zinc-800"
+            className="stroke-border"
           />
           <motion.circle
             cx={px / 2}
@@ -138,7 +138,7 @@ export default function Progress({
         {(showValue || label) && (
           <span
             className={cn(
-              "absolute inset-0 flex items-center justify-center font-semibold tabular-nums text-zinc-800 dark:text-zinc-100",
+              "absolute inset-0 flex items-center justify-center font-semibold tabular-nums text-foreground",
               presetDim.text,
             )}
           >
@@ -154,12 +154,12 @@ export default function Progress({
       {(label || showValue) && (
         <div className="flex items-center justify-between gap-2 text-xs">
           {label ? (
-            <span className="font-medium text-zinc-700 dark:text-zinc-300">{label}</span>
+            <span className="font-medium text-foreground">{label}</span>
           ) : (
             <span />
           )}
           {showValue && !indeterminate && (
-            <span className="font-semibold tabular-nums text-zinc-600 dark:text-zinc-400">
+            <span className="font-semibold tabular-nums text-muted-foreground">
               {formattedText}
             </span>
           )}
@@ -171,7 +171,7 @@ export default function Progress({
         aria-valuemax={safeMax}
         aria-valuenow={indeterminate ? undefined : clamped}
         className={cn(
-          "relative w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800",
+          "relative w-full overflow-hidden rounded-full bg-surface-muted",
           LINEAR_HEIGHT_CLS[size],
         )}
       >

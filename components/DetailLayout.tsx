@@ -89,7 +89,7 @@ export function DetailHeader({
             type="button"
             onClick={onBack}
             aria-label={backAriaLabel || 'Voltar'}
-            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
           >
             <ArrowLeft size={16} />
           </button>
@@ -215,7 +215,7 @@ export function DetailTabs({ tabs, activeTab, onChange }: DetailTabsProps) {
             aria-selected={active}
             onClick={() => onChange(tab.id)}
             className={twMerge(
-              'group inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer whitespace-nowrap shrink-0 rounded-t-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'group inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer whitespace-nowrap shrink-0 rounded-t-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
               active
                 ? '-mb-[1px] bg-primary text-primary-foreground border-t-2 border-t-primary border-x border-primary font-bold shadow-xs z-10'
                 : 'bg-surface-muted/80 hover:bg-surface-hover text-muted-foreground hover:text-foreground border border-border/80 border-b-transparent',
@@ -285,7 +285,7 @@ export function DetailSkeleton() {
         <Bone className="mb-3 h-2.5 w-28" />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="rounded-xl bg-surface-muted/60 p-3.5 space-y-3 border border-border/50">
+            <div key={i} className="rounded-[var(--radius-card)] bg-surface-muted/60 p-3.5 space-y-3 border border-border/50">
               <div className="flex items-center gap-2">
                 <div className="h-5 w-5 rounded-lg bg-surface-muted" />
                 <div className="h-2.5 w-20 rounded bg-surface-muted" />

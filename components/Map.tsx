@@ -666,7 +666,7 @@ export function Map({
     <MapContext.Provider value={contextValue}>
       <div
         data-component-id={componentId}
-        className={cn("relative isolate h-full w-full overflow-hidden bg-[#eef4fc]", className)}
+        className={cn("relative isolate h-full w-full overflow-hidden bg-surface-muted", className)}
       >
         <div
           ref={containerRef}
@@ -677,9 +677,9 @@ export function Map({
         {showLoadingOverlay && !ctxState.isLoaded && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#eef4fc]/85 backdrop-blur-[1px] transition-opacity duration-300"
+            className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-surface-muted/85 backdrop-blur-[1px] transition-opacity duration-300"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/12 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-xs">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/95 px-3.5 py-1.5 text-xs font-semibold text-muted-foreground shadow-[var(--shadow-control)]">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
               <span>Carregando mapa…</span>
             </div>
@@ -860,7 +860,7 @@ export function MapControls({
   return (
     <div
       className={cn(
-        "absolute z-20 flex flex-col overflow-hidden rounded-xl border border-primary/12 bg-white shadow-md",
+        "absolute z-20 flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface shadow-[var(--shadow-floating)]",
         POSITION_CLASSES[position],
         className
       )}
@@ -871,7 +871,7 @@ export function MapControls({
             type="button"
             onClick={handleZoomIn}
             aria-label={zoomInLabel}
-            className="p-2 text-slate-700 transition-colors hover:bg-primary-soft hover:text-primary"
+            className="p-2 text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 cursor-pointer"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -879,7 +879,7 @@ export function MapControls({
             type="button"
             onClick={handleZoomOut}
             aria-label={zoomOutLabel}
-            className="border-t border-slate-200 p-2 text-slate-700 transition-colors hover:bg-primary-soft hover:text-primary"
+            className="border-t border-border p-2 text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 cursor-pointer"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -891,7 +891,7 @@ export function MapControls({
           type="button"
           onClick={handleCompass}
           aria-label={compassLabel}
-          className="border-t border-slate-200 p-2 text-slate-700 transition-colors hover:bg-primary-soft hover:text-primary"
+          className="border-t border-border p-2 text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 cursor-pointer"
         >
           <Compass className="h-4 w-4" />
         </button>
@@ -904,7 +904,7 @@ export function MapControls({
           disabled={locating}
           aria-label={locateLabel}
           title={locateLabel}
-          className="border-t border-slate-200 p-2 text-slate-700 transition-colors hover:bg-primary-soft hover:text-primary disabled:opacity-60"
+          className="border-t border-border p-2 text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {locating ? <Loader2 className="h-4 w-4 animate-spin text-primary" /> : <Locate className="h-4 w-4" />}
         </button>
@@ -916,7 +916,7 @@ export function MapControls({
           onClick={handleReset}
           aria-label={resetLabel}
           title="Visão geral"
-          className="border-t border-slate-200 p-2 text-primary transition-colors hover:bg-primary-soft"
+          className="border-t border-border p-2 text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 cursor-pointer"
         >
           <RotateCcw className="h-4 w-4" />
         </button>

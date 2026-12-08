@@ -663,7 +663,7 @@ export default function QRCode({
       return (
         <div
           style={{ width: size, height: size }}
-          className="flex items-center justify-center rounded-xl bg-zinc-50 dark:bg-zinc-800/50 p-4 text-center text-xs text-zinc-400"
+          className="flex items-center justify-center rounded-[var(--radius-control)] bg-surface-muted p-4 text-center text-xs text-muted-foreground"
         >
           Conteúdo excede a capacidade máxima do QR Code.
         </div>
@@ -686,7 +686,7 @@ export default function QRCode({
           shapeRendering={moduleStyle === "squares" ? "crispEdges" : "geometricPrecision"}
           role="img"
           aria-label={typeof title === "string" ? title : "QR Code"}
-          className="block rounded-lg"
+          className="block rounded-[var(--radius-control)]"
         >
           <rect width={totalUnits} height={totalUnits} fill={bgColor} />
           {qr.modules.map((row, r) =>
@@ -757,21 +757,21 @@ export default function QRCode({
 
         {/* Ant Design Status Overlays */}
         {status !== "active" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-white/92 dark:bg-zinc-950/90 p-3 text-center backdrop-blur-[2px]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-[var(--radius-control)] bg-surface/92 p-3 text-center backdrop-blur-[2px]">
             {status === "loading" && (
               <Loader2 size={26} className="animate-spin text-primary" />
             )}
 
             {status === "expired" && (
               <>
-                <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-100">
+                <span className="text-xs font-semibold text-foreground">
                   {expiredText}
                 </span>
                 {onRefresh && (
                   <button
                     type="button"
                     onClick={onRefresh}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground hover:bg-primary-hover transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                   >
                     <RefreshCw size={12} />
                     <span>{refreshLabel}</span>
@@ -781,7 +781,7 @@ export default function QRCode({
             )}
 
             {status === "scanned" && (
-              <div className="flex flex-col items-center gap-1 text-emerald-600 dark:text-emerald-400">
+              <div className="flex flex-col items-center gap-1 text-success">
                 <CheckCircle2 size={26} />
                 <span className="text-xs font-semibold">{scannedText}</span>
               </div>
@@ -800,12 +800,12 @@ export default function QRCode({
       className={twMerge(
         "inline-flex flex-col items-center gap-2.5",
         bordered &&
-          "rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 shadow-2xs",
+          "rounded-[var(--radius-card)] border border-border bg-surface p-3.5 shadow-[var(--shadow-card)]",
         className
       )}
     >
       {title && (
-        <div className="text-center text-xs font-bold text-zinc-800 dark:text-zinc-100">
+        <div className="text-center text-xs font-bold text-foreground">
           {title}
         </div>
       )}
@@ -813,7 +813,7 @@ export default function QRCode({
       {renderSvg()}
 
       {caption && (
-        <div className="max-w-[200px] truncate text-center text-[11px] text-zinc-500 dark:text-zinc-400">
+        <div className="max-w-[200px] truncate text-center text-[11px] text-muted-foreground">
           {caption}
         </div>
       )}
@@ -825,9 +825,9 @@ export default function QRCode({
               type="button"
               onClick={handleCopy}
               title="Copiar código"
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2 py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 hover:border-primary hover:text-primary transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-surface-muted px-2 py-1 text-[11px] font-medium text-foreground hover:bg-surface-hover hover:border-border-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             >
-              {copied ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
+              {copied ? <Check size={12} className="text-success" /> : <Copy size={12} />}
               <span>{copied ? "Copiado" : "Copiar"}</span>
             </button>
           )}
@@ -836,7 +836,7 @@ export default function QRCode({
               type="button"
               onClick={handleDownloadPng}
               title="Baixar PNG"
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2 py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 hover:border-primary hover:text-primary transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-surface-muted px-2 py-1 text-[11px] font-medium text-foreground hover:bg-surface-hover hover:border-border-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             >
               <Download size={12} />
               <span>PNG</span>
@@ -847,7 +847,7 @@ export default function QRCode({
               type="button"
               onClick={handlePrint}
               title="Imprimir etiqueta QR"
-              className="inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 p-1 text-zinc-700 dark:text-zinc-300 hover:border-primary hover:text-primary transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface-muted p-1 text-foreground hover:bg-surface-hover hover:border-border-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             >
               <Printer size={13} />
             </button>
