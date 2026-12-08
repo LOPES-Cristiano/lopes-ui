@@ -42,17 +42,21 @@ import {
   MousePointer2,
   PanelLeft,
   PanelRight,
+  PenTool,
+  Pin,
   Play,
   Plus,
   Redo2,
   RotateCcw,
   Scissors,
+  SlidersHorizontal,
   Sparkles,
   Trash2,
   Undo2,
   Ungroup,
   Unlock,
   Upload,
+  Wand2,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
@@ -86,10 +90,14 @@ import {
 } from "./CanvasPanels";
 import {
   CATALOG_BY_TYPE,
+  COMPOSITE_BLOCKS,
   createCatalogElement,
   resolveIcon,
   STUDIO_PRESETS,
 } from "./catalog-and-defaults";
+import { EASY_BLOCKS, PAINT_DRAW_TOOLS } from "./easy-mode-config";
+import EasyCatalogSidebar, { DND_COMPOSITE_MIME } from "./EasyCatalogSidebar";
+import ElementQuickBar from "./ElementQuickBar";
 import ElementRenderer, { getEditablePrimaryPropKey } from "./ElementRenderer";
 import { generateTsxCode } from "./tsx-generator";
 import type {
@@ -105,10 +113,29 @@ import UIBuilderInspector from "./UIBuilderInspector";
 import UIJsonEditorModal from "./UIJsonEditorModal";
 
 const STORAGE_KEY = "lopes_ui_studio_2d_v3";
+const EXPERIENCE_MODE_KEY = "lopes_ui_studio_experience_mode";
 const MAX_HISTORY = 40;
 const RULER_SIZE = 24;
 const CANVAS_PAD = 32;
 const ZOOM_STEPS = [0.25, 0.5, 0.75, 0.9, 1, 1.25, 1.5, 2, 3, 4, 5];
+
+const EASY_NAME_BY_TYPE: Partial<Record<UIComponentType, string>> = Object.fromEntries(
+  EASY_BLOCKS.map((b) => [b.type, b.friendlyName]),
+);
+
+function getFriendlyTypeName(type: UIComponentType): string {
+  return EASY_NAME_BY_TYPE[type] || CATALOG_BY_TYPE[type]?.label || type;
+}
+
+function loadInitialExperienceMode(): "easy" | "pro" {
+  if (typeof window === "undefined") return "easy";
+  try {
+    const saved = window.localStorage.getItem(EXPERIENCE_MODE_KEY);
+    return saved === "pro" ? "pro" : "easy";
+  } catch {
+    return "easy";
+  }
+}
 
 const subscribeNoop = () => () => {};
 
@@ -135,12 +162,13 @@ interface ContextMenuState {
 }
 
 interface InteractionSession {
-  kind: "move" | "resize" | "group_resize" | "marquee" | "pan" | "guide";
+  kind: "move" | "resize" | "group_resize" | "marquee" | "pan" | "guide" | "draw";
   startClientX: number;
   startClientY: number;
   startCanvasX: number;
   startCanvasY: number;
   resizeDir?: ResizeDirection;
+  drawType?: UIComponentType;
   targetIds?: string[];
   initialElements: UICanvasElement[];
   initialBounds?: { minX: number; minY: number; width: number; height: number };
@@ -188,9 +216,26 @@ function UIBuilderStudioCore() {
   const [clipboard, setClipboard] = useState<UICanvasElement[]>([]);
 
   // Studio UI Toggles
+  const [experienceMode, setExperienceMode] = useState<"easy" | "pro">(loadInitialExperienceMode);
+  const [showAllCatalogInEasy, setShowAllCatalogInEasy] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showLeftCatalog, setShowLeftCatalog] = useState(true);
   const [showRightInspector, setShowRightInspector] = useState(true);
+  const [liveAnnouncement, setLiveAnnouncement] = useState("");
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(EXPERIENCE_MODE_KEY, experienceMode);
+    } catch {
+      // ignore storage errors
+    }
+  }, [experienceMode]);
+
+  const isEasyMode = experienceMode === "easy";
+
+  const announce = useCallback((msg: string) => {
+    setLiveAnnouncement(msg);
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -209,7 +254,20 @@ function UIBuilderStudioCore() {
   const [presetsPos, setPresetsPos] = useState<{ top: number; left: number } | null>(null);
 
   // Viewport, Tool & Guides State
-  const [activeTool, setActiveTool] = useState<"select" | "pan">("select");
+  const [activeTool, setActiveTool] = useState<"select" | "pan" | "draw">("select");
+  const [drawToolType, setDrawToolType] = useState<UIComponentType | null>(null);
+  const [keepDrawTool, setKeepDrawTool] = useState(false);
+  const [drawRect, setDrawRect] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | null>(null);
+  const [draggingMeta, setDraggingMeta] = useState<{
+    width: number;
+    height: number;
+    label: string;
+  } | null>(null);
   const [spacePressed, setSpacePressed] = useState(false);
   const [zoom, setZoom] = useState<number>(0.85);
   const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null);
@@ -424,7 +482,13 @@ function UIBuilderStudioCore() {
 
   // ── Element Insertion & Actions ────────────────────────────────────────────
   const handleAddComponentAt = useCallback(
-    (type: UIComponentType, targetX?: number, targetY?: number) => {
+    (
+      type: UIComponentType,
+      targetX?: number,
+      targetY?: number,
+      targetW?: number,
+      targetH?: number,
+    ) => {
       const usableW = Math.max(240, config.width - config.marginLeft - config.marginRight);
       let nextX = targetX;
       let nextY = targetY;
@@ -443,7 +507,11 @@ function UIBuilderStudioCore() {
       }
 
       const created = createCatalogElement(type, nextX, nextY, config.componentIdPrefix);
-      if (created.width > usableW && targetX === undefined) {
+      const meta = CATALOG_BY_TYPE[type];
+      if (targetW !== undefined && targetH !== undefined) {
+        created.width = Math.max(meta?.minWidth || 60, snapScalar(targetW));
+        created.height = Math.max(meta?.minHeight || 36, snapScalar(targetH));
+      } else if (created.width > usableW && targetX === undefined) {
         created.width = usableW;
       }
 
@@ -452,9 +520,11 @@ function UIBuilderStudioCore() {
         elements: [...prev.elements, created],
       }));
       setSelectedIds([created.id]);
+      announce(`${getFriendlyTypeName(type)} adicionado à tela.`);
       if (mode !== "canvas") setMode("canvas");
     },
     [
+      announce,
       config.componentIdPrefix,
       config.elements,
       config.marginLeft,
@@ -468,22 +538,27 @@ function UIBuilderStudioCore() {
   );
 
   const handleAddCompositeBlock = useCallback(
-    (block: UICompositeBlockDefinition) => {
+    (block: UICompositeBlockDefinition, targetX?: number, targetY?: number) => {
       const usableW = Math.max(320, config.width - config.marginLeft - config.marginRight);
       const visible = config.elements.filter((e) => !e.hidden);
+      const startX = targetX !== undefined ? snapScalar(Math.max(0, targetX)) : config.marginLeft;
       const startY =
-        visible.length === 0
-          ? config.marginTop
-          : snapScalar(Math.max(...visible.map((e) => e.y + e.height)) + 20);
-      const built = block.build(config.marginLeft, startY, usableW);
+        targetY !== undefined
+          ? snapScalar(Math.max(0, targetY))
+          : visible.length === 0
+            ? config.marginTop
+            : snapScalar(Math.max(...visible.map((e) => e.y + e.height)) + 20);
+      const built = block.build(startX, startY, usableW);
       updateConfig((prev) => ({
         ...prev,
         elements: [...prev.elements, ...built],
       }));
       setSelectedIds(built.map((b) => b.id));
-      toast.success(`Seção "${block.name}" inserida e agrupada na prancheta!`);
+      announce(`Seção ${block.name} adicionada à tela.`);
+      toast.success(`Seção "${block.name}" adicionada!`);
     },
     [
+      announce,
       config.elements,
       config.marginLeft,
       config.marginRight,
@@ -493,6 +568,19 @@ function UIBuilderStudioCore() {
       updateConfig,
     ],
   );
+
+  const handleSelectDrawTool = useCallback((type: UIComponentType) => {
+    setActiveTool((prevTool) => {
+      if (prevTool === "draw" && drawToolType === type) {
+        setDrawToolType(null);
+        return "select";
+      }
+      setDrawToolType(type);
+      return "draw";
+    });
+    setSelectedIds([]);
+    setInlineEditId(null);
+  }, [drawToolType]);
 
   const handleDuplicateSelected = useCallback(() => {
     if (selectedIds.length === 0) return;
@@ -681,6 +769,20 @@ function UIBuilderStudioCore() {
         return;
       }
 
+      if (sess.kind === "draw") {
+        const x = snapScalar(Math.max(0, Math.min(sess.startCanvasX, pt.x)));
+        const y = snapScalar(Math.max(0, Math.min(sess.startCanvasY, pt.y)));
+        const x2 = snapScalar(Math.max(0, Math.max(sess.startCanvasX, pt.x)));
+        const y2 = snapScalar(Math.max(0, Math.max(sess.startCanvasY, pt.y)));
+        setDrawRect({
+          x,
+          y,
+          width: Math.max(12, x2 - x),
+          height: Math.max(12, y2 - y),
+        });
+        return;
+      }
+
       if (sess.kind === "marquee") {
         const x = Math.min(sess.startCanvasX, pt.x);
         const y = Math.min(sess.startCanvasY, pt.y);
@@ -828,9 +930,33 @@ function UIBuilderStudioCore() {
       }
     };
 
-    const handleWindowMouseUp = () => {
+    const handleWindowMouseUp = (e: MouseEvent) => {
       const sess = sessionRef.current;
       if (!sess) return;
+
+      if (sess.kind === "draw" && sess.drawType) {
+        const pt = clientToCanvas(e.clientX, e.clientY);
+        const rawW = Math.abs(pt.x - sess.startCanvasX);
+        const rawH = Math.abs(pt.y - sess.startCanvasY);
+        if (rawW >= 24 && rawH >= 20) {
+          const x = Math.max(0, Math.min(sess.startCanvasX, pt.x));
+          const y = Math.max(0, Math.min(sess.startCanvasY, pt.y));
+          handleAddComponentAt(sess.drawType, x, y, rawW, rawH);
+        } else {
+          // Clique rápido sem arrastar: coloca no tamanho padrão centralizado no clique
+          const meta = CATALOG_BY_TYPE[sess.drawType];
+          const x = Math.max(0, sess.startCanvasX - Math.round((meta?.defaultWidth || 200) / 2));
+          const y = Math.max(0, sess.startCanvasY - Math.round((meta?.defaultHeight || 60) / 2));
+          handleAddComponentAt(sess.drawType, x, y);
+        }
+        if (!keepDrawTool) {
+          setActiveTool("select");
+          setDrawToolType(null);
+        }
+        sessionRef.current = null;
+        setDrawRect(null);
+        return;
+      }
 
       if (
         sess.hasMoved &&
@@ -851,6 +977,7 @@ function UIBuilderStudioCore() {
 
       sessionRef.current = null;
       setMarqueeRect(null);
+      setDrawRect(null);
       setSnapGuides({ x: [], y: [] });
     };
 
@@ -860,7 +987,7 @@ function UIBuilderStudioCore() {
       window.removeEventListener("mousemove", handleWindowMouseMove);
       window.removeEventListener("mouseup", handleWindowMouseUp);
     };
-  }, [clientToCanvas, computeSmartSnap, snapScalar, zoom]);
+  }, [clientToCanvas, computeSmartSnap, handleAddComponentAt, keepDrawTool, snapScalar, zoom]);
 
   // ── Ctrl + Wheel Precision Zoom on Viewport ────────────────────────────────
   useEffect(() => {
@@ -907,13 +1034,21 @@ function UIBuilderStudioCore() {
       if (!mod && !e.altKey) {
         if (e.key === "v" || e.key === "V") {
           setActiveTool("select");
+          setDrawToolType(null);
           return;
         }
         if (e.key === "h" || e.key === "H") {
           setActiveTool("pan");
+          setDrawToolType(null);
           return;
         }
         if (e.key === "Escape") {
+          if (activeTool === "draw") {
+            setActiveTool("select");
+            setDrawToolType(null);
+            setDrawRect(null);
+            return;
+          }
           setSelectedIds([]);
           setContextMenu(null);
           setPresetsOpen(false);
@@ -1055,6 +1190,7 @@ function UIBuilderStudioCore() {
       window.removeEventListener("keyup", onKeyUp);
     };
   }, [
+    activeTool,
     clipboard.length,
     config.elements,
     config.snapGrid,
@@ -1141,6 +1277,7 @@ function UIBuilderStudioCore() {
   }, [effectiveHeight]);
 
   const isPanMode = activeTool === "pan" || spacePressed;
+  const isDrawMode = activeTool === "draw" && Boolean(drawToolType) && !spacePressed;
   const artboardBgCls =
     config.background === "white"
       ? "bg-white dark:bg-zinc-900"
@@ -1160,6 +1297,11 @@ function UIBuilderStudioCore() {
         isFullscreen ? "fixed inset-0 z-[500]" : "h-[calc(100vh-4rem)] w-full",
       )}
     >
+      {/* Accessible Live Region for Screen Readers */}
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {liveAnnouncement}
+      </div>
+
       {/* Hidden JSON File Input */}
       <input
         ref={fileInputRef}
@@ -1170,7 +1312,7 @@ function UIBuilderStudioCore() {
       />
 
       {/* ═════════════════════════════════════════════════════════════════════
-          1. TOP STUDIO HEADER (DocumentStudioModal Style)
+          1. TOP STUDIO HEADER
          ═════════════════════════════════════════════════════════════════════ */}
       <header className="min-h-13 h-auto py-1.5 lg:py-0 lg:h-13 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 flex flex-wrap items-center justify-between gap-2 lg:gap-3 select-none">
         {/* Left: Studio Identity + Editable Title + Templates Trigger */}
@@ -1188,11 +1330,13 @@ function UIBuilderStudioCore() {
                   updateConfig((prev) => ({ ...prev, title: e.target.value }), false)
                 }
                 aria-label="Título da tela no UI Studio"
-                className="max-w-[230px] sm:max-w-[300px] truncate rounded px-1 py-0.5 text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="max-w-[200px] sm:max-w-[260px] truncate rounded px-1.5 py-0.5 text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
-              <span className="hidden xl:inline-flex items-center rounded-md bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-                {config.route}
-              </span>
+              {!isEasyMode && (
+                <span className="hidden xl:inline-flex items-center rounded-md bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                  {config.route}
+                </span>
+              )}
             </div>
           </div>
 
@@ -1207,22 +1351,26 @@ function UIBuilderStudioCore() {
               }
               setPresetsOpen((v) => !v);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100/80 dark:hover:bg-indigo-950/70 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 transition-colors duration-150 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100/80 dark:hover:bg-indigo-950/70 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 transition-colors duration-150 cursor-pointer shrink-0 active:scale-95"
           >
             <Sparkles size={13} />
-            <span className="hidden sm:inline">Templates</span>
+            <span className="hidden sm:inline">{isEasyMode ? "Modelos" : "Templates"}</span>
             <ChevronDown size={12} />
           </button>
         </div>
 
         {/* Center: Spring Animated Mode Switcher */}
         <div className="flex items-center rounded-xl bg-zinc-100 dark:bg-zinc-800/90 p-1 gap-0.5 shrink-0">
-          {(
-            [
-              { id: "canvas", label: "Canvas 2D", icon: MousePointer2 },
-              { id: "preview", label: "Preview Interativo", icon: Play },
-              { id: "code", label: "Código TSX", icon: Code2 },
-            ] as const
+          {(isEasyMode
+            ? ([
+                { id: "canvas", label: "Montar Tela", icon: PenTool },
+                { id: "preview", label: "Testar Tela", icon: Play },
+              ] as const)
+            : ([
+                { id: "canvas", label: "Canvas 2D", icon: MousePointer2 },
+                { id: "preview", label: "Preview Interativo", icon: Play },
+                { id: "code", label: "Código TSX", icon: Code2 },
+              ] as const)
           ).map((item) => {
             const Icon = item.icon;
             const active = mode === item.id;
@@ -1255,35 +1403,79 @@ function UIBuilderStudioCore() {
           })}
         </div>
 
-        {/* Right: AST JSON, Import/Export, Sidebars & Fullscreen */}
+        {/* Right: Easy/Pro Switcher + Tools + Sidebars & Fullscreen */}
         <div className="flex items-center gap-1.5 shrink-0 overflow-x-auto max-w-full">
-          <Button
-            size="sm"
-            variant="outline"
-            leftIcon={<Braces size={13} />}
-            tooltip="Editar AST JSON do Layout 2D"
-            onClick={() => setShowJsonModal(true)}
+          {/* Easy vs Pro Mode Toggle */}
+          <div
+            role="group"
+            aria-label="Nível de interface do estúdio"
+            className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/90 dark:bg-zinc-800/80 p-0.5 text-[11px] font-semibold"
           >
-            <span className="hidden lg:inline">AST JSON</span>
-          </Button>
+            <button
+              type="button"
+              onClick={() => {
+                setExperienceMode("easy");
+                setShowAllCatalogInEasy(false);
+                if (mode === "code") setMode("canvas");
+              }}
+              title="Modo Fácil: interface limpa estilo Paint, sem termos técnicos"
+              className={cn(
+                "rounded-md px-2 py-1 inline-flex items-center gap-1 transition-all cursor-pointer",
+                isEasyMode
+                  ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
+                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
+              )}
+            >
+              <Wand2 size={11} />
+              <span>Fácil</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setExperienceMode("pro")}
+              title="Modo Avançado: réguas, código TSX, JSON, camadas e 160+ componentes"
+              className={cn(
+                "rounded-md px-2 py-1 inline-flex items-center gap-1 transition-all cursor-pointer",
+                !isEasyMode
+                  ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs"
+                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
+              )}
+            >
+              <SlidersHorizontal size={11} />
+              <span>Avançado</span>
+            </button>
+          </div>
 
-          <button
-            type="button"
-            title="Importar arquivo .json"
-            onClick={() => fileInputRef.current?.click()}
-            className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors duration-150"
-          >
-            <Upload size={14} />
-          </button>
+          {!isEasyMode && (
+            <>
+              <Button
+                size="sm"
+                variant="outline"
+                leftIcon={<Braces size={13} />}
+                tooltip="Editar AST JSON do Layout 2D"
+                onClick={() => setShowJsonModal(true)}
+              >
+                <span className="hidden lg:inline">AST JSON</span>
+              </Button>
 
-          <button
-            type="button"
-            title="Exportar arquivo .json"
-            onClick={handleDownloadJson}
-            className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors duration-150"
-          >
-            <FileJson size={14} />
-          </button>
+              <button
+                type="button"
+                title="Importar arquivo .json"
+                onClick={() => fileInputRef.current?.click()}
+                className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors duration-150"
+              >
+                <Upload size={14} />
+              </button>
+
+              <button
+                type="button"
+                title="Exportar arquivo .json"
+                onClick={handleDownloadJson}
+                className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 cursor-pointer transition-colors duration-150"
+              >
+                <FileJson size={14} />
+              </button>
+            </>
+          )}
 
           <div className="h-5 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5" />
 
@@ -1291,7 +1483,7 @@ function UIBuilderStudioCore() {
             <>
               <button
                 type="button"
-                title={showLeftCatalog ? "Ocultar Catálogo" : "Mostrar Catálogo"}
+                title={showLeftCatalog ? "Ocultar Blocos" : "Mostrar Blocos"}
                 onClick={() => setShowLeftCatalog((v) => !v)}
                 className={cn(
                   "h-8 w-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors duration-150",
@@ -1304,7 +1496,7 @@ function UIBuilderStudioCore() {
               </button>
               <button
                 type="button"
-                title={showRightInspector ? "Ocultar Inspetor" : "Mostrar Inspetor"}
+                title={showRightInspector ? "Ocultar Ajustes" : "Mostrar Ajustes"}
                 onClick={() => setShowRightInspector((v) => !v)}
                 className={cn(
                   "h-8 w-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors duration-150",
@@ -1320,7 +1512,7 @@ function UIBuilderStudioCore() {
 
           <button
             type="button"
-            title={isFullscreen ? "Sair da Tela Cheia" : "Expandir Estúdio em Tela Cheia"}
+            title={isFullscreen ? "Sair da Tela Cheia" : "Expandir em Tela Cheia"}
             onClick={() => setIsFullscreen((v) => !v)}
             className={cn(
               "h-8 w-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors duration-150",
@@ -1350,10 +1542,41 @@ function UIBuilderStudioCore() {
             >
               <div className="px-2.5 py-1.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
-                  Templates 2D — Lopes UI Studio
+                  {isEasyMode ? "Escolha um Modelo" : "Templates 2D — Lopes UI Studio"}
                 </span>
-                <Badge label={`${STUDIO_PRESETS.length} telas`} variant="primary" size="xs" />
+                <Badge label={`${STUDIO_PRESETS.length} modelos`} variant="primary" size="xs" />
               </div>
+              {/* Start from Scratch (Blank Canvas) */}
+              <button
+                type="button"
+                onClick={() => {
+                  updateConfig((prev) => ({
+                    ...prev,
+                    title: "Minha Nova Tela",
+                    elements: [],
+                  }));
+                  setSelectedIds([]);
+                  setPresetsOpen(false);
+                  announce("Tela em branco pronta para desenhar.");
+                  toast.success("Tela em branco criada! Arraste ou desenhe seus blocos.");
+                }}
+                className="w-full text-left rounded-xl p-2.5 flex items-start gap-2.5 transition-colors duration-150 cursor-pointer hover:bg-emerald-50/80 dark:hover:bg-emerald-950/30 border border-dashed border-zinc-200 dark:border-zinc-700 mb-1"
+              >
+                <span className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <Plus size={15} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                      Tela em Branco (Começar do Zero)
+                    </span>
+                    <Badge label="Livre" variant="success" size="xs" />
+                  </div>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5">
+                    Folha limpa para arrastar ou desenhar seus próprios blocos.
+                  </p>
+                </div>
+              </button>
               {STUDIO_PRESETS.map((preset) => {
                 const IconComp = resolveIcon(preset.iconName);
                 const isCurrent = config.title === preset.config.title;
@@ -1397,9 +1620,161 @@ function UIBuilderStudioCore() {
         )}
 
       {/* ═════════════════════════════════════════════════════════════════════
-          2. SECONDARY CAD PRECISION TOOLBAR (Canvas 2D Mode)
+          2. SECONDARY TOOLBAR (PAINT EASY BAR vs PRO CAD TOOLBAR)
          ═════════════════════════════════════════════════════════════════════ */}
-      {mode === "canvas" && (
+      {mode === "canvas" && isEasyMode && (
+        <div className="min-h-11 h-auto py-1 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-900/95 px-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar select-none">
+          {/* Left: Undo/Redo + Select/Pan */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              disabled={history.past.length === 0}
+              onClick={handleUndo}
+              title="Desfazer (Ctrl+Z)"
+              aria-label="Desfazer"
+              className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 disabled:opacity-35 cursor-pointer active:scale-95 transition-all"
+            >
+              <Undo2 size={14} />
+            </button>
+            <button
+              type="button"
+              disabled={history.future.length === 0}
+              onClick={handleRedo}
+              title="Refazer (Ctrl+Y)"
+              aria-label="Refazer"
+              className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 disabled:opacity-35 cursor-pointer active:scale-95 transition-all"
+            >
+              <Redo2 size={14} />
+            </button>
+
+            <div className="h-5 w-px bg-zinc-200 dark:bg-zinc-800 mx-0.5" />
+
+            <div className="inline-flex rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0.5 gap-0.5">
+              <button
+                type="button"
+                title="Selecionar e mover blocos (V)"
+                onClick={() => {
+                  setActiveTool("select");
+                  setDrawToolType(null);
+                }}
+                className={cn(
+                  "h-7 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all active:scale-95",
+                  activeTool === "select" && !spacePressed
+                    ? "bg-indigo-600 text-white shadow-xs"
+                    : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                )}
+              >
+                <MousePointer2 size={13} />
+                <span className="hidden sm:inline">Mover</span>
+              </button>
+              <button
+                type="button"
+                title="Arrastar a tela (ou segure Espaço)"
+                onClick={() => {
+                  setActiveTool("pan");
+                  setDrawToolType(null);
+                }}
+                className={cn(
+                  "h-7 px-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-all active:scale-95",
+                  isPanMode
+                    ? "bg-indigo-600 text-white shadow-xs"
+                    : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                )}
+              >
+                <Hand size={13} />
+              </button>
+            </div>
+          </div>
+
+          {/* Center: Paint-style Draw-to-Create Shape Tools */}
+          <div className="flex items-center gap-1 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-1.5 py-1 shadow-2xs shrink-0">
+            <span className="hidden 2xl:inline-flex items-center gap-1 px-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              <PenTool size={11} className="text-indigo-500" />
+              Desenhar:
+            </span>
+            {PAINT_DRAW_TOOLS.map((tool) => {
+              const ToolIcon = resolveIcon(tool.iconName);
+              const isActive = activeTool === "draw" && drawToolType === tool.type;
+              return (
+                <button
+                  key={tool.type}
+                  type="button"
+                  title={`${tool.hint} — clique e arraste na tela!`}
+                  onClick={() => handleSelectDrawTool(tool.type)}
+                  className={cn(
+                    "h-7 rounded-lg px-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all active:scale-95",
+                    isActive
+                      ? "bg-indigo-600 text-white shadow-xs"
+                      : "text-zinc-700 dark:text-zinc-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400",
+                  )}
+                >
+                  <ToolIcon size={13} />
+                  <span className="hidden md:inline">{tool.label}</span>
+                </button>
+              );
+            })}
+
+            {isDrawMode && (
+              <>
+                <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-700 mx-0.5" />
+                <button
+                  type="button"
+                  onClick={() => setKeepDrawTool((v) => !v)}
+                  title={
+                    keepDrawTool
+                      ? "Ferramenta fixada: desenhe vários blocos seguidos"
+                      : "Fixar ferramenta para desenhar vários seguidos"
+                  }
+                  className={cn(
+                    "h-7 px-2 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors",
+                    keepDrawTool
+                      ? "bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300"
+                      : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                  )}
+                >
+                  <Pin size={12} />
+                  <span className="hidden lg:inline">{keepDrawTool ? "Fixado" : "Fixar"}</span>
+                </button>
+              </>
+            )}
+          </div>
+
+          {/* Right: Simple Zoom + Clear */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <div className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+              <button
+                type="button"
+                title="Afastar zoom"
+                aria-label="Afastar zoom"
+                onClick={() => setZoom((z) => Math.max(0.25, Number((z - 0.1).toFixed(2))))}
+                className="h-8 w-7 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+              >
+                <Minus size={13} />
+              </button>
+              <button
+                type="button"
+                title="Ajustar tela ao tamanho da janela"
+                onClick={fitZoomToViewport}
+                onDoubleClick={() => setZoom(1)}
+                className="h-8 px-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:text-indigo-600 cursor-pointer"
+              >
+                {Math.round(zoom * 100)}%
+              </button>
+              <button
+                type="button"
+                title="Aproximar zoom"
+                aria-label="Aproximar zoom"
+                onClick={() => setZoom((z) => Math.min(3, Number((z + 0.1).toFixed(2))))}
+                className="h-8 w-7 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+              >
+                <Plus size={13} />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {mode === "canvas" && !isEasyMode && (
         <div className="h-10 shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-900/95 px-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar select-none">
           {/* Left: History, Layers Panel, Tool Switcher & Quick Primitives */}
           <div className="flex items-center gap-1.5 shrink-0">
@@ -1684,17 +2059,93 @@ function UIBuilderStudioCore() {
                   aria-hidden="true"
                 />
                 <div className="fixed inset-y-0 left-0 z-40 flex h-full lg:static lg:z-auto">
-                  <UICatalogSidebar
-                    onAddComponent={(type) => handleAddComponentAt(type)}
-                    onAddCompositeBlock={handleAddCompositeBlock}
-                    onClose={() => setShowLeftCatalog(false)}
-                  />
+                  {isEasyMode && !showAllCatalogInEasy ? (
+                    <EasyCatalogSidebar
+                      activeDrawType={isDrawMode ? drawToolType : null}
+                      onAddComponent={(type) => handleAddComponentAt(type)}
+                      onSelectDrawTool={handleSelectDrawTool}
+                      onAddCompositeBlock={(blk) => handleAddCompositeBlock(blk)}
+                      onDragStartComponent={(type) => {
+                        const meta = CATALOG_BY_TYPE[type];
+                        setDraggingMeta({
+                          width: meta?.defaultWidth || 240,
+                          height: meta?.defaultHeight || 68,
+                          label: getFriendlyTypeName(type),
+                        });
+                      }}
+                      onDragStartComposite={(blockId) => {
+                        const blk = COMPOSITE_BLOCKS.find((b) => b.id === blockId);
+                        setDraggingMeta({
+                          width: Math.min(680, config.width - config.marginLeft - config.marginRight),
+                          height: 140,
+                          label: blk ? `Seção: ${blk.name}` : "Seção Pronta",
+                        });
+                      }}
+                      onDragEndCatalog={() => {
+                        setDraggingMeta(null);
+                        setDropPreview(null);
+                      }}
+                      onOpenFullCatalog={() => setShowAllCatalogInEasy(true)}
+                      onClose={() => setShowLeftCatalog(false)}
+                    />
+                  ) : (
+                    <div className="flex flex-col h-full">
+                      {isEasyMode && showAllCatalogInEasy && (
+                        <div className="px-2.5 py-1.5 border-r border-b border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/80 dark:bg-indigo-950/40 flex items-center justify-between">
+                          <span className="text-[11px] font-semibold text-indigo-800 dark:text-indigo-200">
+                            Catálogo completo
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setShowAllCatalogInEasy(false)}
+                            className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                          >
+                            ← Voltar aos essenciais
+                          </button>
+                        </div>
+                      )}
+                      <UICatalogSidebar
+                        onAddComponent={(type) => handleAddComponentAt(type)}
+                        onAddCompositeBlock={(blk) => handleAddCompositeBlock(blk)}
+                        onClose={() => setShowLeftCatalog(false)}
+                      />
+                    </div>
+                  )}
                 </div>
               </>
             )}
 
-            {/* Center 2D Viewport + Pixel Rulers */}
+            {/* Center 2D Viewport + Optional Pixel Rulers */}
             <div className="flex-1 min-w-0 flex flex-col relative overflow-hidden">
+              {/* Floating Banner when Paint Draw Mode is active */}
+              <AnimatePresence>
+                {isDrawMode && drawToolType && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute top-3 left-1/2 -translate-x-1/2 z-40 rounded-full bg-indigo-600 text-white px-4 py-1.5 shadow-lg flex items-center gap-2.5 text-xs font-semibold select-none"
+                  >
+                    <PenTool size={13} />
+                    <span>
+                      Clique e arraste na tela para desenhar{" "}
+                      <strong>{getFriendlyTypeName(drawToolType)}</strong> (ou só clique para colocar)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTool("select");
+                        setDrawToolType(null);
+                      }}
+                      className="rounded-full bg-white/20 hover:bg-white/30 px-2 py-0.5 text-[11px] font-bold cursor-pointer transition-colors"
+                    >
+                      Sair (Esc)
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               {showFloatingLayers && (
                 <UILayersPanel
                   elements={config.elements}
@@ -1784,10 +2235,15 @@ function UIBuilderStudioCore() {
                 }}
                 className={cn(
                   "flex-1 min-h-0 overflow-auto relative",
-                  isPanMode ? "cursor-grab active:cursor-grabbing" : "cursor-default",
+                  isPanMode
+                    ? "cursor-grab active:cursor-grabbing"
+                    : isDrawMode
+                      ? "cursor-crosshair"
+                      : "cursor-default",
                 )}
               >
-                {/* Sticky Top Row: Corner 'px' Box + Horizontal X Ruler */}
+                {/* Sticky Top Row: Corner 'px' Box + Horizontal X Ruler (Pro mode only) */}
+                {!isEasyMode && (
                 <div className="sticky top-0 z-30 flex h-6 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xs border-b border-zinc-200 dark:border-zinc-800 select-none">
                   <div
                     style={{ width: RULER_SIZE, height: RULER_SIZE }}
@@ -1863,10 +2319,12 @@ function UIBuilderStudioCore() {
                     )}
                   </div>
                 </div>
+                )}
 
-                {/* Body Row: Sticky Left Vertical Y Ruler + Scaled Artboard */}
-                <div className="flex min-w-fit">
-                  {/* Sticky Vertical Y Ruler */}
+                {/* Body Row: Optional Sticky Left Vertical Y Ruler + Scaled Artboard */}
+                <div className={cn("flex min-w-fit", isEasyMode && "justify-center")}>
+                  {/* Sticky Vertical Y Ruler (Pro mode only) */}
+                  {!isEasyMode && (
                   <div
                     title="Arraste da régua lateral para criar uma linha-guia vertical ciano"
                     onMouseDown={(e) => {
@@ -1936,6 +2394,7 @@ function UIBuilderStudioCore() {
                       />
                     )}
                   </div>
+                  )}
 
                   {/* Scroll-Safe Zoom Sizing Envelope */}
                   <div
@@ -1980,6 +2439,30 @@ function UIBuilderStudioCore() {
                         }}
                         onMouseDown={(e) => {
                           if (isPanMode || e.button !== 0) return;
+                          if (isDrawMode && drawToolType) {
+                            e.stopPropagation();
+                            const pt = clientToCanvas(e.clientX, e.clientY);
+                            setSelectedIds([]);
+                            setInlineEditId(null);
+                            setContextMenu(null);
+                            setDrawRect({
+                              x: snapScalar(Math.max(0, pt.x)),
+                              y: snapScalar(Math.max(0, pt.y)),
+                              width: 12,
+                              height: 12,
+                            });
+                            sessionRef.current = {
+                              kind: "draw",
+                              drawType: drawToolType,
+                              startClientX: e.clientX,
+                              startClientY: e.clientY,
+                              startCanvasX: pt.x,
+                              startCanvasY: pt.y,
+                              initialElements: deepClone(config.elements),
+                              hasMoved: false,
+                            };
+                            return;
+                          }
                           if (e.target === e.currentTarget) {
                             const pt = clientToCanvas(e.clientX, e.clientY);
                             if (!e.shiftKey) setSelectedIds([]);
@@ -2008,32 +2491,53 @@ function UIBuilderStudioCore() {
                           });
                         }}
                         onDragOver={(e) => {
-                          if (e.dataTransfer.types.includes(DND_COMPONENT_MIME)) {
+                          const isComp = e.dataTransfer.types.includes(DND_COMPONENT_MIME);
+                          const isComposite = e.dataTransfer.types.includes(DND_COMPOSITE_MIME);
+                          if (isComp || isComposite) {
                             e.preventDefault();
                             e.dataTransfer.dropEffect = "copy";
                             const pt = clientToCanvas(e.clientX, e.clientY);
                             setMousePos(pt);
+                            const previewW = draggingMeta?.width || 240;
+                            const previewH = draggingMeta?.height || 68;
+                            const dropX = snapScalar(Math.max(0, pt.x - Math.round(previewW / 2)));
+                            const dropY = snapScalar(Math.max(0, pt.y - Math.round(previewH / 2)));
                             setDropPreview({
-                              x: snapScalar(Math.max(0, pt.x - 100)),
-                              y: snapScalar(Math.max(0, pt.y - 24)),
-                              width: 240,
-                              height: 68,
-                              label: `Soltar em (${snapScalar(Math.max(0, pt.x - 100))}, ${snapScalar(Math.max(0, pt.y - 24))})`,
+                              x: dropX,
+                              y: dropY,
+                              width: previewW,
+                              height: previewH,
+                              label: isEasyMode
+                                ? `Soltar ${draggingMeta?.label || "bloco"} aqui`
+                                : `Soltar ${draggingMeta?.label || "item"} em (${dropX}, ${dropY})`,
                             });
                           }
                         }}
                         onDragLeave={() => setDropPreview(null)}
                         onDrop={(e) => {
+                          const compositeId = e.dataTransfer.getData(DND_COMPOSITE_MIME);
+                          if (compositeId) {
+                            e.preventDefault();
+                            setDropPreview(null);
+                            setDraggingMeta(null);
+                            const blk = COMPOSITE_BLOCKS.find((b) => b.id === compositeId);
+                            if (blk) {
+                              const pt = clientToCanvas(e.clientX, e.clientY);
+                              handleAddCompositeBlock(blk, config.marginLeft, Math.max(0, pt.y - 32));
+                            }
+                            return;
+                          }
                           const rawType = e.dataTransfer.getData(DND_COMPONENT_MIME) as UIComponentType;
                           setDropPreview(null);
+                          setDraggingMeta(null);
                           if (!rawType || !(rawType in CATALOG_BY_TYPE)) return;
                           e.preventDefault();
                           const pt = clientToCanvas(e.clientX, e.clientY);
                           const entry = CATALOG_BY_TYPE[rawType];
                           handleAddComponentAt(
                             rawType,
-                            Math.max(0, pt.x - Math.min(120, Math.round(entry.defaultWidth / 3))),
-                            Math.max(0, pt.y - 24),
+                            Math.max(0, pt.x - Math.round(entry.defaultWidth / 2)),
+                            Math.max(0, pt.y - Math.round(entry.defaultHeight / 2)),
                           );
                         }}
                         style={{
@@ -2042,19 +2546,22 @@ function UIBuilderStudioCore() {
                         }}
                         className={cn(
                           "relative rounded-xl shadow-xl ring-1 ring-zinc-300/90 dark:ring-zinc-800 transition-shadow",
+                          isDrawMode && "cursor-crosshair",
                           artboardBgCls,
                         )}
                       >
                         {/* Artboard Dimension Label Above Top-Left */}
-                        <div className="absolute -top-6 left-0 flex items-center gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 pointer-events-none select-none">
-                          <span className="font-semibold text-zinc-700 dark:text-zinc-300">
-                            {config.title}
-                          </span>
-                          <span>·</span>
-                          <span>
-                            {config.width} × {effectiveHeight} px
-                          </span>
-                        </div>
+                        {!isEasyMode && (
+                          <div className="absolute -top-6 left-0 flex items-center gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 pointer-events-none select-none">
+                            <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+                              {config.title}
+                            </span>
+                            <span>·</span>
+                            <span>
+                              {config.width} × {effectiveHeight} px
+                            </span>
+                          </div>
+                        )}
 
                         {/* 12-Column Responsive Layout Grid Overlay */}
                         {config.layoutGrid.enabled && (
@@ -2078,8 +2585,9 @@ function UIBuilderStudioCore() {
                           </div>
                         )}
 
-                        {/* Dashed Usable Margin Guides */}
-                        {config.showMargins &&
+                        {/* Dashed Usable Margin Guides (Pro mode only) */}
+                        {!isEasyMode &&
+                          config.showMargins &&
                           (config.marginLeft > 0 ||
                             config.marginRight > 0 ||
                             config.marginTop > 0 ||
@@ -2095,8 +2603,8 @@ function UIBuilderStudioCore() {
                             />
                           )}
 
-                        {/* Fold Indicator when elements expand past initial artboard height */}
-                        {effectiveHeight > config.height && (
+                        {/* Fold Indicator when elements expand past initial artboard height (Pro mode only) */}
+                        {!isEasyMode && effectiveHeight > config.height && (
                           <div
                             style={{ top: config.height }}
                             className="absolute inset-x-0 border-t border-dashed border-amber-400/80 pointer-events-none z-[3]"
@@ -2109,16 +2617,44 @@ function UIBuilderStudioCore() {
 
                         {/* Empty Artboard Onboarding Prompt */}
                         {config.elements.filter((e) => !e.hidden).length === 0 && (
-                          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none p-8 text-center">
-                            <div className="rounded-2xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 bg-white/70 dark:bg-zinc-900/60 px-8 py-10 max-w-md space-y-2">
-                              <Sparkles size={24} className="mx-auto text-indigo-500" />
-                              <p className="text-sm font-bold text-zinc-800 dark:text-zinc-100">
-                                Prancheta 2D Pronta ({config.width}×{config.height}px)
-                              </p>
-                              <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                                Arraste componentes da biblioteca à esquerda para qualquer coordenada{" "}
-                                <code className="font-mono">(X, Y)</code>, insira Seções Compostas ou clique com o botão direito na prancheta.
-                              </p>
+                          <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center pointer-events-none">
+                            <div className="pointer-events-auto rounded-2xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 bg-white/85 dark:bg-zinc-900/80 backdrop-blur-xs px-8 py-8 max-w-lg space-y-4 shadow-sm">
+                              <div className="h-12 w-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+                                <Sparkles size={24} />
+                              </div>
+                              <div className="space-y-1.5">
+                                <p className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                                  Sua tela está prontinha para começar!
+                                </p>
+                                <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                                  <strong>Arraste</strong> qualquer bloco da esquerda para cá,{" "}
+                                  <strong>escolha uma forma lá em cima e desenhe na tela</strong> (como no Paint), ou escolha um modelo pronto abaixo:
+                                </p>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2 pt-1">
+                                {STUDIO_PRESETS.slice(0, 4).map((preset) => {
+                                  const PIcon = resolveIcon(preset.iconName);
+                                  return (
+                                    <button
+                                      key={preset.id}
+                                      type="button"
+                                      onClick={() => {
+                                        updateConfig(() => deepClone(preset.config));
+                                        setSelectedIds([]);
+                                        toast.success(`Modelo "${preset.name}" carregado!`);
+                                      }}
+                                      className="flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 p-2.5 text-left transition-all cursor-pointer active:scale-95"
+                                    >
+                                      <span className="h-7 w-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                        <PIcon size={14} />
+                                      </span>
+                                      <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-100 truncate">
+                                        {preset.name}
+                                      </span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
                             </div>
                           </div>
                         )}
@@ -2146,6 +2682,10 @@ function UIBuilderStudioCore() {
                               }
                               onMouseDown={(e) => {
                                 if (isPanMode || e.button !== 0) return;
+                                // Allow drawing a new component on top of existing elements (Paint-style!)
+                                if (isDrawMode && drawToolType) {
+                                  return;
+                                }
 
                                 // Locked background container passthrough -> allows marquee selection inside locked frames!
                                 if (el.locked && el.type === "container_panel" && !e.shiftKey) {
@@ -2230,12 +2770,14 @@ function UIBuilderStudioCore() {
                               }}
                               className={cn(
                                 "absolute group/el",
-                                !isPanMode && (el.locked ? "cursor-default" : "cursor-move"),
+                                isDrawMode
+                                  ? "cursor-crosshair"
+                                  : !isPanMode && (el.locked ? "cursor-default" : "cursor-move"),
                                 isSelected &&
                                   (el.locked
                                     ? "ring-2 ring-amber-500"
                                     : "ring-2 ring-indigo-500"),
-                                isHovered && "ring-1 ring-indigo-400/80",
+                                isHovered && !isDrawMode && "ring-1 ring-indigo-400/80",
                                 showWireframe &&
                                   !isSelected &&
                                   "outline-1 outline-dashed outline-indigo-400/60",
@@ -2270,21 +2812,47 @@ function UIBuilderStudioCore() {
                                 </div>
                               )}
 
-                              {/* Single Selection Floating Coordinate Pill & 8-Way Resize Handles */}
+                              {/* Single Selection Floating Quick Bar (Easy) or Coordinate Pill (Pro) & 8-Way Resize Handles */}
                               {isSingleSelected && (
                                 <>
-                                  <div
-                                    className={cn(
-                                      "absolute -top-6 left-0 z-40 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold text-white shadow-sm whitespace-nowrap pointer-events-none flex items-center gap-1.5",
-                                      el.locked ? "bg-amber-600" : "bg-indigo-600",
-                                    )}
-                                  >
-                                    {el.locked && <Lock size={9} />}
-                                    <span>{el.name}</span>
-                                    <span className="opacity-80">
-                                      · {el.x},{el.y} · {el.width}×{el.height}
-                                    </span>
-                                  </div>
+                                  {isEasyMode ? (
+                                    <ElementQuickBar
+                                      element={el}
+                                      friendlyLabel={getFriendlyTypeName(el.type)}
+                                      canEditInline={Boolean(getEditablePrimaryPropKey(el.type))}
+                                      onStartInlineEdit={() => setInlineEditId(el.id)}
+                                      onChangeBackground={(bg) =>
+                                        updateConfig((prev) => ({
+                                          ...prev,
+                                          elements: prev.elements.map((item) =>
+                                            item.id === el.id
+                                              ? {
+                                                  ...item,
+                                                  style: { ...(item.style || {}), background: bg },
+                                                }
+                                              : item,
+                                          ),
+                                        }))
+                                      }
+                                      onBringToFront={() => handleMoveLayer("UP", true)}
+                                      onSendToBack={() => handleMoveLayer("DOWN", true)}
+                                      onDuplicate={handleDuplicateSelected}
+                                      onDelete={handleDeleteSelected}
+                                    />
+                                  ) : (
+                                    <div
+                                      className={cn(
+                                        "absolute -top-6 left-0 z-40 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold text-white shadow-sm whitespace-nowrap pointer-events-none flex items-center gap-1.5",
+                                        el.locked ? "bg-amber-600" : "bg-indigo-600",
+                                      )}
+                                    >
+                                      {el.locked && <Lock size={9} />}
+                                      <span>{el.name}</span>
+                                      <span className="opacity-80">
+                                        · {el.x},{el.y} · {el.width}×{el.height}
+                                      </span>
+                                    </div>
+                                  )}
 
                                   {!el.locked &&
                                     RESIZE_HANDLES.map((h) => (
@@ -2308,7 +2876,10 @@ function UIBuilderStudioCore() {
                                           };
                                         }}
                                         className={cn(
-                                          "absolute z-50 h-3 w-3 rounded-xs border-2 border-indigo-600 bg-white shadow-xs hover:scale-125 transition-transform",
+                                          "absolute z-50 border-2 border-indigo-600 bg-white shadow-sm hover:scale-125 transition-transform touch-none select-none",
+                                          isEasyMode
+                                            ? "h-3.5 w-3.5 rounded-full"
+                                            : "h-3 w-3 rounded-xs",
                                           h.posCls,
                                         )}
                                       />
@@ -2557,6 +3128,23 @@ function UIBuilderStudioCore() {
                           </div>
                         )}
 
+                        {/* Paint-Style Live Draw-to-Create Rectangle Preview */}
+                        {drawRect && drawToolType && (
+                          <div
+                            style={{
+                              left: drawRect.x,
+                              top: drawRect.y,
+                              width: drawRect.width,
+                              height: drawRect.height,
+                            }}
+                            className="absolute z-[985] rounded-xl border-2 border-indigo-600 bg-indigo-500/15 flex items-center justify-center pointer-events-none shadow-sm"
+                          >
+                            <span className="rounded-lg bg-indigo-600 text-white px-2.5 py-1 text-xs font-semibold shadow-md">
+                              {getFriendlyTypeName(drawToolType)}
+                            </span>
+                          </div>
+                        )}
+
                         {/* Marquee / Lasso Box */}
                         {marqueeRect && (
                           <div
@@ -2575,37 +3163,50 @@ function UIBuilderStudioCore() {
                 </div>
               </div>
 
-              {/* Bottom Precision Status Bar */}
-              <footer className="h-7 shrink-0 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 select-none">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center gap-1 font-medium text-zinc-700 dark:text-zinc-300">
-                    {isPanMode ? <Hand size={11} /> : <MousePointer2 size={11} />}
-                    <span>{isPanMode ? "Panorâmica" : "Seleção 2D"}</span>
+              {/* Bottom Status Bar (Friendly Tip in Easy Mode, Precision Telemetry in Pro Mode) */}
+              {isEasyMode ? (
+                <footer className="h-7 shrink-0 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 select-none">
+                  <span className="truncate">
+                    {isDrawMode && drawToolType
+                      ? `Modo Desenho: clique e arraste na tela para criar ${getFriendlyTypeName(drawToolType)}.`
+                      : "Dica: clique 2 vezes em um bloco para mudar o texto, ou puxe as bolinhas azuis para mudar o tamanho."}
                   </span>
-                  <span className="font-mono">
-                    X: <strong>{mousePos?.x ?? "—"}</strong> · Y:{" "}
-                    <strong>{mousePos?.y ?? "—"}</strong> px
-                  </span>
-                  <span className="hidden md:inline font-mono">
-                    Prancheta: {config.width}×{effectiveHeight}px
-                  </span>
-                  {selectionBounds && (
-                    <span className="hidden lg:inline font-mono text-indigo-600 dark:text-indigo-400">
-                      Seleção: {selectionBounds.width}×{selectionBounds.height}px
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="hidden sm:inline text-emerald-600 dark:text-emerald-400 font-medium">
+                  <span className="shrink-0 text-emerald-600 dark:text-emerald-400 font-medium pl-3">
                     ● Salvo automaticamente
                   </span>
-                  <span className="font-mono">Snap {config.snapGrid}px</span>
-                  <span className="font-mono font-semibold text-zinc-700 dark:text-zinc-200">
-                    {Math.round(zoom * 100)}%
-                  </span>
-                </div>
-              </footer>
+                </footer>
+              ) : (
+                <footer className="h-7 shrink-0 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 select-none">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex items-center gap-1 font-medium text-zinc-700 dark:text-zinc-300">
+                      {isPanMode ? <Hand size={11} /> : <MousePointer2 size={11} />}
+                      <span>{isPanMode ? "Panorâmica" : "Seleção 2D"}</span>
+                    </span>
+                    <span className="font-mono">
+                      X: <strong>{mousePos?.x ?? "—"}</strong> · Y:{" "}
+                      <strong>{mousePos?.y ?? "—"}</strong> px
+                    </span>
+                    <span className="hidden md:inline font-mono">
+                      Prancheta: {config.width}×{effectiveHeight}px
+                    </span>
+                    {selectionBounds && (
+                      <span className="hidden lg:inline font-mono text-indigo-600 dark:text-indigo-400">
+                        Seleção: {selectionBounds.width}×{selectionBounds.height}px
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <span className="hidden sm:inline text-emerald-600 dark:text-emerald-400 font-medium">
+                      ● Salvo automaticamente
+                    </span>
+                    <span className="font-mono">Snap {config.snapGrid}px</span>
+                    <span className="font-mono font-semibold text-zinc-700 dark:text-zinc-200">
+                      {Math.round(zoom * 100)}%
+                    </span>
+                  </div>
+                </footer>
+              )}
             </div>
 
             {showRightInspector && (
@@ -2619,6 +3220,7 @@ function UIBuilderStudioCore() {
                   <UIBuilderInspector
                     config={config}
                     selectedIds={selectedIds}
+                    experienceMode={experienceMode}
                     onUpdateConfig={updateConfig}
                     onSelectIds={setSelectedIds}
                     onAlign={handleAlign}
