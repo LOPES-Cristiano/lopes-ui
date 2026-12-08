@@ -67,7 +67,7 @@ function CalendarSingleDemo() {
   return (
     <div className="flex flex-col items-center gap-4">
       <Calendar value={date} onChange={setDate} />
-      <p className="text-xs text-zinc-400 dark:text-zinc-500">
+      <p className="text-xs text-muted-foreground">
         {date ? `Selecionado: ${date.toLocaleDateString("pt-BR")}` : "Clique num dia para selecionar"}
       </p>
     </div>
@@ -79,7 +79,7 @@ function CalendarRangeDemo() {
   return (
     <div className="flex flex-col items-center gap-4">
       <Calendar rangeMode rangeValue={range} onRangeChange={setRange} firstDayOfWeek={1} />
-      <p className="text-xs text-zinc-400 dark:text-zinc-500">
+      <p className="text-xs text-muted-foreground">
         {range[0] && range[1]
           ? `${range[0].toLocaleDateString("pt-BR")} → ${range[1].toLocaleDateString("pt-BR")}`
           : range[0]
@@ -122,19 +122,19 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
     "avatars": (
 <section id="avatars" className="space-y-10 pb-10 sm:pb-14">
             <div>
-              <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Avatar</h2>
-              <p className="mt-1 text-zinc-500">Exibe imagem, iniciais ou ícone de fallback, com indicador de status e grupo empilhado.</p>
+              <h2 className="text-2xl font-bold text-foreground">Avatar</h2>
+              <p className="mt-1 text-muted-foreground">Exibe imagem, iniciais ou ícone de fallback, com indicador de status e grupo empilhado.</p>
             </div>
 
             {/* Sizes + Status */}
             <div id="avatar-sizes" className="space-y-4">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Tamanhos &amp; Status</h3>
-              <div className="flex flex-wrap items-end gap-6 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">Tamanhos &amp; Status</h3>
+              <div className="flex flex-wrap items-end gap-6 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                 {(["xs","sm","md","lg","xl","2xl"] as const).map((s) => (
                   <Avatar key={s} name="Cristiano Lopes" size={s} status="online" />
                 ))}
               </div>
-              <div className="flex flex-wrap items-end gap-6 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <div className="flex flex-wrap items-end gap-6 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                 <Avatar name="Online" size="lg" status="online" />
                 <Avatar name="Away" size="lg" status="away" />
                 <Avatar name="Busy" size="lg" status="busy" />
@@ -144,8 +144,8 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
 
             {/* Shape */}
             <div id="avatar-shapes" className="space-y-4">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Formas</h3>
-              <div className="flex flex-wrap items-center gap-6 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">Formas</h3>
+              <div className="flex flex-wrap items-center gap-6 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                 <Avatar name="Circle" size="xl" shape="circle" />
                 <Avatar name="Square" size="xl" shape="square" />
                 <Avatar src="https://i.pravatar.cc/150?img=3" alt="Foto" size="xl" shape="circle" status="online" />
@@ -155,8 +155,8 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
 
             {/* AvatarGroup */}
             <div id="avatar-group" className="space-y-4">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">AvatarGroup</h3>
-              <div className="flex flex-wrap items-center gap-8 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">AvatarGroup</h3>
+              <div className="flex flex-wrap items-center gap-8 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                 <AvatarGroup
                   avatars={[
                     { name: "Ana Silva" },
@@ -183,8 +183,8 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
 
             {/* Fallback */}
             <div id="avatar-fallback" className="space-y-4">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Fallback: iniciais &amp; ícone</h3>
-              <div className="flex flex-wrap items-center gap-6 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">Fallback: iniciais &amp; ícone</h3>
+              <div className="flex flex-wrap items-center gap-6 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                 <Avatar initials="CL" size="lg" />
                 <Avatar name="Rodrigo Almeida" size="lg" />
                 <Avatar name="Beatriz" size="lg" />
@@ -194,7 +194,7 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
 
             <div id="avatar-props" className="space-y-4">
               <div className="space-y-2">
-                <h4 className="text-sm font-medium text-zinc-700">Avatar</h4>
+                <h4 className="text-sm font-medium text-foreground">Avatar</h4>
                 <PropsTable rows={[
                   ["src",         "string",                              "—",        "URL da imagem"],
                   ["alt",         "string",                              "—",        "Texto alternativo da imagem"],
@@ -210,7 +210,7 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
                 ]} />
               </div>
               <div className="space-y-2">
-                <h4 className="text-sm font-medium text-zinc-700">AvatarGroup</h4>
+                <h4 className="text-sm font-medium text-foreground">AvatarGroup</h4>
                 <PropsTable rows={[
                   ["avatars",    "AvatarProps[]",  "—",     "Lista de avatares"],
                   ["size",       "AvatarSize",      "'md'",  "Tamanho de todos os avatares"],
@@ -235,14 +235,14 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
     "badges": (
 <section id="badges" className="space-y-10 pb-10 sm:pb-14 scroll-mt-20">
             <div>
-              <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Badge &amp; BadgeRibbon</h2>
-              <p className="mt-1 text-zinc-500">Etiquetas compactas para status, categorias, indicadores pulsantes inline (<code className="text-xs bg-zinc-100 dark:bg-zinc-800 px-1 rounded">status</code>) e fitas promocionais 3D de canto (<code className="text-xs bg-zinc-100 dark:bg-zinc-800 px-1 rounded">BadgeRibbon</code>).</p>
+              <h2 className="text-2xl font-bold text-foreground">Badge &amp; BadgeRibbon</h2>
+              <p className="mt-1 text-muted-foreground">Etiquetas compactas para status, categorias, indicadores pulsantes inline (<code className="text-xs bg-muted text-foreground px-1 rounded">status</code>) e fitas promocionais 3D de canto (<code className="text-xs bg-muted text-foreground px-1 rounded">BadgeRibbon</code>).</p>
             </div>
 
             {/* Variants soft */}
             <div id="badge-variants" className="space-y-4">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Variantes (soft)</h3>
-              <div className="flex flex-wrap gap-2 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">Variantes (soft)</h3>
+              <div className="flex flex-wrap gap-2 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                 {(["default","primary","success","warning","danger","info","violet","pink","orange","teal"] as const).map((v) => (
                   <Badge key={v} label={v.charAt(0).toUpperCase() + v.slice(1)} variant={v} />
                 ))}
@@ -251,8 +251,8 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
 
             {/* Solid */}
             <div id="badge-solid" className="space-y-4">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Solid</h3>
-              <div className="flex flex-wrap gap-2 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">Solid</h3>
+              <div className="flex flex-wrap gap-2 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                 {(["default","primary","success","warning","danger","info","violet","pink","orange","teal"] as const).map((v) => (
                   <Badge key={v} label={v.charAt(0).toUpperCase() + v.slice(1)} variant={v} solid />
                 ))}
@@ -261,10 +261,10 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
 
             {/* Features: dot, icon, remove, sizes, square */}
             <div id="badge-features" className="space-y-6">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Funcionalidades</h3>
+              <h3 className="text-lg font-semibold text-foreground">Funcionalidades</h3>
               <div className="space-y-4">
                 <div>
-                  <p className="text-xs font-medium text-zinc-400 uppercase mb-2">Tamanhos</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Tamanhos</p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge label="xs" size="xs" variant="primary" />
                     <Badge label="sm" size="sm" variant="primary" />
@@ -273,7 +273,7 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-zinc-400 uppercase mb-2">Com dot</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Com dot</p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge label="Online" variant="success" dot />
                     <Badge label="Ausente" variant="warning" dot />
@@ -282,7 +282,7 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-zinc-400 uppercase mb-2">Com ícone</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Com ícone</p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge label="Destaque" variant="violet" icon={Star} />
                     <Badge label="Novo" variant="info" icon={Package} />
@@ -290,7 +290,7 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-zinc-400 uppercase mb-2">Removível</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Removível</p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge label="React" variant="info" onRemove={() => toast("Removido: React")} />
                     <Badge label="TypeScript" variant="primary" onRemove={() => toast("Removido: TypeScript")} />
@@ -298,7 +298,7 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-zinc-400 uppercase mb-2">Quadrado</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Quadrado</p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge label="v2.1.0" variant="success" square />
                     <Badge label="Beta" variant="warning" square solid />
@@ -310,10 +310,10 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
 
             {/* Badge status + BadgeRibbon unified inside #badges */}
             <div id="badge-status-ribbon" className="space-y-5 scroll-mt-20">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+              <h3 className="text-lg font-semibold text-foreground">
                 Modo Status Inline (<code className="text-sm font-mono">status=&quot;processing&quot;</code>) &amp; Fitas <code className="text-sm font-mono">BadgeRibbon</code>
               </h3>
-              <div className="p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800 space-y-6">
+              <div className="p-6 bg-surface rounded-[var(--radius-card)] border border-border space-y-6">
                 <div className="flex flex-wrap items-center gap-6">
                   <Badge status="processing" text="Em rota de entrega (SP)" />
                   <Badge status="success" text="Montagem concluída" />
@@ -322,25 +322,25 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
                   <Badge status="default" text="Rascunho de orçamento" />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4 border-t border-border">
                   <BadgeRibbon text="Mais Vendido RO" variant="primary">
-                    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900 p-4 pt-5 space-y-1">
-                      <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100 pr-16">Sofá Retrátil 3 Lugares</p>
-                      <p className="text-xs text-zinc-500">Molas ensacadas + espuma D-33 Soft · São Paulo (11)</p>
+                    <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 pt-5 space-y-1">
+                      <p className="text-sm font-bold text-foreground pr-16">Sofá Retrátil 3 Lugares</p>
+                      <p className="text-xs text-muted-foreground">Molas ensacadas + espuma D-33 Soft · São Paulo (11)</p>
                     </div>
                   </BadgeRibbon>
 
                   <BadgeRibbon text="Inverter 127V" variant="success">
-                    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900 p-4 pt-5 space-y-1">
-                      <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100 pr-16">Geladeira Duplex 450L</p>
-                      <p className="text-xs text-zinc-500">Pronta entrega no CD Curitiba (41)</p>
+                    <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 pt-5 space-y-1">
+                      <p className="text-sm font-bold text-foreground pr-16">Geladeira Duplex 450L</p>
+                      <p className="text-xs text-muted-foreground">Pronta entrega no CD Curitiba (41)</p>
                     </div>
                   </BadgeRibbon>
 
                   <BadgeRibbon text="10x Sem Juros" variant="warning" placement="start">
-                    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900 p-4 pt-7 space-y-1">
-                      <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Colchão King Pocket</p>
-                      <p className="text-xs text-zinc-500">Fita alinhada à esquerda (<code className="font-mono">placement=&quot;start&quot;</code>)</p>
+                    <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 pt-7 space-y-1">
+                      <p className="text-sm font-bold text-foreground">Colchão King Pocket</p>
+                      <p className="text-xs text-muted-foreground">Fita alinhada à esquerda (<code className="font-mono">placement=&quot;start&quot;</code>)</p>
                     </div>
                   </BadgeRibbon>
                 </div>
@@ -379,48 +379,48 @@ import { Star } from "lucide-react";
 <section id="cards" className="space-y-10 pb-10 sm:pb-14">
 
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 mb-1">Card</h2>
-              <p className="text-zinc-500 text-sm">Contêiner versátil com suporte a variantes, sombras, backgrounds, destaque colorido e slots compostos.</p>
+              <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-1">Card</h2>
+              <p className="text-muted-foreground text-sm">Contêiner versátil com suporte a variantes, sombras, backgrounds, destaque colorido e slots compostos.</p>
             </div>
 
             {/* Variants */}
             <div id="card-variants">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Variantes</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Variantes</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
                 <Card variant="default" radius="xl">
                   <CardHeader title="Default" description="Fundo branco com borda sutil." />
-                  <CardBody><p className="text-sm text-zinc-500">Ideal para a maioria dos casos de uso. Combina bem com qualquer contexto.</p></CardBody>
+                  <CardBody><p className="text-sm text-muted-foreground">Ideal para a maioria dos casos de uso. Combina bem com qualquer contexto.</p></CardBody>
                   <CardFooter divider><Button size="sm" variant="ghost">Ação</Button></CardFooter>
                 </Card>
 
                 <Card variant="outlined" radius="xl">
                   <CardHeader title="Outlined" description="Fundo transparente, borda visível." />
-                  <CardBody><p className="text-sm text-zinc-500">Boa escolha em áreas com background colorido.</p></CardBody>
+                  <CardBody><p className="text-sm text-muted-foreground">Boa escolha em áreas com background colorido.</p></CardBody>
                   <CardFooter divider><Button size="sm" variant="ghost">Ação</Button></CardFooter>
                 </Card>
 
                 <Card variant="elevated" shadow="md" radius="xl">
                   <CardHeader title="Elevated" description="Sombra mediana, sem borda." />
-                  <CardBody><p className="text-sm text-zinc-500">Destaca o card sobre a página com elevação visual.</p></CardBody>
+                  <CardBody><p className="text-sm text-muted-foreground">Destaca o card sobre a página com elevação visual.</p></CardBody>
                   <CardFooter divider><Button size="sm" variant="ghost">Ação</Button></CardFooter>
                 </Card>
 
                 <Card variant="filled" color="primary" radius="xl">
                   <CardHeader title="Filled · Primary" description="Background tintado com a cor primária." />
-                  <CardBody><p className="text-sm text-indigo-700">Excelente para painéis de destaque ou resumos.</p></CardBody>
+                  <CardBody><p className="text-sm text-brand-soft-foreground">Excelente para painéis de destaque ou resumos.</p></CardBody>
                   <CardFooter divider><Button size="sm" variant="ghost">Ação</Button></CardFooter>
                 </Card>
 
                 <Card variant="filled" color="success" radius="xl">
                   <CardHeader title="Filled · Success" description="Background tintado verde-esmeralda." />
-                  <CardBody><p className="text-sm text-emerald-700">Status positivos, confirmações e resultados bem-sucedidos.</p></CardBody>
+                  <CardBody><p className="text-sm text-success-soft-foreground">Status positivos, confirmações e resultados bem-sucedidos.</p></CardBody>
                   <CardFooter divider><Button size="sm" variant="ghost">Ação</Button></CardFooter>
                 </Card>
 
                 <Card variant="ghost" radius="xl">
                   <CardHeader title="Ghost" description="Sem fundo, sem borda." />
-                  <CardBody><p className="text-sm text-zinc-500">Container puro para composição entre outros elementos.</p></CardBody>
+                  <CardBody><p className="text-sm text-muted-foreground">Container puro para composição entre outros elementos.</p></CardBody>
                   <CardFooter divider><Button size="sm" variant="ghost">Ação</Button></CardFooter>
                 </Card>
 
@@ -429,12 +429,12 @@ import { Star } from "lucide-react";
 
             {/* Shadows */}
             <div id="card-shadows">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Sombras</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Sombras</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
                 {(["none", "sm", "md", "lg", "xl"] as const).map((s) => (
                   <Card key={s} variant="default" shadow={s} radius="xl">
                     <CardBody>
-                      <p className="text-xs font-mono font-medium text-zinc-700 text-center">{`shadow="${s}"`}</p>
+                      <p className="text-xs font-mono font-medium text-foreground text-center">{`shadow="${s}"`}</p>
                     </CardBody>
                   </Card>
                 ))}
@@ -443,12 +443,12 @@ import { Star } from "lucide-react";
 
             {/* Colors */}
             <div id="card-backgrounds">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Cores de Fundo</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Cores de Fundo</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 {(["default", "primary", "success", "warning", "danger", "info", "violet", "pink", "teal"] as const).map((c) => (
                   <Card key={c} variant="filled" color={c} radius="xl">
                     <CardBody>
-                      <p className="text-xs font-mono font-medium text-zinc-700 text-center">{`color="${c}"`}</p>
+                      <p className="text-xs font-mono font-medium text-foreground text-center">{`color="${c}"`}</p>
                     </CardBody>
                   </Card>
                 ))}
@@ -457,12 +457,12 @@ import { Star } from "lucide-react";
 
             {/* Accent */}
             <div id="card-accent">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Barra de Destaque (accent)</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Barra de Destaque (accent)</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {(["primary", "success", "warning", "danger"] as const).map((c) => (
                   <Card key={c} variant="default" color={c} accent radius="xl" shadow="sm">
                     <CardHeader title={`Accent · ${c}`} description="Barra colorida no topo." />
-                    <CardBody><p className="text-sm text-zinc-500">Chama atenção para categorias ou prioridades.</p></CardBody>
+                    <CardBody><p className="text-sm text-muted-foreground">Chama atenção para categorias ou prioridades.</p></CardBody>
                   </Card>
                 ))}
               </div>
@@ -470,7 +470,7 @@ import { Star } from "lucide-react";
 
             {/* With icon headers */}
             <div id="card-header">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Cards com Ícone e Ação</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Cards com Ícone e Ação</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
                 <Card variant="default" shadow="sm" radius="xl">
@@ -482,12 +482,12 @@ import { Star } from "lucide-react";
                     action={<Badge variant="success" size="sm" label="+12%" />}
                   />
                   <CardBody>
-                    <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">R$ 48.230</p>
-                    <p className="mt-1 text-sm text-zinc-500">Meta: R$ 50.000</p>
+                    <p className="text-3xl font-bold text-foreground">R$ 48.230</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Meta: R$ 50.000</p>
                   </CardBody>
                   <CardFooter divider align="between">
-                    <span className="text-xs text-zinc-400">Atualizado agora</span>
-                    <button className="text-xs text-indigo-600 hover:underline flex items-center gap-1">Ver detalhes <ArrowRight size={12} /></button>
+                    <span className="text-xs text-muted-foreground">Atualizado agora</span>
+                    <button type="button" className="text-xs text-brand hover:underline flex items-center gap-1 cursor-pointer rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40">Ver detalhes <ArrowRight size={12} /></button>
                   </CardFooter>
                 </Card>
 
@@ -498,14 +498,14 @@ import { Star } from "lucide-react";
                     title="Usuários Ativos"
                     description="Últimas 24 horas"
                     action={
-                      <button className="text-zinc-400 hover:text-zinc-600 transition-colors">
+                      <button type="button" aria-label="Mais opções" className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer rounded-[var(--radius-control)] p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
                         <MoreHorizontal size={16} />
                       </button>
                     }
                   />
                   <CardBody>
-                    <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">2.847</p>
-                    <p className="mt-1 text-sm text-zinc-500">Pico: 3.100 às 14h</p>
+                    <p className="text-3xl font-bold text-foreground">2.847</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Pico: 3.100 às 14h</p>
                   </CardBody>
                   <CardFooter divider>
                     <Button size="sm" variant="ghost">Relatório</Button>
@@ -522,12 +522,12 @@ import { Star } from "lucide-react";
                     action={<Badge variant="warning" size="sm" label="14" />}
                   />
                   <CardBody>
-                    <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">R$ 7.410</p>
-                    <p className="mt-1 text-sm text-zinc-500">9 pedidos em atraso</p>
+                    <p className="text-3xl font-bold text-foreground">R$ 7.410</p>
+                    <p className="mt-1 text-sm text-muted-foreground">9 pedidos em atraso</p>
                   </CardBody>
                   <CardFooter divider align="between">
-                    <span className="text-xs text-zinc-400">Última hora</span>
-                    <button className="text-xs text-amber-600 hover:underline flex items-center gap-1">Aprovar <ArrowRight size={12} /></button>
+                    <span className="text-xs text-muted-foreground">Última hora</span>
+                    <button type="button" className="text-xs text-warning hover:underline flex items-center gap-1 cursor-pointer rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40">Aprovar <ArrowRight size={12} /></button>
                   </CardFooter>
                 </Card>
 
@@ -536,22 +536,22 @@ import { Star } from "lucide-react";
 
             {/* Hoverable / clickable */}
             <div id="card-interactive">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Interativos (hoverable)</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Interativos (hoverable)</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
                 <Card variant="default" shadow="sm" radius="xl" hoverable>
                   <CardHeader icon={Globe} iconColor="info" title="Acessos por Região" description="1 jan – 31 jan" />
-                  <CardBody><p className="text-sm text-zinc-500">Passe o mouse para sentir o efeito de elevação.</p></CardBody>
+                  <CardBody><p className="text-sm text-muted-foreground">Passe o mouse para sentir o efeito de elevação.</p></CardBody>
                 </Card>
 
                 <Card variant="filled" color="primary" radius="xl" hoverable>
                   <CardHeader icon={Cpu} iconColor="primary" title="Uso de CPU" description="Média: 34%" />
-                  <CardBody><p className="text-sm text-indigo-700">Card filled + hoverable em conjunto.</p></CardBody>
+                  <CardBody><p className="text-sm text-brand-soft-foreground">Card filled + hoverable em conjunto.</p></CardBody>
                 </Card>
 
                 <Card variant="elevated" shadow="md" radius="xl" onClick={() => alert("card clicado!") }>
                   <CardHeader icon={Layers} iconColor="violet" title="Card Clicável" description="Clique em mim" />
-                  <CardBody><p className="text-sm text-zinc-500">Renderizado como `&lt;button&gt;` quando `onClick` é fornecido.</p></CardBody>
+                  <CardBody><p className="text-sm text-muted-foreground">Renderizado como `&lt;button&gt;` quando `onClick` é fornecido.</p></CardBody>
                 </Card>
 
               </div>
@@ -559,12 +559,12 @@ import { Star } from "lucide-react";
 
             {/* Radius showcase */}
             <div id="card-radius">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Border Radius</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Border Radius</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                 {(["none", "sm", "md", "lg", "xl", "2xl"] as const).map((r) => (
                   <Card key={r} variant="default" shadow="sm" radius={r}>
                     <CardBody>
-                      <p className="text-xs font-mono font-medium text-zinc-700 text-center">{`radius="${r}"`}</p>
+                      <p className="text-xs font-mono font-medium text-foreground text-center">{`radius="${r}"`}</p>
                     </CardBody>
                   </Card>
                 ))}
@@ -573,7 +573,7 @@ import { Star } from "lucide-react";
 
             {/* Props table */}
             <div id="card-props">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Props</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Props</h3>
               <PropsTable rows={[
                 ["variant",     "'default'|'outlined'|'elevated'|'filled'|'ghost'",                                      "'default'", "Estilo visual do card"],
                 ["color",       "'default'|'primary'|'success'|'warning'|'danger'|'info'|'violet'|'pink'|'teal'",        "'default'", "Esquema de cor (afeta filled, accent e ícones)"],
@@ -587,7 +587,7 @@ import { Star } from "lucide-react";
               ]} />
 
               <div className="mt-6">
-                <h4 className="text-sm font-medium text-zinc-700 mb-2">Sub-componentes</h4>
+                <h4 className="text-sm font-medium text-foreground mb-2">Sub-componentes</h4>
                 <PropsTable rows={[
                   ["CardHeader", "title, description, icon, iconColor, action", "Cabeçalho com ícone opcional e slot de ação"],
                   ["CardBody",   "className",                                   "Área de conteúdo principal com padding padrão"],
@@ -597,7 +597,7 @@ import { Star } from "lucide-react";
               </div>
 
               <div className="mt-6">
-                <h4 className="text-sm font-medium text-zinc-700 mb-2">Exemplo de uso</h4>
+                <h4 className="text-sm font-medium text-foreground mb-2">Exemplo de uso</h4>
                 <CodeBlock language="tsx" code={`import Card, { CardHeader, CardBody, CardFooter } from "@/components/Card";
 
 <Card variant="elevated" shadow="md" radius="xl" accent color="primary">
@@ -624,24 +624,24 @@ import { Star } from "lucide-react";
     "carousel": (
 <section id="carousel" className="space-y-10 pb-10 sm:pb-14">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 mb-1">Carousel</h2>
-              <p className="text-zinc-500 text-sm">Passador de slides com suporte a múltiplos itens visíveis, arrastar, teclado, auto-play e indicadores.</p>
+              <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-1">Carousel</h2>
+              <p className="text-muted-foreground text-sm">Passador de slides com suporte a múltiplos itens visíveis, arrastar, teclado, auto-play e indicadores.</p>
             </div>
 
             {/* Basic */}
             <div id="carousel-basic">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Básico</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Básico</h3>
               <Carousel ariaLabel="Carousel básico">
                 {[
-                  { bg: "bg-indigo-100", label: "Slide 1", sub: "Primeiro slide" },
-                  { bg: "bg-emerald-100", label: "Slide 2", sub: "Segundo slide" },
-                  { bg: "bg-amber-100", label: "Slide 3", sub: "Terceiro slide" },
-                  { bg: "bg-sky-100", label: "Slide 4", sub: "Quarto slide" },
-                  { bg: "bg-rose-100", label: "Slide 5", sub: "Quinto slide" },
+                  { bg: "bg-indigo-100 dark:bg-indigo-950/50", label: "Slide 1", sub: "Primeiro slide" },
+                  { bg: "bg-emerald-100 dark:bg-emerald-950/50", label: "Slide 2", sub: "Segundo slide" },
+                  { bg: "bg-amber-100 dark:bg-amber-950/50", label: "Slide 3", sub: "Terceiro slide" },
+                  { bg: "bg-sky-100 dark:bg-sky-950/50", label: "Slide 4", sub: "Quarto slide" },
+                  { bg: "bg-rose-100 dark:bg-rose-950/50", label: "Slide 5", sub: "Quinto slide" },
                 ].map((s, i) => (
-                  <div key={i} className={`${s.bg} rounded-xl h-48 flex flex-col items-center justify-center gap-1`}>
-                    <span className="text-2xl font-bold text-zinc-700">{s.label}</span>
-                    <span className="text-sm text-zinc-500">{s.sub}</span>
+                  <div key={i} className={`${s.bg} rounded-[var(--radius-card)] h-48 flex flex-col items-center justify-center gap-1`}>
+                    <span className="text-2xl font-bold text-foreground">{s.label}</span>
+                    <span className="text-sm text-muted-foreground">{s.sub}</span>
                   </div>
                 ))}
               </Carousel>
@@ -649,10 +649,10 @@ import { Star } from "lucide-react";
 
             {/* Multi-slide */}
             <div id="carousel-multi">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">Multi-slide</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">Multi-slide</h3>
               <Carousel slidesPerView={3} gap={12} ariaLabel="Carousel multi-slide">
                 {["Vermelho", "Azul", "Verde", "Roxo", "Laranja", "Rosa"].map((label, i) => (
-                  <div key={i} className="bg-zinc-100 rounded-xl h-36 flex items-center justify-center text-zinc-600 font-semibold text-sm">
+                  <div key={i} className="bg-surface-muted border border-border rounded-[var(--radius-card)] h-36 flex items-center justify-center text-foreground font-semibold text-sm">
                     {label}
                   </div>
                 ))}
@@ -661,7 +661,7 @@ import { Star } from "lucide-react";
 
             {/* AutoPlay */}
             <div id="carousel-autoplay">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-4">AutoPlay + Loop</h3>
+              <h3 className="text-base font-semibold text-foreground mb-4">AutoPlay + Loop</h3>
               <Carousel autoPlay={2500} loop counter ariaLabel="Carousel auto-play">
                 {[
                   "from-indigo-400 to-indigo-600",
@@ -669,7 +669,7 @@ import { Star } from "lucide-react";
                   "from-amber-400 to-amber-600",
                   "from-rose-400 to-rose-600",
                 ].map((grad, i) => (
-                  <div key={i} className={`bg-gradient-to-br ${grad} rounded-xl h-44 flex items-center justify-center text-white font-bold text-lg`}>
+                  <div key={i} className={`bg-gradient-to-br ${grad} rounded-[var(--radius-card)] h-44 flex items-center justify-center text-white font-bold text-lg`}>
                     Slide {i + 1}
                   </div>
                 ))}
@@ -698,7 +698,7 @@ import { Star } from "lucide-react";
             <DemoCard id="ping-indicator-sizes" title="Tamanhos">
               <div className="flex flex-wrap items-center gap-6">
                 {(["xs", "sm", "md", "lg"] as const).map((sz) => (
-                  <span key={sz} className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300">
+                  <span key={sz} className="inline-flex items-center gap-2 text-sm text-muted-foreground">
                     <Badge dot pulse tone="success" size={sz} aria-label={`Online ${sz}`} /> {sz}
                   </span>
                 ))}
@@ -715,7 +715,7 @@ import { Star } from "lucide-react";
             </DemoCard>
 
             <div id="ping-indicator-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["tone",       "'default'|'neutral'|'primary'|'success'|'warning'|'danger'|'info'|…", "'default'", "Tom semântico (alias de variant)"],
                 ["dot",        "boolean",                                   "false",     "Exibe o ponto; sem texto, ícone ou contagem vira um indicador compacto"],
@@ -777,7 +777,7 @@ import { Star } from "lucide-react";
 
             <DemoCard id="service-status-uptime" title="UptimeBar standalone">
               <div className="p-6 space-y-3">
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 font-medium">90 dias — passe o mouse sobre os slots para ver detalhes</p>
+                <p className="text-xs text-muted-foreground mb-4 font-medium">90 dias — passe o mouse sobre os slots para ver detalhes</p>
                 <UptimeBar history={DEMO_HISTORY_OK} />
                 <UptimeBar history={DEMO_HISTORY_DEG} />
                 <UptimeBar history={DEMO_HISTORY_ERR} />
@@ -785,7 +785,7 @@ import { Star } from "lucide-react";
             </DemoCard>
 
             <div id="service-status-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props — ServiceStatusCard</h3>
+              <h3 className="text-base font-semibold text-foreground">Props — ServiceStatusCard</h3>
               <PropsTable rows={[
                 ["name",             "string",                  "—",     "Nome do serviço"],
                 ["description",      "string",                  "—",     "Subtítulo opcional"],
@@ -799,9 +799,9 @@ import { Star } from "lucide-react";
                 ["onRefresh",        "() => Promise<void>",     "—",     "Callback de atualização"],
                 ["loading",          "boolean",                 "false", "Exibe skeleton"],
               ]} />
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 <strong>ServiceStatus:</strong>{" "}
-                <code className="text-xs bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded">{'"operational" | "degraded" | "outage" | "maintenance" | "unknown"'}</code>
+                <code className="text-xs bg-muted text-foreground px-1 py-0.5 rounded">{'"operational" | "degraded" | "outage" | "maintenance" | "unknown"'}</code>
               </p>
             </div>
           </section>
@@ -898,7 +898,7 @@ import { Star } from "lucide-react";
             </DemoCard>
 
             <div id="stat-card-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["title",         "string",                               "—",        "Rótulo da métrica"],
                 ["value",         "string | number",                      "—",        "Valor principal"],
@@ -911,9 +911,9 @@ import { Star } from "lucide-react";
                 ["loading",       "boolean",                              "false",    "Exibe skeleton de carregamento"],
                 ["onClick",       "() => void",                           "—",        "Torna o card clicável"],
               ]} />
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 <strong>StatCardTrend:</strong>{" "}
-                <code className="text-xs bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded">{"{ pct: number; direction: 'up'|'down'; inverted?: boolean }"}</code>
+                <code className="text-xs bg-muted text-foreground px-1 py-0.5 rounded">{"{ pct: number; direction: 'up'|'down'; inverted?: boolean }"}</code>
               </p>
             </div>
           </section>
@@ -921,23 +921,23 @@ import { Star } from "lucide-react";
     "calendar": (
 <section id="calendar" className="space-y-10 pb-10 sm:pb-14 scroll-mt-20">
             <div>
-              <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Calendar</h2>
-              <p className="mt-1 text-zinc-500">Componente de calendário mensal com seleção simples, intervalo de datas e visualização de eventos.</p>
+              <h2 className="text-2xl font-bold text-foreground">Calendar</h2>
+              <p className="mt-1 text-muted-foreground">Componente de calendário mensal com seleção simples, intervalo de datas e visualização de eventos.</p>
             </div>
 
             {/* Single selection */}
             <div id="calendar-basic" className="space-y-4 scroll-mt-20">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Seleção simples</h3>
+              <h3 className="text-lg font-semibold text-foreground">Seleção simples</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex justify-center p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+                <div className="flex justify-center p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                   <CalendarSingleDemo />
                 </div>
                 <div className="flex flex-col gap-4">
-                  <div className="flex justify-center p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+                  <div className="flex justify-center p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                     <Calendar defaultValue={new Date()} size="sm" showWeekNumbers firstDayOfWeek={1} />
                   </div>
-                  <p className="text-xs text-zinc-400 dark:text-zinc-500 text-center">
-                    <code className="bg-zinc-100 dark:bg-zinc-800 px-1 rounded">size=&quot;sm&quot;</code> com números de semana e semana começando na segunda
+                  <p className="text-xs text-muted-foreground text-center">
+                    <code className="bg-muted text-foreground px-1 rounded">size=&quot;sm&quot;</code> com números de semana e semana começando na segunda
                   </p>
                 </div>
               </div>
@@ -945,31 +945,31 @@ import { Star } from "lucide-react";
 
             {/* Range selection */}
             <div id="calendar-range" className="space-y-4 scroll-mt-20">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Seleção de intervalo</h3>
-              <div className="flex justify-center p-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">Seleção de intervalo</h3>
+              <div className="flex justify-center p-8 bg-surface rounded-[var(--radius-card)] border border-border">
                 <CalendarRangeDemo />
               </div>
             </div>
 
             {/* Events – dot mode */}
             <div id="calendar-events" className="space-y-4 scroll-mt-20">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Com eventos — dots</h3>
-              <div className="flex justify-center p-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">Com eventos — dots</h3>
+              <div className="flex justify-center p-8 bg-surface rounded-[var(--radius-card)] border border-border">
                 <Calendar events={DEMO_CAL_EVENTS} size="lg" eventDisplay="dot" />
               </div>
             </div>
 
             {/* Events – chip mode */}
             <div id="calendar-chip" className="space-y-4 scroll-mt-20">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Com eventos — chips</h3>
-              <div className="flex justify-center p-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">Com eventos — chips</h3>
+              <div className="flex justify-center p-8 bg-surface rounded-[var(--radius-card)] border border-border">
                 <Calendar events={DEMO_CAL_EVENTS} eventDisplay="chip" />
               </div>
             </div>
 
             {/* Props */}
             <div id="calendar-props" className="space-y-4 scroll-mt-20">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-lg font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["value",          "Date | null",                                 "—",        "Data selecionada (controlado)"],
                 ["defaultValue",   "Date | null",                                 "—",        "Data inicial (não-controlado)"],
@@ -1009,7 +1009,7 @@ import { Star } from "lucide-react";
                   <Badge dot tone="violet" label="Plano Enterprise" />
                   <Badge dot tone="neutral" label="Rascunho" />
                 </div>
-                <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-border">
                   <Badge dot tone="success" solid size="xs" label="XS Solid" />
                   <Badge dot tone="info" solid size="sm" label="SM Solid" />
                   <Badge dot tone="primary" solid size="md" label="MD Solid" />
@@ -1019,7 +1019,7 @@ import { Star } from "lucide-react";
             </DemoCard>
 
             <div id="status-badge-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["tone",    "'default'|'neutral'|'primary'|'success'|'warning'|'danger'|'info'|'violet'|…", "'default'", "Tom semântico da badge (alias de variant)"],
                 ["size",    "'xs'|'sm'|'md'|'lg'",                                             "'sm'",      "Tamanho do componente"],
@@ -1040,7 +1040,7 @@ import { Star } from "lucide-react";
             />
 
             <DemoCard id="detail-layout-demo" title="Ficha do Serviço — Lopes UI Cloud">
-              <div className="p-6 space-y-6 bg-white dark:bg-zinc-900 rounded-xl">
+              <div className="p-6 space-y-6 bg-surface rounded-[var(--radius-card)]">
                 <DetailHeader
                   titleLabel="Catálogo de Serviços · SRV #API-6901"
                   titleValue="Gateway de Autenticação & RBAC Multi-Tenant v2"
@@ -1104,18 +1104,18 @@ import { Star } from "lucide-react";
                   <Progress label="Sincronizando Índices..." indeterminate tone="info" size="sm" />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 sm:p-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 sm:p-6">
                   <div className="flex flex-col items-center justify-center gap-2.5 text-center">
                     <RadialProgress value={84} tone="success" size="lg" />
-                    <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Uptime (84%)</span>
+                    <span className="text-xs font-medium text-muted-foreground">Uptime (84%)</span>
                   </div>
                   <div className="flex flex-col items-center justify-center gap-2.5 text-center">
                     <RadialProgress value={72} tone="primary" size="lg" />
-                    <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Cache Hit (72%)</span>
+                    <span className="text-xs font-medium text-muted-foreground">Cache Hit (72%)</span>
                   </div>
                   <div className="flex flex-col items-center justify-center gap-2.5 text-center">
                     <RadialProgress value={95} tone="warning" size="lg" />
-                    <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">SLA Global</span>
+                    <span className="text-xs font-medium text-muted-foreground">SLA Global</span>
                   </div>
                 </div>
               </div>
@@ -1136,7 +1136,7 @@ import { Star } from "lucide-react";
                   trigger={
                     <button
                       type="button"
-                      className="inline-flex items-center gap-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/50 px-4 py-2.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2.5 rounded-[var(--radius-control)] border border-border bg-surface-muted/60 px-4 py-2.5 text-sm font-semibold text-brand hover:border-brand-border hover:bg-brand-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     >
                       <Globe size={16} />
                       <span>@lopes-ui/core — Design System</span>
@@ -1145,13 +1145,13 @@ import { Star } from "lucide-react";
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-sm text-zinc-900 dark:text-zinc-100">Lopes UI — Core Package</span>
+                      <span className="font-semibold text-sm text-foreground">Lopes UI — Core Package</span>
                       <Badge dot tone="success" size="xs" label="Estável" />
                     </div>
-                    <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                       Biblioteca de componentes React com acessibilidade WAI-ARIA, suporte a temas e RBAC nativo.
                     </p>
-                    <div className="flex items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                    <div className="flex items-center gap-4 pt-1 text-xs font-medium text-muted-foreground">
                       <span className="inline-flex items-center gap-1"><Layers size={12} /> 75+ Componentes</span>
                       <span className="inline-flex items-center gap-1"><Cpu size={12} /> TypeScript Strict</span>
                     </div>
@@ -1162,7 +1162,7 @@ import { Star } from "lucide-react";
                   trigger={
                     <button
                       type="button"
-                      className="inline-flex items-center gap-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/50 px-4 py-2.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2.5 rounded-[var(--radius-control)] border border-border bg-surface-muted/60 px-4 py-2.5 text-sm font-semibold text-success hover:border-success-border hover:bg-success-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     >
                       <Globe size={16} />
                       <span>Cluster sa-east-1 — Produção</span>
@@ -1171,13 +1171,13 @@ import { Star } from "lucide-react";
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-sm text-zinc-900 dark:text-zinc-100">Gateway de Produção Sul</span>
+                      <span className="font-semibold text-sm text-foreground">Gateway de Produção Sul</span>
                       <Badge dot tone="info" size="xs" label="Multi-AZ" />
                     </div>
-                    <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                       Balanceamento automático com replicação síncrona e monitoramento de latência em tempo real.
                     </p>
-                    <div className="flex items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                    <div className="flex items-center gap-4 pt-1 text-xs font-medium text-muted-foreground">
                       <span className="inline-flex items-center gap-1"><TrendingUp size={12} /> SLA 99,99%</span>
                     </div>
                   </div>
@@ -1195,7 +1195,7 @@ import { Star } from "lucide-react";
             />
 
             <DemoCard id="item-list-demo" title="Módulos e Integrações Ativas">
-              <ItemGroup className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 divide-y divide-zinc-100 dark:divide-zinc-800">
+              <ItemGroup className="rounded-[var(--radius-card)] border border-border bg-surface divide-y divide-border">
                 <Item interactive>
                   <ItemMedia variant="icon"><Package size={18} /></ItemMedia>
                   <ItemContent>
@@ -1208,7 +1208,7 @@ import { Star } from "lucide-react";
                     </ItemDescription>
                   </ItemContent>
                   <ItemActions>
-                    <span className="text-xs font-mono font-semibold text-zinc-500 dark:text-zinc-400">v2.4.0</span>
+                    <span className="text-xs font-mono font-semibold text-muted-foreground">v2.4.0</span>
                     <Button size="sm" variant="outline" onClick={() => toast("Configurações abertas")}>Configurar</Button>
                   </ItemActions>
                 </Item>
@@ -1225,7 +1225,7 @@ import { Star } from "lucide-react";
                     </ItemDescription>
                   </ItemContent>
                   <ItemActions>
-                    <span className="text-xs font-mono font-semibold text-zinc-500 dark:text-zinc-400">v1.8.2</span>
+                    <span className="text-xs font-mono font-semibold text-muted-foreground">v1.8.2</span>
                     <Button size="sm" variant="outline" onClick={() => toast("Logs de webhook abertos")}>Inspecionar</Button>
                   </ItemActions>
                 </Item>
@@ -1243,9 +1243,9 @@ import { Star } from "lucide-react";
 
             <DemoCard id="countdown-demo" title="Contagem Regressiva Interativa (Odômetro em Tempo Real)">
               <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 px-4 py-3">
-                  <div className="flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                    <span className={`inline-block size-2 rounded-full ${countdownPaused ? "bg-amber-500" : "bg-emerald-500 animate-pulse"}`} />
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/60 px-4 py-3">
+                  <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                    <span className={`inline-block size-2 rounded-full ${countdownPaused ? "bg-warning" : "bg-success animate-pulse"}`} />
                     <span>{countdownPaused ? "Temporizador pausado" : "Rolagem de odômetro ativa (1 tick/seg)"}</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -1284,8 +1284,8 @@ import { Star } from "lucide-react";
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-6">
-                    <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Variante Boxed (Odômetro · Tone Primary)</span>
+                  <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-6">
+                    <span className="text-xs font-medium text-muted-foreground">Variante Boxed (Odômetro · Tone Primary)</span>
                     <Countdown
                       seconds={countdownBaseSec}
                       paused={countdownPaused}
@@ -1294,8 +1294,8 @@ import { Star } from "lucide-react";
                       tone="primary"
                     />
                   </div>
-                  <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-6">
-                    <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Variante Cards (Alto Contraste · Horas/Min/Seg)</span>
+                  <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-6">
+                    <span className="text-xs font-medium text-muted-foreground">Variante Cards (Alto Contraste · Horas/Min/Seg)</span>
                     <Countdown
                       seconds={countdownBaseSec % 86400}
                       paused={countdownPaused}
@@ -1307,8 +1307,8 @@ import { Star } from "lucide-react";
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                  <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 p-4">
-                    <span className="text-[11px] font-medium text-zinc-400">Variante Inline (SLA)</span>
+                  <div className="flex flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] border border-border bg-surface p-4">
+                    <span className="text-[11px] font-medium text-muted-foreground">Variante Inline (SLA)</span>
                     <Countdown
                       seconds={countdownBaseSec % 3600}
                       paused={countdownPaused}
@@ -1320,8 +1320,8 @@ import { Star } from "lucide-react";
                     />
                   </div>
 
-                  <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 p-4">
-                    <span className="text-[11px] font-medium text-zinc-400">Variante Compact (Relógio Digital)</span>
+                  <div className="flex flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] border border-border bg-surface p-4">
+                    <span className="text-[11px] font-medium text-muted-foreground">Variante Compact (Relógio Digital)</span>
                     <Countdown
                       seconds={countdownBaseSec % 86400}
                       paused={countdownPaused}
@@ -1332,8 +1332,8 @@ import { Star } from "lucide-react";
                     />
                   </div>
 
-                  <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 p-4">
-                    <span className="text-[11px] font-medium text-zinc-400">Dígito Controlado (`value={manualDigit}`)</span>
+                  <div className="flex flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] border border-border bg-surface p-4">
+                    <span className="text-[11px] font-medium text-muted-foreground">Dígito Controlado (`value={manualDigit}`)</span>
                     <div className="flex items-center gap-3">
                       <Button size="sm" variant="outline" onClick={() => setManualDigit((d) => (d <= 0 ? 99 : d - 1))}>-1</Button>
                       <Countdown value={manualDigit} size="lg" tone="primary" />
@@ -1387,7 +1387,7 @@ import { Star } from "lucide-react";
             <DemoCard id="hover-gallery-demo" title="Mova o mouse horizontalmente sobre a galeria e teste a inclinação 3D">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 <div className="flex flex-col gap-2.5">
-                  <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">HoverGallery (4 painéis ao mover o cursor)</p>
+                  <p className="text-xs font-medium text-muted-foreground">HoverGallery (4 painéis ao mover o cursor)</p>
                   <HoverGallery
                     aspectClassName="aspect-video"
                     images={[
@@ -1412,7 +1412,7 @@ import { Star } from "lucide-react";
                 </div>
 
                 <div className="flex flex-col gap-2.5">
-                  <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Hover3DCard (Inclinação 3D com reflexo glare)</p>
+                  <p className="text-xs font-medium text-muted-foreground">Hover3DCard (Inclinação 3D com reflexo glare)</p>
                   <Hover3DCard className="flex-1 flex flex-col justify-between p-6 bg-gradient-to-br from-zinc-900 via-zinc-900 to-indigo-950 text-white border border-zinc-800">
                     <div className="flex items-center justify-between">
                       <Badge variant="primary" solid label="Lopes UI Enterprise" />
@@ -1444,42 +1444,42 @@ import { Star } from "lucide-react";
 
             <DemoCard id="indicator-stack-mask-demo" title="Exemplos Combinados">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                <div className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
-                  <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">Indicator (Badge de Canto + Ping)</p>
+                <div className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
+                  <p className="text-xs font-semibold text-foreground">Indicator (Badge de Canto + Ping)</p>
                   <div className="flex flex-wrap items-center justify-center gap-6 py-4">
                     <Indicator badge="12" tone="danger" ping>
                       <Button variant="outline" size="sm" leftIcon={<Bell size={15} />}>Alertas Ativos</Button>
                     </Indicator>
                     <Indicator badge="NOVO" tone="primary" position="top-end">
-                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 shadow-2xs">
+                      <div className="rounded-[var(--radius-control)] border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground shadow-2xs">
                         Módulo Analytics
                       </div>
                     </Indicator>
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
-                  <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">Stack (Pilha 3D — passe o mouse)</p>
+                <div className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
+                  <p className="text-xs font-semibold text-foreground">Stack (Pilha 3D — passe o mouse)</p>
                   <div className="py-1">
                     <Stack fanOnHover>
-                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3.5 shadow-sm">
-                        <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">1. Deploy #409 Concluído</p>
-                        <p className="text-xs text-zinc-500 mt-0.5">Ambiente de produção atualizado sem downtime</p>
+                      <div className="rounded-[var(--radius-card)] border border-border bg-surface p-3.5 shadow-sm">
+                        <p className="text-xs font-bold text-success">1. Deploy #409 Concluído</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">Ambiente de produção atualizado sem downtime</p>
                       </div>
-                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3.5 shadow-sm">
-                        <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400">2. Backup Automático</p>
-                        <p className="text-xs text-zinc-500 mt-0.5">Snapshot diário salvo no cluster primário</p>
+                      <div className="rounded-[var(--radius-card)] border border-border bg-surface p-3.5 shadow-sm">
+                        <p className="text-xs font-bold text-brand">2. Backup Automático</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">Snapshot diário salvo no cluster primário</p>
                       </div>
-                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3.5 shadow-sm">
-                        <p className="text-xs font-bold text-amber-600 dark:text-amber-400">3. Auditoria de Segurança</p>
-                        <p className="text-xs text-zinc-500 mt-0.5">Verificação de certificados TLS concluída</p>
+                      <div className="rounded-[var(--radius-card)] border border-border bg-surface p-3.5 shadow-sm">
+                        <p className="text-xs font-bold text-warning">3. Auditoria de Segurança</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">Verificação de certificados TLS concluída</p>
                       </div>
                     </Stack>
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
-                  <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">Mask (Formas Geométricas)</p>
+                <div className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
+                  <p className="text-xs font-semibold text-foreground">Mask (Formas Geométricas)</p>
                   <div className="flex flex-wrap items-center justify-center gap-3 py-4">
                     {(["squircle", "hexagon", "diamond", "star", "heart"] as const).map((shape) => (
                       <Mask key={shape} shape={shape} className="h-12 w-12 bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-[10px] font-bold text-white uppercase shadow-xs">
@@ -1505,13 +1505,13 @@ import { Star } from "lucide-react";
                 <BrowserMockup url="https://app.lopes-ui.dev/dashboard">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Lopes UI Platform</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-success">Lopes UI Platform</span>
                       <Badge variant="primary" size="sm" label="v2.0" />
                     </div>
-                    <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                    <h4 className="text-base font-bold text-foreground">
                       Painel de Controle Unificado
                     </h4>
-                    <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                       Monitore métricas de serviços, gerencie permissões RBAC e configure fluxos de trabalho em uma única interface.
                     </p>
                   </div>
@@ -1745,14 +1745,14 @@ function CalloutSpoilerHighlightDemo() {
         </Alert>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t border-border">
         {/* Spoiler */}
-        <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-surface p-4 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+        <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 space-y-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Spoiler — Especificação Técnica Expansível
           </p>
           <Spoiler maxHeight={78} showLabel="Ler ficha técnica completa" hideLabel="Recolher ficha">
-            <div className="space-y-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+            <div className="space-y-2 text-xs leading-relaxed text-muted-foreground">
               <p>
                 <strong>Conjunto Sala &amp; Quarto Premium:</strong> Estrutura em madeira de reflorestamento tratada e seca em estufa, percintas elásticas italianas de alta resistência e espuma D-33 Soft certificada.
               </p>
@@ -1767,9 +1767,9 @@ function CalloutSpoilerHighlightDemo() {
         </div>
 
         {/* HighlightText */}
-        <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-surface p-4 space-y-3">
+        <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               HighlightText — Busca sem Acentos (pt-BR)
             </p>
           </div>
@@ -1778,12 +1778,12 @@ function CalloutSpoilerHighlightDemo() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Digite termos (ex: sofa saopaulo eletro)..."
-            className="w-full rounded-lg border border-input-border bg-input px-3 py-1.5 text-xs text-input-foreground focus:outline-none focus:border-ring"
+            className="w-full rounded-[var(--radius-control)] border border-input-border bg-input px-3 py-1.5 text-xs text-input-foreground focus:outline-none focus:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
           />
           <HighlightText
             as="p"
             tone="amber"
-            className="text-xs sm:text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
+            className="text-xs sm:text-sm leading-relaxed text-foreground"
             highlight={query.split(/\s+/).filter(Boolean)}
             text="Nosso showroom de Produtos & Serviços oferece Sofá Retrátil, Colchão de Molas Ensacadas, Guarda-Roupa e Acessórios com entrega rápida em São Paulo (São Paulo e Campinas) e no Paraná (Curitiba)."
           />
@@ -1841,7 +1841,7 @@ function ImageLightboxShowcaseDemo() {
               setActiveIndex(idx);
               setOpen(true);
             }}
-            className="group relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-900 text-left shadow-xs transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
+            className="group relative overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface text-left shadow-xs transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -1849,11 +1849,11 @@ function ImageLightboxShowcaseDemo() {
               alt={item.title}
               className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
-            <div className="bg-white dark:bg-zinc-900 p-3">
-              <p className="truncate text-xs font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="bg-surface p-3">
+              <p className="truncate text-xs font-bold text-foreground">
                 {item.title}
               </p>
-              <p className="mt-0.5 truncate text-[11px] text-zinc-500">{item.caption}</p>
+              <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{item.caption}</p>
             </div>
           </button>
         ))}
@@ -1879,7 +1879,7 @@ function QRCodeShowcaseDemo() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-semibold text-zinc-500 mr-1">Status:</span>
+          <span className="text-xs font-semibold text-muted-foreground mr-1">Status:</span>
           {(["active", "expired", "loading", "scanned"] as const).map((st) => (
             <Button
               key={st}
@@ -1893,7 +1893,7 @@ function QRCodeShowcaseDemo() {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-semibold text-zinc-500 mr-1">Módulos:</span>
+          <span className="text-xs font-semibold text-muted-foreground mr-1">Módulos:</span>
           {(["squares", "rounded", "dots"] as const).map((ms) => (
             <Button
               key={ms}
@@ -1913,7 +1913,7 @@ function QRCodeShowcaseDemo() {
           value={payload}
           onChange={(e) => setPayload(e.target.value || "https://lopes-ui.com.br")}
           placeholder="Digite URL, código PIX ou SKU..."
-          className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 py-2 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-indigo-500"
+          className="w-full rounded-[var(--radius-control)] border border-input-border bg-input px-3.5 py-2 text-xs text-input-foreground focus:outline-none focus:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
         />
       </div>
 
@@ -1930,7 +1930,7 @@ function QRCodeShowcaseDemo() {
           title="PIX / Pedido #PED-69042"
           caption="São Paulo (SP) · R$ 3.490,00"
           icon={
-            <span className="flex h-full w-full items-center justify-center rounded-md bg-indigo-600 text-[11px] font-black text-white">
+            <span className="flex h-full w-full items-center justify-center rounded-md bg-brand text-[11px] font-black text-brand-foreground">
               LP
             </span>
           }
@@ -1961,28 +1961,28 @@ function WatermarkShowcaseDemo() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="text-xs font-medium text-zinc-500">Texto da marca d&apos;água:</span>
+        <span className="text-xs font-medium text-muted-foreground">Texto da marca d&apos;água:</span>
         <input
           type="text"
           value={stamp}
           onChange={(e) => setStamp(e.target.value)}
-          className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-1 text-xs text-zinc-800 dark:text-zinc-200"
+          className="rounded-[var(--radius-control)] border border-input-border bg-input px-3 py-1 text-xs text-input-foreground focus:outline-none focus:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
         />
       </div>
 
       <Watermark
         content={[stamp || "CONFIDENCIAL", "RO (11) · AM (41)"]}
-        className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8"
+        className="rounded-[var(--radius-card)] border border-border bg-surface p-6 sm:p-8"
       >
         <div className="max-w-2xl space-y-3">
           <div className="flex items-center justify-between gap-2">
             <Badge variant="primary" size="xs" label="Documento Oficial" />
-            <span className="font-mono text-xs text-zinc-400">PROTOCOLO #RO-69042</span>
+            <span className="font-mono text-xs text-muted-foreground">PROTOCOLO #RO-69042</span>
           </div>
-          <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+          <h4 className="text-base font-bold text-foreground">
             Certificado de Entrega Técnica & Montagem — Lopes Distribuidora Ltda.
           </h4>
-          <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+          <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
             Declaramos que os produtos (Sofá Retrátil Imperial 3 Lugares e Guarda-Roupa Casal 6 Portas) foram montados e nivelados conforme padrão técnico de qualidade — <em>&ldquo;Conforto e qualidade para o seu lar&rdquo;</em> — com garantia integral assistida nas unidades de São Paulo e Paraná.
           </p>
         </div>
@@ -1997,7 +1997,7 @@ function SkeletonShowcaseDemo() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-zinc-500">
+        <span className="text-xs font-semibold text-muted-foreground">
           Wrapper &lt;Skeleton loading=&#123;loading&#125; avatar active animation=&quot;wave&quot;&gt;
         </span>
         <Button
@@ -2010,15 +2010,15 @@ function SkeletonShowcaseDemo() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5">
+        <div className="rounded-[var(--radius-card)] border border-border bg-surface p-5">
           <Skeleton loading={loading} avatar={{ size: "lg" }} animation="wave" paragraph={{ rows: 3 }}>
             <div className="flex items-start gap-3.5">
               <Avatar name="Mariana Costa" size="lg" status="online" />
               <div className="space-y-1">
-                <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                <p className="text-sm font-bold text-foreground">
                   Mariana Costa — Consultora Showroom São Paulo (SP)
                 </p>
-                <p className="text-xs text-zinc-500 leading-relaxed">
+                <p className="text-xs text-muted-foreground leading-relaxed">
                   Especialista em projetos de Salas de Estar, Periféricos de Molas Ensacadas e Acessórios Inverter. Atendimento WhatsApp (11) 99245-1820.
                 </p>
               </div>
@@ -2104,16 +2104,16 @@ function MasonryAndRibbonShowcaseDemo() {
         key: c.key,
         children: (
           <BadgeRibbon text={c.ribbon} variant={c.ribbonVariant}>
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 pt-5 space-y-2.5 shadow-2xs">
-              <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100 pr-20">
+            <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 pt-5 space-y-2.5 shadow-2xs">
+              <p className="text-sm font-bold text-foreground pr-20">
                 {c.title}
               </p>
-              <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 {c.desc}
               </p>
-              <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+              <div className="pt-2 border-t border-border flex items-center justify-between gap-2">
                 <Badge status={c.status} text={c.statusText} />
-                <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0">
+                <span className="font-mono text-xs font-bold text-brand shrink-0">
                   {c.price}
                 </span>
               </div>

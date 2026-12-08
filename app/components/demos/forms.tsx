@@ -101,7 +101,7 @@ function LoginFormDemo({ withOAuth }: { withOAuth?: boolean }) {
 
   return (
     <LoginForm
-      logo={<span className="text-3xl font-black text-indigo-600">🅻</span>}
+      logo={<span className="text-3xl font-black text-brand">🅻</span>}
       title="Bem-vindo de volta"
       subtitle="Entre com suas credenciais para acessar o sistema."
       error={error}
@@ -152,7 +152,7 @@ function OTPDemo({
         error={error}
       />
       {val && (
-        <p className="text-xs text-zinc-400">
+        <p className="text-xs text-muted-foreground">
           Valor: <code className="font-mono">{val}</code>
         </p>
       )}
@@ -172,7 +172,7 @@ function PasswordStrengthDemo() {
           value={pw}
           onChange={(e) => setPw(e.target.value)}
           placeholder="Digite uma senha para testar…"
-          className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="w-full rounded-[var(--radius-control)] border border-input-border bg-input text-input-foreground placeholder:text-input-placeholder px-3.5 py-2.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         />
       </div>
       <PasswordStrength password={pw} />
@@ -188,24 +188,24 @@ function PriceInputDemo() {
   return (
     <div className="flex flex-wrap gap-4 items-end">
       <div className="space-y-1">
-        <label className="text-xs text-zinc-500">Valor livre</label>
+        <label className="text-xs text-muted-foreground">Valor livre</label>
         <PriceInput value={v1} onChange={setV1} />
-        <p className="text-xs text-zinc-400">valor: {v1 ?? "null"}</p>
+        <p className="text-xs text-muted-foreground">valor: {v1 ?? "null"}</p>
       </div>
       <div className="space-y-1">
-        <label className="text-xs text-zinc-500">Pré-preenchido</label>
+        <label className="text-xs text-muted-foreground">Pré-preenchido</label>
         <PriceInput value={v2} onChange={setV2} />
       </div>
       <div className="space-y-1">
-        <label className="text-xs text-zinc-500">Erro</label>
+        <label className="text-xs text-muted-foreground">Erro</label>
         <PriceInput value={null} onChange={() => {}} error />
       </div>
       <div className="space-y-1">
-        <label className="text-xs text-zinc-500">Desabilitado</label>
+        <label className="text-xs text-muted-foreground">Desabilitado</label>
         <PriceInput value={99.9} onChange={() => {}} disabled />
       </div>
       <div className="space-y-1">
-        <label className="text-xs text-zinc-500">USD</label>
+        <label className="text-xs text-muted-foreground">USD</label>
         <PriceInput
           value={49.99}
           onChange={() => {}}
@@ -237,7 +237,7 @@ export function useFormsSections(): Record<string, React.ReactNode> {
                 <TextField size="md" label="Medium" placeholder="Tamanho md" />
                 <TextField size="lg" label="Large" placeholder="Tamanho lg" />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-border">
                 <TextField
                   variant="default"
                   label="Default (outline)"
@@ -253,7 +253,7 @@ export function useFormsSections(): Record<string, React.ReactNode> {
                   label="Underlined"
                   defaultValue="Av. Sete de Setembro — RO"
                 />
-                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 px-3 py-1 border border-dashed border-zinc-200 dark:border-zinc-700">
+                <div className="rounded-[var(--radius-card)] bg-surface-muted/60 px-3 py-1 border border-dashed border-border">
                   <TextField
                     variant="borderless"
                     label="Borderless"
@@ -261,7 +261,7 @@ export function useFormsSections(): Record<string, React.ReactNode> {
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-border">
                 <TextField
                   variant="contained"
                   label="Contained (Label interno ao card)"
@@ -301,7 +301,7 @@ export function useFormsSections(): Record<string, React.ReactNode> {
                   placeholder="dominio"
                 />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-border">
                 <TextField
                   label="Addons externos acoplados (addonBefore & addonAfter)"
                   addonBefore="https://"
@@ -638,7 +638,7 @@ import NumberField from "@/components/form/NumberField";
                 ]}
               />
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <label className="block text-xs font-semibold text-foreground">
                   NativeSelect (compacto com ícone)
                 </label>
                 <NativeSelect
@@ -761,7 +761,7 @@ import NumberField from "@/components/form/NumberField";
                     />
                   </div>
                   <div className="flex items-center justify-between pt-2">
-                    <span className="text-xs text-zinc-500">
+                    <span className="text-xs text-muted-foreground">
                       Status:{" "}
                       <strong>
                         {isDirty ? "Alterado (dirty)" : "Sem alterações"}
@@ -813,15 +813,15 @@ import NumberField from "@/components/form/NumberField";
 
           <div
             id="checkboxgroup"
-            className="mt-8 border-t border-zinc-100 pt-8"
+            className="mt-8 border-t border-border pt-8"
           >
-            <span className="text-xs font-semibold uppercase tracking-widest text-indigo-500">
+            <span className="text-xs font-semibold uppercase tracking-widest text-brand">
               Forms
             </span>
-            <h3 className="mt-1 text-xl font-black text-zinc-900 dark:text-zinc-50">
+            <h3 className="mt-1 text-xl font-black text-foreground">
               Checkbox &amp; Radio
             </h3>
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-sm text-muted-foreground">
               Grupos de seleção com variantes padrão, card e button. Suporta
               múltipla seleção, ícones por opção e grid de colunas configurável.
             </p>
@@ -1337,7 +1337,7 @@ import FileField   from "@/components/form/FileField";
           </DemoCard>
 
           <div id="login-form-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1420,14 +1420,14 @@ import FileField   from "@/components/form/FileField";
           <DemoCard id="otp-input-error" title="Estado de erro">
             <div className="p-6 space-y-2">
               <OTPDemo error />
-              <p className="text-sm text-red-600 dark:text-red-400">
+              <p className="text-sm text-danger">
                 Código inválido. Tente novamente.
               </p>
             </div>
           </DemoCard>
 
           <div id="otp-input-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1494,7 +1494,7 @@ import FileField   from "@/components/form/FileField";
                 { label: "Muito forte — 'Abcd1234!@#$%'", pw: "Abcd1234!@#$%" },
               ].map(({ label, pw }) => (
                 <div key={pw} className="space-y-1">
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+                  <p className="text-xs text-muted-foreground font-mono">
                     {label}
                   </p>
                   <PasswordStrength password={pw} />
@@ -1504,7 +1504,7 @@ import FileField   from "@/components/form/FileField";
           </DemoCard>
 
           <div id="password-strength-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1538,7 +1538,7 @@ import FileField   from "@/components/form/FileField";
           </DemoCard>
 
           <div id="price-input-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1624,7 +1624,7 @@ import FileField   from "@/components/form/FileField";
           </DemoCard>
 
           <DemoCard id="rte-borderless" title="Variante sem borda (borderless)">
-            <div className="rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 p-2">
+            <div className="rounded-[var(--radius-card)] border border-dashed border-border-strong p-2">
               <RichTextEditor
                 variant="borderless"
                 minHeight="6rem"
@@ -1657,7 +1657,7 @@ import FileField   from "@/components/form/FileField";
           />
 
           <div id="rte-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1734,9 +1734,9 @@ import FileField   from "@/components/form/FileField";
                 ["className", "string", "—", "Classe extra no container"],
               ]}
             />
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               <strong>ToolbarGroup:</strong>{" "}
-              <code className="text-xs bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded">
+              <code className="text-xs bg-surface-muted text-foreground px-1.5 py-0.5 rounded-[var(--radius-control)]">
                 {
                   "'history' | 'block' | 'inline' | 'align' | 'list' | 'link' | 'table' | 'media'"
                 }
@@ -2071,7 +2071,7 @@ import FileField   from "@/components/form/FileField";
               <FieldLegend>
                 Configuração do Ambiente de Deploy
               </FieldLegend>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 Defina a região primária, contato de alerta e janela de manutenção programada.
               </p>
               <FieldGroup className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
@@ -2136,7 +2136,7 @@ function RadioGroupShowcaseDemo() {
         ]}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-border">
         <RadioGroupField
           variant="buttons"
           label="Modalidade Logística (variant='buttons' · Outline)"
@@ -2162,7 +2162,7 @@ function RadioGroupShowcaseDemo() {
         />
       </div>
 
-      <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+      <div className="pt-4 border-t border-border">
         <RadioGroupField
           label="Ciclo de Faturamento (direction='horizontal')"
           direction="horizontal"
@@ -2187,7 +2187,7 @@ function SliderShowcaseDemo() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-5">
         <SliderField
           label="Gatilho de Auto-Scaling de CPU (%)"
           min={20}
@@ -2205,7 +2205,7 @@ function SliderShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-5">
         <SliderField
           label="Alocação de Memória RAM (MB)"
           min={512}
@@ -2248,7 +2248,7 @@ function RatingShowcaseDemo() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-      <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 flex flex-col justify-between">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 flex flex-col justify-between">
         <RatingField
           label="Experiência DX (Meia-estrela)"
           allowHalf
@@ -2260,7 +2260,7 @@ function RatingShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 flex flex-col justify-between">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 flex flex-col justify-between">
         <RatingField
           label="Satisfação com a Documentação"
           shape="heart"
@@ -2272,16 +2272,16 @@ function RatingShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 flex flex-col justify-between space-y-2">
-        <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 flex flex-col justify-between space-y-2">
+        <span className="text-sm font-medium text-muted-foreground">
           Somente Leitura (Resumo)
         </span>
         <div className="space-y-1">
-          <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <p className="text-sm font-semibold text-foreground">
             Lopes UI Design System
           </p>
           <Rating value={4.8} allowHalf readOnly showValue size="sm" />
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-muted-foreground">
             Baseado em 142 avaliações da comunidade
           </p>
         </div>
@@ -2309,7 +2309,7 @@ function FilterChipsShowcaseDemo() {
         ]}
       />
 
-      <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+      <div className="pt-4 border-t border-border">
         <FilterChips
           label="Regiões de Deploy Ativas (Multi-select)"
           multiple
@@ -2472,8 +2472,8 @@ function TagsInputShowcaseDemo() {
         />
       </div>
 
-      <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
-        <span className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+      <div className="pt-4 border-t border-border space-y-2">
+        <span className="block text-sm font-medium text-foreground">
           Filtro Rápido por Ambiente (CheckableTagGroup)
         </span>
         <CheckableTagGroup
@@ -2488,7 +2488,7 @@ function TagsInputShowcaseDemo() {
             { value: "eletro", label: "Eletroportáteis" },
           ]}
         />
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-muted-foreground">
           Ambientes ativos: {ambientes.length > 0 ? ambientes.join(", ") : "Nenhum"}
         </p>
       </div>
@@ -2566,7 +2566,7 @@ function SegmentedControlShowcaseDemo() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <span className="text-xs font-semibold text-zinc-500">
+        <span className="text-xs font-semibold text-muted-foreground">
           Departamentos da Loja (fullWidth + badges)
         </span>
         <SegmentedControl
@@ -2582,9 +2582,9 @@ function SegmentedControlShowcaseDemo() {
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-border">
         <div className="space-y-1.5">
-          <span className="block text-xs font-semibold text-zinc-500">
+          <span className="block text-xs font-semibold text-muted-foreground">
             Variante Primary (Pill arredondado)
           </span>
           <SegmentedControl
@@ -2602,9 +2602,9 @@ function SegmentedControlShowcaseDemo() {
           />
         </div>
 
-        <p className="text-xs text-zinc-500">
-          Filtro ativo: <strong className="text-zinc-800 dark:text-zinc-200">{depto}</strong> ·{" "}
-          <strong className="text-zinc-800 dark:text-zinc-200">{periodo}</strong>
+        <p className="text-xs text-muted-foreground">
+          Filtro ativo: <strong className="text-foreground">{depto}</strong> ·{" "}
+          <strong className="text-foreground">{periodo}</strong>
         </p>
       </div>
     </div>
@@ -2633,7 +2633,7 @@ function FileDropzoneShowcaseDemo() {
         description="Suporta imagens PNG/JPG, PDF e XML até 10 MB cada (ou cole com Ctrl+V)"
       />
       {count > 0 && (
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-muted-foreground">
           {count} arquivo(s) na fila de conferência logística.
         </p>
       )}
@@ -2656,13 +2656,13 @@ function SignaturePadShowcaseDemo() {
         helpText="Assine utilizando o mouse, caneta stylus ou tela sensível ao toque."
       />
 
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-5 space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-5 space-y-3">
+        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
           Comprovante Capturado (Tempo Real)
         </p>
         {assinatura ? (
           <div className="space-y-2">
-            <div className="rounded-xl bg-white p-3 border border-zinc-200 flex items-center justify-center min-h-[120px]">
+            <div className="rounded-[var(--radius-card)] bg-surface p-3 border border-border flex items-center justify-center min-h-[120px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={assinatura}
@@ -2670,12 +2670,12 @@ function SignaturePadShowcaseDemo() {
                 className="max-h-28 object-contain"
               />
             </div>
-            <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+            <p className="text-xs text-success font-medium">
               ✓ Assinatura digital validada e pronta para anexar ao canhoto de entrega.
             </p>
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center min-h-[140px] text-center text-xs text-zinc-400">
+          <div className="flex flex-col items-center justify-center min-h-[140px] text-center text-xs text-muted-foreground">
             Desenhe uma rubrica no quadro ao lado para visualizar o PNG exportado em alta definição.
           </div>
         )}
@@ -2699,8 +2699,8 @@ function InlineEditShowcaseDemo() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-1">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 space-y-1">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
           Título do Produto (Texto c/ salvamento assíncrono)
         </span>
         <InlineEdit
@@ -2714,8 +2714,8 @@ function InlineEditShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-1">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 space-y-1">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
           Preço à Vista (Numérico c/ formatDisplay)
         </span>
         <InlineEdit
@@ -2732,8 +2732,8 @@ function InlineEditShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-1">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 space-y-1">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
           CD / Filial de Expedição (Select)
         </span>
         <InlineEdit
@@ -2750,8 +2750,8 @@ function InlineEditShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-1">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4 space-y-1">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
           Instrução Logística (Textarea)
         </span>
         <InlineEdit type="textarea" value={obs} onSave={setObs} />

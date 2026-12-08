@@ -51,7 +51,7 @@ function QuickActionsPreview() {
         {actions.map((a) => (
           <div key={a.id} className="relative flex items-center justify-end gap-2">
             {hovered === a.id && (
-              <span className="absolute right-10 whitespace-nowrap rounded-md bg-zinc-900 text-white text-xs px-2 py-1">
+              <span className="absolute right-10 whitespace-nowrap rounded-[var(--radius-control)] bg-primary text-primary-foreground text-xs px-2 py-1">
                 {a.label}
               </span>
             )}
@@ -61,7 +61,7 @@ function QuickActionsPreview() {
               onClick={() => { a.onClick(); setOpen(false); }}
               onMouseEnter={() => setHovered(a.id)}
               onMouseLeave={() => setHovered(null)}
-              className="w-9 h-9 rounded-full shadow-md flex items-center justify-center bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-[background-color,transform] active:scale-95"
+              className="w-9 h-9 rounded-full shadow-md flex items-center justify-center cursor-pointer bg-surface border border-border text-foreground hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-[background-color,transform] active:scale-95"
             >
               {a.icon}
             </button>
@@ -72,7 +72,7 @@ function QuickActionsPreview() {
         type="button"
         aria-label={open ? "Fechar" : "Abrir"}
         onClick={() => setOpen((v) => !v)}
-        className={["w-11 h-11 rounded-full shadow-lg flex items-center justify-center bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-300 transition-[background-color,transform] duration-200", open ? "rotate-45" : ""].join(" ")}
+        className={["w-11 h-11 rounded-full shadow-lg flex items-center justify-center cursor-pointer bg-primary text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-[background-color,transform] duration-200", open ? "rotate-45" : ""].join(" ")}
       >
         <Plus className="w-5 h-5" />
       </button>
@@ -86,13 +86,13 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
     "accordion": (
 <section id="accordion" className="space-y-10 pb-10 sm:pb-14">
             <div>
-              <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Accordion</h2>
-              <p className="mt-1 text-zinc-500">Lista colapsável com animação suave, variantes e suporte a múltiplos abertos.</p>
+              <h2 className="text-2xl font-bold text-foreground">Accordion</h2>
+              <p className="mt-1 text-muted-foreground">Lista colapsável com animação suave, variantes e suporte a múltiplos abertos.</p>
             </div>
 
             {/* Default */}
             <div id="accordion-default" className="space-y-4">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Default</h3>
+              <h3 className="text-lg font-semibold text-foreground">Default</h3>
               <Accordion
                 items={[
                   { title: "O que é o Lopes UI?", content: "É uma biblioteca de componentes React construída com Next.js e Tailwind CSS." },
@@ -105,10 +105,10 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
 
             {/* Variants */}
             <div id="accordion-variants" className="space-y-6">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Variantes</h3>
+              <h3 className="text-lg font-semibold text-foreground">Variantes</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div>
-                  <p className="text-xs font-medium text-zinc-400 uppercase mb-2">bordered</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase mb-2">bordered</p>
                   <Accordion
                     variant="bordered"
                     items={[
@@ -119,7 +119,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-zinc-400 uppercase mb-2">separated</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase mb-2">separated</p>
                   <Accordion
                     variant="separated"
                     items={[
@@ -130,7 +130,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-zinc-400 uppercase mb-2">default + multiple</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase mb-2">default + multiple</p>
                   <Accordion
                     multiple
                     items={[
@@ -145,7 +145,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
 
             <div id="accordion-props" className="space-y-4">
               <div className="space-y-2">
-                <h4 className="text-sm font-medium text-zinc-700">Accordion</h4>
+                <h4 className="text-sm font-medium text-foreground">Accordion</h4>
                 <PropsTable rows={[
                   ["items",       "AccordionItem[]",                         "—",         "Lista de painéis"],
                   ["multiple",    "boolean",                                 "false",     "Permite múltiplos painéis abertos ao mesmo tempo"],
@@ -156,7 +156,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
                 ]} />
               </div>
               <div className="space-y-2">
-                <h4 className="text-sm font-medium text-zinc-700">AccordionItem</h4>
+                <h4 className="text-sm font-medium text-foreground">AccordionItem</h4>
                 <PropsTable rows={[
                   ["title",       "string",           "—",      "Título do painél (obrigatório)"],
                   ["content",     "ReactNode",        "—",      "Conteúdo do painél (obrigatório)"],
@@ -220,7 +220,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             </DemoCard>
 
             <div id="app-launcher-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["apps",            "AppItem[]",                        "[]",        "Lista de aplicações a exibir"],
                 ["columns",         "2|3|4|5|6|'auto'",                 "4",         "Número de colunas na grade"],
@@ -231,7 +231,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
                 ["title",           "string",                           "—",         "Título opcional acima da grade"],
                 ["className",       "string",                           "—",         "Classe extra no container"],
               ]} />
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mt-6">AppItem</h3>
+              <h3 className="text-base font-semibold text-foreground mt-6">AppItem</h3>
               <PropsTable rows={[
                 ["id",          "string",         "—",      "Identificador único"],
                 ["label",       "string",         "—",      "Nome da aplicação"],
@@ -262,7 +262,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             <DemoCard id="breadcrumb-separators" title="Separadores">
               <div className="space-y-5">
                 <div className="space-y-1">
-                  <p className="text-xs text-zinc-400 mb-2">chevron (padrão)</p>
+                  <p className="text-xs text-muted-foreground mb-2">chevron (padrão)</p>
                   <Breadcrumb
                     items={[
                       { label: "Início",    href: "#" },
@@ -273,7 +273,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
                   />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs text-zinc-400 mb-2">slash</p>
+                  <p className="text-xs text-muted-foreground mb-2">slash</p>
                   <Breadcrumb
                     separator="slash"
                     items={[
@@ -285,7 +285,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
                   />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs text-zinc-400 mb-2">dot</p>
+                  <p className="text-xs text-muted-foreground mb-2">dot</p>
                   <Breadcrumb
                     separator="dot"
                     items={[
@@ -338,7 +338,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             {/* Colapso */}
             <DemoCard id="breadcrumb-collapse" title="Colapso automático (maxItems)">
               <div className="space-y-4">
-                <p className="text-xs text-zinc-400">maxItems=3 — clique em … para expandir</p>
+                <p className="text-xs text-muted-foreground">maxItems=3 — clique em … para expandir</p>
                 <Breadcrumb
                   maxItems={3}
                   items={[
@@ -367,7 +367,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
 
             {/* Props */}
             <div id="breadcrumb-props" className="space-y-4">
-              <h3 className="text-sm font-semibold text-zinc-700">Props — Breadcrumb</h3>
+              <h3 className="text-sm font-semibold text-foreground">Props — Breadcrumb</h3>
               <PropsTable rows={[
                 ["items",     "BreadcrumbItem[]",            "—",          "Lista de itens do breadcrumb"],
                 ["separator", "'chevron'|'slash'|'dot'",     "'chevron'",  "Separador entre os itens"],
@@ -375,7 +375,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
                 ["maxItems",  "number",                      "—",          "Colapsa itens do meio quando excede esse total"],
                 ["className", "string",                      "—",          "Classes CSS extras no <nav>"],
               ]} />
-              <h3 className="text-sm font-semibold text-zinc-700 mt-4">Props — BreadcrumbItem</h3>
+              <h3 className="text-sm font-semibold text-foreground mt-4">Props — BreadcrumbItem</h3>
               <PropsTable rows={[
                 ["label",     "string",                      "—",          "Texto do item"],
                 ["href",      "string",                      "—",          "URL do link (omitir = sem link)"],
@@ -388,15 +388,15 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
     "command-menu": (
 <section id="command-menu" className="space-y-10 pb-10 sm:pb-14">
             <div>
-              <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Command Menu</h2>
-              <p className="mt-1 text-zinc-500">Paleta de comandos com pesquisa, grupos e atalhos de teclado. Substitui o campo de busca no Header.</p>
+              <h2 className="text-2xl font-bold text-foreground">Command Menu</h2>
+              <p className="mt-1 text-muted-foreground">Paleta de comandos com pesquisa, grupos e atalhos de teclado. Substitui o campo de busca no Header.</p>
             </div>
 
             {/* Trigger */}
             <div id="command-basic" className="space-y-4">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Demo interativo</h3>
-              <p className="text-sm text-zinc-500">Clique no botão ou pressione <kbd className="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-xs font-medium">Ctrl+K</kbd> para abrir.</p>
-              <div className="flex items-center gap-4 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <h3 className="text-lg font-semibold text-foreground">Demo interativo</h3>
+              <p className="text-sm text-muted-foreground">Clique no botão ou pressione <kbd className="rounded-[var(--radius-control)] border border-border bg-surface-muted px-1.5 py-0.5 text-xs font-medium text-foreground">Ctrl+K</kbd> para abrir.</p>
+              <div className="flex items-center gap-4 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
                 <CommandMenu
                   triggerLabel="Buscar..."
                   items={[
@@ -424,7 +424,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
 
             {/* Groups */}
             <div id="command-groups" className="space-y-4">
-              <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">Estrutura dos itens</h3>
+              <h3 className="text-lg font-semibold text-foreground">Estrutura dos itens</h3>
               <PropsTable rows={[
                 ["id",          "string",      "—",     "Identificador único do item"],
                 ["label",       "string",      "—",     "Texto principal exibido"],
@@ -468,13 +468,13 @@ const COMMANDS: CommandItem[] = [
             />
 
             <DemoCard id="header-slots" title="Estrutura de slots">
-              <div className="space-y-2 text-sm text-zinc-600">
-                <p>O <code className="bg-zinc-100 px-1 rounded">Header</code> expõe 4 slots independentes:</p>
+              <div className="space-y-2 text-sm text-muted-foreground">
+                <p>O <code className="bg-surface-muted text-foreground px-1.5 py-0.5 rounded-[var(--radius-control)]">Header</code> expõe 4 slots independentes:</p>
                 <ul className="list-disc ml-5 space-y-1">
-                  <li><code className="bg-zinc-100 px-1 rounded">brand</code> — Logo + nome da aplicação</li>
-                  <li><code className="bg-zinc-100 px-1 rounded">nav</code> — Array de NavItem com suporte a filhos (dropdown)</li>
-                  <li><code className="bg-zinc-100 px-1 rounded">search</code> — Barra de busca</li>
-                  <li><code className="bg-zinc-100 px-1 rounded">profile</code> — Trigger de perfil + menu</li>
+                  <li><code className="bg-surface-muted text-foreground px-1.5 py-0.5 rounded-[var(--radius-control)]">brand</code> — Logo + nome da aplicação</li>
+                  <li><code className="bg-surface-muted text-foreground px-1.5 py-0.5 rounded-[var(--radius-control)]">nav</code> — Array de NavItem com suporte a filhos (dropdown)</li>
+                  <li><code className="bg-surface-muted text-foreground px-1.5 py-0.5 rounded-[var(--radius-control)]">search</code> — Barra de busca</li>
+                  <li><code className="bg-surface-muted text-foreground px-1.5 py-0.5 rounded-[var(--radius-control)]">profile</code> — Trigger de perfil + menu</li>
                 </ul>
               </div>
             </DemoCard>
@@ -540,24 +540,24 @@ const COMMANDS: CommandItem[] = [
             </DemoCard>
 
             <DemoCard id="page-header-variants" title="Variantes">
-              <div className="p-6 space-y-6 divide-y divide-zinc-100 dark:divide-zinc-800">
+              <div className="p-6 space-y-6 divide-y divide-border">
                 <div className="pb-4">
-                  <p className="text-xs text-zinc-400 mb-3 font-medium">default</p>
+                  <p className="text-xs text-muted-foreground mb-3 font-medium">default</p>
                   <PageHeader title="Dashboard" description="Visão geral do sistema." variant="default" />
                 </div>
                 <div className="py-4">
-                  <p className="text-xs text-zinc-400 mb-3 font-medium">muted</p>
+                  <p className="text-xs text-muted-foreground mb-3 font-medium">muted</p>
                   <PageHeader title="Relatórios" description="Exportar e visualizar dados." variant="muted" icon={BarChart2} />
                 </div>
                 <div className="pt-4">
-                  <p className="text-xs text-zinc-400 mb-3 font-medium">bordered</p>
+                  <p className="text-xs text-muted-foreground mb-3 font-medium">bordered</p>
                   <PageHeader title="Configurações" description="Preferências do sistema." variant="bordered" icon={Settings} />
                 </div>
               </div>
             </DemoCard>
 
             <div id="page-header-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["title",        "string",                       "—",         "Título principal da página"],
                 ["description",  "string",                       "—",         "Subtítulo abaixo do título"],
@@ -580,8 +580,8 @@ const COMMANDS: CommandItem[] = [
             />
 
             <DemoCard id="quick-actions-demo" title="FAB no canto inferior direito (clique no botão +)">
-              <div className="relative h-48 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 overflow-hidden">
-                <p className="absolute inset-0 flex items-center justify-center text-sm text-zinc-400">
+              <div className="relative h-48 rounded-[var(--radius-card)] border border-border bg-surface-muted overflow-hidden">
+                <p className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
                   Área de conteúdo — o FAB fica ancorado ao canto
                 </p>
                 {/* Demo using position bottom-right relative to this container */}
@@ -592,7 +592,7 @@ const COMMANDS: CommandItem[] = [
             </DemoCard>
 
             <div id="quick-actions-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["actions",  "QuickAction[]",                                                     "—",                "Lista de ações"],
                 ["position", "\"bottom-right\"|\"bottom-left\"|\"bottom-center\"|\"top-right\"|\"top-left\"", "\"bottom-right\"", "Posição do FAB na tela"],
@@ -610,27 +610,27 @@ const COMMANDS: CommandItem[] = [
 
             <DemoCard id="shortcut-hint-examples" title="Exemplos">
               <div className="flex flex-wrap items-center gap-4">
-                <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   Buscar
                   <ShortcutHint keys={[{ key: "⌘" }, { key: "K" }]} />
                 </div>
-                <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   Copiar
                   <ShortcutHint keys={[{ key: "Ctrl" }, { key: "C" }]} />
                 </div>
-                <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   Salvar
                   <ShortcutHint keys={[{ key: "Ctrl" }, { key: "S" }]} />
                 </div>
-                <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   Novo
                   <ShortcutHint keys={[{ key: "Ctrl" }, { key: "Shift" }, { key: "N" }]} />
                 </div>
-                <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   Fechar
                   <ShortcutHint keys={[{ key: "Esc" }]} />
                 </div>
-                <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   Confirmar
                   <ShortcutHint keys={[{ key: "Enter" }]} size="md" />
                 </div>
@@ -638,7 +638,7 @@ const COMMANDS: CommandItem[] = [
             </DemoCard>
 
             <div id="shortcut-hint-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["keys",      "ShortcutKey[]",   "—",     "Array de teclas {key: string}"],
                 ["separator", "boolean",         "true",  "Exibe + entre as teclas"],
@@ -656,7 +656,7 @@ const COMMANDS: CommandItem[] = [
             />
 
             <DemoCard id="sidebar-demo" title="Demo interativo — expanda, recolha, veja os tooltips">
-              <div className="overflow-hidden rounded-xl border border-zinc-200 h-[520px] flex">
+              <div className="overflow-hidden rounded-[var(--radius-card)] border border-border h-[520px] flex">
                 <Sidebar
                   isolated
                   title="Lopes"
@@ -698,8 +698,8 @@ const COMMANDS: CommandItem[] = [
                   ]}
                   user={{ name: "Cristiano Lopes", role: "Admin", initials: "CL", status: "online" }}
                 />
-                <div className="flex-1 bg-zinc-50 p-6">
-                  <p className="text-sm text-zinc-400">← Use o botão de recolher para ver o modo collapsed com tooltips.</p>
+                <div className="flex-1 bg-surface-muted p-6">
+                  <p className="text-sm text-muted-foreground">← Use o botão de recolher para ver o modo collapsed com tooltips.</p>
                 </div>
               </div>
             </DemoCard>
@@ -757,14 +757,14 @@ const COMMANDS: CommandItem[] = [
               <SplitPane
                 direction="horizontal"
                 defaultSplit={40}
-                className="h-48 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-700"
+                className="h-48 rounded-[var(--radius-card)] overflow-hidden border border-border"
                 first={
-                  <div className="h-full flex items-center justify-center bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-500">
+                  <div className="h-full flex items-center justify-center bg-surface-muted text-sm text-muted-foreground">
                     Painel esquerdo
                   </div>
                 }
                 second={
-                  <div className="h-full flex items-center justify-center bg-white dark:bg-zinc-950 text-sm text-zinc-500">
+                  <div className="h-full flex items-center justify-center bg-surface text-sm text-muted-foreground">
                     Painel direito
                   </div>
                 }
@@ -775,14 +775,14 @@ const COMMANDS: CommandItem[] = [
               <SplitPane
                 direction="vertical"
                 defaultSplit={35}
-                className="h-64 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-700"
+                className="h-64 rounded-[var(--radius-card)] overflow-hidden border border-border"
                 first={
-                  <div className="h-full flex items-center justify-center bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-500">
+                  <div className="h-full flex items-center justify-center bg-surface-muted text-sm text-muted-foreground">
                     Painel superior
                   </div>
                 }
                 second={
-                  <div className="h-full flex items-center justify-center bg-white dark:bg-zinc-950 text-sm text-zinc-500">
+                  <div className="h-full flex items-center justify-center bg-surface text-sm text-muted-foreground">
                     Painel inferior
                   </div>
                 }
@@ -794,30 +794,30 @@ const COMMANDS: CommandItem[] = [
                 direction="horizontal"
                 defaultSplit={38}
                 showCollapseButtons
-                className="h-56 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800"
+                className="h-56 rounded-[var(--radius-card)] overflow-hidden border border-border"
                 first={
-                  <div className="h-full p-4 bg-zinc-50 dark:bg-zinc-900/80 space-y-2">
-                    <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                  <div className="h-full p-4 bg-surface-muted space-y-2">
+                    <p className="text-xs font-bold uppercase tracking-wider text-brand">
                       Departamentos do Showroom
                     </p>
-                    <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-300">
-                      <li className="rounded-lg bg-white dark:bg-zinc-800 px-2.5 py-1.5 font-medium shadow-2xs">Salas & Eletrônicos Retráteis</li>
+                    <ul className="space-y-1.5 text-xs text-muted-foreground">
+                      <li className="rounded-[var(--radius-control)] bg-surface text-foreground px-2.5 py-1.5 font-medium shadow-2xs">Salas & Eletrônicos Retráteis</li>
                       <li className="px-2.5 py-1">Periféricos & Guarda-Roupas</li>
                       <li className="px-2.5 py-1">Refrigeradores & Lavanderia</li>
                     </ul>
                   </div>
                 }
                 second={
-                  <div className="h-full p-5 bg-white dark:bg-zinc-950 flex flex-col justify-between">
+                  <div className="h-full p-5 bg-surface flex flex-col justify-between">
                     <div>
-                      <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                      <p className="text-sm font-bold text-foreground">
                         Showroom São Paulo (SP) & Curitiba (PR)
                       </p>
-                      <p className="text-xs text-zinc-500 mt-1">
+                      <p className="text-xs text-muted-foreground mt-1">
                         Clique nas setas na barra divisória para recolher instantaneamente qualquer painel para 0% e restaurar a proporção anterior com um clique.
                       </p>
                     </div>
-                    <p className="text-[11px] font-mono text-zinc-400">
+                    <p className="text-[11px] font-mono text-muted-foreground">
                       Conforto e qualidade para o seu lar · DDDs (11) e (41)
                     </p>
                   </div>
@@ -826,7 +826,7 @@ const COMMANDS: CommandItem[] = [
             </DemoCard>
 
             <div id="split-pane-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["direction",    "\"horizontal\"|\"vertical\"", "\"horizontal\"", "Direção da divisão"],
                 ["defaultSplit", "number",  "50",  "Tamanho inicial do primeiro painel (0–100)"],
@@ -873,7 +873,7 @@ const COMMANDS: CommandItem[] = [
             </DemoCard>
 
             <div id="footer-props" className="space-y-4">
-              <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">Props</h3>
+              <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
                 ["brand",     "string",                             "\"Lopes UI\"", "Nome exibido no rodapé"],
                 ["tagline",   "string",                             "—",            "Subtítulo abaixo da marca"],
@@ -896,7 +896,7 @@ const COMMANDS: CommandItem[] = [
             <DemoCard id="tabs-variants" title="Variantes: Pills, Underline e Lifted">
               <div className="space-y-8">
                 <div className="space-y-2.5">
-                  <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">Variante Pills (Padrão)</p>
+                  <p className="text-xs font-semibold text-muted-foreground">Variante Pills (Padrão)</p>
                   <Tabs
                     variant="pills"
                     items={[
@@ -904,45 +904,45 @@ const COMMANDS: CommandItem[] = [
                         value: "visao-geral",
                         label: "Visão Geral",
                         badge: 12,
-                        content: <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 text-sm text-zinc-600 dark:text-zinc-300">Resumo executivo de desempenho, disponibilidade dos serviços e métricas de uso em tempo real.</div>,
+                        content: <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">Resumo executivo de desempenho, disponibilidade dos serviços e métricas de uso em tempo real.</div>,
                       },
                       {
                         value: "integracoes",
                         label: "Integrações & APIs",
                         badge: 8,
-                        content: <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 text-sm text-zinc-600 dark:text-zinc-300">Chaves de API, endpoints de Webhook configurados e políticas de rate-limiting.</div>,
+                        content: <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">Chaves de API, endpoints de Webhook configurados e políticas de rate-limiting.</div>,
                       },
                       {
                         value: "seguranca",
                         label: "Segurança & RBAC",
                         badge: 4,
-                        content: <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 text-sm text-zinc-600 dark:text-zinc-300">Papéis de acesso, permissões por componente (componentId) e trilhas de auditoria.</div>,
+                        content: <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">Papéis de acesso, permissões por componente (componentId) e trilhas de auditoria.</div>,
                       },
                     ]}
                   />
                 </div>
 
-                <div className="space-y-2.5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
-                  <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">Variante Underline</p>
+                <div className="space-y-2.5 pt-4 border-t border-border">
+                  <p className="text-xs font-semibold text-muted-foreground">Variante Underline</p>
                   <Tabs
                     variant="underline"
                     items={[
                       {
                         value: "prod",
                         label: "Ambiente de Produção",
-                        content: <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 text-sm text-zinc-600 dark:text-zinc-300">Cluster principal ativo com replicação multi-região e auto-scaling habilitado.</div>,
+                        content: <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">Cluster principal ativo com replicação multi-região e auto-scaling habilitado.</div>,
                       },
                       {
                         value: "staging",
                         label: "Ambiente de Homologação",
-                        content: <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 text-sm text-zinc-600 dark:text-zinc-300">Ambiente isolado para testes de integração e validação de releases.</div>,
+                        content: <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">Ambiente isolado para testes de integração e validação de releases.</div>,
                       },
                     ]}
                   />
                 </div>
 
-                <div id="tabs-editable-card" className="space-y-2.5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
-                  <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                <div id="tabs-editable-card" className="space-y-2.5 pt-4 border-t border-border">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Variante Ant Design Editable-Card (+ Nova Aba, × Fechar & tabBarExtraContent)
                   </p>
                   <EditableTabsShowcaseDemo />
@@ -973,7 +973,7 @@ const COMMANDS: CommandItem[] = [
             />
 
             <DemoCard id="dock-demo" title="Passe o mouse e clique nos módulos do Dock">
-              <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40 py-8 px-4 flex justify-center">
+              <div className="rounded-[var(--radius-card)] border border-dashed border-border bg-surface-muted/60 py-8 px-4 flex justify-center">
                 <DockShowcaseDemo />
               </div>
             </DemoCard>
@@ -991,12 +991,12 @@ const COMMANDS: CommandItem[] = [
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 <div className="space-y-5">
                   <Collapsible defaultOpen>
-                    <CollapsibleTrigger className="flex items-center justify-between w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-4 py-3 text-sm font-semibold cursor-pointer hover:bg-zinc-100/80 dark:hover:bg-zinc-800/70 transition-colors">
+                    <CollapsibleTrigger className="flex items-center justify-between w-full rounded-[var(--radius-card)] border border-border bg-surface-muted px-4 py-3 text-sm font-semibold text-foreground cursor-pointer hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors">
                       <span>Etapas do Pipeline de Build</span>
                       <Badge variant="info" size="sm" label="3 etapas" />
                     </CollapsibleTrigger>
                     <CollapsibleContent>
-                      <div className="mt-2.5 space-y-2 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 text-xs text-zinc-600 dark:text-zinc-300">
+                      <div className="mt-2.5 space-y-2 rounded-[var(--radius-card)] border border-border bg-surface p-4 text-xs text-muted-foreground">
                         <p>1. Typecheck (tsc --noEmit) — Concluído em 1.8s</p>
                         <p>2. Bundle ESM & CJS (tsup) — Concluído em 4.2s</p>
                         <p>3. Geração de Declarações (.d.ts) — Concluído em 3.1s</p>
@@ -1007,14 +1007,14 @@ const COMMANDS: CommandItem[] = [
                   <Separator label="Atalhos de Teclado (Kbd & KbdGroup)" />
 
                   <div className="flex flex-wrap items-center gap-6">
-                    <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <span>Busca Global:</span>
                       <KbdGroup separator="+">
                         <Kbd>Ctrl</Kbd>
                         <Kbd>K</Kbd>
                       </KbdGroup>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <span>Salvar Alterações:</span>
                       <KbdGroup separator="+">
                         <Kbd>Ctrl</Kbd>
@@ -1025,8 +1025,8 @@ const COMMANDS: CommandItem[] = [
                 </div>
 
                 <div className="space-y-2.5">
-                  <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">ScrollArea (com sombras de fade no topo/base)</p>
-                  <ScrollArea maxHeight={188} showScrollShadows className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-3.5">
+                  <p className="text-xs font-semibold text-muted-foreground">ScrollArea (com sombras de fade no topo/base)</p>
+                  <ScrollArea maxHeight={188} showScrollShadows className="rounded-[var(--radius-card)] border border-border p-3.5">
                     <div className="space-y-2 text-xs">
                       {[
                         "v2.1.0 — Novos componentes: SpeedDial, Swap, Dock, RatingField e FilterChips",
@@ -1038,7 +1038,7 @@ const COMMANDS: CommandItem[] = [
                         "v1.8.2 — Novo sistema de notificações Toast com spring physics",
                         "v1.8.0 — Tokens de tema Light/Dark unificados em CSS Variables",
                       ].map((item, i) => (
-                        <div key={i} className="rounded-lg border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-900 px-3 py-2 text-zinc-700 dark:text-zinc-300">
+                        <div key={i} className="rounded-[var(--radius-control)] border border-border bg-surface-muted/70 px-3 py-2 text-foreground">
                           {item}
                         </div>
                       ))}
@@ -1121,7 +1121,7 @@ function TableOfContentsShowcaseDemo() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-surface p-5">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface p-5">
         <TableOfContents
           title="Variante Rail (Barra Deslizante)"
           variant="rail"
@@ -1131,7 +1131,7 @@ function TableOfContentsShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-surface p-5">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface p-5">
         <TableOfContents
           title="Variante Filled"
           variant="filled"
@@ -1203,7 +1203,7 @@ function EditableTabsShowcaseDemo() {
         label: t.label,
         closable: t.closable,
         content: (
-          <div className="rounded-b-xl border border-t-0 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 text-sm text-zinc-600 dark:text-zinc-300">
+          <div className="rounded-b-[var(--radius-card)] border border-t-0 border-border bg-surface p-4 text-sm text-muted-foreground">
             {t.detail}
           </div>
         ),

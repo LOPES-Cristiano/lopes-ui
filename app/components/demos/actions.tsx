@@ -143,10 +143,10 @@ function ModalAndFormModalDemo() {
           </div>
         }
       >
-        <div className="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="space-y-3 text-sm text-muted-foreground">
           <p>
             Ambiente:{" "}
-            <strong>Lopes Cloud — Cluster us-east-1 (Produção)</strong>
+            <strong className="text-foreground">Lopes Cloud — Cluster us-east-1 (Produção)</strong>
           </p>
           <p>
             Serviços incluídos: API Gateway, Worker de Filas e Painel de
@@ -256,10 +256,10 @@ function DrawerFormAndCameraDemo() {
         summary={
           <div className="flex items-center justify-between text-xs">
             <div>
-              <p className="font-bold text-zinc-900 dark:text-zinc-100">
+              <p className="font-bold text-foreground">
                 Cliente: Marcos Oliveira
               </p>
-              <p className="text-zinc-500">
+              <p className="text-muted-foreground">
                 Contato: (11) 99214-8800 · São Paulo / SP · Montagem & Entrega
               </p>
             </div>
@@ -380,7 +380,7 @@ function DrawerDemo() {
           </div>
         }
       >
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-muted-foreground">
           Conteúdo do drawer. Pode conter formulários, listas, detalhes ou
           qualquer elemento React.
         </p>
@@ -690,7 +690,7 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                   <Trash2 size={16} />
                 </Button>
               </div>
-              <div className="flex flex-wrap gap-3 items-center pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+              <div className="flex flex-wrap gap-3 items-center pt-2 border-t border-border">
                 <Button wide variant="primary" leftIcon={<Save size={16} />}>
                   Salvar Pedido (Wide)
                 </Button>
@@ -861,7 +861,7 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                   onClick={() => toast.success("Download iniciado")}
                   componentId="demo.action.download"
                 />
-                <span className="text-xs text-zinc-400">Com confirm</span>
+                <span className="text-xs text-muted-foreground">Com confirm</span>
               </div>
               <div className="flex flex-col items-center gap-1">
                 <Button
@@ -874,7 +874,7 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                   }
                   variant="ghost"
                 />
-                <span className="text-xs text-zinc-400">Ghost</span>
+                <span className="text-xs text-muted-foreground">Ghost</span>
               </div>
               <div className="flex flex-col items-center gap-1">
                 <Button
@@ -885,7 +885,7 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                   onClick={() => toast.error("Ação perigosa!")}
                   variant="destructive"
                 />
-                <span className="text-xs text-zinc-400">Destructive</span>
+                <span className="text-xs text-muted-foreground">Destructive</span>
               </div>
             </div>
           </DemoCard>
@@ -944,8 +944,8 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             title="Horizontal (Attached), Split Button e Vertical"
           >
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-              <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 space-y-3">
-                <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+              <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-3">
+                <p className="text-xs font-semibold text-foreground">
                   Ações de Documento (Attached)
                 </p>
                 <ButtonGroup>
@@ -976,8 +976,8 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                 </ButtonGroup>
               </div>
 
-              <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 space-y-3">
-                <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+              <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-3">
+                <p className="text-xs font-semibold text-foreground">
                   Split Button (Ação Principal + Menu)
                 </p>
                 <ButtonGroup>
@@ -1003,8 +1003,8 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                 </ButtonGroup>
               </div>
 
-              <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 space-y-3">
-                <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+              <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-3">
+                <p className="text-xs font-semibold text-foreground">
                   Orientação Vertical
                 </p>
                 <ButtonGroup orientation="vertical">
@@ -1079,10 +1079,10 @@ export function useActionsSections(): Record<string, React.ReactNode> {
     "alerts": (
 <section id="alerts" className="space-y-10 pb-10 sm:pb-14">
           <div>
-            <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+            <h2 className="text-2xl font-bold text-foreground">
               Alert
             </h2>
-            <p className="mt-1 text-zinc-500">
+            <p className="mt-1 text-muted-foreground">
               Notificações inline ou modais com variantes semânticas, ações e
               dismiss.
             </p>
@@ -1090,7 +1090,7 @@ export function useActionsSections(): Record<string, React.ReactNode> {
 
           {/* Variants */}
           <div id="alert-variants" className="space-y-4">
-            <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-lg font-semibold text-foreground">
               Variantes inline
             </h3>
             <div className="space-y-3">
@@ -1129,7 +1129,7 @@ export function useActionsSections(): Record<string, React.ReactNode> {
 
           {/* With actions */}
           <div id="alert-actions" className="space-y-4">
-            <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-lg font-semibold text-foreground">
               Com ações
             </h3>
             <div className="space-y-3">
@@ -1166,19 +1166,21 @@ export function useActionsSections(): Record<string, React.ReactNode> {
 
           {/* Dialog mode */}
           <div id="alert-dialog" className="space-y-4">
-            <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-lg font-semibold text-foreground">
               Modo Dialog
             </h3>
-            <div className="flex flex-wrap gap-3 p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800">
+            <div className="flex flex-wrap gap-3 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
               <button
+                type="button"
                 onClick={() => setAlertDialogOpen(true)}
-                className="px-4 py-2 rounded-lg bg-amber-500 text-white text-sm font-medium hover:bg-amber-600 transition-colors"
+                className="px-4 py-2 rounded-[var(--radius-control)] bg-warning text-warning-foreground text-sm font-medium hover:bg-warning-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 Abrir alerta de aviso
               </button>
               <button
+                type="button"
                 onClick={() => setAlertDialogOpen2(true)}
-                className="px-4 py-2 rounded-lg bg-red-500 text-white text-sm font-medium hover:bg-red-600 transition-colors"
+                className="px-4 py-2 rounded-[var(--radius-control)] bg-danger text-danger-foreground text-sm font-medium hover:bg-danger-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 Abrir alerta de perigo
               </button>
@@ -1232,7 +1234,7 @@ export function useActionsSections(): Record<string, React.ReactNode> {
 
           {/* Banner mode + closeText */}
           <div id="alert-banner" className="space-y-4">
-            <h3 className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-lg font-semibold text-foreground">
               Modo Banner Edge-to-Edge &amp; <code className="text-sm font-mono">closeText</code>
             </h3>
             <AlertBannerShowcaseDemo />
@@ -1399,7 +1401,7 @@ const [open, setOpen] = useState(false);
                 description="Ao confirmar, as seguintes consequências serão aplicadas:"
                 confirmLabel="Confirmar cancelamento"
               >
-                <ul className="mt-2 space-y-1 list-disc pl-4 text-sm text-zinc-500 dark:text-zinc-400">
+                <ul className="mt-2 space-y-1 list-disc pl-4 text-sm text-muted-foreground">
                   <li>Todos os serviços associados serão suspensos</li>
                   <li>O cliente receberá um e-mail de notificação</li>
                   <li>O faturamento será encerrado no ciclo atual</li>
@@ -1409,7 +1411,7 @@ const [open, setOpen] = useState(false);
           </DemoCard>
 
           <div id="confirm-dialog-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1478,7 +1480,7 @@ const [open, setOpen] = useState(false);
           </DemoCard>
 
           <div id="drawer-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1545,7 +1547,7 @@ const [open, setOpen] = useState(false);
           />
 
           <DemoCard id="empty-state-presets" title="Presets">
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-zinc-100 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-800">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-border border border-border rounded-[var(--radius-card)] overflow-hidden">
               {(
                 [
                   "empty",
@@ -1558,7 +1560,7 @@ const [open, setOpen] = useState(false);
               ).map((p) => (
                 <div
                   key={p}
-                  className="bg-white dark:bg-zinc-900 flex items-center justify-center"
+                  className="bg-surface flex items-center justify-center"
                 >
                   <State kind="empty" preset={p} size="sm" />
                 </div>
@@ -1589,7 +1591,7 @@ const [open, setOpen] = useState(false);
           </DemoCard>
 
           <DemoCard id="empty-state-sizes" title="Tamanhos">
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-100 dark:divide-zinc-800">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
               {(["sm", "md", "lg"] as const).map((s) => (
                 <State kind="empty" key={s} preset="search" size={s} />
               ))}
@@ -1597,7 +1599,7 @@ const [open, setOpen] = useState(false);
           </DemoCard>
 
           <DemoCard id="empty-state-fill" title="fill — ocupa 100% da altura">
-            <div className="h-72 border border-dashed border-zinc-200 dark:border-zinc-700 rounded-xl overflow-hidden">
+            <div className="h-72 border border-dashed border-border-strong rounded-[var(--radius-card)] overflow-hidden">
               <State kind="empty"
                 preset="empty"
                 title="Nenhum resultado"
@@ -1616,7 +1618,7 @@ const [open, setOpen] = useState(false);
           </DemoCard>
 
           <div id="empty-state-props" className="space-y-4">
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-base font-semibold text-foreground">
               Props
             </h3>
             <PropsTable
@@ -1666,9 +1668,9 @@ const [open, setOpen] = useState(false);
                 ],
               ]}
             />
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               <strong>EmptyStatePreset:</strong>{" "}
-              <code className="text-xs bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded">
+              <code className="text-xs bg-muted text-foreground px-1 py-0.5 rounded">
                 {
                   "'empty' | 'search' | 'error' | 'no-access' | 'offline' | 'not-found' | 'custom'"
                 }
@@ -1690,7 +1692,7 @@ const [open, setOpen] = useState(false);
               {(["404", "403", "500"] as const).map((v) => (
                 <div
                   key={v}
-                  className="overflow-hidden rounded-xl border border-zinc-200"
+                  className="overflow-hidden rounded-[var(--radius-card)] border border-border"
                 >
                   <State kind="page"
                     inline
@@ -1962,7 +1964,7 @@ toast.promise(salvarConfiguracoes(), {
             title="Direções e Ações Rápidas (Clique no primeiro ou passe o mouse no segundo)"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="flex flex-col items-center justify-end min-h-[240px] rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-6 gap-3">
+              <div className="flex flex-col items-center justify-end min-h-[240px] rounded-[var(--radius-card)] border border-dashed border-border-strong bg-surface-muted/40 p-6 gap-3">
                 <SpeedDial
                   position="inline"
                   direction="up"
@@ -1989,12 +1991,12 @@ toast.promise(salvarConfiguracoes(), {
                     },
                   ]}
                 />
-                <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                <span className="text-xs font-medium text-muted-foreground">
                   Expansão Vertical (Up · Clique no botão +)
                 </span>
               </div>
 
-              <div className="flex flex-col items-start justify-end min-h-[240px] rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-6 gap-3">
+              <div className="flex flex-col items-start justify-end min-h-[240px] rounded-[var(--radius-card)] border border-dashed border-border-strong bg-surface-muted/40 p-6 gap-3">
                 <div className="my-auto pl-4">
                   <SpeedDial
                     position="inline"
@@ -2024,7 +2026,7 @@ toast.promise(salvarConfiguracoes(), {
                     ]}
                   />
                 </div>
-                <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 self-center">
+                <span className="text-xs font-medium text-muted-foreground self-center">
                   Expansão Horizontal (Right · Passe o mouse)
                 </span>
               </div>
@@ -2055,29 +2057,29 @@ toast.promise(salvarConfiguracoes(), {
 
           <DemoCard id="loading-variants" title="Variantes e Cores Semânticas">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-              <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
+              <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
                 <Loading variant="spinner" size="lg" tone="primary" />
-                <span className="text-xs font-mono text-zinc-500">spinner</span>
+                <span className="text-xs font-mono text-muted-foreground">spinner</span>
               </div>
-              <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
+              <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
                 <Loading variant="dots" size="lg" tone="info" />
-                <span className="text-xs font-mono text-zinc-500">dots</span>
+                <span className="text-xs font-mono text-muted-foreground">dots</span>
               </div>
-              <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
+              <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
                 <Loading variant="ring" size="lg" tone="success" />
-                <span className="text-xs font-mono text-zinc-500">ring</span>
+                <span className="text-xs font-mono text-muted-foreground">ring</span>
               </div>
-              <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
+              <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
                 <Loading variant="ball" size="lg" tone="warning" />
-                <span className="text-xs font-mono text-zinc-500">ball</span>
+                <span className="text-xs font-mono text-muted-foreground">ball</span>
               </div>
-              <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
+              <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
                 <Loading variant="bars" size="lg" tone="info" />
-                <span className="text-xs font-mono text-zinc-500">bars</span>
+                <span className="text-xs font-mono text-muted-foreground">bars</span>
               </div>
-              <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-5">
+              <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
                 <Loading variant="infinity" size="lg" tone="danger" />
-                <span className="text-xs font-mono text-zinc-500">
+                <span className="text-xs font-mono text-muted-foreground">
                   infinity
                 </span>
               </div>
@@ -2170,8 +2172,8 @@ function ToggleGroupShowcaseDemo() {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 space-y-2.5">
-        <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-2.5">
+        <p className="text-xs font-semibold text-foreground">
           Visualização (Single)
         </p>
         <ToggleGroup
@@ -2192,8 +2194,8 @@ function ToggleGroupShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 space-y-2.5">
-        <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-2.5">
+        <p className="text-xs font-semibold text-foreground">
           Formatação (Multiple)
         </p>
         <ToggleGroup
@@ -2218,8 +2220,8 @@ function ToggleGroupShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 space-y-2.5">
-        <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">Alinhamento (Pills)</p>
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-2.5">
+        <p className="text-xs font-semibold text-foreground">Alinhamento (Pills)</p>
         <ToggleGroup
           type="single"
           variant="pills"
@@ -2246,8 +2248,8 @@ function ToggleGroupShowcaseDemo() {
         />
       </div>
 
-      <div className="rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 space-y-2.5">
-        <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">Toggle Individual</p>
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-2.5">
+        <p className="text-xs font-semibold text-foreground">Toggle Individual</p>
         <Toggle
           variant="outline"
           size="sm"
@@ -2269,65 +2271,65 @@ function SwapShowcaseDemo() {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div className="flex items-center gap-3.5 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4">
+      <div className="flex items-center gap-3.5 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4">
         <Swap
           active={themeOn}
           onChange={setThemeOn}
           effect="rotate"
-          className="h-11 w-11 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs"
-          onElement={<Sun size={20} className="text-amber-500" />}
-          offElement={<Moon size={20} className="text-indigo-500" />}
+          className="h-11 w-11 rounded-full border border-border bg-surface shadow-2xs"
+          onElement={<Sun size={20} className="text-warning" />}
+          offElement={<Moon size={20} className="text-brand" />}
         />
         <div>
-          <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <p className="text-sm font-semibold text-foreground">
             Rotate
           </p>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-muted-foreground">
             {themeOn ? "Modo Claro" : "Modo Escuro"}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3.5 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4">
+      <div className="flex items-center gap-3.5 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4">
         <Swap
           active={lockOn}
           onChange={setLockOn}
           effect="flip"
-          className="h-11 w-11 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs"
+          className="h-11 w-11 rounded-[var(--radius-control)] border border-border bg-surface shadow-2xs"
           onElement={
             <Lock
               size={20}
-              className="text-emerald-600 dark:text-emerald-400"
+              className="text-success"
             />
           }
           offElement={
-            <Unlock size={20} className="text-amber-600 dark:text-amber-400" />
+            <Unlock size={20} className="text-warning" />
           }
         />
         <div>
-          <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <p className="text-sm font-semibold text-foreground">
             Flip 3D
           </p>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-muted-foreground">
             {lockOn ? "Acesso Protegido" : "Acesso Desbloqueado"}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3.5 rounded-xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/40 p-4">
+      <div className="flex items-center gap-3.5 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4">
         <Swap
           active={soundOn}
           onChange={setSoundOn}
           effect="fade"
-          className="h-11 w-11 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs"
-          onElement={<Volume2 size={20} className="text-sky-500" />}
-          offElement={<VolumeX size={20} className="text-zinc-400" />}
+          className="h-11 w-11 rounded-full border border-border bg-surface shadow-2xs"
+          onElement={<Volume2 size={20} className="text-info" />}
+          offElement={<VolumeX size={20} className="text-muted-foreground" />}
         />
         <div>
-          <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <p className="text-sm font-semibold text-foreground">
             Fade
           </p>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-muted-foreground">
             {soundOn ? "Notificações Sonoras" : "Silenciado"}
           </p>
         </div>
@@ -2374,10 +2376,10 @@ function PullToRefreshShowcaseDemo() {
   };
 
   return (
-    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-4">
+    <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4">
       <PullToRefresh onRefresh={handleRefresh} />
       <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-medium text-zinc-500">
+        <span className="text-xs font-medium text-muted-foreground">
           Últimos pedidos sincronizados
         </span>
         <Button
@@ -2393,16 +2395,16 @@ function PullToRefreshShowcaseDemo() {
         {orders.map((o) => (
           <div
             key={o.id}
-            className="flex items-center justify-between rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm"
+            className="flex items-center justify-between rounded-[var(--radius-control)] border border-border bg-surface px-3.5 py-2.5 text-sm"
           >
             <div>
-              <span className="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400 mr-2">
+              <span className="font-mono text-xs font-semibold text-brand mr-2">
                 #{o.id}
               </span>
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">
+              <span className="font-medium text-foreground">
                 {o.item}
               </span>
-              <span className="ml-2 text-xs text-zinc-500">· {o.filial}</span>
+              <span className="ml-2 text-xs text-muted-foreground">· {o.filial}</span>
             </div>
             <Badge dot label={o.status} tone="success" />
           </div>
@@ -2515,13 +2517,13 @@ function SortableListShowcaseDemo() {
       renderItem={(item) => (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400 mr-2">
+            <p className="text-sm font-semibold text-foreground">
+              <span className="font-mono text-xs text-brand mr-2">
                 #{item.pedido}
               </span>
               {item.produto}
             </p>
-            <p className="text-xs text-zinc-500">{item.destino}</p>
+            <p className="text-xs text-muted-foreground">{item.destino}</p>
           </div>
           <Badge dot label={item.tipo} tone="info" />
         </div>
@@ -2536,7 +2538,7 @@ function SpinContainerShowcaseDemo() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs text-zinc-500">
+        <span className="text-xs text-muted-foreground">
           Envolve qualquer card, tabela ou formulário com véu translúcido + indicador centralizado:
         </span>
         <Button
@@ -2553,14 +2555,14 @@ function SpinContainerShowcaseDemo() {
         tip="Consultando saldo no CD São Paulo (SP) e Curitiba (PR)..."
         variant="ring"
       >
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-2">
+        <div className="rounded-[var(--radius-card)] border border-border bg-surface p-5 space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <p className="text-sm font-bold text-foreground">
               Disponibilidade Imediata — Sofá Retrátil Imperial 3 Lugares
             </p>
             <Badge dot label="Em Estoque" tone="success" />
           </div>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-muted-foreground">
             14 unidades disponíveis em São Paulo (SP) · 19 unidades em Curitiba (PR) · Montagem especializada inclusa.
           </p>
         </div>
@@ -2575,7 +2577,7 @@ function AlertBannerShowcaseDemo() {
   return (
     <div className="space-y-3">
       {bannerVisible ? (
-        <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+        <div className="overflow-hidden rounded-[var(--radius-card)] border border-border">
           <Alert
             banner
             variant="warning"
@@ -2722,7 +2724,7 @@ function ResultShowcaseDemo() {
 function FloatButtonShowcaseDemo() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="flex flex-col items-center justify-end min-h-[220px] rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-6 gap-3">
+      <div className="flex flex-col items-center justify-end min-h-[220px] rounded-[var(--radius-card)] border border-dashed border-border-strong bg-surface-muted/40 p-6 gap-3">
         <FloatButtonGroup
           floating={false}
           trigger="click"
@@ -2743,12 +2745,12 @@ function FloatButtonShowcaseDemo() {
             onClick={() => toast("3 entregas ativas em SP/PR")}
           />
         </FloatButtonGroup>
-        <span className="text-xs font-medium text-zinc-500">
+        <span className="text-xs font-medium text-muted-foreground">
           FloatButton.Group (trigger=&quot;click&quot;)
         </span>
       </div>
 
-      <div className="flex flex-col items-center justify-end min-h-[220px] rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-6 gap-3">
+      <div className="flex flex-col items-center justify-end min-h-[220px] rounded-[var(--radius-card)] border border-dashed border-border-strong bg-surface-muted/40 p-6 gap-3">
         <FloatButtonGroup floating={false} shape="square">
           <FloatButton
             floating={false}
@@ -2768,19 +2770,19 @@ function FloatButtonShowcaseDemo() {
             onClick={() => toast.success("Enviado ao cliente!")}
           />
         </FloatButtonGroup>
-        <span className="text-xs font-medium text-zinc-500">
+        <span className="text-xs font-medium text-muted-foreground">
           Pilha Square c/ Descrição
         </span>
       </div>
 
-      <div className="flex flex-col items-center justify-end min-h-[220px] rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-6 gap-3">
+      <div className="flex flex-col items-center justify-end min-h-[220px] rounded-[var(--radius-card)] border border-dashed border-border-strong bg-surface-muted/40 p-6 gap-3">
         <BackTop
           floating={false}
           visibilityHeight={0}
           showProgress
           tooltip="Voltar ao topo da página"
         />
-        <span className="text-xs font-medium text-zinc-500 text-center">
+        <span className="text-xs font-medium text-muted-foreground text-center">
           BackTop c/ Anel Radial de Rolagem (role a página e clique)
         </span>
       </div>
