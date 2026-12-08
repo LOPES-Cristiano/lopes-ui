@@ -61,10 +61,10 @@ export interface SplitCounterBadgeProps {
 }
 
 const SEGMENT_TONE_CLASSES: Record<SplitCounterTone, string> = {
-  success: 'bg-emerald-600 text-white',
-  danger: 'bg-rose-600 text-white',
-  warning: 'bg-amber-500 text-zinc-950',
-  info: 'bg-sky-600 text-white',
+  success: 'bg-success text-success-foreground',
+  danger: 'bg-danger text-danger-foreground',
+  warning: 'bg-warning text-warning-foreground',
+  info: 'bg-info text-info-foreground',
   primary: 'bg-primary text-primary-foreground',
   neutral: 'bg-muted text-foreground',
 };
@@ -159,10 +159,10 @@ export function SplitCounterBadge({
   );
 
   const wrapperCls = cn(
-    'inline-flex items-stretch rounded-md shadow-2xs overflow-hidden border border-border',
+    'inline-flex items-stretch rounded-[var(--radius-control)] shadow-[var(--shadow-control)] overflow-hidden border border-border',
     onClick
-      ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-      : 'cursor-help focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+      ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40'
+      : 'cursor-help focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
     className,
   );
 

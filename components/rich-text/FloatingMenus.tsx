@@ -28,7 +28,7 @@ export function BubbleMenu({
     <div
       style={{ top: `${coords.top}px`, left: `${coords.left}px` }}
       onMouseDown={(e) => e.preventDefault()}
-      className=" absolute z-40 flex items-center gap-0.5 rounded-xl border border-border bg-surface/95 backdrop-blur-md p-1 shadow-xl animate-in fade-in zoom-in-95 duration-100"
+      className="absolute z-40 flex items-center gap-0.5 rounded-[var(--radius-card)] border border-border bg-surface/95 backdrop-blur-md p-1 shadow-[var(--shadow-floating)] animate-in fade-in zoom-in-95 duration-100"
     >
       <RichTextControl
         icon={Bold}
@@ -112,7 +112,7 @@ export function CommandPalette({
         left: `${paletteState.coords.left}px`,
       }}
       onMouseDown={(e) => e.preventDefault()}
-      className="absolute z-50 max-h-64 w-68 overflow-y-auto rounded-xl border border-border bg-surface p-1.5 shadow-2xl animate-in fade-in zoom-in-95 duration-100"
+      className="absolute z-50 max-h-64 w-68 overflow-y-auto rounded-[var(--radius-card)] border border-border bg-surface p-1.5 shadow-[var(--shadow-overlay)] animate-in fade-in zoom-in-95 duration-100"
     >
       {paletteState.mode === "slash" ? (
         filteredSlashItems.length === 0 ? (
@@ -134,7 +134,7 @@ export function CommandPalette({
                   onMouseEnter={() => onHoverIndex(idx)}
                   onClick={() => onSelectIndex(idx)}
                   className={twMerge(
-                    "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors cursor-pointer",
+                    "flex w-full items-center gap-2.5 rounded-[var(--radius-control)] px-2 py-1.5 text-left transition-colors cursor-pointer",
                     selected ? "bg-primary/10 text-foreground" : "hover:bg-surface-hover"
                   )}
                 >
@@ -172,7 +172,7 @@ export function CommandPalette({
                 onMouseEnter={() => onHoverIndex(idx)}
                 onClick={() => onSelectIndex(idx)}
                 className={twMerge(
-                  "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left transition-colors cursor-pointer",
+                  "flex w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left transition-colors cursor-pointer",
                   selected ? "bg-primary/10 text-foreground" : "hover:bg-surface-hover"
                 )}
               >

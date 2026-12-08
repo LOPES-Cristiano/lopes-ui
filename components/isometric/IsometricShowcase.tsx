@@ -98,7 +98,7 @@ export function IsometricShowcase({
 
   return (
     <div className={cn("flex w-full flex-col gap-6", className)}>
-      <div className="isx-canvas relative flex w-full items-center justify-center rounded-xl border border-border/80 px-4 py-6 sm:px-8 sm:py-8">
+      <div className="isx-canvas relative flex w-full items-center justify-center rounded-[var(--radius-card)] border border-border/80 px-4 py-6 sm:px-8 sm:py-8">
         <IsometricBench
           scene={scene}
           step={step}
@@ -136,7 +136,7 @@ export function IsometricShowcase({
             aria-pressed={!isAutoPlaying}
             aria-label={isAutoPlaying ? "Pausar demonstração" : "Reproduzir demonstração"}
             title={isAutoPlaying ? "Pausar" : "Reproduzir"}
-            className="mt-1 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-1 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             {isAutoPlaying ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
           </button>
@@ -159,7 +159,7 @@ export function IsometricShowcase({
                   type="button"
                   onClick={() => go(idx)}
                   aria-current={active ? "step" : undefined}
-                  className="group w-full cursor-pointer rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group w-full cursor-pointer rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 >
                   <div className="h-[3px] w-full overflow-hidden rounded-full bg-border/80">
                     <div

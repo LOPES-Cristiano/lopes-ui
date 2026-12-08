@@ -276,7 +276,7 @@ export function Toolbar({
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setFontFamilyOpen((p) => !p)}
                   className={twMerge(
-                    "inline-flex items-center gap-1.5 h-7 px-2 rounded-md text-xs font-medium transition-colors cursor-pointer",
+                    "inline-flex items-center gap-1.5 h-7 px-2 rounded-[var(--radius-control)] text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                     "text-muted-foreground hover:bg-surface-hover hover:text-foreground",
                     fontFamilyOpen && "bg-surface-hover text-foreground"
                   )}
@@ -294,7 +294,7 @@ export function Toolbar({
               <TooltipContent side="top">Família da fonte</TooltipContent>
             </Tooltip>
             {fontFamilyOpen && (
-              <div className="absolute left-0 top-full mt-1 z-50 w-48 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-xl animate-in fade-in duration-100">
+              <div className="absolute left-0 top-full mt-1 z-50 w-48 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface py-1 shadow-[var(--shadow-floating)] animate-in fade-in duration-100">
                 {FONT_OPTIONS.map((f) => (
                   <button
                     key={f.value}
@@ -336,7 +336,7 @@ export function Toolbar({
                   applyEditorFontSize(editor, sz);
                 }
               }}
-              className="h-7 w-[48px] appearance-none rounded-md border border-border bg-transparent px-1 text-center text-xs text-foreground focus:border-primary focus:outline-none cursor-pointer"
+              className="h-7 w-[48px] appearance-none rounded-[var(--radius-control)] border border-border bg-transparent px-1 text-center text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-primary cursor-pointer"
             >
               {FONT_SIZES.map((s) => (
                 <option key={s} value={s} className="bg-surface text-foreground">
@@ -466,7 +466,7 @@ export function Toolbar({
             />
             {colorPickerOpen && (
               <div
-                className="absolute left-0 top-full mt-1 z-50 rounded-xl border border-border bg-surface p-2.5 shadow-xl animate-in fade-in duration-100"
+                className="absolute left-0 top-full mt-1 z-50 rounded-[var(--radius-card)] border border-border bg-surface p-2.5 shadow-[var(--shadow-floating)] animate-in fade-in duration-100"
                 onMouseDown={(e) => e.stopPropagation()}
               >
                 <div className="mb-2 grid grid-cols-5 gap-1.5">
@@ -479,7 +479,7 @@ export function Toolbar({
                         editor.chain().focus().setColor(c.color).run();
                         setColorPickerOpen(false);
                       }}
-                      className="h-6 w-6 rounded-full border border-border hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition cursor-pointer"
+                      className="h-6 w-6 rounded-full border border-border hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-transform cursor-pointer"
                       style={{ backgroundColor: c.color }}
                     />
                   ))}
@@ -519,7 +519,7 @@ export function Toolbar({
             />
             {highlightPickerOpen && (
               <div
-                className="absolute left-0 top-full mt-1 z-50 rounded-xl border border-border bg-surface p-2.5 shadow-xl animate-in fade-in duration-100"
+                className="absolute left-0 top-full mt-1 z-50 rounded-[var(--radius-card)] border border-border bg-surface p-2.5 shadow-[var(--shadow-floating)] animate-in fade-in duration-100"
                 onMouseDown={(e) => e.stopPropagation()}
               >
                 <div className="mb-2 grid grid-cols-4 gap-1.5">
@@ -532,7 +532,7 @@ export function Toolbar({
                         editor.chain().focus().setHighlight({ color: c.color }).run();
                         setHighlightPickerOpen(false);
                       }}
-                      className="h-6 w-6 rounded-full border border-border hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition cursor-pointer"
+                      className="h-6 w-6 rounded-full border border-border hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-transform cursor-pointer"
                       style={{ backgroundColor: c.color }}
                     />
                   ))}
@@ -642,7 +642,7 @@ export function Toolbar({
               onClick={() => setCalloutMenuOpen((p) => !p)}
             />
             {calloutMenuOpen && (
-              <div className="absolute left-0 top-full mt-1 z-50 w-44 rounded-xl border border-border bg-surface p-1 shadow-xl animate-in fade-in duration-100">
+              <div className="absolute left-0 top-full mt-1 z-50 w-44 rounded-[var(--radius-card)] border border-border bg-surface p-1 shadow-[var(--shadow-floating)] animate-in fade-in duration-100">
                 {(Object.keys(CALLOUT_META) as RichTextCalloutType[]).map((t) => {
                   const m = CALLOUT_META[t];
                   const CIcon = m.icon;
@@ -663,7 +663,7 @@ export function Toolbar({
                           .run();
                         setCalloutMenuOpen(false);
                       }}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-foreground hover:bg-surface-hover cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs font-medium text-foreground hover:bg-surface-hover cursor-pointer"
                     >
                       <CIcon size={14} className={m.iconCls} />
                       <span>{m.label}</span>
@@ -690,7 +690,7 @@ export function Toolbar({
               active={editor.isActive("link") || linkOpen}
             />
             {linkOpen && (
-              <div className="absolute left-0 top-full mt-1.5 z-50 flex w-64 items-center gap-1.5 rounded-xl border border-border bg-surface p-2 shadow-2xl animate-in fade-in duration-150">
+              <div className="absolute left-0 top-full mt-1.5 z-50 flex w-64 items-center gap-1.5 rounded-[var(--radius-card)] border border-border bg-surface p-2 shadow-[var(--shadow-floating)] animate-in fade-in duration-150">
                 <input
                   autoFocus
                   type="url"
@@ -704,7 +704,7 @@ export function Toolbar({
                     }
                     if (e.key === "Escape") setLinkOpen(false);
                   }}
-                  className="flex-1 rounded border border-border bg-surface-muted px-2 py-1 text-xs text-foreground focus:border-primary focus:outline-none"
+                  className="flex-1 rounded-[var(--radius-control)] border border-border bg-surface-muted px-2 py-1 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-primary"
                 />
                 <button
                   type="button"
@@ -745,7 +745,7 @@ export function Toolbar({
               active={editor.isActive("table") || tablePickerOpen}
             />
             {tablePickerOpen && (
-              <div className="absolute left-0 top-full mt-1.5 z-50 rounded-xl border border-border bg-surface p-2.5 shadow-2xl animate-in fade-in duration-100">
+              <div className="absolute left-0 top-full mt-1.5 z-50 rounded-[var(--radius-card)] border border-border bg-surface p-2.5 shadow-[var(--shadow-floating)] animate-in fade-in duration-100">
                 <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-foreground">
                   <span>Tabela</span>
                   <span className="font-mono text-muted-foreground">
@@ -789,7 +789,7 @@ export function Toolbar({
           </div>
 
           {editor.isActive("table") && (
-            <div className="flex items-center gap-0.5 rounded-lg border border-primary/25 bg-primary/8 p-0.5">
+            <div className="flex items-center gap-0.5 rounded-[var(--radius-control)] border border-primary/25 bg-primary/8 p-0.5">
               <RichTextControl
                 icon={Rows}
                 label="Adicionar linha abaixo"
@@ -808,7 +808,7 @@ export function Toolbar({
                     aria-label="Excluir linha"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => editor.chain().focus().deleteRow().run()}
-                    className="inline-flex h-7 items-center gap-0.5 rounded-md px-1.5 text-danger hover:bg-danger/10 transition cursor-pointer"
+                    className="inline-flex h-7 items-center gap-0.5 rounded-[var(--radius-control)] px-1.5 text-danger hover:bg-danger/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                   >
                     <Rows size={11} />
                     <X size={8} />
@@ -823,7 +823,7 @@ export function Toolbar({
                     aria-label="Excluir coluna"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => editor.chain().focus().deleteColumn().run()}
-                    className="inline-flex h-7 items-center gap-0.5 rounded-md px-1.5 text-danger hover:bg-danger/10 transition cursor-pointer"
+                    className="inline-flex h-7 items-center gap-0.5 rounded-[var(--radius-control)] px-1.5 text-danger hover:bg-danger/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                   >
                     <Columns size={11} />
                     <X size={8} />
@@ -870,7 +870,7 @@ export function Toolbar({
             className={uploadingImage ? "[&_svg]:animate-spin" : undefined}
           />
           {imageModalOpen && (
-            <div className="absolute left-0 top-full mt-1.5 z-50 w-72 space-y-2.5 rounded-xl border border-border bg-surface p-3 shadow-2xl animate-in fade-in duration-150">
+            <div className="absolute left-0 top-full mt-1.5 z-50 w-72 space-y-2.5 rounded-[var(--radius-card)] border border-border bg-surface p-3 shadow-[var(--shadow-floating)] animate-in fade-in duration-150">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-foreground">Inserir Imagem</span>
                 <button
@@ -883,9 +883,9 @@ export function Toolbar({
                 </button>
               </div>
               {!onUploadImage && (
-                <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-2">
-                  <Info size={12} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
-                  <p className="text-[10px] leading-relaxed text-amber-800 dark:text-amber-200">
+                <div className="flex items-start gap-2 rounded-[var(--radius-control)] border border-warning-border bg-warning-soft p-2">
+                  <Info size={12} className="mt-0.5 shrink-0 text-warning" />
+                  <p className="text-[10px] leading-relaxed text-warning-soft-foreground">
                     Sem <code>onUploadImage</code>, arquivos locais são embutidos em base64.
                   </p>
                 </div>
@@ -917,7 +917,7 @@ export function Toolbar({
                         applyImageUrl();
                       }
                     }}
-                    className="flex-1 rounded border border-border bg-surface-muted px-2 py-1 text-xs text-foreground focus:border-primary focus:outline-none"
+                    className="flex-1 rounded-[var(--radius-control)] border border-border bg-surface-muted px-2 py-1 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-primary"
                   />
                   <button
                     type="button"
@@ -952,7 +952,7 @@ export function Toolbar({
                 <ChevronDown size={10} />
               </RichTextControl>
               {varMenuOpen && (
-                <div className="absolute left-0 top-full mt-1.5 z-50 max-h-64 w-64 overflow-y-auto rounded-xl border border-border bg-surface p-1.5 shadow-2xl animate-in fade-in duration-100">
+                <div className="absolute left-0 top-full mt-1.5 z-50 max-h-64 w-64 overflow-y-auto rounded-[var(--radius-card)] border border-border bg-surface p-1.5 shadow-[var(--shadow-floating)] animate-in fade-in duration-100">
                   <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                     Campos Dinâmicos (digite {"{{"})
                   </p>
@@ -972,7 +972,7 @@ export function Toolbar({
                           .run();
                         setVarMenuOpen(false);
                       }}
-                      className="flex w-full flex-col gap-0.5 rounded-lg px-2.5 py-1.5 text-left hover:bg-surface-hover cursor-pointer"
+                      className="flex w-full flex-col gap-0.5 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left hover:bg-surface-hover cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-medium text-foreground">{v.label}</span>
@@ -1007,7 +1007,7 @@ export function Toolbar({
                 <ChevronDown size={10} />
               </RichTextControl>
               {snippetMenuOpen && (
-                <div className="absolute left-0 top-full mt-1.5 z-50 max-h-64 w-72 overflow-y-auto rounded-xl border border-border bg-surface p-1.5 shadow-2xl animate-in fade-in duration-100">
+                <div className="absolute left-0 top-full mt-1.5 z-50 max-h-64 w-72 overflow-y-auto rounded-[var(--radius-card)] border border-border bg-surface p-1.5 shadow-[var(--shadow-floating)] animate-in fade-in duration-100">
                   <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                     Cláusulas & Modelos Prontos
                   </p>
@@ -1020,7 +1020,7 @@ export function Toolbar({
                         editor.chain().focus().insertContent(s.html).run();
                         setSnippetMenuOpen(false);
                       }}
-                      className="flex w-full flex-col gap-0.5 rounded-lg px-2.5 py-1.5 text-left hover:bg-surface-hover cursor-pointer"
+                      className="flex w-full flex-col gap-0.5 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left hover:bg-surface-hover cursor-pointer"
                     >
                       <span className="text-xs font-semibold text-foreground">{s.title}</span>
                       {s.description && (

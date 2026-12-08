@@ -56,34 +56,34 @@ export type TimelineProps = {
 
 const COLOR_MAP: Record<TimelineColor, { dot: string; ring: string; badge: string }> = {
   default: {
-    dot:   "bg-zinc-400 border-zinc-400",
-    ring:  "ring-zinc-100 dark:ring-zinc-800",
-    badge: "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300",
+    dot:   "bg-muted-foreground border-muted-foreground",
+    ring:  "ring-surface-muted",
+    badge: "bg-surface-muted text-muted-foreground",
   },
   primary: {
-    dot:   "bg-indigo-500 border-indigo-500",
-    ring:  "ring-indigo-100 dark:ring-indigo-900/50",
-    badge: "bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300",
+    dot:   "bg-brand border-brand",
+    ring:  "ring-brand-soft",
+    badge: "bg-brand-soft text-brand-soft-foreground",
   },
   success: {
-    dot:   "bg-emerald-500 border-emerald-500",
-    ring:  "ring-emerald-100 dark:ring-emerald-900/50",
-    badge: "bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
+    dot:   "bg-success border-success",
+    ring:  "ring-success-soft",
+    badge: "bg-success-soft text-success-soft-foreground",
   },
   warning: {
-    dot:   "bg-amber-400 border-amber-400",
-    ring:  "ring-amber-100 dark:ring-amber-900/50",
-    badge: "bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+    dot:   "bg-warning border-warning",
+    ring:  "ring-warning-soft",
+    badge: "bg-warning-soft text-warning-soft-foreground",
   },
   danger: {
-    dot:   "bg-red-500 border-red-500",
-    ring:  "ring-red-100 dark:ring-red-900/50",
-    badge: "bg-red-50 text-red-700 dark:bg-red-900/40 dark:text-red-300",
+    dot:   "bg-danger border-danger",
+    ring:  "ring-danger-soft",
+    badge: "bg-danger-soft text-danger-soft-foreground",
   },
   info: {
-    dot:   "bg-sky-500 border-sky-500",
-    ring:  "ring-sky-100 dark:ring-sky-900/50",
-    badge: "bg-sky-50 text-sky-600 dark:bg-sky-900/40 dark:text-sky-300",
+    dot:   "bg-info border-info",
+    ring:  "ring-info-soft",
+    badge: "bg-info-soft text-info-soft-foreground",
   },
 };
 
@@ -170,7 +170,7 @@ function EventCard({
         align === "right" ? "items-end text-right" : "items-start text-left",
       )}
     >
-      <div className="flex flex-col gap-0.5 bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-zinc-200 dark:hover:border-zinc-700 rounded-xl shadow-sm hover:shadow-md transition-[border-color,box-shadow] duration-200 px-4 py-3 max-w-sm w-full">
+      <div className="flex flex-col gap-0.5 bg-surface border border-border hover:border-border-strong rounded-[var(--radius-card)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-floating)] transition-[border-color,box-shadow] duration-200 px-4 py-3 max-w-sm w-full">
         <div
           onClick={item.collapsible ? () => setExpanded((v) => !v) : undefined}
           className={twMerge(
@@ -179,7 +179,7 @@ function EventCard({
             item.collapsible && "cursor-pointer select-none",
           )}
         >
-          <p className={twMerge("font-semibold text-zinc-800 dark:text-zinc-200 flex-1", s.title)}>
+          <p className={twMerge("font-semibold text-foreground flex-1", s.title)}>
             {item.title}
           </p>
           {item.badge && (
@@ -192,7 +192,7 @@ function EventCard({
               initial={false}
               animate={{ rotate: expanded ? 0 : -90 }}
               transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 28 }}
-              className="inline-flex text-zinc-400"
+              className="inline-flex text-muted-foreground"
             >
               <ChevronDown size={14} />
             </motion.span>
@@ -207,14 +207,14 @@ function EventCard({
             )}
           >
             <div className="overflow-hidden">
-              <div className={twMerge("text-zinc-500 dark:text-zinc-400 mt-0.5", s.body)}>
+              <div className={twMerge("text-muted-foreground mt-0.5", s.body)}>
                 {item.description}
               </div>
             </div>
           </div>
         )}
         {item.date && (
-          <p className={twMerge("text-zinc-400 mt-1", s.date)}>
+          <p className={twMerge("text-muted-foreground/80 mt-1", s.date)}>
             {item.date}
           </p>
         )}
@@ -242,7 +242,7 @@ function SimpleCard({ item, size }: { item: TimelineItem; size: TimelineSize }) 
           item.collapsible && "cursor-pointer select-none"
         )}
       >
-        <p className={twMerge("font-semibold text-zinc-800 dark:text-zinc-200", s.title)}>
+        <p className={twMerge("font-semibold text-foreground", s.title)}>
           {item.title}
         </p>
         {item.badge && (
@@ -255,7 +255,7 @@ function SimpleCard({ item, size }: { item: TimelineItem; size: TimelineSize }) 
             initial={false}
             animate={{ rotate: expanded ? 0 : -90 }}
             transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 28 }}
-            className="inline-flex text-zinc-400"
+            className="inline-flex text-muted-foreground"
           >
             <ChevronDown size={14} />
           </motion.span>
@@ -270,12 +270,12 @@ function SimpleCard({ item, size }: { item: TimelineItem; size: TimelineSize }) 
           )}
         >
           <div className="overflow-hidden">
-            <div className={twMerge("text-zinc-500 dark:text-zinc-400", s.body)}>{item.description}</div>
+            <div className={twMerge("text-muted-foreground", s.body)}>{item.description}</div>
           </div>
         </div>
       )}
       {item.date && (
-        <p className={twMerge("text-zinc-400 mt-0.5", s.date)}>{item.date}</p>
+        <p className={twMerge("text-muted-foreground/80 mt-0.5", s.date)}>{item.date}</p>
       )}
     </div>
   );
@@ -312,7 +312,7 @@ export default function Timeline({
                 {!isLast && (
                   <div
                     className={twMerge(
-                      "flex-1 h-0 border-t-2 border-zinc-200 dark:border-zinc-700 mx-2",
+                      "flex-1 h-0 border-t-2 border-border mx-2",
                       connCls
                     )}
                     aria-hidden="true"
@@ -340,7 +340,7 @@ export default function Timeline({
         {/* center line (left-aligned on mobile, centered on sm+) */}
         <div
           className={twMerge(
-            "absolute inset-y-0 left-4 sm:left-1/2 -translate-x-1/2 w-0 border-l-2 border-zinc-200 dark:border-zinc-700",
+            "absolute inset-y-0 left-4 sm:left-1/2 -translate-x-1/2 w-0 border-l-2 border-border",
             connCls,
           )}
           aria-hidden="true"
@@ -408,7 +408,7 @@ export default function Timeline({
                 {!isLast && (
                   <div
                     className={twMerge(
-                      "flex-1 w-0 border-l-2 border-zinc-200 dark:border-zinc-700 my-1 min-h-[20px]",
+                      "flex-1 w-0 border-l-2 border-border my-1 min-h-[20px]",
                       connCls,
                     )}
                     aria-hidden="true"

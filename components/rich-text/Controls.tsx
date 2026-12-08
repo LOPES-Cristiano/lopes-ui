@@ -38,7 +38,7 @@ export function RichTextControl({
       }}
       disabled={disabled}
       className={twMerge(
-        "inline-flex h-7 min-w-7 items-center justify-center rounded-md text-xs font-medium transition-colors duration-150 cursor-pointer",
+        "inline-flex h-7 min-w-7 items-center justify-center rounded-[var(--radius-control)] text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         hasChildren ? "gap-1.5 px-2" : "gap-1 px-1.5",
         "text-muted-foreground hover:bg-surface-hover hover:text-foreground",
         "disabled:opacity-30 disabled:cursor-not-allowed disabled:pointer-events-none",
@@ -80,7 +80,7 @@ export function RichTextControlsGroup({
   return (
     <div
       className={twMerge(
-        "inline-flex items-center gap-0.5 rounded-lg border border-border/70 bg-surface p-0.5",
+        "inline-flex items-center gap-0.5 rounded-[var(--radius-control)] border border-border/70 bg-surface p-0.5",
         className
       )}
     >

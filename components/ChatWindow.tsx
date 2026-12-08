@@ -129,19 +129,21 @@ export default function ChatWindow({
   if (windowState === "bubble") {
     return (
       <button
+        type="button"
         onClick={() => setWindowState("list")}
         {...(componentId ? { "data-component-id": componentId } : {})}
         className={twMerge(
-          "relative flex items-center justify-center w-14 h-14 rounded-full",
-          "bg-indigo-600 hover:bg-indigo-500 text-white",
-          "shadow-xl shadow-indigo-200 transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95",
+          "relative flex items-center justify-center w-14 h-14 rounded-full cursor-pointer",
+          "bg-brand hover:bg-brand-hover text-brand-foreground",
+          "shadow-[var(--shadow-floating)] transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           className
         )}
         aria-label="Abrir chat"
       >
         <MessageCircle size={24} />
         {totalUnread > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-danger text-danger-foreground text-[10px] font-bold flex items-center justify-center">
             {totalUnread > 99 ? "99+" : totalUnread}
           </span>
         )}
@@ -154,8 +156,8 @@ export default function ChatWindow({
     <div
       {...(componentId ? { "data-component-id": componentId } : {})}
       className={twMerge(
-        "flex flex-col bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden",
-        "shadow-2xl shadow-zinc-900/10",
+        "flex flex-col bg-surface rounded-[var(--radius-overlay)] border border-border overflow-hidden",
+        "shadow-[var(--shadow-overlay)]",
         "w-80 max-w-full transition-[color,background-color,border-color,box-shadow,opacity] duration-200",
         minimized
           ? "h-auto"
@@ -166,12 +168,13 @@ export default function ChatWindow({
       )}
     >
       {/* ── Header ── */}
-      <div className="flex items-center gap-2 px-3.5 py-3 border-b border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 shrink-0">
+      <div className="flex items-center gap-2 px-3.5 py-3 border-b border-border bg-surface shrink-0">
         {/* Back button (chat mode) */}
         {windowState === "chat" && !minimized && (
           <button
+            type="button"
             onClick={() => { setActiveId(null); setWindowState("list"); setReplyTo(null); }}
-            className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 transition-colors"
+            className="p-1 rounded-[var(--radius-control)] hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label="Voltar"
           >
             <ChevronLeft size={18} />
@@ -188,32 +191,32 @@ export default function ChatWindow({
               status={activeConv.online ? "online" : undefined}
             />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 truncate">{activeConv.name}</p>
-              <p className={twMerge("text-[11px]", activeConv.online ? "text-emerald-500" : "text-zinc-400")}>
+              <p className="text-sm font-semibold text-foreground truncate">{activeConv.name}</p>
+              <p className={twMerge("text-[11px]", activeConv.online ? "text-success" : "text-muted-foreground")}>
                 {activeConv.online ? "Online" : "Offline"}
               </p>
             </div>
             {/* Chat actions */}
             <div className="flex items-center gap-0.5 ml-0">
-              <button className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 transition-colors" aria-label="Ligar">
+              <button type="button" className="p-1.5 rounded-[var(--radius-control)] hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40" aria-label="Ligar">
                 <Phone size={15} />
               </button>
-              <button className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 transition-colors" aria-label="Videochamada">
+              <button type="button" className="p-1.5 rounded-[var(--radius-control)] hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40" aria-label="Videochamada">
                 <Video size={15} />
               </button>
-              <button className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 transition-colors" aria-label="Mais opções">
+              <button type="button" className="p-1.5 rounded-[var(--radius-control)] hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40" aria-label="Mais opções">
                 <MoreHorizontal size={15} />
               </button>
             </div>
           </>
         ) : (
           <>
-            <div className="flex items-center justify-center w-7 h-7 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 shrink-0">
-              <MessageCircle size={15} className="text-indigo-600 dark:text-indigo-400" />
+            <div className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-control)] bg-brand-soft shrink-0">
+              <MessageCircle size={15} className="text-brand" />
             </div>
-            <span className="flex-1 text-sm font-semibold text-zinc-800 dark:text-zinc-200">{title}</span>
+            <span className="flex-1 text-sm font-semibold text-foreground">{title}</span>
             {totalUnread > 0 && (
-              <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-brand text-brand-foreground text-[10px] font-bold flex items-center justify-center">
                 {totalUnread}
               </span>
             )}
@@ -223,15 +226,17 @@ export default function ChatWindow({
         {/* Window controls */}
         <div className="flex items-center gap-0.5 ml-auto pl-1 shrink-0">
           <button
+            type="button"
             onClick={() => setMinimized((v) => !v)}
-            className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 transition-colors"
+            className="p-1 rounded-[var(--radius-control)] hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label="Minimizar"
           >
             <Minus size={15} />
           </button>
           <button
+            type="button"
             onClick={() => { setWindowState("bubble"); setMinimized(false); }}
-            className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 transition-colors"
+            className="p-1 rounded-[var(--radius-control)] hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label="Fechar"
           >
             <X size={15} />
@@ -246,21 +251,21 @@ export default function ChatWindow({
           {windowState === "list" && (
             <div className="flex flex-col flex-1 overflow-hidden">
               <div className="px-3 py-2 shrink-0">
-                <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-transparent focus-within:border-ring/40 focus-within:ring-2 focus-within:ring-ring/20 transition-[border-color,box-shadow]">
-                  <Search aria-hidden="true" size={13} className="text-zinc-400 shrink-0" />
+                <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--radius-control)] bg-surface-muted border border-transparent focus-within:border-ring/40 focus-within:ring-2 focus-within:ring-ring/40 transition-[border-color,box-shadow]">
+                  <Search aria-hidden="true" size={13} className="text-muted-foreground shrink-0" />
                   <input
                     type="text"
                     placeholder="Buscar conversa…"
                     aria-label="Buscar conversa"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="flex-1 bg-transparent text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 outline-none"
+                    className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
                   />
                 </div>
               </div>
               <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-0.5">
                 {filtered.length === 0 && (
-                  <p className="text-xs text-zinc-400 text-center py-6">Nenhuma conversa encontrada</p>
+                  <p className="text-xs text-muted-foreground text-center py-6">Nenhuma conversa encontrada</p>
                 )}
                 {filtered.map((c) => (
                   <ChatConversationItem
@@ -282,7 +287,7 @@ export default function ChatWindow({
           {/* Message thread */}
           {windowState === "chat" && activeConv && (
             <div className="flex flex-col flex-1 overflow-hidden">
-              <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2 bg-zinc-50 dark:bg-zinc-950">
+              <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2 bg-background">
                 {activeConv.messages.map((msg, i) => (
                   <ChatMessage
                     key={i}

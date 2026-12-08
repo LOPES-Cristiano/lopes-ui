@@ -64,39 +64,39 @@ type StepColors = {
 
 const STATUS_COLORS: Record<StepStatus, StepColors> = {
   completed: {
-    circle:      "bg-indigo-500 border-indigo-500",
-    circleText:  "text-white",
-    connector:   "bg-indigo-400 dark:bg-indigo-600",
-    title:       "text-zinc-700 dark:text-zinc-300",
-    description: "text-zinc-400 dark:text-zinc-500",
+    circle:      "bg-brand border-brand",
+    circleText:  "text-brand-foreground",
+    connector:   "bg-brand/80",
+    title:       "text-foreground/85",
+    description: "text-muted-foreground",
   },
   current: {
-    circle:      "bg-indigo-500 border-indigo-500 ring-4 ring-indigo-100 dark:ring-indigo-900/50",
-    circleText:  "text-white",
-    connector:   "bg-zinc-200 dark:bg-zinc-700",
-    title:       "text-zinc-900 dark:text-zinc-50 font-semibold",
-    description: "text-zinc-500 dark:text-zinc-400",
+    circle:      "bg-brand border-brand ring-4 ring-brand/15",
+    circleText:  "text-brand-foreground",
+    connector:   "bg-border",
+    title:       "text-foreground font-semibold",
+    description: "text-muted-foreground",
   },
   loading: {
-    circle:      "bg-indigo-500 border-indigo-500 ring-4 ring-indigo-100 dark:ring-indigo-900/50",
-    circleText:  "text-white",
-    connector:   "bg-zinc-200 dark:bg-zinc-700",
-    title:       "text-zinc-900 dark:text-zinc-50 font-semibold",
-    description: "text-zinc-500 dark:text-zinc-400",
+    circle:      "bg-brand border-brand ring-4 ring-brand/15",
+    circleText:  "text-brand-foreground",
+    connector:   "bg-border",
+    title:       "text-foreground font-semibold",
+    description: "text-muted-foreground",
   },
   error: {
-    circle:      "bg-red-500 border-red-500",
-    circleText:  "text-white",
-    connector:   "bg-zinc-200 dark:bg-zinc-700",
-    title:       "text-red-600 dark:text-red-400",
-    description: "text-red-400 dark:text-red-500",
+    circle:      "bg-danger border-danger",
+    circleText:  "text-danger-foreground",
+    connector:   "bg-border",
+    title:       "text-danger",
+    description: "text-danger/80",
   },
   upcoming: {
-    circle:      "bg-white dark:bg-zinc-900 border-zinc-300 dark:border-zinc-700",
-    circleText:  "text-zinc-400 dark:text-zinc-500",
-    connector:   "bg-zinc-200 dark:bg-zinc-700",
-    title:       "text-zinc-400 dark:text-zinc-500",
-    description: "text-zinc-300 dark:text-zinc-600",
+    circle:      "bg-surface border-border-strong",
+    circleText:  "text-muted-foreground",
+    connector:   "bg-border",
+    title:       "text-muted-foreground",
+    description: "text-muted-foreground/75",
   },
 };
 
@@ -167,10 +167,10 @@ function StepCircle({
     "shrink-0 flex items-center justify-center rounded-full border-2 transition-[color,background-color,border-color,box-shadow,opacity] duration-300 font-semibold",
     s.circle, s.text, c.circleText,
     variant === "outlined" ? "bg-transparent" : c.circle,
-    variant === "outlined" && status === "completed" ? "border-indigo-500 text-indigo-500" : "",
-    variant === "outlined" && (status === "current" || status === "loading") ? "border-indigo-500 text-indigo-500" : "",
-    variant === "outlined" && status === "error"     ? "border-red-500 text-red-500" : "",
-    variant === "outlined" && status === "upcoming"  ? "border-zinc-300 text-zinc-400" : "",
+    variant === "outlined" && status === "completed" ? "border-brand text-brand" : "",
+    variant === "outlined" && (status === "current" || status === "loading") ? "border-brand text-brand" : "",
+    variant === "outlined" && status === "error"     ? "border-danger text-danger" : "",
+    variant === "outlined" && status === "upcoming"  ? "border-border-strong text-muted-foreground" : "",
   );
 
   return (
@@ -214,24 +214,24 @@ function Connector({
 
   if (orientation === "horizontal") {
     return (
-      <div className={twMerge("relative flex-1 mx-1 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-700", s.connH)}>
+      <div className={twMerge("relative flex-1 mx-1 rounded-full overflow-hidden bg-border", s.connH)}>
         <motion.div
           initial={false}
           animate={{ scaleX: isCompleted ? 1 : 0 }}
           transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 280, damping: 30, mass: 0.85 }}
-          className="absolute inset-0 origin-left bg-indigo-400 dark:bg-indigo-600"
+          className="absolute inset-0 origin-left bg-brand/80"
         />
       </div>
     );
   }
 
   return (
-    <div className={twMerge("relative my-1 flex-1 min-h-[20px] rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-700", s.connW)}>
+    <div className={twMerge("relative my-1 flex-1 min-h-[20px] rounded-full overflow-hidden bg-border", s.connW)}>
       <motion.div
         initial={false}
         animate={{ scaleY: isCompleted ? 1 : 0 }}
         transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 280, damping: 30, mass: 0.85 }}
-        className="absolute inset-0 origin-top bg-indigo-400 dark:bg-indigo-600"
+        className="absolute inset-0 origin-top bg-brand/80"
       />
     </div>
   );
@@ -351,15 +351,16 @@ export default function Stepper({
                 onClick={canClick ? () => onStepClick?.(i) : undefined}
                 onKeyDown={canClick ? (e) => handleStepKeyDown(e, i) : undefined}
                 className={twMerge(
-                  "h-2 flex-1 rounded-full transition-[color,background-color,border-color,box-shadow,opacity] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "h-2 flex-1 rounded-full transition-[color,background-color,border-color,box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                   canClick ? "cursor-pointer" : "cursor-default",
+                  step.disabled && "disabled:cursor-not-allowed",
                   isError
                     ? "bg-danger"
                     : isCurrent
                       ? "bg-primary"
                       : isCompleted
                         ? "bg-primary/65 hover:bg-primary"
-                        : "bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700"
+                        : "bg-border hover:bg-border-strong"
                 )}
               />
             );
@@ -402,16 +403,16 @@ export default function Stepper({
                 onClick={canClick ? () => onStepClick?.(i) : undefined}
                 onKeyDown={canClick ? (e) => handleStepKeyDown(e, i) : undefined}
                 className={twMerge(
-                  "group relative flex-1 min-w-fit inline-flex items-center justify-between gap-2.5 px-4 py-2.5 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,opacity] whitespace-nowrap border-b-2 -mb-px outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40",
+                  "group relative flex-1 min-w-fit inline-flex items-center justify-between gap-2.5 px-4 py-2.5 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,opacity] whitespace-nowrap border-b-2 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                   canClick ? "cursor-pointer" : "cursor-default",
-                  step.disabled && "opacity-40 cursor-not-allowed",
+                  step.disabled && "opacity-40 cursor-not-allowed disabled:cursor-not-allowed",
                   isCurrent
-                    ? "border-indigo-600 dark:border-indigo-400 text-indigo-700 dark:text-indigo-300 bg-indigo-50/50 dark:bg-indigo-950/30 font-bold"
+                    ? "border-brand text-brand-soft-foreground bg-brand-soft/60 font-bold"
                     : isError
-                    ? "border-transparent hover:border-rose-300 text-rose-600 dark:text-rose-400 hover:bg-rose-50/40 dark:hover:bg-rose-950/20"
+                    ? "border-transparent hover:border-danger-border text-danger hover:bg-danger-soft/50"
                     : isCompleted
-                    ? "border-transparent hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100"
-                    : "border-transparent hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
+                    ? "border-transparent hover:border-border-strong text-foreground/85 hover:text-foreground"
+                    : "border-transparent hover:border-border-strong text-muted-foreground hover:text-foreground"
                 )}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -419,12 +420,12 @@ export default function Stepper({
                     className={twMerge(
                       "inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-bold transition-colors shrink-0",
                       isCurrent
-                        ? "bg-indigo-600 text-white shadow-2xs"
+                        ? "bg-brand text-brand-foreground shadow-[var(--shadow-control)]"
                         : isError
-                        ? "bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300"
+                        ? "bg-danger-soft text-danger-soft-foreground"
                         : isCompleted
-                        ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
-                        : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-700"
+                        ? "bg-success-soft text-success-soft-foreground"
+                        : "bg-surface-muted text-muted-foreground group-hover:bg-surface-hover"
                     )}
                   >
                     {status === "loading" ? (
@@ -441,7 +442,7 @@ export default function Stepper({
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="truncate">{step.title}</span>
                     {step.description && (
-                      <span className="hidden 2xl:inline text-[11px] font-normal text-zinc-400 dark:text-zinc-500 truncate">
+                      <span className="hidden 2xl:inline text-[11px] font-normal text-muted-foreground truncate">
                         · {step.description}
                       </span>
                     )}
@@ -453,12 +454,12 @@ export default function Stepper({
                     className={twMerge(
                       "inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold leading-none shrink-0",
                       isCurrent
-                        ? "bg-indigo-600/15 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-200"
+                        ? "bg-brand-soft text-brand-soft-foreground"
                         : isError
-                        ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                        ? "bg-danger-soft text-danger-soft-foreground"
                         : isCompleted
-                        ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                        : "bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
+                        ? "bg-success-soft text-success-soft-foreground"
+                        : "bg-surface-muted text-muted-foreground"
                     )}
                   >
                     {step.badge}
@@ -469,7 +470,7 @@ export default function Stepper({
               {!isLast && connector && (
                 <ChevronRight
                   size={14}
-                  className="text-zinc-300 dark:text-zinc-700 shrink-0 mx-0.5"
+                  className="text-border-strong shrink-0 mx-0.5"
                   aria-hidden="true"
                 />
               )}
@@ -488,7 +489,7 @@ export default function Stepper({
         aria-label="Navegação por etapas"
         data-component-id={componentId}
         className={twMerge(
-          "flex items-stretch w-full overflow-x-auto no-scrollbar border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 select-none",
+          "flex items-stretch w-full overflow-x-auto no-scrollbar border-b border-border bg-surface select-none",
           !hasRootPermission && "opacity-50 pointer-events-none",
           className
         )}
@@ -513,16 +514,16 @@ export default function Stepper({
                 onClick={canClick ? () => onStepClick?.(i) : undefined}
                 onKeyDown={canClick ? (e) => handleStepKeyDown(e, i) : undefined}
                 className={twMerge(
-                  "group relative flex-1 min-w-fit inline-flex items-center justify-center gap-3 px-4 py-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40",
-                  canClick ? "cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/40" : "cursor-default",
-                  step.disabled && "opacity-40 cursor-not-allowed",
+                  "group relative flex-1 min-w-fit inline-flex items-center justify-center gap-3 px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                  canClick ? "cursor-pointer hover:bg-surface-hover/60" : "cursor-default",
+                  step.disabled && "opacity-40 cursor-not-allowed disabled:cursor-not-allowed",
                 )}
               >
                 {isCurrent && (
                   <motion.span
                     layoutId={reducedMotion ? undefined : indicatorLayoutId}
                     transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 32 }}
-                    className="pointer-events-none absolute inset-x-3 bottom-0 h-0.5 rounded-t-full bg-indigo-600 dark:bg-indigo-400"
+                    className="pointer-events-none absolute inset-x-3 bottom-0 h-0.5 rounded-t-full bg-brand"
                     aria-hidden="true"
                   />
                 )}
@@ -530,12 +531,12 @@ export default function Stepper({
                   className={twMerge(
                     "inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold shrink-0 border transition-colors",
                     isCurrent
-                      ? "bg-indigo-600 border-indigo-600 text-white shadow-xs"
+                      ? "bg-brand border-brand text-brand-foreground shadow-[var(--shadow-control)]"
                       : isError
-                        ? "bg-red-500 border-red-500 text-white"
+                        ? "bg-danger border-danger text-danger-foreground"
                         : isCompleted
-                          ? "bg-white dark:bg-zinc-900 border-indigo-500 text-indigo-600 dark:text-indigo-400"
-                          : "bg-zinc-100 dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400"
+                          ? "bg-surface border-brand text-brand"
+                          : "bg-surface-muted border-border-strong text-muted-foreground"
                   )}
                 >
                   {status === "loading" ? (
@@ -557,24 +558,24 @@ export default function Stepper({
                       className={twMerge(
                         "text-xs sm:text-sm font-semibold truncate",
                         isCurrent
-                          ? "text-indigo-600 dark:text-indigo-400"
+                          ? "text-brand"
                           : isError
-                            ? "text-red-600 dark:text-red-400"
+                            ? "text-danger"
                             : isCompleted
-                              ? "text-zinc-800 dark:text-zinc-200"
-                              : "text-zinc-500 dark:text-zinc-400"
+                              ? "text-foreground"
+                              : "text-muted-foreground"
                       )}
                     >
                       {step.title}
                     </span>
                     {step.badge !== undefined && step.badge !== null && (
-                      <span className="inline-flex items-center rounded-full bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-zinc-600 dark:text-zinc-300">
+                      <span className="inline-flex items-center rounded-full bg-surface-muted px-1.5 py-0.5 text-[10px] font-mono font-semibold text-muted-foreground">
                         {step.badge}
                       </span>
                     )}
                   </div>
                   {step.description && (
-                    <p className="text-[11px] text-zinc-400 dark:text-zinc-500 truncate mt-0.5">
+                    <p className="text-[11px] text-muted-foreground truncate mt-0.5">
                       {step.description}
                     </p>
                   )}
@@ -582,7 +583,7 @@ export default function Stepper({
               </button>
 
               {!isLast && (
-                <div className="flex items-center shrink-0 text-zinc-300 dark:text-zinc-700 px-0.5" aria-hidden="true">
+                <div className="flex items-center shrink-0 text-border-strong px-0.5" aria-hidden="true">
                   <ChevronRight size={16} />
                 </div>
               )}
@@ -618,12 +619,12 @@ export default function Stepper({
           const dotCls = twMerge(
             "rounded-full shrink-0 transition-[color,background-color,border-color,box-shadow,opacity] duration-200",
             isCurrent
-              ? "w-3 h-3 bg-indigo-600 dark:bg-indigo-400 ring-4 ring-indigo-500/20"
+              ? "w-3 h-3 bg-brand ring-4 ring-brand/20"
               : isError
-                ? "w-2.5 h-2.5 bg-red-500 ring-3 ring-red-500/20"
+                ? "w-2.5 h-2.5 bg-danger ring-3 ring-danger/20"
                 : isCompleted
-                  ? "w-2.5 h-2.5 bg-indigo-500 dark:bg-indigo-400"
-                  : "w-2.5 h-2.5 bg-zinc-300 dark:bg-zinc-700",
+                  ? "w-2.5 h-2.5 bg-brand"
+                  : "w-2.5 h-2.5 bg-border-strong",
             status === "loading" && "animate-pulse"
           );
 
@@ -637,7 +638,7 @@ export default function Stepper({
                 onClick={canClick ? () => onStepClick?.(i) : undefined}
                 onKeyDown={canClick ? (e) => handleStepKeyDown(e, i) : undefined}
                 className={twMerge(
-                  "flex-1 min-w-0 flex flex-col items-center text-center outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded-lg",
+                  "flex-1 min-w-0 flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-[var(--radius-control)]",
                   canClick && "cursor-pointer",
                   step.disabled && "opacity-45 cursor-not-allowed"
                 )}
@@ -649,8 +650,8 @@ export default function Stepper({
                       i === 0
                         ? "bg-transparent"
                         : i <= activeStep
-                          ? "bg-indigo-500 dark:bg-indigo-500"
-                          : "bg-zinc-200 dark:bg-zinc-800"
+                          ? "bg-brand"
+                          : "bg-border"
                     )}
                   />
                   <span className={twMerge("mx-2", dotCls)} aria-hidden="true" />
@@ -660,8 +661,8 @@ export default function Stepper({
                       isLast
                         ? "bg-transparent"
                         : isCompleted
-                          ? "bg-indigo-500 dark:bg-indigo-500"
-                          : "bg-zinc-200 dark:bg-zinc-800"
+                          ? "bg-brand"
+                          : "bg-border"
                     )}
                   />
                 </div>
@@ -691,14 +692,15 @@ export default function Stepper({
                   className={twMerge(
                     dotCls,
                     canClick ? "cursor-pointer" : "cursor-default",
-                    "outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    step.disabled && "disabled:cursor-not-allowed",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   )}
                 />
                 {!isLast && connector && (
                   <div
                     className={twMerge(
                       "w-0.5 flex-1 my-1.5 min-h-[20px] transition-colors",
-                      isCompleted ? "bg-indigo-500" : "bg-zinc-200 dark:bg-zinc-800"
+                      isCompleted ? "bg-brand" : "bg-border"
                     )}
                   />
                 )}
@@ -753,7 +755,7 @@ export default function Stepper({
                 aria-current={status === "current" || status === "loading" ? "step" : undefined}
                 data-disabled={step.disabled ? "true" : undefined}
                 className={twMerge(
-                  "flex flex-col items-center gap-1 sm:gap-2 flex-1 min-w-0 text-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40",
+                  "flex flex-col items-center gap-1 sm:gap-2 flex-1 min-w-0 text-center rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                   isClick && "cursor-pointer",
                   step.disabled && "opacity-45 cursor-not-allowed",
                 )}
@@ -796,7 +798,7 @@ export default function Stepper({
                 tabIndex={isClick ? 0 : undefined}
                 aria-current={status === "current" || status === "loading" ? "step" : undefined}
                 className={twMerge(
-                  "rounded-full outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40",
+                  "rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                   isClick && "cursor-pointer",
                   step.disabled && "opacity-45 cursor-not-allowed",
                 )}

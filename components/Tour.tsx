@@ -88,21 +88,21 @@ export default function Tour({
       role="dialog"
       aria-label={step.title}
       className={cn(
-        "relative w-full max-w-md rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-lg transition-[color,background-color,border-color,box-shadow,opacity]",
+        "relative w-full max-w-md rounded-[var(--radius-overlay)] border border-border bg-surface p-5 shadow-[var(--shadow-overlay)] transition-[color,background-color,border-color,box-shadow,opacity]",
         className
       )}
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="inline-flex items-center gap-2">
-          <span className="inline-flex size-6 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400">
+          <span className="inline-flex size-6 items-center justify-center rounded-[var(--radius-control)] bg-brand-soft text-brand-soft-foreground">
             <Sparkles size={13} />
           </span>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Passo {activeIdx + 1} de {steps.length}
           </span>
           {step.badge && (
-            <span className="rounded-full bg-indigo-100 dark:bg-indigo-950 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 dark:text-indigo-300">
+            <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-semibold text-brand-soft-foreground">
               {step.badge}
             </span>
           )}
@@ -112,7 +112,7 @@ export default function Tour({
           type="button"
           onClick={handleClose}
           aria-label="Fechar guia"
-          className="inline-flex size-7 items-center justify-center rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 dark:hover:text-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+          className="inline-flex size-7 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <X size={15} />
         </button>
@@ -120,19 +120,19 @@ export default function Tour({
 
       {/* Media preview slot */}
       {step.media && (
-        <div className="mb-3.5 overflow-hidden rounded-xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-3">
+        <div className="mb-3.5 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-muted p-3">
           {step.media}
         </div>
       )}
 
       {/* Title & Description */}
-      <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">{step.title}</h4>
-      <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+      <h4 className="text-base font-bold text-foreground mb-1.5">{step.title}</h4>
+      <div className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
         {step.description}
       </div>
 
       {/* Footer: Progress dots + Navigation */}
-      <div className="flex items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+      <div className="flex items-center justify-between gap-3 pt-3 border-t border-border">
         <div className="flex items-center gap-1.5">
           {steps.map((_, i) => (
             <button
@@ -141,10 +141,10 @@ export default function Tour({
               onClick={() => goTo(i)}
               aria-label={`Ir para passo ${i + 1}`}
               className={cn(
-                "h-1.5 rounded-full transition-[color,background-color,border-color,box-shadow,opacity]",
+                "h-1.5 rounded-full transition-[color,background-color,border-color,box-shadow,opacity,width] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 i === activeIdx
-                  ? "w-5 bg-indigo-600 dark:bg-indigo-400"
-                  : "w-1.5 bg-zinc-200 dark:bg-zinc-700 hover:bg-zinc-300 dark:hover:bg-zinc-600"
+                  ? "w-5 bg-brand"
+                  : "w-1.5 bg-border hover:bg-border-strong"
               )}
             />
           ))}
@@ -155,7 +155,7 @@ export default function Tour({
             <button
               type="button"
               onClick={() => goTo(activeIdx - 1)}
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+              className="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <ChevronLeft size={14} />
               Anterior
@@ -165,7 +165,7 @@ export default function Tour({
             <button
               type="button"
               onClick={handleFinish}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground hover:bg-brand-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               {finishLabel}
             </button>
@@ -173,7 +173,7 @@ export default function Tour({
             <button
               type="button"
               onClick={() => goTo(activeIdx + 1)}
-              className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-white transition-colors"
+              className="inline-flex items-center gap-1 rounded-[var(--radius-control)] bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               Próximo
               <ChevronRight size={14} />

@@ -144,7 +144,7 @@ function Chip({
         type="button"
         aria-label={`Remover ${recipient.email}`}
         onClick={onRemove}
-        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
       >
         <X size={11} />
       </button>
@@ -265,7 +265,7 @@ function RecipientField({
           <div
             data-floating-open="true"
             role="listbox"
-            className="absolute left-0 top-full z-[9200] mt-1 max-h-48 w-64 overflow-y-auto overscroll-contain rounded-xl border border-border bg-surface py-1 shadow-xl"
+            className="absolute left-0 top-full z-[9200] mt-1 max-h-48 w-64 overflow-y-auto overscroll-contain rounded-[var(--radius-card)] border border-border bg-surface py-1 shadow-[var(--shadow-floating)]"
           >
             {filtered.map((s) => (
               <button
@@ -401,13 +401,13 @@ export default function EmailComposer({
   const isWindow = mode === "window";
 
   const windowCls = twMerge(
-    "relative flex flex-col bg-surface text-foreground border border-border shadow-2xl shadow-zinc-900/10 dark:shadow-black/40 transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
+    "relative flex flex-col bg-surface text-foreground border border-border shadow-[var(--shadow-overlay)] transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
     maximized
-      ? "fixed inset-3 sm:inset-6 z-[9500] !w-auto !max-w-none rounded-2xl overscroll-contain"
+      ? "fixed inset-3 sm:inset-6 z-[9500] !w-auto !max-w-none rounded-[var(--radius-overlay)] overscroll-contain"
       : isWindow
         ? "w-[560px] max-w-full"
         : "w-full",
-    !maximized && (isWindow && !minimized ? "rounded-2xl" : "rounded-t-2xl"),
+    !maximized && (isWindow && !minimized ? "rounded-[var(--radius-overlay)]" : "rounded-t-[var(--radius-overlay)]"),
     isDragOver && "ring-2 ring-primary",
     !hasPermission && "opacity-60 pointer-events-none",
     className
@@ -446,7 +446,7 @@ export default function EmailComposer({
                 type="button"
                 onClick={() => setMinimized((s) => !s)}
                 aria-label={minimized ? "Expandir janela" : "Minimizar janela"}
-                className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 {minimized ? <ChevronUp size={13} /> : <Minus size={13} />}
               </button>
@@ -460,7 +460,7 @@ export default function EmailComposer({
                   setMaximized((m) => !m);
                 }}
                 aria-label={maximized ? "Restaurar janela" : "Maximizar janela"}
-                className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 {maximized ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
               </button>
@@ -471,7 +471,7 @@ export default function EmailComposer({
                 type="button"
                 aria-label="Descartar mensagem"
                 onClick={onDiscard}
-                className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 <X size={13} />
               </button>
@@ -615,7 +615,7 @@ export default function EmailComposer({
                   return (
                     <div
                       key={att.id}
-                      className="flex items-center gap-1.5 rounded-lg border border-border bg-surface-muted/60 pl-2.5 pr-1 py-1"
+                      className="flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface-muted/60 pl-2.5 pr-1 py-1"
                     >
                       <AttIcon size={13} className="shrink-0 text-muted-foreground" />
                       <span className="max-w-[140px] truncate text-xs text-foreground">
@@ -661,7 +661,7 @@ export default function EmailComposer({
                       type="button"
                       aria-label="Anexar arquivo"
                       onClick={() => fileRef.current?.click()}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                     >
                       <Paperclip size={15} />
                     </button>
@@ -678,7 +678,7 @@ export default function EmailComposer({
                           aria-label="Inserir modelo de e-mail"
                           aria-expanded={templatesOpen}
                           onClick={() => setTemplatesOpen((p) => !p)}
-                          className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                          className="inline-flex h-8 items-center gap-1 rounded-[var(--radius-control)] px-2 text-xs font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                         >
                           <Sparkles size={13} />
                           <span className="hidden sm:inline">Modelos</span>
@@ -689,7 +689,7 @@ export default function EmailComposer({
                     {templatesOpen && (
                       <div
                         data-floating-open="true"
-                        className="absolute bottom-full left-0 mb-1.5 z-[9200] w-60 rounded-xl border border-border bg-surface p-1 shadow-xl"
+                        className="absolute bottom-full left-0 mb-1.5 z-[9200] w-60 rounded-[var(--radius-card)] border border-border bg-surface p-1 shadow-[var(--shadow-floating)]"
                       >
                         {templates.map((tpl) => (
                           <button
@@ -723,7 +723,7 @@ export default function EmailComposer({
                     setShowCc(true);
                     setShowBcc(true);
                   }}
-                  className="hidden sm:flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                  className="hidden sm:flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                 >
                   <ChevronDown size={15} />
                 </button>
@@ -735,9 +735,9 @@ export default function EmailComposer({
                 onClick={handleSend}
                 disabled={sending || to.length === 0}
                 className={twMerge(
-                  "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer",
+                  "inline-flex items-center gap-2 rounded-[var(--radius-control)] px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer",
                   "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
                   "disabled:opacity-50 disabled:cursor-not-allowed",
                   sending && "cursor-wait"
                 )}

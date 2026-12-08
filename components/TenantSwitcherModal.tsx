@@ -62,8 +62,8 @@ export function TenantSwitcherTrigger({
         currentTenant ? `Unidade ativa: ${currentTenant.name}. Clique para trocar` : placeholder
       }
       className={cn(
-        'inline-flex min-h-9 items-center gap-2 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-2xs transition-colors cursor-pointer',
-        'hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-[var(--shadow-control)] transition-colors cursor-pointer',
+        'hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
         effectiveDisabled && 'opacity-50 cursor-not-allowed',
         className,
       )}
@@ -193,7 +193,7 @@ export function TenantSwitcherModal({
           componentId ? `${componentId}.item-${tenant.id}` : undefined
         }
         className={cn(
-          'group flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors duration-100 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          'group flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors duration-100 rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
           !isCurrent && 'hover:bg-muted/70',
           rowDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
         )}
@@ -253,7 +253,7 @@ export function TenantSwitcherModal({
       >
         {/* Header */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border shrink-0">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary shrink-0">
+          <div className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] bg-primary/10 text-primary shrink-0">
             <Building2 size={17} />
           </div>
           <div className="flex-1 min-w-0">
@@ -266,7 +266,7 @@ export function TenantSwitcherModal({
             type="button"
             onClick={handleClose}
             aria-label="Fechar janela"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -288,7 +288,7 @@ export function TenantSwitcherModal({
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
-              className="w-full rounded-xl bg-muted/40 border border-border py-2 pl-9 pr-8 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/15 transition-colors"
+              className="w-full rounded-[var(--radius-control)] bg-muted/40 border border-border py-2 pl-9 pr-8 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-primary focus:bg-background focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors"
             />
             {query && (
               <button
@@ -319,7 +319,7 @@ export function TenantSwitcherModal({
                   <p className="mb-1.5 px-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                     {currentSectionLabel}
                   </p>
-                  <div className="rounded-xl bg-primary/5 ring-1 ring-primary/20">
+                  <div className="rounded-[var(--radius-card)] bg-primary/5 ring-1 ring-primary/20">
                     {renderRow(currentTenant)}
                   </div>
                 </div>

@@ -61,7 +61,7 @@ function CalloutNodeView({
     <NodeViewWrapper
       data-callout=""
       data-callout-type={type}
-      className="group/callout relative my-3 rounded-xl border border-border border-l-4 p-3.5 transition-colors"
+      className="group/callout relative my-3 rounded-[var(--radius-card)] border border-border border-l-4 p-3.5 transition-colors"
     >
       <div className="flex items-start gap-2.5">
         <div
@@ -273,7 +273,7 @@ function ResizableImageView({
           if (!isResizing) setIsHovered(false);
         }}
         className={twMerge(
-          "relative inline-block max-w-full rounded-lg select-none",
+          "relative inline-block max-w-full rounded-[var(--radius-control)] select-none",
           isActive && "ring-2 ring-primary ring-offset-2 ring-offset-surface",
           !isResizing && "transition-shadow duration-150"
         )}
@@ -286,7 +286,7 @@ function ResizableImageView({
           src={node.attrs.src}
           alt={node.attrs.alt ?? caption ?? "Imagem"}
           draggable={false}
-          className="block w-full h-auto rounded-md shadow-sm pointer-events-none"
+          className="block w-full h-auto rounded-[var(--radius-control)] shadow-[var(--shadow-control)] pointer-events-none"
         />
 
         {(caption || editingCaption) && (
@@ -305,7 +305,7 @@ function ResizableImageView({
                     setEditingCaption(false);
                   }
                 }}
-                className="w-full rounded border border-border bg-surface px-2 py-1 text-center text-xs text-foreground focus:outline-none focus:border-primary"
+                className="w-full rounded-[var(--radius-control)] border border-border bg-surface px-2 py-1 text-center text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-primary"
               />
             ) : (
               <p
@@ -322,7 +322,7 @@ function ResizableImageView({
         )}
 
         {isActive && (
-          <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 rounded-xl bg-zinc-900/92 backdrop-blur-md px-2 py-1 shadow-xl whitespace-nowrap pointer-events-auto">
+          <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 rounded-[var(--radius-card)] border border-border bg-surface/95 backdrop-blur-md px-2 py-1 shadow-[var(--shadow-floating)] whitespace-nowrap pointer-events-auto">
             {(["left", "center", "right"] as const).map((a) => (
               <button
                 key={a}
@@ -339,16 +339,16 @@ function ResizableImageView({
                   updateAttributes({ align: a });
                 }}
                 className={twMerge(
-                  "h-5.5 w-5.5 rounded flex items-center justify-center text-[11px] cursor-pointer transition-colors",
+                  "h-5.5 w-5.5 rounded flex items-center justify-center text-[11px] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                   imgAlign === a
-                    ? "bg-white text-zinc-900 font-bold"
-                    : "bg-white/10 text-white hover:bg-white/20"
+                    ? "bg-primary text-primary-foreground font-bold"
+                    : "bg-surface-muted text-foreground hover:bg-surface-hover"
                 )}
               >
                 {a === "left" ? "←" : a === "center" ? "≡" : "→"}
               </button>
             ))}
-            <div className="mx-1 h-4 w-px bg-white/15" />
+            <div className="mx-1 h-4 w-px bg-border" />
             {(["25%", "50%", "75%", "100%"] as const).map((w) => (
               <button
                 key={w}
@@ -362,12 +362,12 @@ function ResizableImageView({
                     updateAttributes({ width: w });
                   }
                 }}
-                className="h-5.5 rounded bg-white/10 px-1.5 text-[10px] font-semibold text-white/85 hover:bg-white/20 cursor-pointer"
+                className="h-5.5 rounded bg-surface-muted px-1.5 text-[10px] font-semibold text-foreground hover:bg-surface-hover cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 {w}
               </button>
             ))}
-            <div className="mx-1 h-4 w-px bg-white/15" />
+            <div className="mx-1 h-4 w-px bg-border" />
             <button
               type="button"
               title="Editar legenda"
@@ -375,7 +375,7 @@ function ResizableImageView({
                 e.preventDefault();
                 setEditingCaption(true);
               }}
-              className="h-5.5 rounded bg-white/10 px-1.5 text-[10px] font-medium text-white/85 hover:bg-white/20 cursor-pointer"
+              className="h-5.5 rounded bg-surface-muted px-1.5 text-[10px] font-medium text-foreground hover:bg-surface-hover cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               Legenda
             </button>
@@ -386,7 +386,7 @@ function ResizableImageView({
                 e.preventDefault();
                 deleteNode();
               }}
-              className="h-5.5 w-5.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500/35 flex items-center justify-center text-sm font-bold cursor-pointer"
+              className="h-5.5 w-5.5 rounded bg-danger-soft text-danger hover:bg-danger/20 flex items-center justify-center text-sm font-bold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               ×
             </button>
@@ -397,7 +397,7 @@ function ResizableImageView({
           <div
             onMouseDown={handleResizeMouseDown}
             title="Arrastar para redimensionar"
-            className="absolute bottom-1.5 right-1.5 z-40 flex h-5 w-5 cursor-se-resize items-center justify-center rounded bg-primary text-primary-foreground shadow-md"
+            className="absolute bottom-1.5 right-1.5 z-40 flex h-5 w-5 cursor-se-resize items-center justify-center rounded bg-primary text-primary-foreground shadow-[var(--shadow-control)]"
           >
             <svg width="9" height="9" viewBox="0 0 9 9" fill="currentColor">
               <circle cx="1.5" cy="1.5" r="1.1" />
@@ -408,7 +408,7 @@ function ResizableImageView({
         )}
 
         {isResizing && liveWidth && (
-          <div className="absolute bottom-8 right-1.5 z-40 rounded bg-zinc-900/90 px-2 py-0.5 font-mono text-[10px] text-white">
+          <div className="absolute bottom-8 right-1.5 z-40 rounded border border-border bg-surface/95 px-2 py-0.5 font-mono text-[10px] text-foreground shadow-[var(--shadow-control)]">
             {liveWidth}px
           </div>
         )}

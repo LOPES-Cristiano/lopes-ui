@@ -69,10 +69,10 @@ export type ChatMessageProps = {
 const WAVEFORM_HEIGHTS = [8, 14, 20, 12, 18, 22, 10, 16, 24, 14, 20, 8, 18, 12, 22, 16, 10, 20, 14, 8];
 
 function StatusIcon({ status }: { status: MessageStatus }) {
-  if (status === "sending")   return <Clock       size={12} className="text-indigo-300" />;
-  if (status === "sent")      return <Check       size={12} className="text-indigo-300" />;
-  if (status === "delivered") return <CheckCheck  size={12} className="text-indigo-300" />;
-  if (status === "read")      return <CheckCheck  size={12} className="text-indigo-100" />;
+  if (status === "sending")   return <Clock       size={12} className="text-brand-foreground/70" />;
+  if (status === "sent")      return <Check       size={12} className="text-brand-foreground/70" />;
+  if (status === "delivered") return <CheckCheck  size={12} className="text-brand-foreground/70" />;
+  if (status === "read")      return <CheckCheck  size={12} className="text-brand-foreground" />;
   if (status === "failed")    return <AlertCircle size={12} className="text-red-400" />;
   return null;
 }
@@ -109,12 +109,12 @@ export default function ChatMessage({
           ? <Avatar name={senderName} src={avatarSrc} size="sm" className="shrink-0" />
           : <div className="w-8 shrink-0" />
         }
-        <div className="rounded-2xl rounded-bl-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-4 py-3.5">
+        <div className="rounded-[var(--radius-overlay)] rounded-bl-sm bg-surface border border-border px-4 py-3.5 shadow-[var(--shadow-control)]">
           <div className="flex gap-1 items-center">
             {[0, 1, 2].map((i) => (
               <span
                 key={i}
-                className="w-2 h-2 rounded-full bg-zinc-400 animate-bounce"
+                className="w-2 h-2 rounded-full bg-muted-foreground/60 animate-bounce"
                 style={{ animationDelay: `${i * 150}ms` }}
               />
             ))}
@@ -129,14 +129,14 @@ export default function ChatMessage({
 
   // ── Bubble styles ─────────────────────────────────────────────────────────
   const bubbleCls = isMine
-    ? "bg-indigo-600 text-white rounded-2xl rounded-br-sm"
-    : "bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 rounded-2xl rounded-bl-sm";
+    ? "bg-brand text-brand-foreground rounded-[var(--radius-overlay)] rounded-br-sm shadow-[var(--shadow-control)]"
+    : "bg-surface border border-border text-foreground rounded-[var(--radius-overlay)] rounded-bl-sm shadow-[var(--shadow-control)]";
 
-  const timestampCls = isMine ? "text-indigo-200" : "text-zinc-400";
+  const timestampCls = isMine ? "text-brand-foreground/75" : "text-muted-foreground";
 
   const replyBgCls = isMine
-    ? "bg-indigo-700 border-indigo-400 text-indigo-100"
-    : "bg-zinc-50 dark:bg-zinc-700 border-indigo-400 text-zinc-500 dark:text-zinc-300";
+    ? "bg-brand-active/60 border-brand-foreground/40 text-brand-foreground/90"
+    : "bg-surface-muted border-brand text-muted-foreground";
 
   return (
     <div
@@ -158,7 +158,7 @@ export default function ChatMessage({
 
         {/* Sender name — others only, first in group */}
         {!isMine && showAvatar && senderName && (
-          <span className="text-xs font-semibold text-zinc-500 ml-1">{senderName}</span>
+          <span className="text-xs font-semibold text-muted-foreground ml-1">{senderName}</span>
         )}
 
         {/* Bubble */}
@@ -167,7 +167,7 @@ export default function ChatMessage({
           {/* Reply quote */}
           {replyTo && (
             <div className={twMerge(
-              "mx-2 mt-2 px-2.5 py-1.5 rounded-xl text-xs border-l-2",
+              "mx-2 mt-2 px-2.5 py-1.5 rounded-[var(--radius-control)] text-xs border-l-2",
               replyBgCls
             )}>
               <p className="font-semibold mb-0.5">{replyTo.senderName}</p>
@@ -177,7 +177,7 @@ export default function ChatMessage({
 
           {/* Image */}
           {type === "image" && imageUrl && (
-            <div className={twMerge("overflow-hidden rounded-xl", replyTo ? "mt-1.5 mx-2" : "")}>
+            <div className={twMerge("overflow-hidden rounded-[var(--radius-control)]", replyTo ? "mt-1.5 mx-2" : "")}>
               <img
                 src={imageUrl}
                 alt={imageAlt ?? "imagem"}
@@ -190,43 +190,47 @@ export default function ChatMessage({
           {type === "attachment" && attachment && (
             <div className="flex items-center gap-3 px-3.5 py-2.5 min-w-[160px] sm:min-w-[210px] max-w-full">
               <div className={twMerge(
-                "flex items-center justify-center w-9 h-9 rounded-xl shrink-0",
-                isMine ? "bg-indigo-500" : "bg-zinc-100 dark:bg-zinc-700"
+                "flex items-center justify-center w-9 h-9 rounded-[var(--radius-control)] shrink-0",
+                isMine ? "bg-brand-hover" : "bg-surface-muted"
               )}>
-                <File size={16} className={isMine ? "text-white" : "text-zinc-500"} />
+                <File size={16} className={isMine ? "text-brand-foreground" : "text-muted-foreground"} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{attachment.name}</p>
                 {attachment.size && (
-                  <p className={twMerge("text-xs", isMine ? "text-indigo-200" : "text-zinc-400")}>
+                  <p className={twMerge("text-xs", isMine ? "text-brand-foreground/75" : "text-muted-foreground")}>
                     {attachment.size}
                   </p>
                 )}
               </div>
-              <Paperclip size={14} className={isMine ? "text-indigo-200" : "text-zinc-400"} />
+              <Paperclip size={14} className={isMine ? "text-brand-foreground/75" : "text-muted-foreground"} />
             </div>
           )}
 
           {/* Audio */}
           {type === "audio" && (
             <div className="flex items-center gap-2.5 px-3 py-2.5 min-w-[160px] sm:min-w-[200px] max-w-full">
-              <button aria-label="Reproduzir áudio" className={twMerge(
-                "flex items-center justify-center w-8 h-8 rounded-full shrink-0 transition-colors",
-                isMine ? "bg-indigo-500 hover:bg-indigo-400" : "bg-zinc-100 dark:bg-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-600"
-              )}>
-                <Play size={14} fill="currentColor" className={isMine ? "text-white" : "text-zinc-600"} />
+              <button
+                type="button"
+                aria-label="Reproduzir áudio"
+                className={twMerge(
+                  "flex items-center justify-center w-8 h-8 rounded-full shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                  isMine ? "bg-brand-hover hover:bg-brand-active" : "bg-surface-muted hover:bg-surface-hover"
+                )}
+              >
+                <Play size={14} fill="currentColor" className={isMine ? "text-brand-foreground" : "text-foreground"} />
               </button>
               <div className="flex items-end gap-0.5 h-6 flex-1">
                 {WAVEFORM_HEIGHTS.map((h, i) => (
                   <div
                     key={i}
-                    className={twMerge("w-1 rounded-full", isMine ? "bg-indigo-300" : "bg-zinc-300")}
+                    className={twMerge("w-1 rounded-full", isMine ? "bg-brand-foreground/50" : "bg-border-strong")}
                     style={{ height: `${h}px` }}
                   />
                 ))}
               </div>
               {audioDuration && (
-                <span className={twMerge("text-xs shrink-0", isMine ? "text-indigo-200" : "text-zinc-400")}>
+                <span className={twMerge("text-xs shrink-0", isMine ? "text-brand-foreground/75" : "text-muted-foreground")}>
                   {audioDuration}
                 </span>
               )}
@@ -275,12 +279,13 @@ export default function ChatMessage({
             {reactions.map((r) => (
               <button
                 key={r.emoji}
+                type="button"
                 onClick={() => onReact?.(r.emoji)}
                 className={twMerge(
-                  "flex items-center gap-1 px-2 py-0.5 rounded-full text-xs border transition-colors",
+                  "flex items-center gap-1 px-2 py-0.5 rounded-full text-xs border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                   r.reacted
-                      ? "bg-indigo-50 dark:bg-indigo-900/40 border-indigo-300 dark:border-indigo-600 text-indigo-700 dark:text-indigo-300"
-                      : "bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-indigo-300"
+                    ? "bg-brand-soft border-brand-border text-brand-soft-foreground"
+                    : "bg-surface border-border text-muted-foreground hover:border-brand-border hover:text-foreground"
                 )}
               >
                 <span>{r.emoji}</span>

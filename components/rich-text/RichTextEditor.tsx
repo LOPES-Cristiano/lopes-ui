@@ -741,7 +741,7 @@ function RichTextEditorBase({
     "relative flex flex-col text-sm transition-colors duration-150",
     !isBorderless &&
       !isMinimal &&
-      "rounded-xl border bg-surface text-foreground shadow-xs",
+      "rounded-[var(--radius-card)] border bg-surface text-foreground shadow-[var(--shadow-control)]",
     !isBorderless &&
       !isMinimal &&
       (error
@@ -796,7 +796,7 @@ function RichTextEditorBase({
               <div
                 className={twMerge(
                   "relative border-b border-border bg-surface-muted/50",
-                  !isBorderless && !isMinimal && !fullscreen && "rounded-t-xl",
+                  !isBorderless && !isMinimal && !fullscreen && "rounded-t-[var(--radius-card)]",
                   stickyToolbar && "sticky top-0 z-30 backdrop-blur-md bg-surface/90"
                 )}
               >
@@ -826,7 +826,7 @@ function RichTextEditorBase({
                       aria-label={fullscreen ? "Sair da tela cheia" : "Tela cheia"}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setFullscreen((p) => !p)}
-                      className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-foreground cursor-pointer"
+                      className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                     >
                       {fullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
                     </button>
@@ -852,7 +852,7 @@ function RichTextEditorBase({
                     type="button"
                     aria-label="Reduzir zoom"
                     onClick={() => setDocZoom((z) => Math.max(75, z - 10))}
-                    className="rounded p-1 hover:bg-surface-hover hover:text-foreground cursor-pointer"
+                    className="rounded p-1 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                   >
                     <ZoomOut size={13} />
                   </button>
@@ -861,7 +861,7 @@ function RichTextEditorBase({
                     type="button"
                     aria-label="Aumentar zoom"
                     onClick={() => setDocZoom((z) => Math.min(130, z + 10))}
-                    className="rounded p-1 hover:bg-surface-hover hover:text-foreground cursor-pointer"
+                    className="rounded p-1 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                   >
                     <ZoomIn size={13} />
                   </button>
@@ -921,16 +921,16 @@ function RichTextEditorBase({
                   onChange?.(e.target.value);
                 }}
                 spellCheck={false}
-                className="flex-1 w-full resize-none bg-zinc-950 p-4 font-mono text-xs leading-relaxed text-emerald-300 focus:outline-none"
+                className="flex-1 w-full resize-none bg-surface-muted p-4 font-mono text-xs leading-relaxed text-foreground focus:outline-none"
                 style={fullscreen ? { minHeight: "16rem" } : { minHeight, maxHeight }}
               />
             ) : isDocument ? (
               <div
-                className="flex-1 overflow-auto bg-zinc-100/90 dark:bg-zinc-950/80 p-3 sm:p-6"
+                className="flex-1 overflow-auto bg-surface-muted/80 p-3 sm:p-6"
                 style={fullscreen ? { minHeight: 0 } : { minHeight, maxHeight }}
               >
                 <div
-                  className="mx-auto w-full max-w-[794px] rounded-sm border border-border bg-surface shadow-md transition-transform origin-top"
+                  className="mx-auto w-full max-w-[794px] rounded-sm border border-border bg-surface shadow-[var(--shadow-card)] transition-transform origin-top"
                   style={{
                     minHeight: "24rem",
                     zoom: `${docZoom}%`,

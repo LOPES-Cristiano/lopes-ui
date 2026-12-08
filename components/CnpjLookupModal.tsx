@@ -283,7 +283,7 @@ export function CnpjLookupModal({
         {/* Header */}
         <div className="relative overflow-hidden -mx-6 -mt-5 px-6 pt-6 pb-5 mb-5 border-b border-border bg-gradient-to-br from-primary/5 to-transparent">
           <div className="flex items-center gap-3.5">
-            <div className="p-3 rounded-2xl bg-primary/10 border border-primary/20 text-primary shrink-0">
+            <div className="p-3 rounded-[var(--radius-card)] bg-primary/10 border border-primary/20 text-primary shrink-0">
               <Building2 size={22} />
             </div>
             <div className="min-w-0">
@@ -319,7 +319,7 @@ export function CnpjLookupModal({
                 }}
                 rightIcon={
                   cnpjComplete && !lookupLoading ? (
-                    <CheckCircle2 size={16} className="text-emerald-500" />
+                    <CheckCircle2 size={16} className="text-success" />
                   ) : undefined
                 }
                 inputClassName="font-mono tracking-wide tabular-nums"
@@ -347,7 +347,7 @@ export function CnpjLookupModal({
           {lookupError && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-700 dark:text-amber-300"
+              className="flex items-start gap-2.5 rounded-[var(--radius-control)] border border-warning-border bg-warning-soft px-3.5 py-2.5 text-xs text-warning-soft-foreground"
             >
               <AlertTriangle size={15} className="shrink-0 mt-0.5" />
               <span>{lookupError}</span>
@@ -355,7 +355,7 @@ export function CnpjLookupModal({
           )}
 
           {hasData && !lookupLoading && (
-            <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-300 font-medium">
+            <div className="flex items-center gap-2.5 rounded-[var(--radius-control)] border border-success-border bg-success-soft px-3.5 py-2.5 text-xs text-success-soft-foreground font-medium">
               <CheckCircle2 size={15} className="shrink-0" />
               <span>Dados localizados — revise as informações antes de confirmar.</span>
             </div>
@@ -394,14 +394,14 @@ export function CnpjLookupModal({
                     onChange={updateField('stateRegistration')}
                   />
                 </div>
-                <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-muted/50 border border-border">
+                <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] bg-muted/50 border border-border">
                   <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
                     CNPJ
                   </span>
                   <span className="text-xs sm:text-sm font-mono font-semibold text-foreground tabular-nums">
                     {form.cnpj}
                   </span>
-                  <CheckCircle2 size={14} className="text-emerald-500 ml-auto shrink-0" />
+                  <CheckCircle2 size={14} className="text-success ml-auto shrink-0" />
                 </div>
               </div>
             </div>
@@ -502,7 +502,7 @@ export function CnpjLookupModal({
             {formError && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive"
+                className="flex items-start gap-2 rounded-[var(--radius-control)] border border-danger-border bg-danger-soft px-3.5 py-2.5 text-xs text-danger-soft-foreground"
               >
                 <AlertTriangle size={15} className="shrink-0 mt-0.5" />
                 <span>{formError}</span>

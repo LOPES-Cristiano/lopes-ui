@@ -301,7 +301,7 @@ export default function ChatComposer({
       {/* @-mention or /-quick-reply suggestions popover */}
       {(showMentions || showQuickReplies) && (
         <div
-          className="absolute bottom-full left-2 right-2 mb-1 z-50 overflow-hidden rounded-xl border border-border bg-surface shadow-xl"
+          className="absolute bottom-full left-2 right-2 mb-1 z-50 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface shadow-[var(--shadow-floating)]"
           role="listbox"
           aria-label={showMentions ? "Sugestões de entidade" : "Respostas rápidas"}
         >
@@ -377,7 +377,7 @@ export default function ChatComposer({
           <button
             type="button"
             onClick={replyTo.onCancel}
-            className="rounded-md p-0.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer"
+            className="rounded-[var(--radius-control)] p-0.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label="Cancelar resposta"
           >
             <X size={14} />
@@ -391,7 +391,7 @@ export default function ChatComposer({
           {stagedFiles.map((f, idx) => (
             <span
               key={`${f.name}-${idx}`}
-              className="inline-flex max-w-[200px] items-center gap-1.5 rounded-lg border border-border bg-surface-muted px-2 py-1 text-xs"
+              className="inline-flex max-w-[200px] items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface-muted px-2 py-1 text-xs"
             >
               <Paperclip size={11} className="shrink-0 text-muted-foreground" />
               <span className="truncate text-foreground">{f.name}</span>
@@ -399,7 +399,7 @@ export default function ChatComposer({
                 type="button"
                 aria-label={`Remover ${f.name}`}
                 onClick={() => setStagedFiles((prev) => prev.filter((_, i) => i !== idx))}
-                className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-danger cursor-pointer"
+                className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-danger cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 <X size={11} />
               </button>
@@ -433,7 +433,7 @@ export default function ChatComposer({
                     if (allowAttachments) fileInputRef.current?.click();
                   }}
                   disabled={effectiveDisabled}
-                  className="rounded-xl p-1.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors disabled:opacity-40 cursor-pointer"
+                  className="rounded-[var(--radius-control)] p-1.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   aria-label="Anexar arquivo"
                 >
                   <Paperclip size={18} />
@@ -450,7 +450,7 @@ export default function ChatComposer({
                     if (enableEmojiPicker) setEmojiOpen((o) => !o);
                   }}
                   disabled={effectiveDisabled}
-                  className="rounded-xl p-1.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors disabled:opacity-40 cursor-pointer"
+                  className="rounded-[var(--radius-control)] p-1.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   aria-label="Inserir emoji"
                 >
                   <Smile size={18} />
@@ -488,9 +488,9 @@ export default function ChatComposer({
           rows={1}
           aria-autocomplete={entitySuggestions.length > 0 ? "list" : undefined}
           className={twMerge(
-            "flex-1 resize-none rounded-2xl border border-input-border bg-surface-muted/60 px-3.5 py-2",
+            "flex-1 resize-none rounded-[var(--radius-card)] border border-input-border bg-surface-muted/60 px-3.5 py-2",
             "text-sm text-foreground placeholder:text-muted-foreground",
-            "focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ring/25 focus:border-ring",
+            "focus:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:border-ring",
             "min-h-[38px] max-h-[120px] transition-colors leading-relaxed",
             effectiveDisabled && "opacity-50 cursor-not-allowed"
           )}
@@ -502,7 +502,7 @@ export default function ChatComposer({
               type="button"
               onClick={handleSend}
               disabled={effectiveDisabled}
-              className="flex items-center justify-center rounded-xl bg-primary p-2 text-primary-foreground hover:bg-primary-hover transition-colors disabled:opacity-40 cursor-pointer"
+              className="flex items-center justify-center rounded-[var(--radius-control)] bg-primary p-2 text-primary-foreground hover:bg-primary-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               aria-label="Enviar mensagem"
             >
               <Send size={16} />
@@ -512,7 +512,7 @@ export default function ChatComposer({
               type="button"
               onClick={onVoice}
               disabled={effectiveDisabled}
-              className="rounded-xl p-2 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors disabled:opacity-40 cursor-pointer"
+              className="rounded-[var(--radius-control)] p-2 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               aria-label="Gravar áudio"
             >
               <Mic size={18} />

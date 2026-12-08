@@ -134,18 +134,18 @@ const TYPE_CONFIG: Record<NotificationType, { icon: LucideIcon; bg: string; icon
   },
   success: {
     icon: CheckCircle2,
-    bg: 'bg-emerald-50 dark:bg-emerald-950/50',
-    iconCls: 'text-emerald-500 dark:text-emerald-400',
+    bg: 'bg-success-soft',
+    iconCls: 'text-success',
   },
   warning: {
     icon: AlertTriangle,
-    bg: 'bg-amber-50 dark:bg-amber-950/50',
-    iconCls: 'text-amber-500 dark:text-amber-400',
+    bg: 'bg-warning-soft',
+    iconCls: 'text-warning',
   },
   danger: {
     icon: AlertCircle,
-    bg: 'bg-red-50 dark:bg-red-950/50',
-    iconCls: 'text-red-500 dark:text-red-400',
+    bg: 'bg-danger-soft',
+    iconCls: 'text-danger',
   },
 };
 
@@ -282,7 +282,7 @@ function NotificationRow({
               type="button"
               aria-label="Dispensar notificação"
               onClick={() => onDismiss(item.id)}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-header-command-panel-muted hover:text-header-command-panel-foreground hover:bg-header-command-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-control)] text-header-command-panel-muted hover:text-header-command-panel-foreground hover:bg-header-command-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
             >
               <X size={13} />
             </button>
@@ -293,7 +293,7 @@ function NotificationRow({
               type="button"
               aria-label="Marcar como lida"
               onClick={() => onMarkRead(item.id)}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-header-command-panel-muted hover:text-header-command-panel-active-foreground hover:bg-header-command-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-control)] text-header-command-panel-muted hover:text-header-command-panel-active-foreground hover:bg-header-command-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
             >
               <Check size={13} />
             </button>
@@ -413,8 +413,8 @@ export function NotificationBell({
         aria-haspopup="dialog"
         onClick={() => (open ? setOpen(false) : openPanel())}
         className={twMerge(
-          'group relative inline-flex h-9 w-9 items-center justify-center rounded-xl',
-          'bg-transparent text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,box-shadow,opacity] duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer',
+          'group relative inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)]',
+          'bg-transparent text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,box-shadow,opacity] duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
           open && 'bg-muted text-foreground',
           className
         )}
@@ -439,7 +439,7 @@ export function NotificationBell({
             aria-label="Notificações"
             data-floating-open="true"
             style={{ top: pos.top, left: pos.left }}
-            className="fixed z-[9200] w-[22rem] sm:w-[26rem] rounded-2xl flex flex-col bg-header-command-panel text-header-command-panel-foreground border border-header-command-panel-border shadow-2xl overflow-hidden"
+            className="fixed z-[9200] w-[22rem] sm:w-[26rem] rounded-[var(--radius-overlay)] flex flex-col bg-header-command-panel text-header-command-panel-foreground border border-header-command-panel-border shadow-[var(--shadow-overlay)] overflow-hidden"
           >
             {/* Panel header */}
             <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-header-command-panel-border shrink-0">
@@ -459,7 +459,7 @@ export function NotificationBell({
                     data-component-id="erp.notification.mark-all-read"
                     type="button"
                     onClick={onMarkAllRead}
-                    className="inline-flex min-h-7 items-center gap-1.5 rounded-md px-2 py-1 text-xs text-header-command-panel-muted hover:text-header-command-panel-foreground hover:bg-header-command-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                    className="inline-flex min-h-7 items-center gap-1.5 rounded-[var(--radius-control)] px-2 py-1 text-xs text-header-command-panel-muted hover:text-header-command-panel-foreground hover:bg-header-command-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                   >
                     <CheckCheck size={12} />
                     Marcar todas
@@ -470,7 +470,7 @@ export function NotificationBell({
                   type="button"
                   aria-label="Fechar notificações"
                   onClick={() => setOpen(false)}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md text-header-command-panel-muted hover:text-header-command-panel-foreground hover:bg-header-command-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] text-header-command-panel-muted hover:text-header-command-panel-foreground hover:bg-header-command-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                 >
                   <X size={14} />
                 </button>

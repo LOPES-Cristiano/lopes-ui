@@ -85,7 +85,7 @@ export function CopyButton({
       disabled={isDisabled}
       aria-label={tooltipText}
       className={cn(
-        "inline-flex items-center justify-center rounded-md font-medium transition-[color,background-color,border-color,box-shadow,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 disabled:pointer-events-none shrink-0 cursor-pointer",
+        "inline-flex items-center justify-center rounded-[var(--radius-control)] font-medium transition-[color,background-color,border-color,box-shadow,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none shrink-0 cursor-pointer",
         sizeClasses,
         variantClasses,
         copied && "text-success",
@@ -160,15 +160,15 @@ export default function Snippet({
 
   const variantClasses = {
     default: "bg-surface-muted border border-border text-foreground",
-    dark: "bg-zinc-950 border border-zinc-800 text-zinc-100",
+    dark: "dark bg-background border border-border text-foreground",
     bordered: "bg-surface border border-border text-foreground",
-    indigo: "bg-primary/10 border border-primary/25 text-foreground",
+    indigo: "bg-brand-soft border border-brand-border text-foreground",
   }[variant];
 
   const sizeClasses = {
-    sm: "px-2.5 py-1 text-xs rounded-lg gap-2",
-    md: "px-3.5 py-2 text-xs sm:text-sm rounded-xl gap-3",
-    lg: "px-4 py-2.5 text-sm rounded-xl gap-3.5",
+    sm: "px-2.5 py-1 text-xs rounded-[var(--radius-control)] gap-2",
+    md: "px-3.5 py-2 text-xs sm:text-sm rounded-[var(--radius-control)] gap-3",
+    lg: "px-4 py-2.5 text-sm rounded-[var(--radius-card)] gap-3.5",
   }[size];
 
   const secretLabel = revealed ? "Ocultar segredo" : "Mostrar segredo";
@@ -194,9 +194,9 @@ export default function Snippet({
                   className={cn(
                     "select-none font-semibold",
                     variant === "dark"
-                      ? "text-indigo-400"
+                      ? "text-brand-soft-foreground"
                       : variant === "indigo"
-                        ? "text-primary"
+                        ? "text-brand"
                         : "text-muted-foreground"
                   )}
                 >
@@ -218,12 +218,7 @@ export default function Snippet({
                   aria-label={secretLabel}
                   aria-pressed={revealed}
                   onClick={() => setRevealed((r) => !r)}
-                  className={cn(
-                    "inline-flex size-7 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
-                    variant === "dark"
-                      ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
-                      : "text-muted-foreground hover:text-foreground hover:bg-surface-hover"
-                  )}
+                  className="inline-flex size-7 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                 >
                   {revealed ? <EyeOff size={14} /> : <Eye size={14} />}
                 </button>
@@ -237,11 +232,6 @@ export default function Snippet({
               value={fullText}
               size={size === "sm" ? "xs" : "sm"}
               onCopied={onCopyCode}
-              className={
-                variant === "dark"
-                  ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
-                  : undefined
-              }
             />
           )}
         </div>

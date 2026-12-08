@@ -58,7 +58,7 @@ export function SearchReplaceBar({
               }
             }}
             placeholder="Buscar no documento..."
-            className="h-7 w-full rounded-lg border border-border bg-surface pl-7 pr-14 text-xs text-foreground focus:border-primary focus:outline-none"
+            className="h-7 w-full rounded-[var(--radius-control)] border border-border bg-surface pl-7 pr-14 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-primary"
           />
           <span className=" absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-muted-foreground">
             {matchCount > 0
@@ -73,7 +73,7 @@ export function SearchReplaceBar({
               aria-label="Anterior"
               disabled={matchCount === 0}
               onClick={() => onJumpToMatch(activeMatchIdx - 1)}
-              className="rounded-md p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground disabled:opacity-30 cursor-pointer"
+              className="rounded-[var(--radius-control)] p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             >
               <ChevronUp size={14} />
             </button>
@@ -87,7 +87,7 @@ export function SearchReplaceBar({
               aria-label="Próximo"
               disabled={matchCount === 0}
               onClick={() => onJumpToMatch(activeMatchIdx + 1)}
-              className="rounded-md p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground disabled:opacity-30 cursor-pointer"
+              className="rounded-[var(--radius-control)] p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             >
               <ChevronDown size={14} />
             </button>
@@ -102,7 +102,7 @@ export function SearchReplaceBar({
                 aria-label="Substituir"
                 onClick={onToggleReplace}
                 className={twMerge(
-                  "rounded-md p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground cursor-pointer",
+                  "rounded-[var(--radius-control)] p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
                   replaceOpen && "bg-primary/10 text-primary"
                 )}
               >
@@ -116,7 +116,7 @@ export function SearchReplaceBar({
           type="button"
           aria-label="Fechar busca"
           onClick={() => onClose(false)}
-          className="rounded-md p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground cursor-pointer"
+          className="rounded-[var(--radius-control)] p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
         >
           <X size={13} />
         </button>
@@ -129,13 +129,13 @@ export function SearchReplaceBar({
             value={replaceText}
             onChange={(e) => onReplaceTextChange(e.target.value)}
             placeholder="Substituir por..."
-            className="h-7 flex-1 rounded-lg border border-border bg-surface px-2.5 text-xs text-foreground focus:border-primary focus:outline-none"
+            className="h-7 flex-1 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-primary"
           />
           <button
             type="button"
             disabled={matchCount === 0}
             onClick={onReplaceCurrent}
-            className="h-7 rounded-lg border border-border bg-surface px-2.5 text-[11px] font-medium text-foreground hover:bg-surface-hover disabled:opacity-40 cursor-pointer"
+            className="h-7 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 text-[11px] font-medium text-foreground hover:bg-surface-hover disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
           >
             Substituir
           </button>
@@ -143,7 +143,7 @@ export function SearchReplaceBar({
             type="button"
             disabled={matchCount === 0}
             onClick={onReplaceAll}
-            className="h-7 rounded-lg bg-primary px-2.5 text-[11px] font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40 cursor-pointer"
+            className="h-7 rounded-[var(--radius-control)] bg-primary px-2.5 text-[11px] font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
           >
             Tudo
           </button>

@@ -129,7 +129,7 @@ export function ActiveTimerWidget({
         data-component-id={componentId || undefined}
         className={cn(
           placementCls,
-          'inline-flex items-center gap-2.5 rounded-full border border-border bg-popover/95 text-popover-foreground backdrop-blur-md px-3.5 py-2 shadow-xl',
+          'inline-flex items-center gap-2.5 rounded-full border border-border bg-popover/95 text-popover-foreground backdrop-blur-md px-3.5 py-2 shadow-[var(--shadow-floating)]',
           className,
         )}
       >
@@ -159,7 +159,7 @@ export function ActiveTimerWidget({
           type="button"
           onClick={() => setMinimized(false)}
           aria-label="Expandir cronômetro"
-          className="inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+          className="inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
         >
           <ChevronUp size={14} />
         </button>
@@ -175,7 +175,7 @@ export function ActiveTimerWidget({
         data-component-id={componentId || undefined}
         className={cn(
           placementCls,
-          'w-80 max-w-[calc(100vw-2.5rem)] rounded-2xl border border-border bg-popover/95 text-popover-foreground backdrop-blur-xl shadow-2xl overflow-hidden',
+          'w-80 max-w-[calc(100vw-2.5rem)] rounded-[var(--radius-overlay)] border border-border bg-popover/95 text-popover-foreground backdrop-blur-xl shadow-[var(--shadow-overlay)] overflow-hidden',
           className,
         )}
       >
@@ -193,7 +193,7 @@ export function ActiveTimerWidget({
             <div className="flex items-center gap-2 min-w-0">
               <div
                 className={cn(
-                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl',
+                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)]',
                   running
                     ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                     : 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
@@ -228,13 +228,13 @@ export function ActiveTimerWidget({
               type="button"
               onClick={() => setMinimized(true)}
               aria-label="Minimizar cronômetro"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
             >
               <ChevronDown size={15} />
             </button>
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-muted/50 border border-border px-3 py-2">
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-[var(--radius-control)] bg-muted/50 border border-border px-3 py-2">
             <span className="text-lg font-mono font-bold tracking-tight text-foreground tabular-nums">
               {formattedClock}
             </span>
@@ -248,7 +248,7 @@ export function ActiveTimerWidget({
                         type="button"
                         onClick={onPause}
                         aria-label="Pausar cronômetro"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                       >
                         <Pause size={14} />
                       </button>
@@ -264,7 +264,7 @@ export function ActiveTimerWidget({
                         type="button"
                         onClick={onResume}
                         aria-label="Retomar cronômetro"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                       >
                         <Play size={14} />
                       </button>
@@ -281,7 +281,7 @@ export function ActiveTimerWidget({
                       type="button"
                       onClick={() => onStop(totalSeconds)}
                       aria-label="Concluir e registrar tempo"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-destructive/15 text-destructive hover:bg-destructive/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] bg-destructive/15 text-destructive hover:bg-destructive/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                     >
                       <Square size={13} />
                     </button>
@@ -297,7 +297,7 @@ export function ActiveTimerWidget({
                       type="button"
                       onClick={onOpenTask}
                       aria-label="Abrir detalhes da atividade"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                     >
                       <ExternalLink size={14} />
                     </button>

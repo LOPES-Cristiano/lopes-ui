@@ -84,7 +84,7 @@ export function AccessDeniedState({
         ) : safeHomeHref ? (
           <a
             href={safeHomeHref}
-            className="inline-flex min-h-9 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-xs transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-[var(--shadow-control)] transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <Home size={14} />
             {homeLabel}

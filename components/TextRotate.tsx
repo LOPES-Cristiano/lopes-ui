@@ -8,7 +8,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -172,12 +172,15 @@ const TextRotate = forwardRef<TextRotateHandle, TextRotateProps>(function TextRo
 ) {
   const [index,  setIndex]  = useState(0);
   const [paused, setPaused] = useState(false);
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
   const preset = PRESETS[animation] ?? PRESETS.slide;
-  const motionInitial    = initialProp    ?? preset.initial;
-  const motionAnimate    = animateProp    ?? preset.animate;
-  const motionExit       = exitProp       ?? preset.exit;
-  const motionTransition = transitionProp ?? preset.transition;
+  const motionInitial    = prefersReducedMotion ? { opacity: 0 } : (initialProp    ?? preset.initial);
+  const motionAnimate    = prefersReducedMotion ? { opacity: 1 } : (animateProp    ?? preset.animate);
+  const motionExit       = prefersReducedMotion ? { opacity: 0 } : (exitProp       ?? preset.exit);
+  const motionTransition = prefersReducedMotion
+    ? { duration: 0.12, ease: "linear" }
+    : (transitionProp ?? preset.transition);
 
   // ── Current item ────────────────────────────────────────────────────────────
   const current        = items[index];
@@ -198,14 +201,14 @@ const TextRotate = forwardRef<TextRotateHandle, TextRotateProps>(function TextRo
   // ── Stagger ──────────────────────────────────────────────────────────────────
   const getDelay = useCallback(
     (i: number) => {
-      if (staggerDuration === 0) return 0;
+      if (prefersReducedMotion || staggerDuration === 0) return 0;
       if (staggerFrom === "first")  return i * staggerDuration;
       if (staggerFrom === "last")   return (totalUnits - 1 - i) * staggerDuration;
       if (staggerFrom === "center") return Math.abs(Math.floor(totalUnits / 2) - i) * staggerDuration;
       if (staggerFrom === "random") return Math.floor(Math.random() * totalUnits) * staggerDuration;
       return Math.abs((staggerFrom as number) - i) * staggerDuration;
     },
-    [staggerFrom, staggerDuration, totalUnits],
+    [prefersReducedMotion, staggerFrom, staggerDuration, totalUnits],
   );
 
   // ── Navigation ───────────────────────────────────────────────────────────────

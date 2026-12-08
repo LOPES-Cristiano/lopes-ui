@@ -47,13 +47,14 @@ export default function ChatConversationItem({
 
   return (
     <button
+      type="button"
       onClick={onClick}
       {...(componentId ? { "data-component-id": componentId } : {})}
       className={twMerge(
-        "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors",
+        "w-full flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-control)] text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         active
-          ? "bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50"
-          : "hover:bg-zinc-50 dark:hover:bg-zinc-800",
+          ? "bg-brand-soft hover:bg-brand-soft/80"
+          : "hover:bg-surface-hover",
         className
       )}
     >
@@ -70,17 +71,17 @@ export default function ChatConversationItem({
         <div className="flex items-center justify-between gap-1">
           <span className={twMerge(
             "text-sm font-semibold truncate",
-            active ? "text-indigo-700 dark:text-indigo-300" : "text-zinc-800 dark:text-zinc-200"
+            active ? "text-brand-soft-foreground" : "text-foreground"
           )}>
             {name}
           </span>
           <div className="flex items-center gap-1 shrink-0">
-            {pinned && <Pin size={11} className="text-zinc-400" />}
-            {muted  && <BellOff size={11} className="text-zinc-400" />}
+            {pinned && <Pin size={11} className="text-muted-foreground" />}
+            {muted  && <BellOff size={11} className="text-muted-foreground" />}
             {timestamp && (
               <span className={twMerge(
                 "text-[11px]",
-                hasUnread ? "text-indigo-600 font-semibold" : "text-zinc-400"
+                hasUnread ? "text-brand font-semibold" : "text-muted-foreground"
               )}>
                 {timestamp}
               </span>
@@ -92,12 +93,12 @@ export default function ChatConversationItem({
         <div className="flex items-center justify-between gap-1 mt-0.5">
           <p className={twMerge(
             "text-xs truncate leading-relaxed",
-            hasUnread ? "text-zinc-700 dark:text-zinc-200 font-medium" : "text-zinc-400 dark:text-zinc-500"
+            hasUnread ? "text-foreground font-medium" : "text-muted-foreground"
           )}>
             {lastMessage ?? ""}
           </p>
           {hasUnread && (
-            <span className="shrink-0 min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">
+            <span className="shrink-0 min-w-[18px] h-[18px] px-1 rounded-full bg-brand text-brand-foreground text-[10px] font-bold flex items-center justify-center">
               {unread > 99 ? "99+" : unread}
             </span>
           )}

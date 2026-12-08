@@ -70,9 +70,9 @@ const RANK_THEME: Record<
     label: "2º",
     cardBorder: "border-border",
     cardBg: "bg-card",
-    badgeBg: "bg-slate-600 text-white dark:bg-slate-500",
-    barBg: "bg-slate-500 dark:bg-slate-400",
-    ringCls: "rounded-full ring-2 ring-slate-300 dark:ring-slate-600 ring-offset-2 ring-offset-card",
+    badgeBg: "bg-muted-foreground text-surface",
+    barBg: "bg-muted-foreground",
+    ringCls: "rounded-full ring-2 ring-border-strong ring-offset-2 ring-offset-card",
     pedestalMinH: "min-h-[150px] pt-3",
   },
   3: {
@@ -277,12 +277,12 @@ export function LeaderboardPodium({
         );
 
         const sharedCls = cn(
-          "relative flex flex-col justify-between rounded-2xl border px-2 pb-2.5 sm:px-3 sm:pb-3 shadow-xs transition-colors min-w-0",
+          "relative flex flex-col justify-between rounded-[var(--radius-card)] border px-2 pb-2.5 sm:px-3 sm:pb-3 shadow-[var(--shadow-card)] transition-colors min-w-0",
           theme.cardBorder,
           theme.cardBg,
           theme.pedestalMinH,
           interactive &&
-            "cursor-pointer hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+            "cursor-pointer hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         );
 
         return interactive ? (
@@ -434,11 +434,11 @@ export function LeaderboardPodium({
         );
 
         const cardCls = cn(
-          "relative rounded-2xl border p-3.5 shadow-xs transition-colors",
+          "relative rounded-[var(--radius-card)] border p-3.5 shadow-[var(--shadow-card)] transition-colors",
           theme.cardBorder,
           theme.cardBg,
           interactive &&
-            "cursor-pointer hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+            "cursor-pointer hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         );
 
         return interactive ? (

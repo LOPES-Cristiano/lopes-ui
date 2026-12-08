@@ -127,7 +127,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         role="alert"
         data-component-id={componentId || undefined}
         className={cn(
-          'flex flex-col items-center justify-center min-h-[260px] p-6 text-center bg-card text-card-foreground rounded-2xl border border-border shadow-xs',
+          'flex flex-col items-center justify-center min-h-[260px] p-6 text-center bg-card text-card-foreground rounded-[var(--radius-card)] border border-border shadow-[var(--shadow-card)]',
           className,
         )}
       >
@@ -169,7 +169,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         </div>
 
         {showDetails && stack && this.state.detailsOpen && (
-          <pre className="mt-4 w-full max-w-2xl max-h-56 overflow-auto rounded-xl border border-border bg-muted/60 p-3 text-left text-[11px] font-mono text-muted-foreground leading-relaxed">
+          <pre className="mt-4 w-full max-w-2xl max-h-56 overflow-auto rounded-[var(--radius-control)] border border-border bg-muted/60 p-3 text-left text-[11px] font-mono text-muted-foreground leading-relaxed">
             {stack}
           </pre>
         )}

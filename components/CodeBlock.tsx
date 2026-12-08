@@ -58,15 +58,15 @@ function HeaderMeta({ filename, language }: { filename?: string; language?: stri
 
   return (
     <div className="flex items-center gap-2 text-xs min-w-0">
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-zinc-800/80 text-zinc-400">
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-surface-muted text-muted-foreground">
         {isTerminal ? <Terminal size={12} /> : <FileCode2 size={12} />}
       </span>
       {filename ? (
-        <span className="font-mono font-medium text-zinc-200 truncate">
+        <span className="font-mono font-medium text-foreground truncate">
           {isTerminal && filename === "terminal" ? "terminal" : filename}
         </span>
       ) : null}
-      <span className="shrink-0 rounded border border-zinc-700/70 bg-zinc-800/70 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-400">
+      <span className="shrink-0 rounded border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
         {langLabel}
       </span>
     </div>
@@ -145,7 +145,7 @@ function HighlightedCode({
   }, [visibleCode, language, lineNumbers]);
 
   return (
-    <div className="relative bg-zinc-950">
+    <div className="relative bg-background">
       <div
         className={twMerge(
           "shiki-wrap overflow-x-auto p-4 text-[13px] leading-relaxed",
@@ -162,7 +162,7 @@ function HighlightedCode({
           data-component-id="erp.codeblock.collapse-toggle"
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="flex w-full items-center justify-center gap-1.5 border-t border-zinc-800/90 bg-zinc-900/90 py-2 text-xs font-medium text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-white cursor-pointer"
+          className="flex w-full items-center justify-center gap-1.5 border-t border-border bg-surface py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
         >
           {expanded ? (
             <>
@@ -199,10 +199,10 @@ function CopyButton({ code }: { code: string }) {
       onClick={handleCopy}
       aria-label="Copiar código"
       className={twMerge(
-        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+        "inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer",
         copied
-          ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-400"
-          : "border-zinc-700/80 bg-zinc-800/70 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-800 hover:text-white",
+          ? "border-success-border bg-success-soft text-success-soft-foreground"
+          : "border-border bg-surface-muted text-muted-foreground hover:border-border-strong hover:bg-surface-hover hover:text-foreground",
       )}
     >
       {copied ? <Check size={13} /> : <Copy size={13} />}
@@ -237,12 +237,12 @@ export default function CodeBlock({
       <div
         data-component-id={componentId}
         className={twMerge(
-          "overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-950 text-sm text-zinc-100 shadow-xs",
+          "dark overflow-hidden rounded-[var(--radius-card)] border border-border bg-background text-sm text-foreground shadow-[var(--shadow-card)]",
           className,
         )}
       >
         {/* Clean Enterprise Tab Bar */}
-        <div className="flex items-center justify-between border-b border-zinc-800/90 bg-zinc-900/95 px-3">
+        <div className="flex items-center justify-between border-b border-border bg-surface px-3">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             {tabs.map((t, i) => {
               const isActive = i === activeTab;
@@ -253,16 +253,16 @@ export default function CodeBlock({
                   type="button"
                   onClick={() => setActiveTab(i)}
                   className={twMerge(
-                    "relative inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap",
+                    "relative inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer whitespace-nowrap",
                     isActive
-                      ? "text-zinc-100"
-                      : "text-zinc-400 hover:text-zinc-200",
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  <FileCode2 size={12} className={isActive ? "text-zinc-200" : "text-zinc-500"} />
+                  <FileCode2 size={12} className={isActive ? "text-foreground" : "text-muted-foreground"} />
                   <span>{t.label}</span>
                   {isActive && (
-                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-zinc-100" />
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-primary" />
                   )}
                 </button>
               );
@@ -291,12 +291,12 @@ export default function CodeBlock({
     <div
       data-component-id={componentId}
       className={twMerge(
-        "overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-950 text-sm text-zinc-100 shadow-xs",
+        "dark overflow-hidden rounded-[var(--radius-card)] border border-border bg-background text-sm text-foreground shadow-[var(--shadow-card)]",
         className,
       )}
     >
       {/* Clean Enterprise Header (No Mac dots) */}
-      <div className="flex items-center justify-between border-b border-zinc-800/90 bg-zinc-900/95 px-3.5 py-2">
+      <div className="flex items-center justify-between border-b border-border bg-surface px-3.5 py-2">
         <HeaderMeta filename={filename} language={lang} />
         {showCopy && <CopyButton code={code} />}
       </div>

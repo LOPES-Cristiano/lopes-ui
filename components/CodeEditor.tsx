@@ -283,7 +283,7 @@ function renderHighlightedCode(
   if (language === 'plaintext') return code;
 
   const cls = {
-    comment: forceDark ? 'text-zinc-500 italic' : 'text-zinc-400 dark:text-zinc-500 italic',
+    comment: 'text-muted-foreground/75 italic',
     key: forceDark ? 'text-sky-300' : 'text-sky-700 dark:text-sky-300',
     string: forceDark ? 'text-emerald-300' : 'text-emerald-700 dark:text-emerald-300',
     number: forceDark ? 'text-amber-300' : 'text-amber-700 dark:text-amber-300',
@@ -294,7 +294,7 @@ function renderHighlightedCode(
       ? 'text-orange-300 font-semibold'
       : 'text-orange-600 dark:text-orange-300 font-semibold',
     tag: forceDark ? 'text-rose-300' : 'text-rose-700 dark:text-rose-300',
-    punct: forceDark ? 'text-zinc-400' : 'text-zinc-500 dark:text-zinc-400',
+    punct: 'text-muted-foreground',
   };
 
   if (language === 'json') {
@@ -986,16 +986,14 @@ export default function CodeEditor({
     <div
       data-component-id={componentId}
       className={cn(
-        'flex flex-col transition-[color,background-color,border-color,box-shadow,opacity] duration-150 select-text relative font-sans overflow-hidden',
-        forceDark
-          ? 'bg-zinc-950 text-zinc-100 border-zinc-800'
-          : 'bg-card text-foreground border-border',
+        'flex flex-col transition-[color,background-color,border-color,box-shadow,opacity] duration-150 select-text relative font-sans overflow-hidden bg-surface text-foreground border-border',
+        forceDark && 'dark bg-background',
         isFullscreen
           ? 'fixed inset-0 z-[12000] w-screen h-screen rounded-none border-0 shadow-none m-0 p-0'
           : cn(
               variant === 'minimal'
-                ? 'rounded-xl border border-border/60'
-                : 'rounded-xl border shadow-xs',
+                ? 'rounded-[var(--radius-card)] border border-border/70'
+                : 'rounded-[var(--radius-card)] border shadow-[var(--shadow-card)]',
               className
             ),
         effectiveDisabled && 'opacity-60 pointer-events-none'
@@ -1018,26 +1016,13 @@ export default function CodeEditor({
       {/* ── TOOLBAR SUPERIOR ──────────────────────────────────────────────── */}
       {showToolbar && (
         <div
-          className={cn(
-            'min-h-10 px-2.5 sm:px-3 py-1 border-b flex flex-wrap items-center justify-between gap-2 shrink-0 select-none',
-            forceDark ? 'border-zinc-800 bg-zinc-900/90' : 'border-border/80 bg-surface/70'
-          )}
+          className="min-h-10 px-2.5 sm:px-3 py-1 border-b border-border bg-surface/90 flex flex-wrap items-center justify-between gap-2 shrink-0 select-none"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <div
-              className={cn(
-                'flex h-6 w-6 items-center justify-center rounded-lg shrink-0',
-                forceDark ? 'bg-zinc-800 text-zinc-100' : 'bg-primary/10 text-primary'
-              )}
-            >
+            <div className="flex h-6 w-6 items-center justify-center rounded-[var(--radius-control)] shrink-0 bg-primary/10 text-primary">
               <Code2 size={13} strokeWidth={2.5} />
             </div>
-            <span
-              className={cn(
-                'font-semibold text-xs truncate',
-                forceDark ? 'text-zinc-100' : 'text-foreground'
-              )}
-            >
+            <span className="font-semibold text-xs truncate text-foreground">
               {title ||
                 (language === 'json'
                   ? 'Editor JSON'
@@ -1055,12 +1040,7 @@ export default function CodeEditor({
                   setInternalLang(nextLang);
                   onLanguageChange?.(nextLang);
                 }}
-                className={cn(
-                  'h-6 rounded px-1.5 text-[10px] font-mono font-semibold uppercase border focus:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer',
-                  forceDark
-                    ? 'bg-zinc-800 text-zinc-200 border-zinc-700'
-                    : 'bg-muted text-muted-foreground border-border/60'
-                )}
+                className="h-6 rounded-[var(--radius-control)] px-1.5 text-[10px] font-mono font-semibold uppercase border bg-surface-muted text-muted-foreground border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
               >
                 {ALL_LANGUAGES.map((l) => (
                   <option key={l.value} value={l.value}>
@@ -1069,14 +1049,7 @@ export default function CodeEditor({
                 ))}
               </select>
             ) : (
-              <span
-                className={cn(
-                  'inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium uppercase border',
-                  forceDark
-                    ? 'bg-zinc-800 text-zinc-300 border-zinc-700'
-                    : 'bg-muted text-muted-foreground border-border/60'
-                )}
-              >
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded-[var(--radius-control)] text-[10px] font-mono font-medium uppercase border bg-surface-muted text-muted-foreground border-border">
                 {language}
               </span>
             )}
@@ -1090,7 +1063,7 @@ export default function CodeEditor({
                 onClick={() => void handleRunExecute()}
                 disabled={executing || readOnly}
                 title={`${executeLabel} (Ctrl + Enter)`}
-                className="h-7 px-2.5 rounded-md inline-flex items-center gap-1 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors cursor-pointer disabled:opacity-50"
+                className="h-7 px-2.5 rounded-[var(--radius-control)] inline-flex items-center gap-1 text-xs font-semibold bg-success hover:bg-success-hover text-success-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {executing ? <Loader2 size={12} className="animate-spin" /> : <Play size={11} />}
                 <span>{executeLabel}</span>
@@ -1105,11 +1078,8 @@ export default function CodeEditor({
                   setReplaceOpen(false);
                 }}
                 className={cn(
-                  'h-7 px-2 rounded-md inline-flex items-center gap-1 text-xs transition-colors cursor-pointer',
-                  forceDark
-                    ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/80',
-                  searchOpen && (forceDark ? 'bg-zinc-800 text-zinc-100' : 'bg-muted text-foreground')
+                  'h-7 px-2 rounded-[var(--radius-control)] inline-flex items-center gap-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-surface-hover',
+                  searchOpen && 'bg-surface-muted text-foreground'
                 )}
                 title="Buscar (Ctrl + F)"
               >
@@ -1122,15 +1092,10 @@ export default function CodeEditor({
               <button
                 type="button"
                 onClick={handleFormat}
-                className={cn(
-                  'h-7 px-2 rounded-md inline-flex items-center gap-1 text-xs transition-colors cursor-pointer',
-                  forceDark
-                    ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
-                )}
+                className="h-7 px-2 rounded-[var(--radius-control)] inline-flex items-center gap-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-surface-hover"
                 title="Formatar Código (Ctrl + Shift + F)"
               >
-                <Sparkles size={12} className="text-amber-500" />
+                <Sparkles size={12} className="text-warning" />
                 <span className="hidden sm:inline text-[11px]">Formatar</span>
               </button>
             )}
@@ -1139,12 +1104,7 @@ export default function CodeEditor({
               <button
                 type="button"
                 onClick={handleMinify}
-                className={cn(
-                  'h-7 px-1.5 rounded-md inline-flex items-center text-xs transition-colors cursor-pointer',
-                  forceDark
-                    ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
-                )}
+                className="h-7 px-1.5 rounded-[var(--radius-control)] inline-flex items-center text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-surface-hover"
                 title="Minificar JSON"
               >
                 <span className="text-[10px] font-mono font-semibold">Min</span>
@@ -1155,11 +1115,8 @@ export default function CodeEditor({
               type="button"
               onClick={() => setWordWrap((p) => !p)}
               className={cn(
-                'h-7 px-1.5 rounded-md inline-flex items-center gap-1 text-xs transition-colors cursor-pointer',
-                forceDark
-                  ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/80',
-                wordWrap && (forceDark ? 'bg-zinc-800 text-white' : 'bg-muted text-primary')
+                'h-7 px-1.5 rounded-[var(--radius-control)] inline-flex items-center gap-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-surface-hover',
+                wordWrap && 'bg-surface-muted text-primary'
               )}
               title={wordWrap ? 'Desativar quebra de linha' : 'Ativar quebra de linha'}
             >
@@ -1170,15 +1127,10 @@ export default function CodeEditor({
               <button
                 type="button"
                 onClick={handleCopy}
-                className={cn(
-                  'h-7 px-2 rounded-md inline-flex items-center gap-1 text-xs transition-colors cursor-pointer',
-                  forceDark
-                    ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
-                )}
+                className="h-7 px-2 rounded-[var(--radius-control)] inline-flex items-center gap-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-surface-hover"
                 title="Copiar Código"
               >
-                {copied ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
+                {copied ? <Check size={12} className="text-success" /> : <Copy size={12} />}
                 <span className="hidden sm:inline text-[11px]">
                   {copied ? 'Copiado!' : 'Copiar'}
                 </span>
@@ -1191,12 +1143,7 @@ export default function CodeEditor({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className={cn(
-                      'h-7 w-7 rounded-md inline-flex items-center justify-center text-xs transition-colors cursor-pointer',
-                      forceDark
-                        ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
-                    )}
+                    className="h-7 w-7 rounded-[var(--radius-control)] inline-flex items-center justify-center text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-surface-hover"
                     title="Importar Arquivo"
                   >
                     <Upload size={12} />
@@ -1205,12 +1152,7 @@ export default function CodeEditor({
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className={cn(
-                    'h-7 w-7 rounded-md inline-flex items-center justify-center text-xs transition-colors cursor-pointer',
-                    forceDark
-                      ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
-                  )}
+                  className="h-7 w-7 rounded-[var(--radius-control)] inline-flex items-center justify-center text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-surface-hover"
                   title="Exportar Arquivo"
                 >
                   <Download size={12} />
@@ -1222,12 +1164,7 @@ export default function CodeEditor({
               <button
                 type="button"
                 onClick={onReset}
-                className={cn(
-                  'h-7 w-7 rounded-md inline-flex items-center justify-center text-xs transition-colors cursor-pointer',
-                  forceDark
-                    ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
-                )}
+                className="h-7 w-7 rounded-[var(--radius-control)] inline-flex items-center justify-center text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-surface-hover"
                 title="Restaurar valor inicial"
               >
                 <RotateCcw size={12} />
@@ -1241,7 +1178,7 @@ export default function CodeEditor({
                 size="sm"
                 leftIcon={<Check size={12} />}
                 onClick={onApply}
-                className="h-7 px-2.5 text-xs font-semibold mr-1 shadow-xs"
+                className="h-7 px-2.5 text-xs font-semibold mr-1 shadow-[var(--shadow-control)]"
               >
                 {applyLabel || 'Aplicar'}
               </Button>
@@ -1252,12 +1189,10 @@ export default function CodeEditor({
                 type="button"
                 onClick={() => setIsFullscreen((p) => !p)}
                 className={cn(
-                  'h-7 px-2 rounded-md inline-flex items-center gap-1 text-xs transition-colors cursor-pointer',
+                  'h-7 px-2 rounded-[var(--radius-control)] inline-flex items-center gap-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer',
                   isFullscreen
                     ? 'bg-primary/10 text-primary font-semibold hover:bg-primary/20'
-                    : forceDark
-                      ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-surface-hover'
                 )}
                 title={isFullscreen ? 'Restaurar Janela (Esc)' : 'Maximizar'}
               >
@@ -1271,7 +1206,7 @@ export default function CodeEditor({
 
       {/* ── BARRA FLUTUANTE DE BUSCA E SUBSTITUIÇÃO ───────────────────────── */}
       {searchOpen && (
-        <div className="absolute top-11 left-3 right-3 sm:left-auto z-30 p-2 rounded-xl bg-card text-foreground border border-border shadow-xl space-y-2 sm:max-w-sm sm:w-full animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute top-11 left-3 right-3 sm:left-auto z-30 p-2 rounded-[var(--radius-card)] bg-surface text-foreground border border-border shadow-[var(--shadow-floating)] space-y-2 sm:max-w-sm sm:w-full animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="flex items-center gap-1">
             <div className="relative flex-1">
               <input
@@ -1290,7 +1225,7 @@ export default function CodeEditor({
                   }
                 }}
                 placeholder="Buscar termo..."
-                className="w-full h-7 pl-2 pr-12 text-xs font-mono rounded-lg bg-surface border border-border text-foreground focus:outline-hidden focus:border-primary"
+                className="w-full h-7 pl-2 pr-12 text-xs font-mono rounded-[var(--radius-control)] bg-input border border-input-border text-input-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:border-primary"
                 autoFocus
               />
               <span className="absolute right-2 top-1.5 text-[10px] text-muted-foreground font-mono">
@@ -1303,10 +1238,10 @@ export default function CodeEditor({
               onClick={() => setCaseSensitive((p) => !p)}
               title="Diferenciar maiúsculas/minúsculas"
               className={cn(
-                'h-7 px-1.5 rounded-md font-mono text-[10px] font-bold cursor-pointer',
+                'h-7 px-1.5 rounded-[var(--radius-control)] font-mono text-[10px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer',
                 caseSensitive
                   ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  : 'text-muted-foreground hover:bg-surface-hover hover:text-foreground'
               )}
             >
               Aa
@@ -1316,7 +1251,7 @@ export default function CodeEditor({
               type="button"
               onClick={prevMatch}
               disabled={searchMatches.length === 0}
-              className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground disabled:opacity-30 cursor-pointer"
+              className="p-1 rounded-[var(--radius-control)] hover:bg-surface-hover text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
               title="Anterior (Shift + Enter)"
             >
               <ChevronUp size={14} />
@@ -1325,7 +1260,7 @@ export default function CodeEditor({
               type="button"
               onClick={nextMatch}
               disabled={searchMatches.length === 0}
-              className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground disabled:opacity-30 cursor-pointer"
+              className="p-1 rounded-[var(--radius-control)] hover:bg-surface-hover text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
               title="Próximo (Enter)"
             >
               <ChevronDown size={14} />
@@ -1335,7 +1270,7 @@ export default function CodeEditor({
                 type="button"
                 onClick={() => setReplaceOpen((p) => !p)}
                 className={cn(
-                  'p-1 rounded-md text-muted-foreground hover:text-foreground cursor-pointer',
+                  'p-1 rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer',
                   replaceOpen && 'bg-primary/10 text-primary'
                 )}
                 title="Alternar Substituição (Ctrl + H)"
@@ -1346,7 +1281,7 @@ export default function CodeEditor({
             <button
               type="button"
               onClick={() => setSearchOpen(false)}
-              className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
+              className="p-1 rounded-[var(--radius-control)] hover:bg-surface-hover text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
               aria-label="Fechar busca"
             >
               <X size={14} />
@@ -1354,13 +1289,13 @@ export default function CodeEditor({
           </div>
 
           {replaceOpen && !readOnly && (
-            <div className="flex items-center gap-1.5 pt-1 border-t border-border/50">
+            <div className="flex items-center gap-1.5 pt-1 border-t border-border/60">
               <input
                 type="text"
                 value={replaceTerm}
                 onChange={(e) => setReplaceTerm(e.target.value)}
                 placeholder="Substituir por..."
-                className="flex-1 h-7 px-2 text-xs font-mono rounded-lg bg-surface border border-border text-foreground focus:outline-hidden focus:border-primary"
+                className="flex-1 h-7 px-2 text-xs font-mono rounded-[var(--radius-control)] bg-input border border-input-border text-input-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:border-primary"
               />
               <Button
                 type="button"
@@ -1390,19 +1325,14 @@ export default function CodeEditor({
       {/* ── ÁREA CENTRAL DO EDITOR (RÉGUA + HIGHLIGHT OVERLAY + TEXTAREA) ── */}
       <div
         className={cn(
-          'flex-1 relative flex overflow-hidden min-h-0 font-mono text-xs leading-[22px]',
-          forceDark ? 'bg-zinc-950 text-zinc-100' : 'bg-card text-foreground'
+          'flex-1 relative flex overflow-hidden min-h-0 font-mono text-xs leading-[22px] text-foreground',
+          forceDark ? 'bg-background' : 'bg-surface'
         )}
       >
         {showLineNumbers && (
           <div
             ref={gutterRef}
-            className={cn(
-              'w-12 py-3 border-r select-none text-right pr-2 overflow-hidden shrink-0 font-mono text-[11px] leading-[22px]',
-              forceDark
-                ? 'bg-zinc-900/60 border-zinc-800 text-zinc-500'
-                : 'bg-muted/30 border-border/70 text-muted-foreground/60'
-            )}
+            className="w-12 py-3 border-r border-border bg-surface-muted/40 text-muted-foreground/70 select-none text-right pr-2 overflow-hidden shrink-0 font-mono text-[11px] leading-[22px]"
           >
             {lines.map((_, i) => {
               const lineNum = i + 1;
@@ -1416,19 +1346,15 @@ export default function CodeEditor({
                   className={cn(
                     'cursor-pointer transition-colors relative flex items-center justify-end gap-1',
                     isError
-                      ? 'text-red-500 font-bold bg-red-500/10 -mr-2 pr-2'
+                      ? 'text-danger font-bold bg-danger-soft -mr-2 pr-2'
                       : isCurrent
-                        ? forceDark
-                          ? 'text-zinc-100 font-bold bg-white/10 -mr-2 pr-2'
-                          : 'text-primary font-bold bg-primary/10 -mr-2 pr-2'
-                        : forceDark
-                          ? 'hover:text-zinc-300'
-                          : 'hover:text-foreground'
+                        ? 'text-primary font-bold bg-primary/10 -mr-2 pr-2'
+                        : 'hover:text-foreground'
                   )}
                   title={isError ? diagnostic.message : `Linha ${lineNum}`}
                 >
                   {isError && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-danger animate-pulse" />
                   )}
                   <span>{lineNum}</span>
                 </div>
@@ -1443,8 +1369,7 @@ export default function CodeEditor({
               ref={highlightRef}
               aria-hidden="true"
               className={cn(
-                'pointer-events-none absolute inset-0 m-0 h-full w-full overflow-hidden p-3 font-mono text-xs sm:text-[12.5px] leading-[22px]',
-                forceDark ? 'text-zinc-100' : 'text-foreground',
+                'pointer-events-none absolute inset-0 m-0 h-full w-full overflow-hidden p-3 font-mono text-xs sm:text-[12.5px] leading-[22px] text-foreground',
                 wordWrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
                 editorClassName
               )}
@@ -1474,12 +1399,10 @@ export default function CodeEditor({
             wrap={wordWrap ? 'on' : 'off'}
             className={cn(
               'absolute inset-0 w-full h-full p-3 font-mono text-xs sm:text-[12.5px] leading-[22px]',
-              'bg-transparent resize-none outline-none border-none overflow-auto z-10 selection:bg-primary/25',
+              'bg-transparent resize-none focus:outline-none border-none overflow-auto z-10 selection:bg-primary/25',
               syntaxHighlight && currentValue.length > 0
-                ? cn('text-transparent', forceDark ? 'caret-zinc-100' : 'caret-foreground')
-                : forceDark
-                  ? 'text-zinc-100'
-                  : 'text-foreground',
+                ? 'text-transparent caret-foreground'
+                : 'text-foreground',
               wordWrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
               editorClassName
             )}
@@ -1490,17 +1413,10 @@ export default function CodeEditor({
 
       {/* ── BARRA DE STATUS INFERIOR ──────────────────────────────────────── */}
       {showStatusBar && (
-        <div
-          className={cn(
-            'h-7 px-3 border-t flex items-center justify-between text-[11px] shrink-0 select-none font-mono',
-            forceDark
-              ? 'border-zinc-800 bg-zinc-900/90 text-zinc-400'
-              : 'border-border/80 bg-surface/70 text-muted-foreground'
-          )}
-        >
+        <div className="h-7 px-3 border-t border-border bg-surface/90 text-muted-foreground flex items-center justify-between text-[11px] shrink-0 select-none font-mono">
           <div className="flex items-center gap-2 min-w-0">
             {diagnostic.isValid ? (
-              <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px]">
+              <div className="flex items-center gap-1 text-success font-semibold text-[11px]">
                 <CheckCircle2 size={13} />
                 <span>Sintaxe Válida</span>
               </div>
@@ -1508,7 +1424,7 @@ export default function CodeEditor({
               <button
                 type="button"
                 onClick={() => diagnostic.line && jumpToLine(diagnostic.line)}
-                className="flex items-center gap-1 text-red-500 font-medium truncate hover:underline text-left cursor-pointer"
+                className="flex items-center gap-1 text-danger font-medium truncate hover:underline text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded cursor-pointer"
                 title="Clique para ir até a linha do erro"
               >
                 <AlertCircle size={13} className="shrink-0" />

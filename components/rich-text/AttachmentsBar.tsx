@@ -30,7 +30,7 @@ export function AttachmentsBar({
         return (
           <div
             key={att.id}
-            className="inline-flex max-w-[260px] items-center gap-1.5 rounded-lg border border-border bg-surface pl-2.5 pr-1 py-1 text-xs"
+            className="inline-flex max-w-[260px] items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface pl-2.5 pr-1 py-1 text-xs"
           >
             <Paperclip size={12} className="shrink-0 text-muted-foreground" />
             {safeAttUrl ? (
@@ -60,7 +60,7 @@ export function AttachmentsBar({
                 type="button"
                 aria-label={`Remover anexo ${displayName}`}
                 onClick={() => void onRemoveAttachment(att.id)}
-                className="ml-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                className="ml-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
               >
                 <X size={11} />
               </button>
@@ -87,7 +87,7 @@ export function AttachmentsBar({
           <button
             type="button"
             onClick={() => attachInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-border-strong px-2.5 py-1 text-xs font-medium text-muted-foreground hover:border-primary hover:text-foreground transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-dashed border-border-strong px-2.5 py-1 text-xs font-medium text-muted-foreground hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
           >
             <Paperclip size={12} />
             <span>Anexar arquivo</span>

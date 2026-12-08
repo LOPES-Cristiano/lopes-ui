@@ -205,10 +205,10 @@ export function ScopeSelector({
           aria-expanded={isOpen}
           onClick={() => setOpen(!isOpen)}
           className={cn(
-            'inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-semibold text-foreground transition-colors cursor-pointer',
-            'hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'inline-flex min-h-8 items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 py-1 text-xs sm:text-sm font-semibold text-foreground transition-colors cursor-pointer',
+            'hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
             isOpen && 'bg-primary/10 text-primary',
-            effectiveDisabled && 'opacity-50 pointer-events-none',
+            effectiveDisabled && 'opacity-50 cursor-not-allowed pointer-events-none',
           )}
         >
           <span className="truncate max-w-[220px] sm:max-w-[320px]">
@@ -235,10 +235,10 @@ export function ScopeSelector({
           aria-expanded={isOpen}
           onClick={() => setOpen(!isOpen)}
           className={cn(
-            'flex h-10 items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 text-xs font-semibold text-foreground shadow-xs transition-[color,background-color,border-color,box-shadow,opacity] duration-150 cursor-pointer',
-            'hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'flex h-10 items-center gap-2.5 rounded-[var(--radius-control)] border border-border bg-card px-3.5 text-xs font-semibold text-foreground shadow-[var(--shadow-control)] transition-[color,background-color,border-color,box-shadow,opacity] duration-150 cursor-pointer',
+            'hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
             isOpen && 'border-primary ring-2 ring-primary/15',
-            effectiveDisabled && 'opacity-50 pointer-events-none',
+            effectiveDisabled && 'opacity-50 cursor-not-allowed pointer-events-none',
           )}
         >
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -272,7 +272,7 @@ export function ScopeSelector({
           aria-label="Seleção de escopo"
           data-floating-open="true"
           className={cn(
-            'absolute z-[7800] w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-popover text-popover-foreground p-2 shadow-2xl animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none',
+            'absolute z-[7800] w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-[var(--radius-overlay)] border border-border bg-popover text-popover-foreground p-2 shadow-[var(--shadow-floating)] animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none',
             dropUp ? 'bottom-full mb-2' : 'top-full mt-2',
             align === 'right' ? 'right-0 left-auto' : 'left-0 right-auto',
           )}
@@ -292,7 +292,7 @@ export function ScopeSelector({
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                className="w-full h-8 pl-8 pr-8 text-xs bg-muted/40 border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-background transition-colors"
+                className="w-full h-8 pl-8 pr-8 text-xs bg-muted/40 border border-border rounded-[var(--radius-control)] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-primary focus:bg-background transition-colors"
               />
               {query && (
                 <button
@@ -319,7 +319,7 @@ export function ScopeSelector({
                     setOpen(false);
                   }}
                   className={cn(
-                    'flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    'flex w-full items-center justify-between gap-2.5 rounded-[var(--radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
                     isGlobal
                       ? 'bg-primary/10 text-primary font-semibold'
                       : 'hover:bg-muted/70 text-foreground',
@@ -376,7 +376,7 @@ export function ScopeSelector({
                           setOpen(false);
                         }}
                         className={cn(
-                          'flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                          'flex w-full items-center justify-between gap-2.5 rounded-[var(--radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
                           opt.disabled
                             ? 'opacity-40 cursor-not-allowed'
                             : 'cursor-pointer',

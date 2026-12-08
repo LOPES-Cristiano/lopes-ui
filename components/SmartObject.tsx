@@ -210,10 +210,10 @@ export function SmartObjectChip({
       onClick={onOpen}
       className={twMerge(
         clsx(
-          "inline-flex min-h-6 items-center gap-1.5 rounded-lg px-2.5 py-0.5 text-xs font-semibold align-baseline mx-0.5",
-          "border transition-[color,background-color,border-color,box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "inline-flex min-h-6 items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 py-0.5 text-xs font-semibold align-baseline mx-0.5",
+          "border transition-[color,background-color,border-color,box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           "hover:brightness-95 active:scale-95 cursor-pointer select-none",
-          "disabled:opacity-50 disabled:pointer-events-none",
+          "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
           sc.chip,
         ),
       )}
@@ -290,8 +290,8 @@ export default function SmartObject({
       data-component-id={componentId}
       className={twMerge(
         clsx(
-          "rounded-2xl border border-border bg-surface text-foreground overflow-hidden",
-          "shadow-lg shadow-zinc-900/5 dark:shadow-black/30",
+          "rounded-[var(--radius-card)] border border-border bg-surface text-foreground overflow-hidden",
+          "shadow-[var(--shadow-card)]",
           !hasPermission && "opacity-60 pointer-events-none",
           className,
         ),
@@ -304,7 +304,7 @@ export default function SmartObject({
       <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 px-4 sm:px-5 pt-4 pb-3">
         <div className="flex items-center gap-3 min-w-0">
           {/* Kind icon */}
-          <div className="shrink-0 w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+          <div className="shrink-0 w-10 h-10 rounded-[var(--radius-control)] bg-primary/10 flex items-center justify-center text-primary">
             <span className="[&>svg]:w-5 [&>svg]:h-5">{kc.icon}</span>
           </div>
           <div className="min-w-0">
@@ -335,7 +335,7 @@ export default function SmartObject({
 
       {/* Fields */}
       {fields.length > 0 && (
-        <div className="mx-4 sm:mx-5 mb-3 rounded-xl border border-border overflow-x-auto">
+        <div className="mx-4 sm:mx-5 mb-3 rounded-[var(--radius-control)] border border-border overflow-x-auto">
           <table className="w-full text-sm">
             <tbody className="divide-y divide-border">
               {fields.map((f, i) => (
@@ -394,8 +394,8 @@ export default function SmartObject({
                   disabled={action.disabled || !actionAllowed || busyId === action.id}
                   onClick={() => handleAction(action)}
                   className={clsx(
-                    "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium cursor-pointer",
-                    "shadow-sm transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] text-sm font-medium cursor-pointer",
+                    "shadow-[var(--shadow-control)] transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                     "disabled:opacity-60 disabled:cursor-not-allowed",
                     variantBtn[action.variant],
                   )}
