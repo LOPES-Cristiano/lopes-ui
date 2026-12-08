@@ -106,8 +106,8 @@ export interface Scene {
   rest: Map<string, Pose>;
 }
 
-export const W = 520;
-export const H = 400;
+export const W = 560;
+export const H = 420;
 export const BZ = 10; // altura padrão do tampo da bancada
 export const BENCH = { x: 0, y: 0, w: 300, d: 210, r: 9 };
 
@@ -155,10 +155,10 @@ export function makeScene(o: {
   const flat = pts.map((p) => iso(p, unit));
   const bw = Math.max(...flat.map((q) => q[0])) - Math.min(...flat.map((q) => q[0]));
   const bh = Math.max(...flat.map((q) => q[1])) - Math.min(...flat.map((q) => q[1]));
-  const headroom = o.headroom ?? 46;
-  const padY = 10;
+  const headroom = o.headroom ?? 74;
+  const padY = 18;
   const k = (height - padY * 2 - headroom) / bh;
-  const width = Math.round(bw * k + 56);
+  const width = Math.round(bw * k + 84);
 
   const wire = o.wire ?? [];
   const wireSteps = o.wireSteps ?? [];
