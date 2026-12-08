@@ -300,7 +300,7 @@ export default function TextareaField({
                   setCopied(true);
                   setTimeout(() => setCopied(false), 1500);
                 }}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 {copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
               </button>
@@ -312,7 +312,7 @@ export default function TextareaField({
                 title="Expandir editor"
                 aria-label="Expandir editor"
                 onClick={() => setExpanded(true)}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 <Maximize2 size={13} />
               </button>
@@ -323,7 +323,7 @@ export default function TextareaField({
                 tabIndex={-1}
                 aria-label="Limpar texto"
                 onClick={handleClear}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 <X size={14} />
               </button>
@@ -340,7 +340,7 @@ export default function TextareaField({
               key={qi.label}
               type="button"
               onClick={() => handleInsertSnippet(qi.value)}
-              className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground hover:border-border-strong hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground hover:border-border-strong hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
             >
               <Plus size={10} />
               <span>{qi.label}</span>

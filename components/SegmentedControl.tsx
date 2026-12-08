@@ -56,14 +56,14 @@ const SIZE_CLS: Record<
 };
 
 const RADIUS_WRAP: Record<NonNullable<SegmentedControlProps["radius"]>, string> = {
-  md: "rounded-lg",
-  lg: "rounded-xl",
+  md: "rounded-[var(--radius-control)]",
+  lg: "rounded-[var(--radius-card)]",
   full: "rounded-full",
 };
 
 const RADIUS_THUMB: Record<NonNullable<SegmentedControlProps["radius"]>, string> = {
-  md: "rounded-md",
-  lg: "rounded-lg",
+  md: "rounded-[calc(var(--radius-control)-2px)]",
+  lg: "rounded-[var(--radius-control)]",
   full: "rounded-full",
 };
 
@@ -234,8 +234,8 @@ export default function SegmentedControl({
             "pointer-events-none absolute left-0 top-0 z-0",
             RADIUS_THUMB[radius],
             variant === "primary"
-              ? "bg-primary shadow-xs"
-              : "bg-surface shadow-xs ring-1 ring-border/80"
+              ? "bg-primary shadow-[var(--shadow-control)]"
+              : "bg-surface shadow-[var(--shadow-control)] ring-1 ring-border/80"
           )}
         />
       )}
@@ -261,7 +261,7 @@ export default function SegmentedControl({
             onClick={() => selectValue(item.value)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={twMerge(
-              "relative z-10 inline-flex items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "relative z-10 inline-flex items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
               RADIUS_THUMB[radius],
               s.pad,
               s.text,

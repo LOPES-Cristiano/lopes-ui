@@ -59,10 +59,10 @@ const SIZE_PX: Record<RatingSize, number> = {
 };
 
 const TONE_ACTIVE_CLS: Record<RatingTone, string> = {
-  amber: "text-amber-400 fill-amber-400",
+  amber: "text-warning fill-warning",
   primary: "text-primary fill-primary",
-  rose: "text-rose-500 fill-rose-500",
-  emerald: "text-emerald-500 fill-emerald-500",
+  rose: "text-danger fill-danger",
+  emerald: "text-success fill-success",
 };
 
 export function Rating({
@@ -156,7 +156,7 @@ export function Rating({
       onKeyDown={handleKeyDown}
       onMouseLeave={() => isInteractive && setHoverValue(null)}
       className={cn(
-        "inline-flex items-center gap-1 select-none rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+        "inline-flex items-center gap-1 select-none rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         effectiveDisabled && "opacity-50 cursor-not-allowed",
         className
       )}
@@ -207,7 +207,7 @@ export function Rating({
               <IconComponent
                 size={iconPx}
                 strokeWidth={1.75}
-                className="text-zinc-300 dark:text-zinc-700 transition-colors duration-150"
+                className="text-border-strong transition-colors duration-150"
               />
 
               {/* Full or Half Active Overlay — clipPath prevents any distortion on half icons */}
@@ -231,13 +231,13 @@ export function Rating({
       </div>
 
       {showValue && (
-        <span className="ml-1.5 text-xs font-semibold tabular-nums text-zinc-600 dark:text-zinc-400">
+        <span className="ml-1.5 text-xs font-semibold tabular-nums text-muted-foreground">
           {displayValue.toFixed(allowHalf ? 1 : 0)} / {max}
         </span>
       )}
 
       {tooltips && tooltips.length > 0 && (
-        <span className="ml-1.5 inline-grid items-center text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        <span className="ml-1.5 inline-grid items-center text-xs font-medium text-muted-foreground">
           {/* Reserve width of longest tooltip label so stars never shift horizontally */}
           {tooltips.map((tip, i) => (
             <span

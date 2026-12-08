@@ -162,7 +162,7 @@ export default function InlineEdit({
           }
         }}
         className={twMerge(
-          "group/inline inline-flex max-w-full items-center gap-1.5 rounded-lg px-2 py-1 -mx-2 -my-1 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "group/inline inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-control)] px-2 py-1 -mx-2 -my-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           TEXT_SIZE[size],
           !readOnly &&
             !effectiveDisabled &&
@@ -186,7 +186,7 @@ export default function InlineEdit({
   }
 
   const sharedInputCls = twMerge(
-    "w-full rounded-lg border border-primary bg-surface px-2.5 py-1 text-foreground outline-none ring-2 ring-primary/15",
+    "w-full rounded-[var(--radius-control)] border border-ring bg-input px-2.5 py-1 text-input-foreground outline-none ring-2 ring-ring/20",
     TEXT_SIZE[size],
     inputClassName
   );
@@ -284,7 +284,7 @@ export default function InlineEdit({
               disabled={saving}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => void confirmEditing()}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] bg-primary text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               {saving ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} />}
             </button>
@@ -294,7 +294,7 @@ export default function InlineEdit({
               disabled={saving}
               onMouseDown={(e) => e.preventDefault()}
               onClick={cancelEditing}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground cursor-pointer"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <X size={13} />
             </button>

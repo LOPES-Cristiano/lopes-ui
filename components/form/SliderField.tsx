@@ -117,7 +117,7 @@ export default function SliderField<V extends number | [number, number] = number
         data-component-id={componentId}
         className={cn("relative flex flex-col gap-2.5 pt-2 pb-1", effectiveDisabled && "opacity-50 pointer-events-none")}
       >
-        <div className="relative flex h-5 items-center">
+        <div className="relative flex h-5 items-center rounded-full has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/40 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background">
           {/* Track */}
           <div className="h-2 w-full rounded-full bg-surface-muted overflow-hidden">
             <div
@@ -181,19 +181,19 @@ export default function SliderField<V extends number | [number, number] = number
               <span
                 aria-hidden="true"
                 style={{ left: `calc(${Math.max(0, Math.min(100, leftPct))}% - 9px)` }}
-                className="pointer-events-none absolute h-4.5 w-4.5 rounded-full border-2 border-brand bg-surface shadow-sm"
+                className="pointer-events-none absolute h-4.5 w-4.5 rounded-full border-2 border-brand bg-surface shadow-[var(--shadow-control)]"
               />
               <span
                 aria-hidden="true"
                 style={{ left: `calc(${Math.max(0, Math.min(100, rightPct))}% - 9px)` }}
-                className="pointer-events-none absolute h-4.5 w-4.5 rounded-full border-2 border-brand bg-surface shadow-sm"
+                className="pointer-events-none absolute h-4.5 w-4.5 rounded-full border-2 border-brand bg-surface shadow-[var(--shadow-control)]"
               />
             </>
           ) : (
             <span
               aria-hidden="true"
               style={{ left: `calc(${Math.max(0, Math.min(100, rightPct))}% - 9px)` }}
-              className="pointer-events-none absolute h-4.5 w-4.5 rounded-full border-2 border-brand bg-surface shadow-sm"
+              className="pointer-events-none absolute h-4.5 w-4.5 rounded-full border-2 border-brand bg-surface shadow-[var(--shadow-control)]"
             />
           )}
         </div>
@@ -216,7 +216,7 @@ export default function SliderField<V extends number | [number, number] = number
                   onClick={() => !isRange && updateValue(mark.value)}
                   style={{ left: `${pct}%` }}
                   className={cn(
-                    "absolute top-0 whitespace-nowrap hover:text-foreground cursor-pointer transition-colors",
+                    "absolute top-0 whitespace-nowrap rounded hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed cursor-pointer transition-colors",
                     alignCls
                   )}
                 >

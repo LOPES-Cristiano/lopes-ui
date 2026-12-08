@@ -161,12 +161,12 @@ export default function FilterChips({
           disabled={effectiveDisabled}
           onClick={handleReset}
           className={cn(
-            "inline-flex items-center justify-center rounded-full border font-medium transition-[color,background-color,border-color,box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+            "inline-flex items-center justify-center rounded-full border font-medium transition-[color,background-color,border-color,box-shadow,opacity] duration-150 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
             SIZE_CLS[size],
             !hasSelection
-              ? "border-primary bg-primary text-primary-foreground shadow-xs"
+              ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-control)]"
               : "border-border bg-surface text-muted-foreground hover:bg-surface-hover",
-            effectiveDisabled && "opacity-50 cursor-not-allowed"
+            effectiveDisabled && "opacity-50"
           )}
         >
           {allLabel}
@@ -181,9 +181,9 @@ export default function FilterChips({
           disabled={effectiveDisabled}
           onClick={handleReset}
           className={cn(
-            "inline-flex items-center justify-center rounded-full border border-border bg-surface-muted text-muted-foreground hover:bg-surface-hover transition-colors",
+            "inline-flex items-center justify-center rounded-full border border-border bg-surface-muted text-muted-foreground hover:bg-surface-hover transition-colors cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
             size === "xs" ? "h-7 w-7" : size === "sm" ? "h-8 w-8" : "h-9 w-9",
-            effectiveDisabled && "opacity-50 cursor-not-allowed"
+            effectiveDisabled && "opacity-50"
           )}
         >
           <X size={14} />
@@ -204,12 +204,12 @@ export default function FilterChips({
             {...(opt.componentId ? { "data-component-id": opt.componentId } : {})}
             onClick={() => !optDisabled && toggleOption(opt.value)}
             className={cn(
-              "inline-flex items-center justify-center rounded-full border font-medium transition-[color,background-color,border-color,box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+              "inline-flex items-center justify-center rounded-full border font-medium transition-[color,background-color,border-color,box-shadow,opacity] duration-150 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
               SIZE_CLS[size],
               isSelected
-                ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-control)]"
                 : "border-border bg-surface text-surface-foreground hover:bg-surface-hover",
-              optDisabled && "opacity-50 cursor-not-allowed"
+              optDisabled && "opacity-50"
             )}
           >
             {opt.icon && <span className="shrink-0">{opt.icon}</span>}
@@ -237,7 +237,7 @@ export default function FilterChips({
           disabled={effectiveDisabled}
           onClick={handleReset}
           className={cn(
-            "inline-flex items-center rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors",
+            "inline-flex items-center rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
             size === "xs" ? "h-7" : size === "sm" ? "h-8" : "h-9"
           )}
         >

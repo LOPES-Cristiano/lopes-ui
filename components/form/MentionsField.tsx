@@ -255,18 +255,18 @@ export default function MentionsField({
 
   const variantClasses =
     variant === "underlined"
-      ? "rounded-none border-0 border-b-2 border-zinc-300 dark:border-zinc-700 bg-transparent px-1 focus:border-primary focus:ring-0"
+      ? "rounded-none border-0 border-b-2 border-border-strong bg-transparent px-1 focus-visible:border-ring focus-visible:ring-0"
       : variant === "borderless"
-        ? "rounded-xl border border-transparent bg-transparent hover:bg-zinc-100/60 dark:hover:bg-zinc-800/50 focus:ring-2 focus:ring-primary/20"
+        ? "rounded-[var(--radius-control)] border border-transparent bg-transparent hover:bg-surface-hover/60 focus-visible:ring-2 focus-visible:ring-ring/40"
         : variant === "filled"
-          ? "rounded-xl border border-transparent bg-zinc-100 dark:bg-zinc-800/80 focus:bg-white dark:focus:bg-zinc-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
-          : "rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700 focus:border-primary focus:ring-2 focus:ring-primary/20";
+          ? "rounded-[var(--radius-control)] border border-transparent bg-surface-muted hover:bg-surface-hover focus-visible:bg-input focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/12"
+          : "rounded-[var(--radius-control)] border border-input-border bg-input hover:border-border-strong focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/12";
 
   const sharedInputClasses = twMerge(
-    "w-full px-3 py-2 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 outline-none transition-[color,background-color,border-color,box-shadow,opacity]",
+    "w-full px-3 py-2 text-sm text-input-foreground placeholder:text-input-placeholder focus-visible:outline-none transition-[color,background-color,border-color,box-shadow,opacity]",
     variantClasses,
-    error && "border-red-500 dark:border-red-500 focus:ring-red-500/20",
-    effectiveDisabled && "opacity-55 cursor-not-allowed bg-zinc-50 dark:bg-zinc-900/50"
+    error && "border-danger focus-visible:border-danger focus-visible:ring-danger/15",
+    effectiveDisabled && "opacity-60 cursor-not-allowed bg-surface-muted"
   );
 
   return (
@@ -337,7 +337,7 @@ export default function MentionsField({
         )}
 
         {(showCount || maxLength !== undefined) && (
-          <div className="mt-1 flex justify-end text-[11px] font-mono text-zinc-400">
+          <div className="mt-1 flex justify-end text-[11px] font-mono text-muted-foreground">
             {currentValue.length}
             {maxLength !== undefined ? ` / ${maxLength}` : ""}
           </div>
@@ -346,15 +346,15 @@ export default function MentionsField({
         {activeTrigger && (
           <div
             role="listbox"
-            className="absolute left-0 top-full z-50 mt-1.5 w-72 max-w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl"
+            className="absolute left-0 top-full z-50 mt-1.5 w-72 max-w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-popover text-popover-foreground shadow-[var(--shadow-floating)]"
           >
-            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+            <div className="flex items-center justify-between border-b border-border px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
               <span>Sugestões ({activeTrigger.prefix})</span>
               <span>↑↓ Enter</span>
             </div>
             <div className="max-h-56 overflow-y-auto p-1.5 space-y-0.5">
               {filteredOptions.length === 0 ? (
-                <div className="px-3 py-4 text-center text-xs text-zinc-400">{emptyMessage}</div>
+                <div className="px-3 py-4 text-center text-xs text-muted-foreground">{emptyMessage}</div>
               ) : (
                 filteredOptions.map((opt, idx) => {
                   const isHighlighted = idx === safeHighlightIdx;
@@ -375,11 +375,11 @@ export default function MentionsField({
                       }}
                       onMouseEnter={() => setHighlightIdx(idx)}
                       className={twMerge(
-                        "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left transition-colors cursor-pointer",
+                        "flex w-full items-center gap-2.5 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left transition-colors cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                         isHighlighted
-                          ? "bg-primary/10 text-primary"
-                          : "text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/70",
-                        opt.disabled && "opacity-45 cursor-not-allowed"
+                          ? "bg-primary-soft text-primary-soft-foreground"
+                          : "text-surface-foreground hover:bg-surface-hover",
+                        opt.disabled && "opacity-45"
                       )}
                     >
                       {opt.avatar ? (
@@ -389,11 +389,11 @@ export default function MentionsField({
                           className="h-7 w-7 shrink-0 rounded-full object-cover"
                         />
                       ) : opt.icon ? (
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-xs">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs text-muted-foreground">
                           {opt.icon}
                         </span>
                       ) : (
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-bold text-primary">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[11px] font-bold text-primary-soft-foreground">
                           {initials}
                         </span>
                       )}
@@ -402,12 +402,12 @@ export default function MentionsField({
                         <div className="flex items-center justify-between gap-2">
                           <span className="truncate text-xs font-semibold">{opt.label}</span>
                           {opt.badge && (
-                            <span className="shrink-0 rounded-md bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
+                            <span className="shrink-0 rounded-md bg-surface-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                               {opt.badge}
                             </span>
                           )}
                         </div>
-                        <div className="truncate text-[11px] text-zinc-400">
+                        <div className="truncate text-[11px] text-muted-foreground">
                           {opt.description ?? `${activeTrigger.prefix}${opt.value}`}
                         </div>
                       </div>

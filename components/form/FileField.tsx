@@ -235,7 +235,7 @@ export default function FileField({
           <div
             onPaste={handlePaste}
             className={twMerge(
-              "flex w-full items-center overflow-hidden rounded-lg border bg-surface transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
+              "flex w-full items-center overflow-hidden rounded-[var(--radius-control)] border bg-surface transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
               error ? "border-danger" : "border-input-border hover:border-border-strong",
               effectiveDisabled && "opacity-60 pointer-events-none"
             )}
@@ -246,7 +246,7 @@ export default function FileField({
               onClick={() => inputRef.current?.click()}
               disabled={effectiveDisabled}
               className={twMerge(
-                "flex shrink-0 items-center gap-1.5 border-r border-border bg-surface-muted px-3 font-medium text-foreground hover:bg-surface-hover transition-colors cursor-pointer",
+                "flex shrink-0 items-center gap-1.5 border-r border-border bg-surface-muted px-3 font-medium text-foreground hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer disabled:cursor-not-allowed",
                 BTN_H[size]
               )}
             >
@@ -278,7 +278,7 @@ export default function FileField({
                 data-component-id={componentId ? `${componentId}.clear` : "erp.file.clear"}
                 aria-label="Remover todos os arquivos"
                 onClick={clear}
-                className="flex shrink-0 items-center justify-center px-2 text-muted-foreground hover:text-danger transition-colors cursor-pointer"
+                className="flex shrink-0 items-center justify-center rounded px-2 text-muted-foreground hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 <X size={14} />
               </button>
@@ -301,7 +301,7 @@ export default function FileField({
                       type="button"
                       aria-label={`Remover ${f.name}`}
                       onClick={(e) => removeSingleFile(idx, e)}
-                      className="rounded p-0.5 text-muted-foreground hover:text-danger cursor-pointer"
+                      className="rounded p-0.5 text-muted-foreground hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                     >
                       <X size={11} />
                     </button>
@@ -329,13 +329,13 @@ export default function FileField({
           onDrop={handleDrop}
           onPaste={handlePaste}
           className={twMerge(
-            "flex w-full cursor-pointer select-none flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-7 text-center transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
+            "flex w-full cursor-pointer select-none flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] border-2 border-dashed px-6 py-7 text-center transition-[color,background-color,border-color,box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
             dragOver
               ? "border-primary bg-primary/8"
               : error
                 ? "border-danger/60 bg-danger/5 hover:border-danger"
                 : "border-border-strong bg-surface-muted/40 hover:border-primary/60 hover:bg-surface-hover/60",
-            effectiveDisabled && "opacity-60 pointer-events-none"
+            effectiveDisabled && "opacity-60 cursor-not-allowed pointer-events-none"
           )}
         >
           {hasFiles ? (
@@ -344,7 +344,7 @@ export default function FileField({
                 {previews.map((p, idx) => (
                   <div
                     key={`${p.file.name}-${idx}`}
-                    className="group/file relative flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5 shadow-2xs"
+                    className="group/file relative flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1.5 shadow-[var(--shadow-control)]"
                   >
                     {p.url ? (
                       <img
@@ -368,7 +368,7 @@ export default function FileField({
                         type="button"
                         aria-label={`Remover ${p.file.name}`}
                         onClick={(e) => removeSingleFile(idx, e)}
-                        className="ml-1 rounded p-0.5 text-muted-foreground hover:bg-danger/10 hover:text-danger cursor-pointer"
+                        className="ml-1 rounded p-0.5 text-muted-foreground hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                       >
                         <X size={12} />
                       </button>
@@ -386,7 +386,7 @@ export default function FileField({
                   data-component-id={componentId ? `${componentId}.remove` : "erp.filefield.remove"}
                   type="button"
                   onClick={clear}
-                  className="text-xs text-muted-foreground hover:text-danger transition-colors cursor-pointer"
+                  className="rounded text-xs text-muted-foreground hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                 >
                   Limpar todos
                 </button>

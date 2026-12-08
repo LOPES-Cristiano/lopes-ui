@@ -36,7 +36,7 @@ export function InputOTPSeparator({ className }: { className?: string }) {
     <span
       role="separator"
       aria-hidden="true"
-      className={twMerge("px-0.5 text-zinc-400 dark:text-zinc-500 select-none font-medium", className)}
+      className={twMerge("px-0.5 text-muted-foreground select-none font-medium", className)}
     >
       −
     </span>

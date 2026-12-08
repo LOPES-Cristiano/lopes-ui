@@ -293,7 +293,7 @@ export default function SignaturePad({
     <div
       data-component-id={componentId}
       className={twMerge(
-        "flex flex-col overflow-hidden rounded-xl border bg-surface text-foreground transition-colors",
+        "flex flex-col overflow-hidden rounded-[var(--radius-card)] border bg-surface text-foreground transition-colors",
         error ? "border-danger" : "border-border",
         effectiveDisabled && "opacity-60 pointer-events-none",
         className
@@ -312,7 +312,7 @@ export default function SignaturePad({
                   aria-label={`Cor ${c.label}`}
                   onClick={() => setPenColor(c.color)}
                   className={twMerge(
-                    "h-4.5 w-4.5 rounded-full border transition-transform cursor-pointer",
+                    "h-4.5 w-4.5 rounded-full border transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                     penColor === c.color
                       ? "scale-115 ring-2 ring-primary ring-offset-1 ring-offset-surface"
                       : "border-border opacity-75 hover:opacity-100"
@@ -333,7 +333,7 @@ export default function SignaturePad({
                   type="button"
                   onClick={() => setPenWidth(opt.w)}
                   className={twMerge(
-                    "rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors cursor-pointer",
+                    "rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                     penWidth === opt.w
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
@@ -351,7 +351,7 @@ export default function SignaturePad({
               onClick={handleUndo}
               disabled={strokeCount === 0}
               title="Desfazer último traço"
-              className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-surface-hover hover:text-foreground disabled:opacity-35 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
             >
               <Undo2 size={13} />
               <span className="hidden sm:inline">Desfazer</span>
@@ -361,7 +361,7 @@ export default function SignaturePad({
               onClick={handleClear}
               disabled={isEmpty}
               title="Limpar assinatura"
-              className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-danger/10 hover:text-danger disabled:opacity-35 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
             >
               <Eraser size={13} />
               <span className="hidden sm:inline">Limpar</span>
@@ -372,7 +372,7 @@ export default function SignaturePad({
               disabled={isEmpty}
               title="Baixar PNG"
               aria-label="Baixar assinatura em PNG"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-foreground disabled:opacity-35 cursor-pointer"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
             >
               <Download size={13} />
             </button>
@@ -380,22 +380,22 @@ export default function SignaturePad({
         </div>
       )}
 
-      {/* White / crisp paper canvas area */}
+      {/* Crisp light paper canvas area (keeps dark ink readable in all themes) */}
       <div
-        className="relative w-full bg-white dark:bg-zinc-100 select-none"
+        className="relative w-full bg-[#ffffff] dark:bg-[#f4f4f5] select-none"
         style={{ height: `${height}px` }}
       >
         {isEmpty && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 text-center">
-            <span className="text-xs font-medium text-zinc-400">{placeholder}</span>
+            <span className="text-xs font-medium text-[#71717a]">{placeholder}</span>
           </div>
         )}
 
         {showBaseline && (
           <div className="pointer-events-none absolute inset-x-8 bottom-6 flex flex-col items-center">
-            <div className="w-full border-b border-dashed border-zinc-300" />
+            <div className="w-full border-b border-dashed border-[#d4d4d8]" />
             {(signerName || signerDocument) && (
-              <p className="mt-1 text-[10px] font-medium text-zinc-500">
+              <p className="mt-1 text-[10px] font-medium text-[#52525b]">
                 {signerName}
                 {signerName && signerDocument ? " · " : ""}
                 {signerDocument}

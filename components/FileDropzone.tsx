@@ -440,7 +440,7 @@ export default function FileDropzone({
           ingestFiles(extracted);
         }}
         className={twMerge(
-          "group relative flex w-full select-none flex-col items-center justify-center rounded-2xl border-2 border-dashed text-center transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "group relative flex w-full select-none flex-col items-center justify-center rounded-[var(--radius-card)] border-2 border-dashed text-center transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           compact ? "px-4 py-5 gap-2" : "px-6 py-9 gap-3",
           effectiveDisabled ? "opacity-55 cursor-not-allowed" : "cursor-pointer",
           dragState === "accept" && "border-primary bg-primary/8 scale-[0.995]",
@@ -451,7 +451,7 @@ export default function FileDropzone({
       >
         <div
           className={twMerge(
-            "flex items-center justify-center rounded-2xl border border-border bg-surface shadow-2xs transition-transform duration-150 group-hover:-translate-y-0.5",
+            "flex items-center justify-center rounded-[var(--radius-card)] border border-border bg-surface shadow-[var(--shadow-control)] transition-transform duration-150 group-hover:-translate-y-0.5",
             compact ? "h-10 w-10" : "h-12 w-12",
             dragState === "accept" && "border-primary text-primary",
             dragState === "reject" && "border-danger text-danger",
@@ -481,7 +481,7 @@ export default function FileDropzone({
       {rejectionBanner && (
         <div
           role="alert"
-          className="flex items-center justify-between gap-2 rounded-xl border border-danger/30 bg-danger/10 px-3.5 py-2 text-xs font-medium text-danger"
+          className="flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-danger-border bg-danger-soft px-3.5 py-2 text-xs font-medium text-danger-soft-foreground"
         >
           <span className="flex items-center gap-1.5">
             <AlertCircle size={14} className="shrink-0" />
@@ -491,7 +491,7 @@ export default function FileDropzone({
             type="button"
             aria-label="Fechar aviso"
             onClick={() => setRejectionBanner(null)}
-            className="rounded p-0.5 hover:bg-danger/15 cursor-pointer"
+            className="rounded p-0.5 hover:bg-danger/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
           >
             <X size={12} />
           </button>
@@ -515,7 +515,7 @@ export default function FileDropzone({
                       .filter((i) => i.status === "pending")
                       .forEach((i) => void runSingleUpload(i))
                   }
-                  className="font-semibold text-primary hover:underline cursor-pointer"
+                  className="rounded font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                 >
                   Enviar pendentes
                 </button>
@@ -523,7 +523,7 @@ export default function FileDropzone({
               <button
                 type="button"
                 onClick={clearAll}
-                className="inline-flex items-center gap-1 text-muted-foreground hover:text-danger transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded text-muted-foreground hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
               >
                 <Trash2 size={12} />
                 <span>Limpar lista</span>
@@ -531,7 +531,7 @@ export default function FileDropzone({
             </div>
           </div>
 
-          <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+          <div className="divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
             {items.map((item) => {
               const FIcon = pickFileIcon(item.file.type, item.file.name);
               return (
@@ -540,10 +540,10 @@ export default function FileDropzone({
                     <img
                       src={item.previewUrl}
                       alt={item.file.name}
-                      className="h-10 w-10 shrink-0 rounded-lg border border-border object-cover"
+                      className="h-10 w-10 shrink-0 rounded-[var(--radius-control)] border border-border object-cover"
                     />
                   ) : (
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-muted text-muted-foreground">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface-muted text-muted-foreground">
                       <FIcon size={18} />
                     </div>
                   )}
@@ -562,7 +562,7 @@ export default function FileDropzone({
                       <div className="flex items-center gap-2">
                         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-muted">
                           <div
-                            className="h-full rounded-full bg-primary transition-[width,height,transform,opacity,background-color,border-color,color,box-shadow] duration-150"
+                            className="h-full rounded-full bg-primary transition-[width] duration-150"
                             style={{ width: `${item.progress}%` }}
                           />
                         </div>
@@ -584,7 +584,7 @@ export default function FileDropzone({
                       <Loader2 size={15} className="animate-spin text-primary" />
                     )}
                     {item.status === "success" && (
-                      <CheckCircle2 size={15} className="text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 size={15} className="text-success" />
                     )}
                     {item.status === "error" && onUpload && (
                       <button
@@ -592,7 +592,7 @@ export default function FileDropzone({
                         title="Tentar novamente"
                         aria-label="Tentar novamente"
                         onClick={() => void runSingleUpload(item)}
-                        className="rounded-md p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground cursor-pointer"
+                        className="rounded-md p-1 text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                       >
                         <RotateCcw size={14} />
                       </button>
@@ -601,7 +601,7 @@ export default function FileDropzone({
                       type="button"
                       aria-label={`Remover ${item.file.name}`}
                       onClick={() => removeItem(item.id)}
-                      className="rounded-md p-1 text-muted-foreground hover:bg-danger/10 hover:text-danger transition-colors cursor-pointer"
+                      className="rounded-md p-1 text-muted-foreground hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                     >
                       <X size={14} />
                     </button>

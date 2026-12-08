@@ -54,7 +54,7 @@ function RadioIndicator({ checked }: { checked: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        "relative mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border-2 transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
+        "relative mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border-2 transition-[color,background-color,border-color,box-shadow,opacity] duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-ring/40 peer-focus-visible:ring-offset-1",
         checked
           ? "border-brand bg-brand-soft"
           : "border-input-border bg-input group-hover/rg:border-brand/60"
@@ -146,7 +146,7 @@ export default function RadioGroupField({
         data-component-id={componentId}
         className={cn(
           variant === "buttons" || variant === "buttons-solid"
-            ? "inline-flex max-w-full flex-wrap sm:flex-nowrap items-stretch rounded-xl border border-border bg-surface overflow-hidden divide-x divide-border"
+            ? "inline-flex max-w-full flex-wrap sm:flex-nowrap items-stretch rounded-[var(--radius-control)] border border-border bg-surface overflow-hidden divide-x divide-border"
             : variant === "cards" && resolvedColumns > 1
               ? cn("grid gap-3.5", CARD_COLS[resolvedColumns])
               : cn(
@@ -175,7 +175,7 @@ export default function RadioGroupField({
                 key={option.value}
                 htmlFor={optId}
                 className={cn(
-                  "relative inline-flex cursor-pointer items-center justify-center font-medium transition-[color,background-color,border-color,box-shadow,opacity] duration-150 select-none",
+                  "relative inline-flex cursor-pointer items-center justify-center font-medium transition-[color,background-color,border-color,box-shadow,opacity] duration-150 select-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-inset has-[:focus-visible]:ring-ring/40",
                   btnSizeCls,
                   isChecked
                     ? isSolid
@@ -208,9 +208,9 @@ export default function RadioGroupField({
                 key={option.value}
                 htmlFor={optId}
                 className={cn(
-                  "group/rg relative flex cursor-pointer items-start gap-3.5 rounded-xl border-2 p-4 transition-[color,background-color,border-color,box-shadow,opacity] duration-150 select-none",
+                  "group/rg relative flex cursor-pointer items-start gap-3.5 rounded-[var(--radius-card)] border-2 p-4 transition-[color,background-color,border-color,box-shadow,opacity] duration-150 select-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/40",
                   isChecked
-                    ? "border-brand bg-brand-soft/50 shadow-2xs"
+                    ? "border-brand bg-brand-soft/50 shadow-[var(--shadow-control)]"
                     : "border-border bg-surface hover:border-border-strong hover:bg-surface-hover/60",
                   isOptionDisabled && "opacity-50 pointer-events-none cursor-not-allowed",
                 )}

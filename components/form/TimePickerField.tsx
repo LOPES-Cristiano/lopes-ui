@@ -431,7 +431,7 @@ export default function TimePickerField({
                   {/* Colunas Horas & Minutos */}
                   <div className="grid grid-cols-2 gap-3">
                     {/* Horas */}
-                    <div className="flex flex-col h-52 rounded-xl border border-border bg-muted/20 overflow-hidden">
+                    <div className="flex flex-col h-52 rounded-[var(--radius-card)] border border-border bg-muted/20 overflow-hidden">
                       <div className="flex items-center justify-between px-3 py-2 border-b border-border/80 bg-card/60 shrink-0">
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
                           <Clock size={12} className="text-muted-foreground" />
@@ -457,9 +457,9 @@ export default function TimePickerField({
                               type="button"
                               onClick={() => handleSelectHour(h)}
                               className={twMerge(
-                                "w-full h-8 px-3 rounded-lg text-sm font-mono tabular-nums flex items-center justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                                "w-full h-8 px-3 rounded-[var(--radius-control)] text-sm font-mono tabular-nums flex items-center justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                                 isSelected
-                                  ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                                  ? "bg-primary text-primary-foreground font-semibold shadow-[var(--shadow-control)]"
                                   : "text-foreground/85 hover:bg-muted",
                               )}
                             >
@@ -472,7 +472,7 @@ export default function TimePickerField({
                     </div>
 
                     {/* Minutos */}
-                    <div className="flex flex-col h-52 rounded-xl border border-border bg-muted/20 overflow-hidden">
+                    <div className="flex flex-col h-52 rounded-[var(--radius-card)] border border-border bg-muted/20 overflow-hidden">
                       <div className="flex items-center justify-between px-3 py-2 border-b border-border/80 bg-card/60 shrink-0">
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
                           <Clock size={12} className="text-muted-foreground" />
@@ -503,9 +503,9 @@ export default function TimePickerField({
                                 closePanel();
                               }}
                               className={twMerge(
-                                "w-full h-8 px-3 rounded-lg text-sm font-mono tabular-nums flex items-center justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                                "w-full h-8 px-3 rounded-[var(--radius-control)] text-sm font-mono tabular-nums flex items-center justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                                 isSelected
-                                  ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                                  ? "bg-primary text-primary-foreground font-semibold shadow-[var(--shadow-control)]"
                                   : "text-foreground/85 hover:bg-muted",
                               )}
                             >
@@ -533,7 +533,7 @@ export default function TimePickerField({
                     </div>
                   </div>
                   {durationLabel && (
-                    <div className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs">
+                    <div className="mt-1 inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-2.5 py-1.5 text-xs">
                       <Clock size={12} className="text-muted-foreground shrink-0" />
                       <span className="text-muted-foreground">Duração</span>
                       <span className="font-semibold text-primary">{durationLabel}</span>
@@ -569,7 +569,7 @@ export default function TimePickerField({
                     }
                     type="button"
                     onClick={handleConfirm}
-                    className="inline-flex h-8 items-center justify-center rounded-[var(--radius-control)] bg-primary px-4 text-xs font-semibold text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer shadow-xs"
+                    className="inline-flex h-8 items-center justify-center rounded-[var(--radius-control)] bg-primary px-4 text-xs font-semibold text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer shadow-[var(--shadow-control)]"
                   >
                     Confirmar
                   </button>

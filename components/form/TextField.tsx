@@ -520,7 +520,7 @@ export default function TextField({
                       e.stopPropagation();
                       handleClear();
                     }}
-                    className="inline-flex h-6 w-6 items-center justify-center rounded-md hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-md hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                   >
                     <X size={13} />
                   </motion.button>
@@ -536,7 +536,7 @@ export default function TextField({
                     e.stopPropagation();
                     setPasswordVisible((prev) => !prev);
                   }}
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-md hover:bg-surface-hover hover:text-foreground transition-colors cursor-pointer"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-md hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                 >
                   {passwordVisible ? <EyeOff size={14} /> : <Eye size={14} />}
                 </motion.button>

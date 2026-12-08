@@ -58,7 +58,7 @@ const TRACK_ON: Record<NonNullable<SwitchProps["color"]>, string> = {
   sky:     "bg-info",
   rose:    "bg-danger",
   amber:   "bg-warning",
-  zinc:    "bg-zinc-700",
+  zinc:    "bg-foreground/65",
 };
 
 const FOCUS_RING: Record<NonNullable<SwitchProps["color"]>, string> = {
@@ -69,7 +69,7 @@ const FOCUS_RING: Record<NonNullable<SwitchProps["color"]>, string> = {
   sky:     "peer-focus-visible:ring-info/45",
   rose:    "peer-focus-visible:ring-danger/45",
   amber:   "peer-focus-visible:ring-warning/45",
-  zinc:    "peer-focus-visible:ring-zinc-500/45",
+  zinc:    "peer-focus-visible:ring-ring/40",
 };
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -168,10 +168,10 @@ export default function Switch({
               : { type: "spring", stiffness: 520, damping: 30, mass: 0.65 }
           }
           className={twMerge(
-            "ml-0.5 rounded-full shadow-xs",
+            "ml-0.5 rounded-full shadow-[var(--shadow-control)]",
             isChecked && (color === "indigo" || color === "primary")
               ? "bg-primary-foreground"
-              : "bg-white",
+              : "bg-brand-foreground",
             s.thumb,
           )}
         />

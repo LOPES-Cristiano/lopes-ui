@@ -326,12 +326,12 @@ export default function TreeSelectField(props: TreeSelectFieldProps) {
 
   const variantClasses =
     variant === "underlined"
-      ? "rounded-none border-0 border-b-2 border-zinc-300 dark:border-zinc-700 bg-transparent px-1 focus-visible:border-primary"
+      ? "rounded-none border-0 border-b-2 border-border-strong bg-transparent px-1 focus-visible:border-ring"
       : variant === "borderless"
-        ? "rounded-xl border border-transparent bg-transparent hover:bg-zinc-100/60 dark:hover:bg-zinc-800/50"
+        ? "rounded-[var(--radius-control)] border border-transparent bg-transparent hover:bg-surface-hover/60"
         : variant === "filled"
-          ? "rounded-xl border border-transparent bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 focus-visible:bg-white dark:focus-visible:bg-zinc-900 focus-visible:border-primary"
-          : "rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700 focus-visible:border-primary";
+          ? "rounded-[var(--radius-control)] border border-transparent bg-surface-muted hover:bg-surface-hover focus-visible:bg-input focus-visible:border-ring"
+          : "rounded-[var(--radius-control)] border border-input-border bg-input hover:border-border-strong focus-visible:border-ring";
 
   const renderTreeNodes = (nodes: readonly TreeSelectNode[], depth = 0): React.ReactNode =>
     nodes.map((node) => {
@@ -345,10 +345,10 @@ export default function TreeSelectField(props: TreeSelectFieldProps) {
           <div
             style={{ paddingLeft: `${depth * 16 + 6}px` }}
             className={twMerge(
-              "group/tn flex items-center gap-1.5 rounded-lg pr-2.5 py-1.5 text-xs transition-colors",
+              "group/tn flex items-center gap-1.5 rounded-[var(--radius-control)] pr-2.5 py-1.5 text-xs transition-colors",
               isSelected && !isCheckable
-                ? "bg-primary/10 font-semibold text-primary"
-                : "text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/70",
+                ? "bg-primary-soft font-semibold text-primary-soft-foreground"
+                : "text-surface-foreground hover:bg-surface-hover",
               node.disabled && "opacity-45 cursor-not-allowed"
             )}
           >
@@ -357,11 +357,11 @@ export default function TreeSelectField(props: TreeSelectFieldProps) {
                 type="button"
                 aria-label={isExpanded ? "Recolher" : "Expandir"}
                 onClick={(e) => toggleExpand(node.value, e)}
-                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-zinc-400 hover:bg-zinc-200/70 hover:text-zinc-700 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 cursor-pointer"
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
               >
                 <ChevronRight
                   size={13}
-                  className={twMerge("transition-transform duration-150", isExpanded && "rotate-90")}
+                  className={twMerge("transition-transform duration-150 motion-reduce:transition-none", isExpanded && "rotate-90")}
                 />
               </button>
             ) : (
@@ -384,7 +384,7 @@ export default function TreeSelectField(props: TreeSelectFieldProps) {
                   setOpen(false);
                 }
               }}
-              className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left cursor-pointer"
+              className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded text-left cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <span className="flex min-w-0 items-center gap-2">
                 {isCheckable && (
@@ -394,7 +394,7 @@ export default function TreeSelectField(props: TreeSelectFieldProps) {
                       "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors",
                       checkState === "checked" || checkState === "indeterminate"
                         ? "border-primary bg-primary text-primary-foreground"
-                        : "border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-900"
+                        : "border-input-border bg-input"
                     )}
                   >
                     {checkState === "checked" ? (
@@ -406,19 +406,19 @@ export default function TreeSelectField(props: TreeSelectFieldProps) {
                 )}
 
                 {node.icon ? (
-                  <span className="shrink-0 text-zinc-500 dark:text-zinc-400">{node.icon}</span>
+                  <span className="shrink-0 text-muted-foreground">{node.icon}</span>
                 ) : showFolderIcons && hasChildren ? (
                   isExpanded ? (
-                    <FolderOpen size={14} className="shrink-0 text-amber-500" />
+                    <FolderOpen size={14} className="shrink-0 text-warning" />
                   ) : (
-                    <Folder size={14} className="shrink-0 text-amber-500" />
+                    <Folder size={14} className="shrink-0 text-warning" />
                   )
                 ) : null}
 
                 <span className="min-w-0">
                   <span className="block truncate">{node.label}</span>
                   {node.description && (
-                    <span className="block truncate text-[10px] font-normal text-zinc-400">
+                    <span className="block truncate text-[10px] font-normal text-muted-foreground">
                       {node.description}
                     </span>
                   )}
@@ -568,23 +568,24 @@ export default function TreeSelectField(props: TreeSelectFieldProps) {
           id={`${id}-popup`}
           align="start"
           sideOffset={6}
-          className="w-[var(--radix-popover-trigger-width)] min-w-[260px] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0 shadow-xl"
+          className="w-[var(--radix-popover-trigger-width)] min-w-[260px] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[var(--radius-card)] border border-border bg-popover text-popover-foreground p-0 shadow-[var(--shadow-floating)]"
         >
           {searchable && (
-            <div className="flex items-center gap-2 border-b border-zinc-100 dark:border-zinc-800 px-3 py-2">
-              <Search size={14} className="shrink-0 text-zinc-400" />
+            <div className="flex items-center gap-2 border-b border-border px-3 py-2">
+              <Search size={14} className="shrink-0 text-muted-foreground" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full bg-transparent text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 outline-none"
+                className="w-full bg-transparent text-xs text-foreground placeholder:text-input-placeholder outline-none"
               />
               {query && (
                 <button
                   type="button"
+                  aria-label="Limpar pesquisa"
                   onClick={() => setQuery("")}
-                  className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
+                  className="rounded text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                 >
                   <X size={13} />
                 </button>
@@ -594,7 +595,7 @@ export default function TreeSelectField(props: TreeSelectFieldProps) {
 
           <div role="tree" className="max-h-72 overflow-y-auto p-1.5 space-y-0.5">
             {visibleTree.length === 0 ? (
-              <div className="px-3 py-6 text-center text-xs text-zinc-400">{emptyMessage}</div>
+              <div className="px-3 py-6 text-center text-xs text-muted-foreground">{emptyMessage}</div>
             ) : (
               renderTreeNodes(visibleTree, 0)
             )}

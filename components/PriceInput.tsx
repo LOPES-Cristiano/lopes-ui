@@ -181,7 +181,7 @@ export default function PriceInput({
           setInternalCurrency(e.target.value);
           onCurrencyChange?.(e.target.value);
         }}
-        className="h-full border-l border-border bg-surface-muted/60 px-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring cursor-pointer rounded-r-md"
+        className="h-full border-l border-border bg-surface-muted/60 px-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 disabled:cursor-not-allowed cursor-pointer rounded-r-[var(--radius-control)]"
       >
         {currencies.map((c) => (
           <option key={c.code} value={c.code}>
@@ -194,10 +194,10 @@ export default function PriceInput({
   const inputElement = isContained ? (
     <div
       className={twMerge(
-        "relative flex w-full items-center rounded-xl border bg-surface transition-[color,background-color,border-color,box-shadow,opacity] duration-150 overflow-hidden",
+        "relative flex w-full items-center rounded-[var(--radius-card)] border bg-input transition-[color,background-color,border-color,box-shadow,opacity] duration-150 overflow-hidden",
         hasError
-          ? "border-danger focus-within:ring-2 focus-within:ring-danger/20"
-          : "border-input-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15",
+          ? "border-danger focus-within:ring-3 focus-within:ring-danger/15"
+          : "border-input-border hover:border-border-strong focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/12",
         effectiveDisabled && "opacity-60 cursor-not-allowed",
         !hasWrapperMeta && className
       )}
@@ -244,14 +244,14 @@ export default function PriceInput({
     <div
       className={twMerge(
         clsx(
-          "relative flex w-full items-center overflow-hidden rounded-md transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
+          "relative flex w-full items-center overflow-hidden rounded-[var(--radius-control)] transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
           SIZE_CLS[size],
           variant === "filled"
-            ? "border border-transparent bg-surface-muted focus-within:bg-surface"
-            : "border bg-surface",
+            ? "border border-transparent bg-surface-muted hover:bg-surface-hover focus-within:bg-input"
+            : "border bg-input",
           hasError
-            ? "border-danger focus-within:border-danger focus-within:ring-2 focus-within:ring-danger/20"
-            : "border-input-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15",
+            ? "border-danger focus-within:border-danger focus-within:ring-3 focus-within:ring-danger/15"
+            : "border-input-border hover:border-border-strong focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/12",
           effectiveDisabled && "opacity-60 cursor-not-allowed",
           !hasWrapperMeta && className
         )

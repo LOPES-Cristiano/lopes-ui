@@ -61,9 +61,9 @@ const CARD_COLS: Record<1 | 2 | 3 | 4, string> = {
 };
 
 const BTN_SIZE = {
-  sm: "px-3 py-1.5 text-xs rounded-md",
-  md: "px-4 py-2 text-sm rounded-lg",
-  lg: "px-5 py-2.5 text-base rounded-xl",
+  sm: "px-3 py-1.5 text-xs rounded-[var(--radius-control)]",
+  md: "px-4 py-2 text-sm rounded-[var(--radius-control)]",
+  lg: "px-5 py-2.5 text-base rounded-[var(--radius-control)]",
 } as const;
 
 // ── Shared indicator (checkbox/radio dot) ────────────────────────────────────
@@ -188,10 +188,11 @@ export default function CheckboxGroup({
                 key={opt.value}
                 htmlFor={optId}
                 className={twMerge(
-                  "group/cb relative flex flex-col gap-3 rounded-xl border-2 p-4 cursor-pointer select-none",
+                  "group/cb relative flex flex-col gap-3 rounded-[var(--radius-card)] border-2 p-4 cursor-pointer select-none",
                   "transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
+                  "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/40",
                   checked
-                    ? "border-brand bg-brand-soft/60 shadow-sm"
+                    ? "border-brand bg-brand-soft/60 shadow-[var(--shadow-control)]"
                     : "border-border bg-surface hover:border-border-strong hover:bg-surface-hover",
                   isOptDisabled && "cursor-not-allowed opacity-50 pointer-events-none",
                 )}
@@ -210,7 +211,7 @@ export default function CheckboxGroup({
                 <div className="flex items-start justify-between gap-2">
                   {opt.icon ? (
                     <div className={twMerge(
-                      "flex items-center justify-center rounded-lg shrink-0",
+                      "flex items-center justify-center rounded-[var(--radius-control)] shrink-0",
                       "h-10 w-10 transition-colors duration-150",
                       checked ? "bg-brand-soft text-brand" : "bg-surface-muted text-muted-foreground group-hover/cb:bg-surface-hover",
                     )}>
@@ -261,10 +262,10 @@ export default function CheckboxGroup({
                 key={opt.value}
                 htmlFor={optId}
                 className={twMerge(
-                  "group/cb inline-flex items-center gap-1.5 cursor-pointer select-none font-medium border-2 transition-[color,background-color,border-color,box-shadow,opacity] duration-150",
+                  "group/cb inline-flex items-center gap-1.5 cursor-pointer select-none font-medium border-2 transition-[color,background-color,border-color,box-shadow,opacity] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/40",
                   BTN_SIZE[size],
                   checked
-                    ? "bg-primary border-primary text-primary-foreground shadow-sm"
+                    ? "bg-primary border-primary text-primary-foreground shadow-[var(--shadow-control)]"
                     : "bg-surface border-border text-surface-foreground hover:border-border-strong hover:bg-surface-hover",
                   isOptDisabled && "cursor-not-allowed opacity-50 pointer-events-none",
                 )}

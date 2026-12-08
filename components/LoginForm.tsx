@@ -111,13 +111,13 @@ function InputBase({
         aria-describedby={describedBy}
         disabled={disabled}
         className={twMerge(
-          "w-full rounded-lg border bg-input px-3.5 py-2.5 text-sm text-input-foreground",
+          "w-full rounded-[var(--radius-control)] border bg-input px-3.5 py-2.5 text-sm text-input-foreground transition-[background-color,border-color,box-shadow] duration-150",
           "placeholder:text-input-placeholder",
-          "focus:outline-none focus-visible:ring-2",
+          "focus-visible:outline-none focus-visible:ring-2",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           hasError
-            ? "border-danger focus-visible:ring-danger"
-            : "border-input-border focus-visible:ring-ring",
+            ? "border-danger focus-visible:ring-danger/40"
+            : "border-input-border hover:border-border-strong focus-visible:border-ring focus-visible:ring-ring/40",
           children ? "pr-11" : "",
         )}
       />
@@ -204,7 +204,7 @@ export default function LoginForm({
   return (
     <div
       className={twMerge(
-        "w-full max-w-sm mx-auto bg-surface text-surface-foreground rounded-2xl border border-border shadow-sm p-8 space-y-6",
+        "w-full max-w-sm mx-auto bg-surface text-surface-foreground rounded-[var(--radius-card)] border border-border shadow-[var(--shadow-card)] p-8 space-y-6",
         !hasPermission && "opacity-60 pointer-events-none",
         className,
       )}
@@ -217,7 +217,7 @@ export default function LoginForm({
             <div className="flex justify-center mb-3">{logo}</div>
           ) : showHeaderIcon ? (
             <div className="flex justify-center mb-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <div className="flex h-12 w-12 items-center justify-center rounded-[var(--radius-card)] bg-primary/10 text-primary">
                 <HeaderIcon size={24} />
               </div>
             </div>
@@ -241,7 +241,7 @@ export default function LoginForm({
                 type="button"
                 onClick={p.onClick}
                 disabled={isLoading}
-                className="w-full flex items-center justify-center gap-2.5 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-surface-foreground hover:bg-surface-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                className="w-full flex items-center justify-center gap-2.5 rounded-[var(--radius-control)] border border-border bg-surface px-4 py-2.5 text-sm font-medium text-surface-foreground hover:bg-surface-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
               >
                 <ProviderIcon size={18} />
                 {p.label}
@@ -299,7 +299,7 @@ export default function LoginForm({
                   componentId ? `${componentId}.forgot-password` : "erp.login.forgot-password"
                 }
                 onClick={onForgotPassword}
-                className="text-xs text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded cursor-pointer"
+                className="text-xs text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded cursor-pointer"
               >
                 {forgotPasswordLabel}
               </button>
@@ -309,7 +309,7 @@ export default function LoginForm({
                 data-component-id={
                   componentId ? `${componentId}.forgot-password` : "erp.login.forgot-password"
                 }
-                className="text-xs text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                className="text-xs text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded"
               >
                 {forgotPasswordLabel}
               </a>
@@ -340,7 +340,7 @@ export default function LoginForm({
               onClick={() => setShowPw((v) => !v)}
               aria-label={showPw ? "Ocultar senha" : "Mostrar senha"}
               aria-pressed={showPw}
-              className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-surface-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover hover:text-surface-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             >
               {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
@@ -382,7 +382,7 @@ export default function LoginForm({
           type="submit"
           data-component-id={componentId ? `${componentId}.submit` : "erp.login.submit"}
           disabled={isLoading}
-          className="w-full rounded-lg bg-primary hover:bg-primary-hover active:bg-primary-active text-primary-foreground text-sm font-semibold px-4 py-2.5 flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface cursor-pointer"
+          className="w-full rounded-[var(--radius-control)] bg-primary hover:bg-primary-hover active:bg-primary-active text-primary-foreground text-sm font-semibold px-4 py-2.5 shadow-[var(--shadow-control)] flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface cursor-pointer"
         >
           {isLoading ? <Loader2 size={16} className="animate-spin" /> : null}
           {submitLabel}

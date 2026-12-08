@@ -62,18 +62,18 @@ function scorePassword(pw: string): ScoreResult {
 
 const SEG_ACTIVE: Record<PasswordStrengthLevel, string> = {
   0: "",
-  1: "bg-red-500",
-  2: "bg-amber-400",
-  3: "bg-yellow-400",
-  4: "bg-emerald-500",
+  1: "bg-danger",
+  2: "bg-warning",
+  3: "bg-info",
+  4: "bg-success",
 };
 
 const LABEL_CLS: Record<PasswordStrengthLevel, string> = {
-  0: "text-zinc-400",
-  1: "text-red-600 dark:text-red-400",
-  2: "text-amber-600 dark:text-amber-400",
-  3: "text-yellow-600 dark:text-yellow-400",
-  4: "text-emerald-600 dark:text-emerald-400",
+  0: "text-muted-foreground",
+  1: "text-danger",
+  2: "text-warning",
+  3: "text-info",
+  4: "text-success",
 };
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -96,8 +96,8 @@ export default function PasswordStrength({
       : level
     : 0;
 
-  const computedColor = filledCount >= 5 ? "bg-emerald-500" : SEG_ACTIVE[level as PasswordStrengthLevel];
-  const activeColor = computedColor || "bg-red-500";
+  const computedColor = filledCount >= 5 ? "bg-success" : SEG_ACTIVE[level as PasswordStrengthLevel];
+  const activeColor = computedColor || "bg-danger";
 
   return (
     <div
@@ -111,7 +111,7 @@ export default function PasswordStrength({
           return (
             <div
               key={i}
-              className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700"
+              className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-surface-muted"
             >
               <motion.div
                 initial={false}
@@ -147,13 +147,13 @@ export default function PasswordStrength({
             <span
               className={twMerge(
                 "text-xs font-medium transition-colors",
-                filledCount >= 5 ? "text-emerald-600 dark:text-emerald-400" : LABEL_CLS[level]
+                filledCount >= 5 ? "text-success" : LABEL_CLS[level]
               )}
             >
               {filledCount >= 5 ? "Muito forte" : label}
             </span>
             {showHint && hint && (
-              <span className="text-xs text-zinc-400 dark:text-zinc-500 text-right max-w-[60%]">
+              <span className="text-xs text-muted-foreground text-right max-w-[60%]">
                 {hint}
               </span>
             )}

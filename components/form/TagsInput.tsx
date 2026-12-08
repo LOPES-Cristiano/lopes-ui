@@ -92,20 +92,20 @@ const TAG_PALETTE: Record<TagColor, { pill: string; active: string }> = {
     active: "border-primary bg-primary text-primary-foreground",
   },
   success: {
-    pill: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300",
-    active: "border-emerald-600 bg-emerald-600 text-white",
+    pill: "border-success-border bg-success-soft text-success-soft-foreground",
+    active: "border-success bg-success text-success-foreground",
   },
   warning: {
-    pill: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300",
-    active: "border-amber-500 bg-amber-500 text-white",
+    pill: "border-warning-border bg-warning-soft text-warning-soft-foreground",
+    active: "border-warning bg-warning text-warning-foreground",
   },
   danger: {
     pill: "border-danger-border bg-danger-soft text-danger-soft-foreground",
     active: "border-danger bg-danger text-danger-foreground",
   },
   info: {
-    pill: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800/60 dark:bg-sky-950/50 dark:text-sky-300",
-    active: "border-sky-500 bg-sky-500 text-white",
+    pill: "border-info-border bg-info-soft text-info-soft-foreground",
+    active: "border-info bg-info text-info-foreground",
   },
   violet: {
     pill: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-800/60 dark:bg-violet-950/50 dark:text-violet-300",
@@ -164,10 +164,10 @@ export function CheckableTag({
         onChange?.(next);
       }}
       className={twMerge(
-        "inline-flex items-center rounded-lg border font-medium transition-[color,background-color,border-color,box-shadow,opacity] select-none cursor-pointer",
+        "inline-flex items-center rounded-[var(--radius-control)] border font-medium transition-[color,background-color,border-color,box-shadow,opacity] select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         szCls,
         isChecked
-          ? twMerge(palette.active, "shadow-2xs")
+          ? twMerge(palette.active, "shadow-[var(--shadow-control)]")
           : "border-border bg-surface text-muted-foreground hover:border-border-strong hover:bg-surface-hover",
         disabled && "opacity-45 cursor-not-allowed pointer-events-none",
         className
@@ -405,7 +405,7 @@ export default function TagsInput({
               e.stopPropagation();
               removeTagAt(idx);
             }}
-            className="rounded-sm p-0.5 opacity-70 hover:opacity-100 hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="rounded-sm p-0.5 opacity-70 hover:opacity-100 hover:bg-foreground/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <X aria-hidden="true" size={11} />
           </button>
@@ -489,7 +489,7 @@ export default function TagsInput({
           <div
             onClick={() => !effectiveDisabled && inputRef.current?.focus()}
             className={twMerge(
-              "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-xl border border-input-border bg-input px-2.5 py-1.5 transition-[color,background-color,border-color,box-shadow] cursor-text",
+              "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-[var(--radius-control)] border border-input-border bg-input px-2.5 py-1.5 transition-[color,background-color,border-color,box-shadow] cursor-text",
               focused && "border-ring ring-2 ring-ring/20",
               activeError && "border-danger ring-danger/20",
               effectiveDisabled && "opacity-55 cursor-not-allowed bg-surface-muted"
@@ -558,7 +558,7 @@ export default function TagsInput({
           </div>
 
           {focused && filteredSuggestions.length > 0 && !atLimit && (
-            <div className="absolute left-0 top-full z-40 mt-1.5 flex w-full flex-wrap items-center gap-1.5 rounded-xl border border-border bg-popover p-2.5 shadow-lg">
+            <div className="absolute left-0 top-full z-40 mt-1.5 flex w-full flex-wrap items-center gap-1.5 rounded-[var(--radius-card)] border border-border bg-popover text-popover-foreground p-2.5 shadow-[var(--shadow-floating)]">
               <span className="mr-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 <TagIcon size={11} /> Sugestões:
               </span>
@@ -570,7 +570,7 @@ export default function TagsInput({
                     e.preventDefault();
                     if (tryAddTags(sug)) setDraft("");
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-muted px-2 py-0.5 text-xs text-surface-foreground hover:border-primary hover:text-primary transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-surface-muted px-2 py-0.5 text-xs text-surface-foreground hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
                 >
                   <Plus size={10} />
                   <span>{sug}</span>

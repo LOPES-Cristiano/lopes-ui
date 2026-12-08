@@ -19,9 +19,9 @@ export type InputGroupProps = React.HTMLAttributes<HTMLDivElement> & {
 };
 
 const SIZE_CLS = {
-  sm: "h-8 text-xs rounded-md",
-  md: "h-10 text-sm rounded-lg",
-  lg: "h-12 text-base rounded-lg",
+  sm: "h-8 text-xs rounded-[var(--radius-control)]",
+  md: "h-10 text-sm rounded-[var(--radius-control)]",
+  lg: "h-12 text-base rounded-[var(--radius-control)]",
 } as const;
 
 export function InputGroup({
@@ -154,7 +154,7 @@ export function InputGroupButton({
       data-slot="input-group-button"
       data-component-id={componentId}
       className={cn(
-        "inline-flex shrink-0 self-stretch items-center justify-center gap-1.5 border-l border-border bg-surface-muted/80 px-3 text-xs font-semibold text-surface-foreground hover:text-foreground hover:bg-surface-hover transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none",
+        "inline-flex shrink-0 self-stretch items-center justify-center gap-1.5 border-l border-border bg-surface-muted/80 px-3 text-xs font-semibold text-surface-foreground hover:text-foreground hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
         className,
       )}
       {...props}
