@@ -39,35 +39,45 @@ export function createTerminalPreset(
   opts: PresetBaseOptions,
 ): IsometricPreset<{ typed?: boolean; delay?: number }> {
   const { id, x = 150, y = 36, z = BZ, tone = "brand", label, ariaLabel = "Terminal PDV" } = opts;
-  const lineWidths = [46, 32, 54, 24, 38];
+  const lineWidths = [44, 30, 50, 26];
 
   const parts: PartDef[] = [
-    { id: `${id}-body`, kind: "slab", tone: "ink", r: 8, bevel: 1.2, ariaLabel, enter: () => ({ h: 0 }) },
-    { id: `${id}-screen`, kind: "slab", tone: "screen", r: 3, steps: 4, label, labelSize: 10, enter: sinkTo(z) },
-    { id: `${id}-slot`, kind: "slab", tone: "mid", r: 2, steps: 3, bevel: 0.5, enter: sinkTo(z) },
+    { id: `${id}-body`, kind: "slab", tone: "ink", r: 8, bevel: 1.4, ariaLabel, enter: () => ({ h: 0 }) },
+    { id: `${id}-screen`, kind: "slab", tone: "screen", r: 3.5, steps: 4, bevel: 0.4, enter: sinkTo(z) },
+    {
+      id: `${id}-hdr`,
+      kind: "slab",
+      tone,
+      r: 1.5,
+      steps: 3,
+      label: label ?? "PDV",
+      labelSize: 7.5,
+      enter: () => ({ w: 0 }),
+    },
+    { id: `${id}-slot`, kind: "slab", tone: "mid", r: 2.5, steps: 3, bevel: 0.6, enter: sinkTo(z) },
     {
       id: `${id}-card`,
       kind: "slab",
       tone,
       r: 2,
       steps: 3,
-      bevel: 0.6,
+      bevel: 0.7,
       hatch: true,
       ariaLabel,
       enter: (p) => ({ z: p.z + 44 }),
     },
+    { id: `${id}-led`, kind: "cyl", tone: "ok", steps: 20, glow: true, enter: sinkTo(z) },
     ...lineWidths.map(
       (_, k): PartDef => ({
         id: `${id}-ln${k}`,
         kind: "slab",
-        tone: k === 4 ? "ok" : k % 2 ? "mid" : tone,
-        r: 0.8,
+        tone: k === 3 ? "ok" : k % 2 ? "mid" : "base",
+        r: 1,
         steps: 2,
         enter: () => ({ w: 0 }),
-        bias: 2,
       }),
     ),
-    { id: `${id}-cursor`, kind: "slab", tone: "ok", r: 0.5, steps: 2, blink: true, enter: () => ({ w: 0 }), bias: 2 },
+    { id: `${id}-cursor`, kind: "slab", tone: "ok", r: 0.6, steps: 2, blink: true, enter: () => ({ w: 0 }) },
   ];
 
   return {
@@ -76,37 +86,39 @@ export function createTerminalPreset(
     partIds: parts.map((p) => p.id),
     pose: ({ typed = true, delay = 0 } = {}) => {
       const g: Group = {
-        [`${id}-body`]: { x, y, w: 120, d: 98, z, h: 24, delay },
-        [`${id}-screen`]: { x: x + 10, y: y + 10, w: 74, d: 78, z: z + 24, h: 1.2, delay: delay + 70 },
-        [`${id}-slot`]: { x: x + 94, y: y + 14, w: 20, d: 44, z: z + 24, h: 3, delay: delay + 70 },
-        [`${id}-card`]: { x: x + 98, y: y + 22, w: 12, d: 28, z: z + 27, h: 16, delay: delay + (typed ? 0 : 220) },
+        [`${id}-body`]: { x, y, w: 120, d: 94, z, h: 20, delay },
+        [`${id}-screen`]: { x: x + 10, y: y + 10, w: 74, d: 74, z: z + 20, h: 1.4, delay: delay + 60 },
+        [`${id}-hdr`]: { x: x + 16, y: y + 15, w: 62, d: 13, z: z + 21.4, h: 0.9, delay: delay + 110 },
+        [`${id}-slot`]: { x: x + 92, y: y + 14, w: 20, d: 48, z: z + 20, h: 3.2, delay: delay + 70 },
+        [`${id}-card`]: { x: x + 96, y: y + 22, w: 12, d: 30, z: z + 23.2, h: 18, delay: delay + (typed ? 0 : 220) },
+        [`${id}-led`]: { x: x + 98, y: y + 72, w: 8, d: 8, z: z + 20, h: 2.4, g: 1, delay: delay + 180 },
       };
       lineWidths.forEach((w, k) => {
         g[`${id}-ln${k}`] = {
           x: x + 17,
-          y: y + 19 + k * 14,
+          y: y + 35 + k * 11,
           w,
-          d: 5,
-          z: z + 25.2,
+          d: 4.5,
+          z: z + 21.4,
           h: 0.9,
-          delay: delay + (typed ? 0 : 420 + k * 95),
+          delay: delay + (typed ? 0 : 340 + k * 85),
         };
       });
       g[`${id}-cursor`] = {
-        x: x + 17 + lineWidths[4]! + 4,
-        y: y + 19 + 4 * 14,
-        w: 3,
-        d: 5,
-        z: z + 25.2,
+        x: x + 17 + lineWidths[3]! + 4,
+        y: y + 35 + 3 * 11,
+        w: 3.5,
+        d: 4.5,
+        z: z + 21.4,
         h: 0.9,
-        delay: delay + (typed ? 0 : 900),
+        delay: delay + (typed ? 0 : 720),
       };
       return g;
     },
   };
 }
 
-/* ── 2. Servidor / Rack (Cloud / SEFAZ) ───────────────────────────────────── */
+/* ── 2. Servidor / Rack Modular (Cloud / SEFAZ) ───────────────────────────── */
 
 export function createServerRackPreset(
   opts: PresetBaseOptions,
@@ -114,23 +126,33 @@ export function createServerRackPreset(
   const { id, x = 30, y = 32, z = BZ, tone = "mid", label = "SRV", ariaLabel = "Servidor" } = opts;
 
   const parts: PartDef[] = [
+    { id: `${id}-chassis`, kind: "slab", tone: "ink", r: 6, bevel: 1, ariaLabel, enter: () => ({ h: 0 }) },
+    { id: `${id}-blade1`, kind: "slab", tone: "base", r: 5, bevel: 0.9, ariaLabel, enter: (p) => ({ z: p.z + 24 }) },
     {
-      id: `${id}-chassis`,
+      id: `${id}-blade2`,
       kind: "slab",
       tone,
-      r: 6,
-      bevel: 1.2,
+      r: 5,
+      bevel: 1.1,
       label,
-      labelSize: 9,
-      dots: { cols: 4, rows: 1, gap: 11, glow: true },
+      labelSize: 9.5,
       ariaLabel,
-      enter: () => ({ h: 0 }),
+      enter: (p) => ({ z: p.z + 32 }),
     },
-    ...[0, 1, 2, 3].map(
+    {
+      id: `${id}-vent`,
+      kind: "slab",
+      tone: "screen",
+      r: 1.5,
+      steps: 3,
+      dots: { cols: 4, rows: 1, gap: 11, glow: true },
+      enter: sinkTo(z),
+    },
+    ...[0, 1].map(
       (k): PartDef => ({
         id: `${id}-lamp${k}`,
         kind: "cyl",
-        tone: "base",
+        tone: "ok",
         steps: 24,
         bevel: 0.5,
         knurl: 14,
@@ -141,35 +163,18 @@ export function createServerRackPreset(
     ),
   ];
 
-  const lampOffsets: Array<[number, number]> = [
-    [20, 20],
-    [56, 20],
-    [20, 56],
-    [56, 56],
-  ];
-
   return {
     id,
     parts,
     partIds: parts.map((p) => p.id),
-    pose: ({ active = true, delay = 0 } = {}) => {
-      const g: Group = {
-        [`${id}-chassis`]: { x, y, w: 76, d: 76, z, h: 54, delay },
-      };
-      lampOffsets.forEach(([ox, oy], k) => {
-        g[`${id}-lamp${k}`] = {
-          x: x + ox - 8,
-          y: y + oy - 8,
-          w: 16,
-          d: 16,
-          z: z + 54,
-          h: 5,
-          g: active ? 1 : 0,
-          delays: { g: delay + 360 + k * 140 },
-        };
-      });
-      return g;
-    },
+    pose: ({ active = true, delay = 0 } = {}) => ({
+      [`${id}-chassis`]: { x, y, w: 80, d: 80, z, h: 16, delay },
+      [`${id}-blade1`]: { x: x + 1, y: y + 1, w: 78, d: 78, z: z + 18, h: 16, delay: delay + 70 },
+      [`${id}-blade2`]: { x: x + 1, y: y + 1, w: 78, d: 78, z: z + 36, h: 16, delay: delay + 140 },
+      [`${id}-vent`]: { x: x + 14, y: y + 58, w: 52, d: 12, z: z + 52, h: 1.4, delay: delay + 210 },
+      [`${id}-lamp0`]: { x: x + 14, y: y + 12, w: 13, d: 13, z: z + 52, h: 4.5, g: active ? 1 : 0, delays: { g: delay + 320 } },
+      [`${id}-lamp1`]: { x: x + 53, y: y + 12, w: 13, d: 13, z: z + 52, h: 4.5, g: active ? 1 : 0, delays: { g: delay + 460 } },
+    }),
   };
 }
 
@@ -181,29 +186,31 @@ export function createPalletBoxesPreset(
   const { id, x = 24, y = 26, z = BZ, tone = "brand", label = "CD", ariaLabel = "Palete de Estoque" } = opts;
 
   const boxes = [
-    { k: 0, ox: 8, oy: 8, oz: 7, h: 20, t: "mid" as PartTone },
-    { k: 1, ox: 40, oy: 8, oz: 7, h: 20, t: "mid" as PartTone },
-    { k: 2, ox: 8, oy: 40, oz: 7, h: 20, t: "mid" as PartTone },
-    { k: 3, ox: 40, oy: 40, oz: 7, h: 20, t: "mid" as PartTone },
-    { k: 4, ox: 8, oy: 8, oz: 28, h: 18, t: "warn" as PartTone },
-    { k: 5, ox: 40, oy: 40, oz: 28, h: 18, t: tone },
+    { k: 0, ox: 8, oy: 8, oz: 10, h: 20, t: "base" as PartTone },
+    { k: 1, ox: 44, oy: 8, oz: 10, h: 20, t: "mid" as PartTone },
+    { k: 2, ox: 8, oy: 44, oz: 10, h: 20, t: "mid" as PartTone },
+    { k: 3, ox: 44, oy: 44, oz: 10, h: 20, t: "base" as PartTone },
+    { k: 4, ox: 8, oy: 8, oz: 31, h: 18, t: "warn" as PartTone },
+    { k: 5, ox: 44, oy: 44, oz: 31, h: 18, t: tone },
   ];
 
   const parts: PartDef[] = [
-    { id: `${id}-pallet`, kind: "slab", tone: "base", r: 4, bevel: 0.8, ariaLabel, enter: () => ({ h: 0 }) },
+    { id: `${id}-slat0`, kind: "slab", tone: "ink", r: 1.5, bevel: 0.4, enter: () => ({ h: 0 }) },
+    { id: `${id}-slat1`, kind: "slab", tone: "ink", r: 1.5, bevel: 0.4, enter: () => ({ h: 0 }) },
+    { id: `${id}-pallet`, kind: "slab", tone: "mid", r: 4, bevel: 0.9, ariaLabel, enter: () => ({ h: 0 }) },
     ...boxes.map(
       (b): PartDef => ({
         id: `${id}-box${b.k}`,
         kind: "slab",
         tone: b.t,
-        r: 2,
-        steps: 3,
-        bevel: 0.6,
+        r: 2.5,
+        steps: 4,
+        bevel: 0.7,
         hatch: b.k === 5,
         label: b.k === 5 ? label : undefined,
-        labelSize: 7.5,
+        labelSize: 8.5,
         ariaLabel,
-        enter: (p) => ({ z: p.z + 32 }),
+        enter: (p) => ({ z: p.z + 34 }),
       }),
     ),
   ];
@@ -214,17 +221,19 @@ export function createPalletBoxesPreset(
     partIds: parts.map((p) => p.id),
     pose: ({ dispatched = true, delay = 0 } = {}) => {
       const g: Group = {
-        [`${id}-pallet`]: { x, y, w: 74, d: 74, z, h: 7, delay },
+        [`${id}-slat0`]: { x: x + 8, y: y + 6, w: 12, d: 70, z, h: 4, delay },
+        [`${id}-slat1`]: { x: x + 62, y: y + 6, w: 12, d: 70, z, h: 4, delay },
+        [`${id}-pallet`]: { x, y, w: 82, d: 82, z: z + 4, h: 6, delay: delay + 30 },
       };
       boxes.forEach((b, idx) => {
         g[`${id}-box${b.k}`] = {
           x: x + b.ox,
           y: y + b.oy,
-          w: 26,
-          d: 26,
-          z: z + b.oz + (b.k === 5 && dispatched ? 22 : 0),
+          w: 30,
+          d: 30,
+          z: z + b.oz + (b.k === 5 && dispatched ? 18 : 0),
           h: b.h,
-          delay: delay + (b.k === 5 && dispatched ? 360 : 60 + idx * 45),
+          delay: delay + (b.k === 5 && dispatched ? 340 : 60 + idx * 45),
         };
       });
       return g;
@@ -232,7 +241,7 @@ export function createPalletBoxesPreset(
   };
 }
 
-/* ── 4. Banco de Dados 3D (3 discos empilhados) ───────────────────────────── */
+/* ── 4. Banco de Dados 3D (3 discos + anéis separadores) ──────────────────── */
 
 export function createDatabasePreset(
   opts: PresetBaseOptions,
@@ -240,21 +249,22 @@ export function createDatabasePreset(
   const { id, x = 44, y = 44, z = BZ, tone = "brand", label = "DB", ariaLabel = "Banco de Dados" } = opts;
 
   const parts: PartDef[] = [
-    ...[0, 1, 2].map(
-      (k): PartDef => ({
-        id: `${id}-disk${k}`,
-        kind: "cyl",
-        tone: k === 2 ? tone : "mid",
-        steps: 36,
-        bevel: 0.8,
-        knurl: 24,
-        hatch: k === 1,
-        label: k === 2 ? label : undefined,
-        labelSize: 10,
-        ariaLabel,
-        enter: (p) => ({ z: p.z + 40 }),
-      }),
-    ),
+    { id: `${id}-disk0`, kind: "cyl", tone: "mid", steps: 36, bevel: 0.8, knurl: 24, ariaLabel, enter: (p) => ({ z: p.z + 36 }) },
+    { id: `${id}-ring0`, kind: "cyl", tone: "ink", steps: 32, enter: sinkTo(z) },
+    { id: `${id}-disk1`, kind: "cyl", tone: "base", steps: 36, bevel: 0.8, knurl: 24, hatch: true, ariaLabel, enter: (p) => ({ z: p.z + 42 }) },
+    { id: `${id}-ring1`, kind: "cyl", tone: "ink", steps: 32, enter: sinkTo(z) },
+    {
+      id: `${id}-disk2`,
+      kind: "cyl",
+      tone,
+      steps: 36,
+      bevel: 0.9,
+      knurl: 24,
+      label,
+      labelSize: 10.5,
+      ariaLabel,
+      enter: (p) => ({ z: p.z + 48 }),
+    },
     { id: `${id}-led`, kind: "cyl", tone: "ok", steps: 20, bevel: 0.3, glow: true, enter: sinkTo(z) },
   ];
 
@@ -263,10 +273,12 @@ export function createDatabasePreset(
     parts,
     partIds: parts.map((p) => p.id),
     pose: ({ active = true, delay = 0 } = {}) => ({
-      [`${id}-disk0`]: { x, y, w: 58, d: 58, z, h: 14, delay },
-      [`${id}-disk1`]: { x, y, w: 58, d: 58, z: z + 16, h: 14, delay: delay + 90 },
-      [`${id}-disk2`]: { x, y, w: 58, d: 58, z: z + 32, h: 14, delay: delay + 180 },
-      [`${id}-led`]: { x: x + 44, y: y + 44, w: 10, d: 10, z: z + 46, h: 3, g: active ? 1 : 0, delay: delay + 280 },
+      [`${id}-disk0`]: { x, y, w: 64, d: 64, z, h: 13, delay },
+      [`${id}-ring0`]: { x: x + 4, y: y + 4, w: 56, d: 56, z: z + 13, h: 3.5, delay: delay + 60 },
+      [`${id}-disk1`]: { x, y, w: 64, d: 64, z: z + 16.5, h: 13, delay: delay + 110 },
+      [`${id}-ring1`]: { x: x + 4, y: y + 4, w: 56, d: 56, z: z + 29.5, h: 3.5, delay: delay + 160 },
+      [`${id}-disk2`]: { x, y, w: 64, d: 64, z: z + 33, h: 13, delay: delay + 210 },
+      [`${id}-led`]: { x: x + 46, y: y + 46, w: 10, d: 10, z: z + 46, h: 3.2, g: active ? 1 : 0, delay: delay + 310 },
     }),
   };
 }
@@ -290,16 +302,16 @@ export function createCoinStackPreset(
   const parts: PartDef[] = Array.from({ length: maxCount }, (_, k) => ({
     id: `${id}-coin${k}`,
     kind: "cyl",
-    tone: k === maxCount - 1 ? "ok" : tone,
+    tone: k === maxCount - 1 ? "ok" : k % 2 === 1 ? "mid" : tone,
     steps: 40,
-    bevel: 0.8,
+    bevel: 0.9,
     knurl: 28,
-    hatch: k % 2 === 1,
+    hatch: k % 2 === 0 && k < maxCount - 1,
     label: k === maxCount - 1 ? label : undefined,
-    labelSize: 11,
+    labelSize: 11.5,
     ariaLabel,
     spring: BOUNCY,
-    enter: (p) => ({ z: p.z + 80 }),
+    enter: (p) => ({ z: p.z + 76 }),
   }));
 
   return {
@@ -313,11 +325,11 @@ export function createCoinStackPreset(
         g[`${id}-coin${k}`] = {
           x,
           y,
-          w: 46,
-          d: 46,
-          z: z + k * 7,
-          h: 6.2,
-          delay: delay + 80 + k * 105,
+          w: 52,
+          d: 52,
+          z: z + k * 7.5,
+          h: 6.5,
+          delay: delay + 70 + k * 95,
         };
       }
       return g;
@@ -333,28 +345,30 @@ export function createCertificatePreset(
   const { id, x = 160, y = 66, z = BZ, tone = "brand", ariaLabel = "Certificado / DRE" } = opts;
 
   const parts: PartDef[] = [
-    { id: `${id}-stand`, kind: "slab", tone: "base", r: 4, bevel: 0.8, ariaLabel, enter: () => ({ h: 0 }) },
+    { id: `${id}-stand`, kind: "slab", tone: "base", r: 5, bevel: 1, ariaLabel, enter: () => ({ h: 0 }) },
     {
       id: `${id}-plate`,
       kind: "slab",
       tone,
-      r: 1.2,
-      steps: 3,
-      bevel: 0.6,
+      r: 2,
+      steps: 4,
+      bevel: 0.7,
       hatch: true,
       ariaLabel,
       enter: (p) => ({ h: 0, z: p.z }),
     },
+    { id: `${id}-cap`, kind: "slab", tone: "ink", r: 1.5, steps: 3, bevel: 0.5, enter: (p) => ({ z: p.z + 24 }) },
     {
       id: `${id}-seal`,
       kind: "cyl",
       tone: "ok",
       steps: 28,
-      bevel: 0.5,
-      knurl: 16,
+      bevel: 0.6,
+      knurl: 18,
+      glow: true,
       spring: BOUNCY,
       ariaLabel,
-      enter: (p) => ({ z: p.z + 40 }),
+      enter: (p) => ({ z: p.z + 44 }),
     },
   ];
 
@@ -364,11 +378,12 @@ export function createCertificatePreset(
     partIds: parts.map((p) => p.id),
     pose: ({ sealed = true, delay = 0 } = {}) => {
       const g: Group = {
-        [`${id}-stand`]: { x, y, w: 98, d: 36, z, h: 8, delay },
-        [`${id}-plate`]: { x: x + 10, y: y + 14, w: 78, d: 5, z: z + 8, h: 68, delay: delay + 140 },
+        [`${id}-stand`]: { x, y, w: 106, d: 44, z, h: 8, delay },
+        [`${id}-plate`]: { x: x + 12, y: y + 10, w: 82, d: 6, z: z + 8, h: 60, delay: delay + 120 },
+        [`${id}-cap`]: { x: x + 12, y: y + 10, w: 82, d: 6, z: z + 68, h: 5, delay: delay + 210 },
       };
       if (sealed) {
-        g[`${id}-seal`] = { x: x + 76, y: y + 20, w: 14, d: 14, z: z + 8, h: 4.5, delay: delay + 520 };
+        g[`${id}-seal`] = { x: x + 76, y: y + 21, w: 17, d: 17, z: z + 8, h: 5, g: 0.5, delay: delay + 420 };
       }
       return g;
     },
@@ -383,15 +398,16 @@ export function createCardReaderPreset(
   const { id, x = 90, y = 46, z = BZ, tone = "brand", label = "PIX", ariaLabel = "Terminal de Pagamento" } = opts;
 
   const parts: PartDef[] = [
-    { id: `${id}-body`, kind: "slab", tone: "ink", r: 6, bevel: 1, ariaLabel, enter: () => ({ h: 0 }) },
-    { id: `${id}-screen`, kind: "slab", tone: "screen", r: 2.5, steps: 4, label, labelSize: 8.5, enter: sinkTo(z) },
+    { id: `${id}-body`, kind: "slab", tone: "ink", r: 7, bevel: 1.2, ariaLabel, enter: () => ({ h: 0 }) },
+    { id: `${id}-screen`, kind: "slab", tone: "screen", r: 3, steps: 4, label, labelSize: 9.5, enter: sinkTo(z) },
     {
       id: `${id}-keypad`,
       kind: "slab",
       tone: "mid",
-      r: 2,
+      r: 2.5,
       steps: 3,
-      dots: { cols: 3, rows: 3, gap: 9 },
+      bevel: 0.5,
+      dots: { cols: 3, rows: 3, gap: 10 },
       enter: sinkTo(z),
     },
     {
@@ -400,9 +416,9 @@ export function createCardReaderPreset(
       tone,
       r: 2,
       steps: 3,
-      bevel: 0.5,
+      bevel: 0.6,
       hatch: true,
-      enter: (p) => ({ y: p.y - 26 }),
+      enter: (p) => ({ y: p.y - 24 }),
     },
     { id: `${id}-led`, kind: "cyl", tone: "ok", steps: 20, glow: true, enter: sinkTo(z) },
   ];
@@ -412,11 +428,11 @@ export function createCardReaderPreset(
     parts,
     partIds: parts.map((p) => p.id),
     pose: ({ approved = true, delay = 0 } = {}) => ({
-      [`${id}-body`]: { x, y, w: 58, d: 92, z, h: 16, delay },
-      [`${id}-screen`]: { x: x + 8, y: y + 10, w: 42, d: 30, z: z + 16, h: 1.2, delay: delay + 80 },
-      [`${id}-keypad`]: { x: x + 8, y: y + 46, w: 42, d: 36, z: z + 16, h: 1.8, delay: delay + 140 },
-      [`${id}-chip`]: { x: x + 13, y: y - 16, w: 32, d: 24, z: z + 6, h: 2.2, delay: delay + 260 },
-      [`${id}-led`]: { x: x + 44, y: y + 4, w: 7, d: 7, z: z + 16, h: 2, g: approved ? 1 : 0, delay: delay + 380 },
+      [`${id}-body`]: { x, y, w: 64, d: 98, z, h: 15, delay },
+      [`${id}-screen`]: { x: x + 8, y: y + 11, w: 48, d: 31, z: z + 15, h: 1.4, delay: delay + 80 },
+      [`${id}-keypad`]: { x: x + 8, y: y + 48, w: 48, d: 40, z: z + 15, h: 2, delay: delay + 140 },
+      [`${id}-chip`]: { x: x + 14, y: y - 16, w: 36, d: 20, z: z + 6, h: 2.4, delay: delay + 240 },
+      [`${id}-led`]: { x: x + 48, y: y + 4, w: 7, d: 7, z: z + 15, h: 2.2, g: approved ? 1 : 0, delay: delay + 340 },
     }),
   };
 }
@@ -429,22 +445,33 @@ export function createTruckPreset(
   const { id, x = 66, y = 64, z = BZ, tone = "brand", label = "ROTA", ariaLabel = "Caminhão de Entrega" } = opts;
 
   const parts: PartDef[] = [
-    { id: `${id}-chassis`, kind: "slab", tone: "ink", r: 3, bevel: 0.6, ariaLabel, enter: () => ({ h: 0 }) },
+    ...[0, 1, 2, 3].map(
+      (k): PartDef => ({
+        id: `${id}-wheel${k}`,
+        kind: "cyl",
+        tone: "ink",
+        steps: 22,
+        knurl: 12,
+        enter: sinkTo(z),
+      }),
+    ),
+    { id: `${id}-chassis`, kind: "slab", tone: "ink", r: 3.5, bevel: 0.7, ariaLabel, enter: () => ({ h: 0 }) },
     {
       id: `${id}-cargo`,
       kind: "slab",
       tone,
-      r: 3,
+      r: 3.5,
       steps: 4,
-      bevel: 0.9,
+      bevel: 1,
       hatch: true,
       label,
       labelSize: 11,
       ariaLabel,
       enter: (p) => ({ z: p.z + 26 }),
     },
-    { id: `${id}-cab`, kind: "slab", tone: "base", r: 4, steps: 4, bevel: 0.8, ariaLabel, enter: () => ({ h: 0 }) },
+    { id: `${id}-cab`, kind: "slab", tone: "base", r: 4.5, steps: 4, bevel: 0.9, ariaLabel, enter: () => ({ h: 0 }) },
     { id: `${id}-windshield`, kind: "slab", tone: "screen", r: 1.5, steps: 3, enter: sinkTo(z) },
+    { id: `${id}-bumper`, kind: "slab", tone: "mid", r: 1.5, steps: 3, bevel: 0.4, enter: sinkTo(z) },
     { id: `${id}-beacon`, kind: "cyl", tone: "ok", steps: 20, glow: true, enter: sinkTo(z) },
   ];
 
@@ -453,13 +480,18 @@ export function createTruckPreset(
     parts,
     partIds: parts.map((p) => p.id),
     pose: ({ moving = false, delay = 0 } = {}) => {
-      const dx = moving ? 26 : 0;
+      const dx = moving ? 22 : 0;
       return {
-        [`${id}-chassis`]: { x: x + dx, y, w: 138, d: 54, z, h: 7, delay },
-        [`${id}-cargo`]: { x: x + dx, y: y + 2, w: 92, d: 50, z: z + 7, h: 42, delay: delay + 90 },
-        [`${id}-cab`]: { x: x + dx + 96, y: y + 4, w: 40, d: 46, z: z + 7, h: 30, delay: delay + 140 },
-        [`${id}-windshield`]: { x: x + dx + 124, y: y + 9, w: 13, d: 36, z: z + 23, h: 11, delay: delay + 200 },
-        [`${id}-beacon`]: { x: x + dx + 106, y: y + 22, w: 10, d: 10, z: z + 37, h: 4, g: 1, delay: delay + 320 },
+        [`${id}-wheel0`]: { x: x + dx + 18, y: y + 2, w: 15, d: 15, z, h: 6.5, delay },
+        [`${id}-wheel1`]: { x: x + dx + 106, y: y + 2, w: 15, d: 15, z, h: 6.5, delay },
+        [`${id}-wheel2`]: { x: x + dx + 18, y: y + 37, w: 15, d: 15, z, h: 6.5, delay },
+        [`${id}-wheel3`]: { x: x + dx + 106, y: y + 37, w: 15, d: 15, z, h: 6.5, delay },
+        [`${id}-chassis`]: { x: x + dx, y, w: 140, d: 54, z: z + 6.5, h: 5.5, delay: delay + 30 },
+        [`${id}-cargo`]: { x: x + dx, y: y + 2, w: 92, d: 50, z: z + 12, h: 42, delay: delay + 90 },
+        [`${id}-cab`]: { x: x + dx + 96, y: y + 4, w: 40, d: 46, z: z + 12, h: 32, delay: delay + 140 },
+        [`${id}-windshield`]: { x: x + dx + 136, y: y + 9, w: 3.5, d: 36, z: z + 26, h: 13, delay: delay + 200 },
+        [`${id}-bumper`]: { x: x + dx + 136, y: y + 4, w: 4, d: 46, z: z + 12, h: 5, delay: delay + 200 },
+        [`${id}-beacon`]: { x: x + dx + 111, y: y + 22, w: 10, d: 10, z: z + 44, h: 4.5, g: 1, delay: delay + 300 },
       };
     },
   };
