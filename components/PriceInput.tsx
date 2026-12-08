@@ -4,6 +4,13 @@ import React, { useCallback, useId, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { clsx } from "clsx";
 import FieldWrapper, { type FieldWrapperProps } from "./form/FieldWrapper";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./primitives/select";
 import { useAccessControl } from "./useAccessControl";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -173,22 +180,31 @@ export default function PriceInput({
 
   const currencySelector =
     currencies && currencies.length > 0 ? (
-      <select
-        aria-label="Selecionar moeda"
+      <Select
         disabled={effectiveDisabled || readOnly}
         value={activeCurrency}
-        onChange={(e) => {
-          setInternalCurrency(e.target.value);
-          onCurrencyChange?.(e.target.value);
+        onValueChange={(nextCode) => {
+          setInternalCurrency(nextCode);
+          onCurrencyChange?.(nextCode);
         }}
-        className="h-full border-l border-border bg-surface-muted/60 px-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 disabled:cursor-not-allowed cursor-pointer rounded-r-[var(--radius-control)]"
       >
-        {currencies.map((c) => (
-          <option key={c.code} value={c.code}>
-            {c.label ?? c.code}
-          </option>
-        ))}
-      </select>
+        <SelectTrigger
+          aria-label="Selecionar moeda"
+          className="h-full w-auto shrink-0 gap-1.5 rounded-none rounded-r-[var(--radius-control)] border-0 border-l border-border bg-surface-muted/60 px-2.5 text-xs font-semibold text-muted-foreground shadow-none hover:bg-surface-hover hover:text-foreground focus-visible:ring-inset"
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent
+          align="end"
+          className="min-w-[96px] rounded-[var(--radius-overlay)] border border-border bg-popover text-xs shadow-[var(--shadow-floating)]"
+        >
+          {currencies.map((c) => (
+            <SelectItem key={c.code} value={c.code} className="text-xs font-medium">
+              {c.label ?? c.code}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     ) : null;
 
   const inputElement = isContained ? (

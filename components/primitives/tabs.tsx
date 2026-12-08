@@ -129,7 +129,7 @@ const TabsList = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
         data-slot="tabs-list"
         onKeyDown={handleKeyDown}
         className={cn(
-          'inline-flex max-w-full overflow-x-auto no-scrollbar h-auto min-h-10 items-center justify-start sm:justify-center rounded-[var(--radius-card)] bg-muted p-1 text-muted-foreground',
+          'inline-flex max-w-full overflow-x-auto no-scrollbar h-auto min-h-10 items-center justify-start rounded-[var(--radius-card)] bg-muted p-1 text-muted-foreground',
           className
         )}
         {...props}

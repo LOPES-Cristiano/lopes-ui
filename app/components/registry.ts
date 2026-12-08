@@ -249,3 +249,41 @@ export function getComponentBySlug(slug: string) {
     next: index < SORTED_REGISTRY.length - 1 ? SORTED_REGISTRY[index + 1] : null,
   };
 }
+
+const FEED_DEMO_PAGES = new Set([
+  "actions",
+  "animation",
+  "communication",
+  "data",
+  "display",
+  "enterprise",
+  "forms",
+  "navigation",
+]);
+
+/** Mapa href (com âncora) -> primeiro slug A–Z que renderiza aquela demonstração no feed. */
+const FEED_OWNER_BY_HREF = new Map<string, string>();
+for (const entry of SORTED_REGISTRY) {
+  const [path, anchor] = entry.href.split("#");
+  const page = path.split("/").filter(Boolean).pop() ?? "";
+  if (anchor && FEED_DEMO_PAGES.has(page) && !FEED_OWNER_BY_HREF.has(entry.href)) {
+    FEED_OWNER_BY_HREF.set(entry.href, slugify(entry.name));
+  }
+}
+
+/**
+ * URL canônica para ir direto à demonstração real do componente (sem passar por seções vazias):
+ * - Componentes com demonstração no feed (própria ou compartilhada) -> `/components#<ownerSlug>`
+ * - Componentes sem seção dedicada no feed -> `entry.href` (página da categoria/subpath)
+ */
+export function getComponentMenuHref(entry: ComponentEntry): string {
+  const ownerSlug = FEED_OWNER_BY_HREF.get(entry.href);
+  return ownerSlug ? `/components#${ownerSlug}` : entry.href;
+}
+
+/** Resolve qualquer slug (incluindo aliases compartilhados) para o slug dono no feed, ou null. */
+export function resolveFeedOwnerSlug(slug: string): string | null {
+  const entry = SORTED_REGISTRY.find((c) => slugify(c.name) === slug);
+  if (!entry) return null;
+  return FEED_OWNER_BY_HREF.get(entry.href) ?? null;
+}

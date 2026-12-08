@@ -41,7 +41,7 @@ export default function DataTable<T = Record<string, unknown>>({
   expandColumnWidth,
   actions,
   actionsDisplay = 'menu',
-  maxInlineActions = 4,
+  maxInlineActions,
   selectable = false,
   selectedKeys: controlledSelectedKeys,
   onRowSelect,

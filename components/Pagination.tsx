@@ -4,6 +4,13 @@ import React, { useId, useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, MoreHorizontal } from "lucide-react";
 import { cn } from "../utils/cn";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./primitives/select";
 
 export type PaginationProps = {
   /** 1-based current page */
@@ -116,21 +123,28 @@ export default function Pagination({
         )}
 
         {onPageSizeChange && pageSizeOptions && pageSizeOptions.length > 0 && (
-          <label className="inline-flex items-center gap-1.5">
+          <div className="inline-flex items-center gap-1.5">
             <span>Por página:</span>
-            <select
-              value={pageSize}
+            <Select
+              value={String(pageSize)}
               disabled={disabled}
-              onChange={(e) => onPageSizeChange(Number(e.target.value))}
-              className="h-8 rounded-[var(--radius-control)] border border-border bg-surface px-2 text-xs font-medium text-foreground cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/40 transition-[border-color,box-shadow]"
+              onValueChange={(val) => onPageSizeChange(Number(val))}
             >
-              {pageSizeOptions.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-          </label>
+              <SelectTrigger
+                aria-label="Itens por página"
+                className="h-8 w-[72px] rounded-[var(--radius-control)] border border-border bg-surface px-2.5 text-xs font-medium text-foreground shadow-[var(--shadow-control)]"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="min-w-[72px] rounded-[var(--radius-overlay)] border border-border bg-popover text-xs shadow-[var(--shadow-floating)]">
+                {pageSizeOptions.map((opt) => (
+                  <SelectItem key={opt} value={String(opt)} className="text-xs">
+                    {opt}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         )}
       </div>
 

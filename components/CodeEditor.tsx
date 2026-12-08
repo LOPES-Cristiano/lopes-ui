@@ -27,6 +27,13 @@ import Button from './Button';
 import toast from './Toast';
 import { cn } from '../utils/cn';
 import { useAccessControl } from './useAccessControl';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from './primitives/select';
 
 export type CodeEditorLanguage =
   | 'json'
@@ -1032,22 +1039,33 @@ export default function CodeEditor({
             </span>
 
             {allowLanguageChange ? (
-              <select
-                aria-label="Selecionar linguagem"
+              <Select
                 value={language}
-                onChange={(e) => {
-                  const nextLang = e.target.value as CodeEditorLanguage;
+                onValueChange={(next) => {
+                  const nextLang = next as CodeEditorLanguage;
                   setInternalLang(nextLang);
                   onLanguageChange?.(nextLang);
                 }}
-                className="h-6 rounded-[var(--radius-control)] px-1.5 text-[10px] font-mono font-semibold uppercase border bg-surface-muted text-muted-foreground border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
+                disabled={effectiveDisabled}
               >
-                {ALL_LANGUAGES.map((l) => (
-                  <option key={l.value} value={l.value}>
-                    {l.label}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger
+                  aria-label="Selecionar linguagem"
+                  className="h-7 w-auto min-w-[96px] gap-1.5 rounded-[var(--radius-control)] border-border bg-surface-muted px-2 py-0 text-[11px] font-mono font-semibold uppercase text-foreground shadow-none"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className={cn(forceDark && 'dark', isFullscreen && 'z-[12050]')}>
+                  {ALL_LANGUAGES.map((l) => (
+                    <SelectItem
+                      key={l.value}
+                      value={l.value}
+                      className="py-1.5 text-xs font-mono"
+                    >
+                      {l.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             ) : (
               <span className="inline-flex items-center px-1.5 py-0.5 rounded-[var(--radius-control)] text-[10px] font-mono font-medium uppercase border bg-surface-muted text-muted-foreground border-border">
                 {language}

@@ -18,7 +18,7 @@ import {
 } from "react";
 import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink } from "lucide-react";
 import { HASH_EVENT } from "@/app/_components/AppSidebar";
-import { slugify, type ComponentEntry } from "./registry";
+import { resolveFeedOwnerSlug, slugify, type ComponentEntry } from "./registry";
 
 const DEFAULT_HEIGHT = 480;
 /** Demos ficam montadas quando estão a até 1 viewport (acima) e 2 viewports (abaixo) da tela. */
@@ -180,25 +180,43 @@ function ImportPill({ name }: { name: string }) {
 type Item = {
   entry: ComponentEntry;
   slug: string;
-  /** categoria da showcase (ex.: "actions") ou null */
-  page: string | null;
-  /** rota da página antiga (para o link "abrir em página inteira") */
+  /** categoria da showcase (ex.: "actions") */
+  page: string;
+  /** rota da página da categoria */
   path: string;
-  anchor: string | null;
-  /** slug do componente que mostra a demonstração (o primeiro, em ordem A–Z, a usar a mesma seção) */
-  ownerSlug: string | null;
+  anchor: string;
+  /** nomes de outros componentes que compartilham esta mesma seção de demonstração */
+  aliases: string[];
 };
 
 function buildItems(entries: ComponentEntry[]): Item[] {
-  const ownerByHref = new Map<string, string>();
-  return entries.map((entry) => {
+  const byHref = new Map<string, Item>();
+  const result: Item[] = [];
+
+  for (const entry of entries) {
     const [path, anchor] = entry.href.split("#");
-    const slug = slugify(entry.name);
-    const page = path.split("/").filter(Boolean).pop() ?? null;
-    if (!anchor) return { entry, slug, page, path, anchor: null, ownerSlug: null };
-    if (!ownerByHref.has(entry.href)) ownerByHref.set(entry.href, slug);
-    return { entry, slug, page, path, anchor, ownerSlug: ownerByHref.get(entry.href) ?? slug };
-  });
+    const page = path.split("/").filter(Boolean).pop() ?? "";
+    if (!anchor || !CATEGORY_LOADERS[page]) continue;
+
+    const existing = byHref.get(entry.href);
+    if (existing) {
+      existing.aliases.push(entry.name);
+      continue;
+    }
+
+    const item: Item = {
+      entry,
+      slug: slugify(entry.name),
+      page,
+      path,
+      anchor,
+      aliases: [],
+    };
+    byHref.set(entry.href, item);
+    result.push(item);
+  }
+
+  return result;
 }
 
 export default function ComponentsFeed({ entries }: { entries: ComponentEntry[] }) {
@@ -212,7 +230,6 @@ export default function ComponentsFeed({ entries }: { entries: ComponentEntry[] 
 function Feed({ entries }: { entries: ComponentEntry[] }) {
   const store = useContext(DemosContext);
   const items = useMemo(() => buildItems(entries), [entries]);
-  const nameBySlug = useMemo(() => new Map(items.map((i) => [i.slug, i.entry.name])), [items]);
   const pageBySlug = useMemo(
     () => new Map(items.map((i) => [i.slug, i.page])),
     [items],
@@ -251,7 +268,8 @@ function Feed({ entries }: { entries: ComponentEntry[] }) {
 
   const scrollToSlug = useCallback(
     (slug: string, smooth = true) => {
-      const index = items.findIndex((i) => i.slug === slug);
+      const targetSlug = resolveFeedOwnerSlug(slug) ?? slug;
+      const index = items.findIndex((i) => i.slug === targetSlug);
       if (index >= 0) scrollToIndex(index, smooth);
     },
     [items, scrollToIndex],
@@ -472,9 +490,8 @@ function Feed({ entries }: { entries: ComponentEntry[] }) {
 
         <div className="w-full px-4 sm:px-6 lg:px-10">
           {items.map((item, index) => {
-            const { entry, slug, page, path, anchor, ownerSlug } = item;
-            const isOwner = ownerSlug === slug;
-            const showDemo = !!anchor && !!page && isOwner && mountedSet.has(slug);
+            const { entry, slug, page, anchor, aliases } = item;
+            const showDemo = mountedSet.has(slug);
             const height = heights[slug] ?? DEFAULT_HEIGHT;
             return (
               <article
@@ -488,12 +505,19 @@ function Feed({ entries }: { entries: ComponentEntry[] }) {
                 <header className="mb-6 flex min-w-0 flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                   <div className="min-w-0">
                     <p className="mb-1 text-xs font-medium text-muted-foreground">{entry.category}</p>
-                    <h2
-                      id={`title-${slug}`}
-                      className="font-mono text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
-                    >
-                      {entry.name}
-                    </h2>
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <h2
+                        id={`title-${slug}`}
+                        className="font-mono text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+                      >
+                        {entry.name}
+                      </h2>
+                      {aliases.length > 0 && (
+                        <span className="text-xs text-muted-foreground">
+                          + {aliases.join(", ")}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
                       {entry.description}
                     </p>
@@ -503,63 +527,33 @@ function Feed({ entries }: { entries: ComponentEntry[] }) {
                   </div>
                 </header>
 
-                {!anchor ? (
-                  <div className="rounded-[var(--radius-card)] border border-dashed border-border p-6 text-sm text-muted-foreground">
-                    <p className="mb-3">
-                      <span className="font-mono font-medium text-foreground">{entry.name}</span> ainda não possui uma
-                      seção de demonstração dedicada.
-                    </p>
-                    <Link
-                      href={path}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:underline"
+                <div>
+                  {showDemo ? (
+                    <div
+                      ref={measureRef}
+                      data-demo-slug={slug}
+                      className="min-w-0 [&_[data-section-header]]:hidden [&>section]:pb-0"
                     >
-                      Abrir página da categoria <ExternalLink className="size-3.5" aria-hidden="true" />
+                      <DemoSlot page={page} anchor={anchor} />
+                    </div>
+                  ) : (
+                    <div
+                      style={{ height }}
+                      className="flex w-full items-center justify-center rounded-[var(--radius-card)] border border-dashed border-border text-sm text-muted-foreground"
+                      role="status"
+                    >
+                      {heights[slug] ? "Role até aqui para carregar a demonstração" : "Carregando demonstração…"}
+                    </div>
+                  )}
+                  <div className="mt-4 flex justify-end">
+                    <Link
+                      href={entry.href}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      Abrir na página da categoria <ExternalLink className="size-3" aria-hidden="true" />
                     </Link>
                   </div>
-                ) : !isOwner && ownerSlug ? (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-muted/30 p-5 text-sm">
-                    <p className="text-muted-foreground">
-                      A demonstração de <span className="font-mono font-medium text-foreground">{entry.name}</span> é
-                      compartilhada com{" "}
-                      <span className="font-mono font-medium text-foreground">{nameBySlug.get(ownerSlug)}</span>.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => scrollToSlug(ownerSlug)}
-                      className="inline-flex h-8 cursor-pointer items-center rounded-md border border-border bg-background px-3 text-xs font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-                    >
-                      Ver demonstração
-                    </button>
-                  </div>
-                ) : (
-                  <div>
-                    {showDemo && page && anchor ? (
-                      <div
-                        ref={measureRef}
-                        data-demo-slug={slug}
-                        className="min-w-0 [&_[data-section-header]]:hidden [&>section]:pb-0"
-                      >
-                        <DemoSlot page={page} anchor={anchor} />
-                      </div>
-                    ) : (
-                      <div
-                        style={{ height }}
-                        className="flex w-full items-center justify-center rounded-[var(--radius-card)] border border-dashed border-border text-sm text-muted-foreground"
-                        role="status"
-                      >
-                        {heights[slug] ? "Role até aqui para carregar a demonstração" : "Carregando demonstração…"}
-                      </div>
-                    )}
-                    <div className="mt-4 flex justify-end">
-                      <Link
-                        href={entry.href}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        Abrir na página da categoria <ExternalLink className="size-3" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                )}
+                </div>
               </article>
             );
           })}

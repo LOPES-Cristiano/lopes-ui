@@ -1443,8 +1443,8 @@ import { Star } from "lucide-react";
             />
 
             <DemoCard id="indicator-stack-mask-demo" title="Exemplos Combinados">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                <div className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                <div className="relative flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5 transition-[box-shadow,border-color,background-color] duration-250 hover:z-10 hover:border-border-strong hover:bg-surface hover:shadow-[var(--shadow-floating)]">
                   <p className="text-xs font-semibold text-foreground">Indicator (Badge de Canto + Ping)</p>
                   <div className="flex flex-wrap items-center justify-center gap-6 py-4">
                     <Indicator badge="12" tone="danger" ping>
@@ -1458,7 +1458,7 @@ import { Star } from "lucide-react";
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
+                <div className="relative flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5 transition-[box-shadow,border-color,background-color] duration-250 hover:z-10 hover:border-border-strong hover:bg-surface hover:shadow-[var(--shadow-floating)]">
                   <p className="text-xs font-semibold text-foreground">Stack (Pilha 3D — passe o mouse)</p>
                   <div className="py-1">
                     <Stack fanOnHover>
@@ -1478,7 +1478,7 @@ import { Star } from "lucide-react";
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
+                <div className="relative flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5 transition-[box-shadow,border-color,background-color] duration-250 hover:z-10 hover:border-border-strong hover:bg-surface hover:shadow-[var(--shadow-floating)]">
                   <p className="text-xs font-semibold text-foreground">Mask (Formas Geométricas)</p>
                   <div className="flex flex-wrap items-center justify-center gap-3 py-4">
                     {(["squircle", "hexagon", "diamond", "star", "heart"] as const).map((shape) => (

@@ -93,10 +93,11 @@ describe("Pagination", () => {
       />,
     );
 
-    const select = screen.getByRole("combobox");
-    expect(select).toHaveValue("25");
+    const select = screen.getByRole("combobox", { name: "Itens por página" });
+    expect(select).toHaveTextContent("25");
 
-    fireEvent.change(select, { target: { value: "50" } });
+    fireEvent.click(select);
+    fireEvent.click(screen.getByRole("option", { name: "50" }));
     expect(onPageSizeChange).toHaveBeenCalledWith(50);
   });
 

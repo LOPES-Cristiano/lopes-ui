@@ -14,6 +14,7 @@ import type {
 import { motion, useReducedMotion } from "motion/react";
 import {
   AlertTriangle,
+  Bell,
   CheckCircle2,
   Info,
   Loader2,
@@ -101,6 +102,11 @@ const warningIcon = (
     <AlertTriangle size={18} strokeWidth={2.25} />
   </span>
 );
+const defaultIcon = (
+  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-muted text-muted-foreground">
+    <Bell size={11} strokeWidth={2.25} aria-hidden="true" />
+  </span>
+);
 const infoIcon = (
   <span className="flex h-5 w-5 shrink-0 items-center justify-center text-info">
     <Info size={18} strokeWidth={2.25} />
@@ -108,7 +114,7 @@ const infoIcon = (
 );
 
 const toastProgressColors: Record<ToastType, string> = {
-  default: "bg-muted-foreground/45",
+  default: "bg-foreground/30",
   success: "bg-success",
   error: "bg-danger",
   loading: "bg-brand",
@@ -117,7 +123,7 @@ const toastProgressColors: Record<ToastType, string> = {
 };
 
 const toastAnimatedProgressColors: Record<ToastType, string> = {
-  default: "bg-muted-foreground",
+  default: "bg-foreground/30",
   success: "bg-success",
   error: "bg-danger",
   loading: "bg-foreground",
@@ -132,7 +138,18 @@ function AnimatedToastIcon({
   type: ToastType;
   reducedMotion: boolean;
 }) {
-  if (type === "default") return null;
+  if (type === "default") {
+    return (
+      <motion.span
+        initial={reducedMotion ? false : { scale: 0.65, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 500, damping: 24 }}
+        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-muted text-muted-foreground"
+      >
+        <Bell size={11} strokeWidth={2.25} aria-hidden="true" />
+      </motion.span>
+    );
+  }
 
   if (type === "loading") {
     return (
@@ -709,30 +726,36 @@ export function Toaster({
                   ? {
                       border: "1px solid var(--border-strong, var(--border))",
                       borderRadius: "var(--radius-card)",
-                      padding: "12px 15px",
+                      padding: "11px 14px",
                       boxShadow: "var(--shadow-floating)",
+                      overflow: "hidden",
                     }
-                  : {}),
+                  : {
+                      overflow: "hidden",
+                    }),
               }}
             >
               {({ icon, message }) => {
-                const useUnifiedAnimatedIcon =
-                  isAnimated && !meta?.hasCustomIcon && type !== "default";
+                const useUnifiedAnimatedIcon = isAnimated && !meta?.hasCustomIcon;
+                const resolvedIcon = useUnifiedAnimatedIcon ? (
+                  <span className="shrink-0">
+                    <AnimatedToastIcon
+                      key={`${t.id}-${type}`}
+                      type={type}
+                      reducedMotion={Boolean(shouldReduceMotion)}
+                    />
+                  </span>
+                ) : !meta?.hasCustomIcon && type === "default" ? (
+                  <span className="shrink-0">{defaultIcon}</span>
+                ) : icon ? (
+                  <span className="shrink-0">{icon}</span>
+                ) : null;
+
                 return (
                   <>
-                    <div className="flex w-full items-start gap-3">
-                      {useUnifiedAnimatedIcon ? (
-                        <span className="mt-0.5 shrink-0">
-                          <AnimatedToastIcon
-                            key={`${t.id}-${type}`}
-                            type={type}
-                            reducedMotion={Boolean(shouldReduceMotion)}
-                          />
-                        </span>
-                      ) : icon ? (
-                        <span className="mt-0.5 shrink-0">{icon}</span>
-                      ) : null}
-                      <div className="min-w-0 flex-1 [&>div]:!m-0 [&>div]:!p-0">
+                    <div className="flex w-full items-center gap-2.5">
+                      {resolvedIcon}
+                      <div className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-foreground [&>div]:!m-0 [&>div]:!p-0 [&>div]:!justify-start">
                         {message}
                       </div>
                     </div>
@@ -741,8 +764,8 @@ export function Toaster({
                         className={twMerge(
                           "pointer-events-none absolute inset-x-0 bottom-0",
                           isAnimated
-                            ? "h-[3px] bg-muted"
-                            : "h-[2.5px]",
+                            ? "h-[2px] bg-muted/70"
+                            : "h-[2px] bg-muted/50",
                         )}
                       >
                         <motion.div
@@ -780,7 +803,7 @@ export type ToastPreviewProps = {
 };
 
 const previewConfig: Record<ToastType, { icon: React.ReactNode; bar: string }> = {
-  default: { icon: null, bar: "bg-muted-foreground/40" },
+  default: { icon: defaultIcon, bar: "bg-foreground/30" },
   success: { icon: successIcon, bar: "bg-success" },
   error: { icon: errorIcon, bar: "bg-danger" },
   loading: { icon: loadingIcon, bar: "bg-brand" },

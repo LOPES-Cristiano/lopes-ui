@@ -2,7 +2,16 @@
 
 import { useEffect } from 'react';
 import { Filter, X } from 'lucide-react';
+import TextField from '../form/TextField';
+import NumberField from '../form/NumberField';
+import SelectField from '../form/SelectField';
+import DatePickerField from '../form/DatePickerField';
 import type { FilterField } from './DataTable.types';
+
+const BOOLEAN_FILTER_OPTIONS = [
+  { value: 'true', label: 'Sim / Ativo' },
+  { value: 'false', label: 'Não / Inativo' },
+];
 
 export function DataTableFilterDialog<T = Record<string, unknown>>({
   fields,
@@ -20,6 +29,8 @@ export function DataTableFilterDialog<T = Record<string, unknown>>({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        // Deixa popovers internos (SelectField / DatePickerField em z-[9200]) fecharem primeiro
+        if (document.querySelector('[role="listbox"], [role="grid"]')) return;
         e.stopPropagation();
         onClose();
       }
@@ -43,7 +54,7 @@ export function DataTableFilterDialog<T = Record<string, unknown>>({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border bg-muted/10 px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <Filter size={16} className="text-primary" />
+            <Filter size={16} className="text-primary" aria-hidden="true" />
             <h4 id="filter-dialog-title" className="text-sm font-bold text-foreground">
               Filtrar Registros
             </h4>
@@ -55,7 +66,7 @@ export function DataTableFilterDialog<T = Record<string, unknown>>({
             className="rounded-[var(--radius-control)] p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
             aria-label="Fechar filtros"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -64,66 +75,90 @@ export function DataTableFilterDialog<T = Record<string, unknown>>({
           {fields.map((field) => {
             const currentVal = values[field.key] ?? '';
             const fieldLabel = field.label ?? field.key;
-            const fieldId = `dt-filter-${field.key}`;
+            const placeholder =
+              field.placeholder ?? `Filtrar por ${fieldLabel.toLowerCase()}...`;
+
+            if (
+              (field.type === 'select' ||
+                field.type === 'segmented' ||
+                field.type === 'badge') &&
+              field.options
+            ) {
+              return (
+                <SelectField
+                  key={field.key}
+                  label={fieldLabel}
+                  size="sm"
+                  value={currentVal}
+                  onChange={(val) => onChange(field.key, val)}
+                  options={field.options}
+                  placeholder="Todos"
+                  clearable
+                  componentId={`erp.data-table.filter-select-${field.key}`}
+                />
+              );
+            }
+
+            if (field.type === 'boolean') {
+              return (
+                <SelectField
+                  key={field.key}
+                  label={fieldLabel}
+                  size="sm"
+                  value={currentVal}
+                  onChange={(val) => onChange(field.key, val)}
+                  options={BOOLEAN_FILTER_OPTIONS}
+                  placeholder="Todos"
+                  clearable
+                  componentId={`erp.data-table.filter-select-${field.key}`}
+                />
+              );
+            }
+
+            if (field.type === 'date') {
+              return (
+                <DatePickerField
+                  key={field.key}
+                  label={fieldLabel}
+                  size="sm"
+                  value={currentVal}
+                  onChange={(val) => onChange(field.key, val)}
+                  placeholder={field.placeholder ?? 'dd/mm/aaaa'}
+                  clearable
+                  componentId={`erp.data-table.filter-input-${field.key}`}
+                />
+              );
+            }
+
+            if (field.type === 'number') {
+              const parsed = currentVal === '' ? '' : Number(currentVal);
+              return (
+                <NumberField
+                  key={field.key}
+                  label={fieldLabel}
+                  size="sm"
+                  value={parsed !== '' && Number.isNaN(parsed) ? '' : parsed}
+                  onValueChange={(num) =>
+                    onChange(field.key, num === null ? '' : String(num))
+                  }
+                  placeholder={placeholder}
+                  componentId={`erp.data-table.filter-input-${field.key}`}
+                />
+              );
+            }
 
             return (
-              <div key={field.key} className="space-y-1.5">
-                <label htmlFor={fieldId} className="text-xs font-semibold text-foreground">
-                  {fieldLabel}
-                </label>
-                {(field.type === 'select' ||
-                  field.type === 'segmented' ||
-                  field.type === 'badge') &&
-                field.options ? (
-                  <select
-                    id={fieldId}
-                    data-component-id={`erp.data-table.filter-select-${field.key}`}
-                    value={currentVal}
-                    onChange={(e) => onChange(field.key, e.target.value)}
-                    className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
-                  >
-                    <option value="">Todos</option>
-                    {field.options.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                ) : field.type === 'boolean' ? (
-                  <select
-                    id={fieldId}
-                    data-component-id={`erp.data-table.filter-select-${field.key}`}
-                    value={currentVal}
-                    onChange={(e) => onChange(field.key, e.target.value)}
-                    className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
-                  >
-                    <option value="">Todos</option>
-                    <option value="true">Sim / Ativo</option>
-                    <option value="false">Não / Inativo</option>
-                  </select>
-                ) : (
-                  <input
-                    id={fieldId}
-                    data-component-id={`erp.data-table.filter-input-${field.key}`}
-                    type={
-                      field.type === 'number'
-                        ? 'number'
-                        : field.type === 'date'
-                          ? 'date'
-                          : 'text'
-                    }
-                    value={currentVal}
-                    onChange={(e) => onChange(field.key, e.target.value)}
-                    placeholder={
-                      field.placeholder ?? `Filtrar por ${fieldLabel.toLowerCase()}...`
-                    }
-                    autoCorrect="off"
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-                  />
-                )}
-              </div>
+              <TextField
+                key={field.key}
+                label={fieldLabel}
+                size="sm"
+                value={currentVal}
+                onChange={(e) => onChange(field.key, e.target.value)}
+                onClear={() => onChange(field.key, '')}
+                clearable
+                placeholder={placeholder}
+                componentId={`erp.data-table.filter-input-${field.key}`}
+              />
             );
           })}
         </div>
@@ -137,7 +172,7 @@ export function DataTableFilterDialog<T = Record<string, unknown>>({
               onReset();
               onClose();
             }}
-            className="text-xs font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded px-1.5 py-1 cursor-pointer transition-colors"
+            className="text-xs font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-[var(--radius-control)] px-2 py-1 cursor-pointer transition-colors"
           >
             Limpar Filtros
           </button>

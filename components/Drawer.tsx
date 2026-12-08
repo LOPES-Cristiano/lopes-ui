@@ -107,7 +107,7 @@ export type DrawerProps = {
   keepMounted?: boolean;
   /** Show drag handle pill on bottom/top drawers. Default: true for bottom/top */
   showHandle?: boolean;
-  /** Allow resizing horizontal drawers by dragging the edge. Default: false */
+  /** Allow resizing horizontal drawers by dragging the edge. Default: true for left/right drawers, false for top/bottom */
   resizable?: boolean;
   /** Optional localStorage key to persist the user's resized width */
   storageKey?: string;
@@ -204,7 +204,7 @@ export default function Drawer({
   closeOnBackdrop = true,
   keepMounted = false,
   showHandle,
-  resizable = false,
+  resizable,
   storageKey,
   minWidth = 320,
   maxWidth,
@@ -227,6 +227,8 @@ export default function Drawer({
   const descriptionId = `${drawerId}-description`;
   const prefersReducedMotion = useReducedMotion();
   const isAnimated = variant === "animated";
+  const isHorizontal = side === "left" || side === "right";
+  const effectiveResizable = resizable ?? isHorizontal;
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const panelRef = useRef<HTMLDivElement>(null);
   const [dragOffsetY, setDragOffsetY] = useState(0);
@@ -286,7 +288,7 @@ export default function Drawer({
 
   // Restore persisted width from localStorage when storageKey is provided
   useEffect(() => {
-    if (!resizable || !storageKey || typeof window === "undefined") return;
+    if (!isHorizontal || !effectiveResizable || !storageKey || typeof window === "undefined") return;
     try {
       const saved = window.localStorage.getItem(storageKey);
       if (saved !== null) {
@@ -299,7 +301,7 @@ export default function Drawer({
         }
       }
     } catch {}
-  }, [resizable, storageKey, minWidth, maxWidth]);
+  }, [isHorizontal, effectiveResizable, storageKey, minWidth, maxWidth]);
 
   const onCloseRef = useRef(requestClose);
   useEffect(() => {
@@ -365,7 +367,6 @@ export default function Drawer({
     };
   }, [open, isTopmost]);
 
-  const isHorizontal = side === "left" || side === "right";
   const sizeClass = isHorizontal ? horizontalSizes[size] : verticalSizes[size];
   const displayHandle = showHandle ?? !isHorizontal;
 
@@ -399,7 +400,7 @@ export default function Drawer({
 
   // Horizontal resize handler
   const handleResizePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isHorizontal || !resizable) return;
+    if (!isHorizontal || !effectiveResizable) return;
     e.preventDefault();
     const startX = e.clientX;
     const startW = panelRef.current?.getBoundingClientRect().width ?? 440;
@@ -428,7 +429,7 @@ export default function Drawer({
   };
 
   const handleResizeDoubleClick = () => {
-    if (!isHorizontal || !resizable) return;
+    if (!isHorizontal || !effectiveResizable) return;
     setCustomWidth(null);
     if (storageKey && typeof window !== "undefined") {
       try {
@@ -453,7 +454,7 @@ export default function Drawer({
   const drawerInnerContent = (
     <>
       {/* Optional Resize Edge for Horizontal Drawers */}
-      {resizable && isHorizontal && (
+      {effectiveResizable && isHorizontal && (
         <div
           onPointerDown={handleResizePointerDown}
           onDoubleClick={handleResizeDoubleClick}

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Sparkles, X } from "lucide-react";
 import { cn } from "../utils/cn";
 import { useAccessControl } from "./useAccessControl";
@@ -11,6 +12,8 @@ export interface TourStep {
   title: string;
   /** Explicação detalhada do recurso */
   description: React.ReactNode;
+  /** Seletor CSS do elemento alvo para destacar em spotlight (ex: "#btn-export") */
+  target?: string;
   /** Badge opcional (ex: "Novo", "Dica") */
   badge?: string;
   /** Ilustração ou preview opcional */
@@ -40,6 +43,8 @@ export interface TourProps {
   className?: string;
 }
 
+type TargetRect = { top: number; left: number; width: number; height: number };
+
 export default function Tour({
   steps,
   defaultStep = 0,
@@ -55,15 +60,67 @@ export default function Tour({
 }: TourProps) {
   const [internalStep, setInternalStep] = useState(defaultStep);
   const [dismissed, setDismissed] = useState(false);
+  const [targetRect, setTargetRect] = useState<TargetRect | null>(null);
 
   const { canAccess } = useAccessControl();
   const hasAccess = componentId ? canAccess(componentId) : true;
 
-  if (!hasAccess && hideIfDenied) return null;
-  if (!open || dismissed || steps.length === 0) return null;
-
-  const activeIdx = Math.min(steps.length - 1, Math.max(0, controlledStep ?? internalStep));
+  const isVisible = (hasAccess || !hideIfDenied) && open && !dismissed && steps.length > 0;
+  const activeIdx = steps.length > 0 ? Math.min(steps.length - 1, Math.max(0, controlledStep ?? internalStep)) : 0;
   const step = steps[activeIdx];
+  const targetSelector = isVisible ? step?.target : undefined;
+
+  const measureTarget = useCallback(() => {
+    if (!targetSelector || typeof document === "undefined") {
+      setTargetRect(null);
+      return;
+    }
+    const el = document.querySelector<HTMLElement>(targetSelector);
+    if (!el) {
+      setTargetRect(null);
+      return;
+    }
+    const r = el.getBoundingClientRect();
+    setTargetRect({ top: r.top, left: r.left, width: r.width, height: r.height });
+  }, [targetSelector]);
+
+  useLayoutEffect(() => {
+    if (!targetSelector || typeof document === "undefined") {
+      return;
+    }
+    const el = document.querySelector<HTMLElement>(targetSelector);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+    }
+    const raf = requestAnimationFrame(measureTarget);
+    window.addEventListener("resize", measureTarget);
+    window.addEventListener("scroll", measureTarget, true);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measureTarget);
+      window.removeEventListener("scroll", measureTarget, true);
+    };
+  }, [targetSelector, measureTarget]);
+
+  const handleClose = useCallback(() => {
+    if (controlledStep === undefined) setDismissed(true);
+    onSkip?.();
+  }, [controlledStep, onSkip]);
+
+  useEffect(() => {
+    if (!isVisible || !targetSelector) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        handleClose();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [isVisible, targetSelector, handleClose]);
+
+  if (!isVisible || !step) return null;
+
   const isFirst = activeIdx === 0;
   const isLast = activeIdx === steps.length - 1;
 
@@ -73,17 +130,12 @@ export default function Tour({
     onStepChange?.(clamped);
   };
 
-  const handleClose = () => {
-    if (controlledStep === undefined) setDismissed(true);
-    onSkip?.();
-  };
-
   const handleFinish = () => {
     if (controlledStep === undefined) setDismissed(true);
     onFinish?.();
   };
 
-  return (
+  const card = (
     <div
       role="dialog"
       aria-label={step.title}
@@ -96,7 +148,7 @@ export default function Tour({
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="inline-flex items-center gap-2">
           <span className="inline-flex size-6 items-center justify-center rounded-[var(--radius-control)] bg-brand-soft text-brand-soft-foreground">
-            <Sparkles size={13} />
+            <Sparkles size={13} aria-hidden="true" />
           </span>
           <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Passo {activeIdx + 1} de {steps.length}
@@ -114,7 +166,7 @@ export default function Tour({
           aria-label="Fechar guia"
           className="inline-flex size-7 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <X size={15} />
+          <X size={15} aria-hidden="true" />
         </button>
       </div>
 
@@ -157,7 +209,7 @@ export default function Tour({
               onClick={() => goTo(activeIdx - 1)}
               className="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
-              <ChevronLeft size={14} />
+              <ChevronLeft size={14} aria-hidden="true" />
               Anterior
             </button>
           )}
@@ -176,11 +228,53 @@ export default function Tour({
               className="inline-flex items-center gap-1 rounded-[var(--radius-control)] bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               Próximo
-              <ChevronRight size={14} />
+              <ChevronRight size={14} aria-hidden="true" />
             </button>
           )}
         </div>
       </div>
     </div>
   );
+
+  // Modo Spotlight ancorado quando o passo define `target` e o elemento existe no DOM
+  if (targetSelector && targetRect && typeof document !== "undefined") {
+    const pad = 6;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const cardW = Math.min(380, vw - 24);
+    const estCardH = 220;
+    const left = Math.max(12, Math.min(targetRect.left, vw - cardW - 12));
+    const placeAbove = vh - (targetRect.top + targetRect.height) < estCardH + 20 && targetRect.top > estCardH + 20;
+    const top = placeAbove
+      ? Math.max(12, targetRect.top - estCardH - 14)
+      : Math.min(vh - estCardH - 12, targetRect.top + targetRect.height + 14);
+
+    return createPortal(
+      <>
+        {/* Anel de destaque (spotlight) com cutout — permite clicar no elemento destacado */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            top: targetRect.top - pad,
+            left: targetRect.left - pad,
+            width: targetRect.width + pad * 2,
+            height: targetRect.height + pad * 2,
+            boxShadow: "0 0 0 9999px rgba(0, 0, 0, 0.45)",
+          }}
+          className="pointer-events-none z-[9100] rounded-[var(--radius-card)] ring-2 ring-brand transition-[top,left,width,height] duration-200"
+        />
+        {/* Popover ancorado ao alvo */}
+        <div
+          style={{ position: "fixed", top, left, width: cardW }}
+          className="z-[9200] animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none"
+        >
+          {card}
+        </div>
+      </>,
+      document.body,
+    );
+  }
+
+  return card;
 }

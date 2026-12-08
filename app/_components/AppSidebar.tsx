@@ -111,7 +111,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
           <p className="px-2 py-1.5 text-[13px] text-muted-foreground">Nenhum componente encontrado.</p>
         )}
         {components.map((link) => (
-          <NavLink key={link.href} link={link} active={isActive(link, pathname, hash)} onNavigate={onNavigate} />
+          <NavLink key={link.title} link={link} active={isActive(link, pathname, hash)} onNavigate={onNavigate} />
         ))}
       </div>
     </nav>

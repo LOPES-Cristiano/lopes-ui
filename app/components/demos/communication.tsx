@@ -24,29 +24,89 @@ const DEMO_CONTACTS = [
   { name: "Suporte TI",     email: "suporte@empresa.com" },
 ];
 
+const DEMO_FROM_OPTIONS = [
+  { id: "operacoes", label: "Operações Cloud", email: "operacoes@acmecloud.io" },
+  { id: "suporte", label: "Suporte Enterprise", email: "suporte@acmecloud.io" },
+  { id: "comercial", label: "Equipe Comercial", email: "comercial@acmecloud.io" },
+];
+
+const DEMO_SIGNATURES = [
+  {
+    id: "padrao",
+    label: "Padrão Corporativo",
+    html: "<strong>Operações — Acme Cloud</strong><br/>Plataforma SaaS Corporativa · <a href=\"https://acmecloud.io\">acmecloud.io</a>",
+  },
+  {
+    id: "suporte",
+    label: "Suporte Técnico",
+    html: "<strong>Suporte Enterprise · SLA 99,9%</strong><br/>Atendimento 24/7 — Portal do Cliente",
+  },
+  {
+    id: "curta",
+    label: "Compacta",
+    html: "Atenciosamente,<br/><strong>Equipe Acme Cloud</strong>",
+  },
+];
+
+const DEMO_BROADCAST_LISTS = [
+  {
+    id: "engenharia",
+    label: "Time de Engenharia",
+    count: 3,
+    recipients: [
+      { name: "Bruno Lima", email: "bruno.lima@empresa.com" },
+      { name: "Diego Ferreira", email: "diego@infra.empresa.com" },
+      { name: "Suporte TI", email: "suporte@empresa.com" },
+    ],
+  },
+  {
+    id: "lideranca",
+    label: "Liderança de Produto",
+    count: 2,
+    recipients: [
+      { name: "Ana Souza", email: "ana.souza@empresa.com" },
+      { name: "Carla Matos", email: "carla.matos@empresa.com" },
+    ],
+  },
+];
+
+const INITIAL_DEMO_ATTACHMENTS: EmailAttachment[] = [
+  { id: "att-1", name: "relatorio-sla-q2.pdf", size: 428_000, type: "application/pdf" },
+  { id: "att-2", name: "arquitetura-dashboard.png", size: 184_500, type: "image/png" },
+  { id: "att-3", name: "logs-release-v2.zip", size: 1_240_000, type: "application/zip" },
+];
+
 function EmailComposerDemo() {
-  const [attachments, setAttachments] = React.useState<EmailAttachment[]>([]);
+  const [attachments, setAttachments] = React.useState<EmailAttachment[]>(INITIAL_DEMO_ATTACHMENTS);
   return (
     <EmailComposer
-      defaultTo={[{ name: "Ana Souza", email: "ana.souza@empresa.com.br" }]}
-      defaultSubject="Confirmação de Entrega & Montagem — Pedido #PED-69042"
+      fromOptions={DEMO_FROM_OPTIONS}
+      defaultFromId="operacoes"
+      onFromChange={(id) => {
+        const sender = DEMO_FROM_OPTIONS.find((o) => o.id === id);
+        if (sender) toast(`Remetente alterado para ${sender.email}`);
+      }}
+      defaultTo={[{ name: "Ana Souza", email: "ana.souza@empresa.com" }]}
+      defaultSubject="Resumo da Release v2.4 & Relatório de SLA"
       contactSuggestions={DEMO_CONTACTS}
+      broadcastLists={DEMO_BROADCAST_LISTS}
+      signatures={DEMO_SIGNATURES}
+      defaultSignatureId="padrao"
       attachments={attachments}
       templates={[
         {
-          id: "entrega-ro",
-          label: "Agendamento de Entrega & Montagem (SP/PR)",
-          subject: "Sua entrega de Produtos & Serviços está agendada!",
-          body: "<p>Olá,</p><p>Confirmamos a entrega e montagem dos seus <strong>Produtos e Serviços</strong> para o próximo período agendado. Nossa equipe entrará em contato pelo WhatsApp <strong>(11) / (41)</strong> 30 minutos antes da chegada.</p><p><em>Conforto e qualidade para o seu lar!</em></p>",
+          id: "release-notes",
+          label: "Comunicado de Release",
+          subject: "Release v2.4 disponível em produção",
+          body: "<p>Olá equipe,</p><p>A versão <strong>v2.4</strong> foi publicada com melhorias de performance na API e novos relatórios analíticos no painel.</p><p>Confira os anexos para o relatório completo de SLA.</p>",
         },
         {
-          id: "pos-venda",
-          label: "Pesquisa de Satisfação Pós-Montagem",
-          subject: "Como foi a montagem dos seus produtos?",
-          body: "<p>Olá,</p><p>Esperamos que seu novo ambiente tenha ficado excelente! Conte para nós como foi sua experiência com nossa equipe de entrega e montagem.</p>",
+          id: "onboarding",
+          label: "Boas-vindas Onboarding",
+          subject: "Acesso liberado ao workspace corporativo",
+          body: "<p>Olá,</p><p>Seu acesso ao ambiente corporativo foi ativado. Em caso de dúvidas técnicas, responda a este e-mail ou abra um chamado no portal.</p>",
         },
       ]}
-      signature="<strong>Central de Relacionamento — Produtos &amp; Eletro</strong><br/>São Paulo (11) &amp; Paraná (41) · <em>Conforto e qualidade para o seu lar</em>"
       onAttach={(files) => {
         const newAtts: EmailAttachment[] = files.map((f, i) => ({
           id: `${Date.now()}-${i}`,
@@ -55,9 +115,13 @@ function EmailComposerDemo() {
           type: f.type,
         }));
         setAttachments((prev) => [...prev, ...newAtts]);
+        toast(`${files.length} arquivo(s) anexado(s)`);
       }}
       onRemoveAttachment={(id) => setAttachments((prev) => prev.filter((a) => a.id !== id))}
-      onSend={(p) => { toast(`Enviado para ${p.to.map((r) => r.email).join(", ")}`); }}
+      onSend={(p) => {
+        const fromInfo = p.fromId ? ` via ${p.fromId}` : "";
+        toast(`Enviado${fromInfo} para ${p.to.map((r) => r.email).join(", ")}`);
+      }}
       onDiscard={() => { toast("Mensagem descartada"); }}
     />
   );
@@ -643,10 +707,10 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             <SectionHeader
               label="Comunicação"
               title="Email Composer"
-              description="Componente de composição de email com campos para destinatários (tag input + autocomplete), assunto, editor Rico e anexos. Pode ser usado em modo janela flutuante ou inline."
+              description="Componente de composição de email com seletor de remetente, listas de distribuição, destinatários com autocomplete, múltiplas assinaturas, modelos, editor rico e anexos via arrastar-e-soltar."
             />
 
-            <DemoCard id="email-composer-window" title="Modo janela">
+            <DemoCard id="email-composer-window" title="Modo janela — completo (remetente, listas, assinaturas e drag-and-drop)">
               <div className="p-6 flex justify-center">
                 <EmailComposerDemo />
               </div>
@@ -668,20 +732,27 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             <div id="email-composer-props" className="space-y-4">
               <h3 className="text-base font-semibold text-foreground">Props</h3>
               <PropsTable rows={[
+                ["fromOptions",        "EmailSenderOption[]",     "[]",           "Contas remetentes para o seletor De:"],
+                ["defaultFromId",      "string",                  "—",            "ID do remetente inicialmente selecionado"],
+                ["onFromChange",       "(id: string) => void",    "—",            "Callback ao trocar o remetente"],
                 ["defaultTo",          "EmailRecipient[]",        "[]",           "Destinatários iniciais"],
                 ["defaultCc",          "EmailRecipient[]",        "[]",           "CC inicial"],
                 ["defaultBcc",         "EmailRecipient[]",        "[]",           "BCC inicial"],
                 ["defaultSubject",     "string",                  "''",           "Assunto inicial"],
                 ["defaultBody",        "string",                  "''",           "Corpo HTML inicial"],
-                ["signature",          "string",                  "—",            "HTML da assinatura (zona separada)"],
+                ["signature",          "string",                  "—",            "HTML da assinatura única (zona separada)"],
+                ["signatures",         "EmailSignatureOption[]",  "[]",           "Assinaturas selecionáveis no rodapé"],
+                ["defaultSignatureId", "string",                  "—",            "ID da assinatura inicialmente ativa"],
+                ["broadcastLists",     "EmailBroadcastList[]",    "[]",           "Listas de distribuição para inserção em 1 clique"],
                 ["contactSuggestions", "EmailRecipient[]",        "[]",           "Contatos para autocomplete"],
+                ["templates",          "EmailTemplate[]",         "[]",           "Modelos prontos de assunto e corpo"],
                 ["bodyToolbar",        "ToolbarGroup[]",          "padrão email", "Grupos de toolbar do editor"],
                 ["title",              "string",                  "'Nova mensagem'",  "Título na barra do composer"],
                 ["mode",               "'window'|'inline'",       "'window'",     "Exibição como janela ou inline"],
                 ["attachments",        "EmailAttachment[]",       "[]",           "Anexos controlados externamente"],
-                ["onSend",             "(p: EmailPayload) => void","—",           "Callback de envio"],
+                ["onSend",             "(p: EmailPayload) => void","—",           "Callback de envio (inclui fromId quando ativo)"],
                 ["onDiscard",          "() => void",              "—",            "Callback de descarte"],
-                ["onAttach",           "(files: File[]) => void", "—",            "Callback ao adicionar anexos"],
+                ["onAttach",           "(files: File[]) => void", "—",            "Callback ao adicionar anexos (clique ou drag-and-drop)"],
                 ["sending",            "boolean",                 "false",        "Estado de envio (loading no botão)"],
               ]} />
             </div>
@@ -695,21 +766,26 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
               description="Sino de notificações com contagem, painel agrupado por data, avatar, referência clicável e ações por item."
             />
 
-            <DemoCard id="notification-bell-demo" title="Demo interativo — clique no sino">
-              <div className="flex items-center gap-4">
-                <NotificationBell
-                  notifications={demoNotifs}
-                  onMarkRead={(id) => setDemoNotifs((p) => p.map((n) => n.id === id ? { ...n, read: true } : n))}
-                  onMarkAllRead={() => setDemoNotifs((p) => p.map((n) => ({ ...n, read: true })))}
-                  onDismiss={(id) => setDemoNotifs((p) => p.filter((n) => n.id !== id))}
-                />
-                <span className="text-sm text-muted-foreground">← clique para abrir o painel</span>
-              </div>
-            </DemoCard>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <DemoCard id="notification-bell-demo" title="Demo interativo — clique no sino">
+                <div className="flex items-center gap-4">
+                  <NotificationBell
+                    notifications={demoNotifs}
+                    onMarkRead={(id) => setDemoNotifs((p) => p.map((n) => n.id === id ? { ...n, read: true } : n))}
+                    onMarkAllRead={() => setDemoNotifs((p) => p.map((n) => ({ ...n, read: true })))}
+                    onDismiss={(id) => setDemoNotifs((p) => p.filter((n) => n.id !== id))}
+                  />
+                  <span className="text-sm text-muted-foreground">← clique para abrir o painel</span>
+                </div>
+              </DemoCard>
 
-            <DemoCard id="notification-bell-empty" title="Estado vazio">
-              <NotificationBell notifications={[]} />
-            </DemoCard>
+              <DemoCard id="notification-bell-empty" title="Estado vazio">
+                <div className="flex items-center gap-4">
+                  <NotificationBell notifications={[]} />
+                  <span className="text-sm text-muted-foreground">← sem notificações</span>
+                </div>
+              </DemoCard>
+            </div>
 
             <div className="mt-6 space-y-4">
               <CodeBlock filename="NotificationBell.tsx" language="tsx" code={`import NotificationBell, { type NotificationItem } from "@/components/NotificationBell";

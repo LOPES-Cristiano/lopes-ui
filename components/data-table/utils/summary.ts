@@ -34,18 +34,20 @@ export function computeSummary<T>(col: DataTableColumn<T>, rows: T[]): React.Rea
       break;
     case 'avg':
       raw = numericVals.reduce((acc, v) => acc + v, 0) / numericVals.length;
-      symbol = col.summaryLabel ?? 'x̄';
+      symbol = col.summaryLabel ?? 'Média';
       break;
     case 'min':
       raw = Math.min(...numericVals);
-      symbol = col.summaryLabel ?? 'min';
+      symbol = col.summaryLabel ?? 'Mín.';
       break;
     case 'max':
       raw = Math.max(...numericVals);
-      symbol = col.summaryLabel ?? 'max';
+      symbol = col.summaryLabel ?? 'Máx.';
       break;
   }
 
-  const formatted = col.summaryFormat ? col.summaryFormat(raw) : raw.toLocaleString('pt-BR');
+  const formatted = col.summaryFormat
+    ? col.summaryFormat(raw)
+    : raw.toLocaleString('pt-BR', col.summary === 'avg' ? { maximumFractionDigits: 2 } : undefined);
   return symbol ? `${symbol} ${formatted}` : formatted;
 }

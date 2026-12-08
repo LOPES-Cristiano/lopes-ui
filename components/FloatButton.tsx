@@ -15,6 +15,7 @@ import { useAccessControl } from "./useAccessControl";
 
 export type FloatButtonShape = "circle" | "square";
 export type FloatButtonType = "default" | "primary";
+export type FloatButtonDirection = "up" | "down" | "left" | "right";
 
 export type FloatButtonBadge = {
   count?: number;
@@ -59,9 +60,11 @@ export type FloatButtonGroupProps = {
   tooltip?: React.ReactNode;
   /** Fixed viewport positioning (default: true). Set false for container-relative demos */
   floating?: boolean;
+  /** Convenience alias for `floating={false}` to render inline inside a container */
+  inline?: boolean;
   right?: number;
   bottom?: number;
-  direction?: "up" | "left";
+  direction?: FloatButtonDirection;
   className?: string;
   componentId?: string;
 };
@@ -205,6 +208,27 @@ function FloatButtonBase({
 
 // ── FloatButton.Group ─────────────────────────────────────────────────────────
 
+const GROUP_OUTER_DIRECTION_CLS: Record<FloatButtonDirection, string> = {
+  up: "flex-col",
+  down: "flex-col-reverse",
+  left: "flex-row",
+  right: "flex-row-reverse",
+};
+
+const GROUP_INNER_DIRECTION_CLS: Record<FloatButtonDirection, string> = {
+  up: "flex-col",
+  down: "flex-col",
+  left: "flex-row",
+  right: "flex-row",
+};
+
+const GROUP_CLOSED_OFFSET_CLS: Record<FloatButtonDirection, string> = {
+  up: "opacity-0 translate-y-2 scale-95 pointer-events-none h-0 overflow-hidden",
+  down: "opacity-0 -translate-y-2 scale-95 pointer-events-none h-0 overflow-hidden",
+  left: "opacity-0 translate-x-2 scale-95 pointer-events-none w-0 overflow-hidden",
+  right: "opacity-0 -translate-x-2 scale-95 pointer-events-none w-0 overflow-hidden",
+};
+
 export function FloatButtonGroup({
   children,
   trigger,
@@ -217,6 +241,7 @@ export function FloatButtonGroup({
   onOpenChange,
   tooltip,
   floating = true,
+  inline = false,
   right = 24,
   bottom = 24,
   direction = "up",
@@ -225,6 +250,7 @@ export function FloatButtonGroup({
 }: FloatButtonGroupProps) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const isOpen = trigger ? (controlledOpen !== undefined ? controlledOpen : internalOpen) : true;
+  const isFloating = inline ? false : floating;
 
   const setOpen = (next: boolean) => {
     if (controlledOpen === undefined) setInternalOpen(next);
@@ -234,24 +260,24 @@ export function FloatButtonGroup({
   return (
     <div
       data-component-id={componentId}
-      style={floating ? { right, bottom } : undefined}
+      style={isFloating ? { right, bottom } : undefined}
       onMouseEnter={trigger === "hover" ? () => setOpen(true) : undefined}
       onMouseLeave={trigger === "hover" ? () => setOpen(false) : undefined}
       className={twMerge(
         "inline-flex items-center gap-2.5",
-        direction === "up" ? "flex-col" : "flex-row",
-        floating && "fixed z-40",
+        GROUP_OUTER_DIRECTION_CLS[direction],
+        isFloating && "fixed z-40",
         className
       )}
     >
       <div
         className={twMerge(
           "flex items-center gap-2.5 transition-[transform,opacity] duration-200",
-          direction === "up" ? "flex-col" : "flex-row",
+          GROUP_INNER_DIRECTION_CLS[direction],
           trigger
             ? isOpen
-              ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
-              : "opacity-0 translate-y-2 scale-95 pointer-events-none h-0 overflow-hidden"
+              ? "opacity-100 translate-x-0 translate-y-0 scale-100 pointer-events-auto"
+              : GROUP_CLOSED_OFFSET_CLS[direction]
             : ""
         )}
       >

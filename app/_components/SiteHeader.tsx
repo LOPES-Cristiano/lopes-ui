@@ -60,7 +60,7 @@ export default function SiteHeader() {
       { id: "templates", label: "Templates", href: "/templates", icon: LayoutTemplate, group: "Páginas" },
       { id: "builder", label: "UI Builder", href: "/ui-builder", icon: Wrench, group: "Páginas" },
       ...COMPONENT_LINKS.map((c) => ({
-        id: `cmp-${c.href}`,
+        id: `cmp-${c.title}`,
         label: c.title,
         description: c.description,
         href: c.href,

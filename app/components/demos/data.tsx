@@ -1566,11 +1566,13 @@ export function useDataSections(): Record<string, React.ReactNode> {
             id="spreadsheet-demo"
             title="Alocação e Custos por Região Cloud"
           >
-            <div className="h-[380px]">
+            <div className="-m-4 sm:-m-8">
               <Spreadsheet
                 title="Capacidade de Recursos — Clusters & Serviços"
                 description="Duplo clique em células editáveis ou filtre usando operadores numéricos (ex: >10)"
-                height={320}
+                height={540}
+                rowHeight={28}
+                className="rounded-none border-0"
                 showFooter
                 showRowNumbers
                 rowKey={(r) => r.sku}
@@ -1701,6 +1703,78 @@ export function useDataSections(): Record<string, React.ReactNode> {
                     jpr: 11,
                     mao: 8,
                     preco: 2390.0,
+                  },
+                  {
+                    sku: "SRV-502",
+                    produto: "Auth Identity Broker",
+                    setor: "Segurança",
+                    pvh: 14,
+                    jpr: 16,
+                    mao: 12,
+                    preco: 1790.0,
+                  },
+                  {
+                    sku: "SRV-518",
+                    produto: "Event Stream Broker (Kafka)",
+                    setor: "Mensageria",
+                    pvh: 22,
+                    jpr: 28,
+                    mao: 19,
+                    preco: 3120.0,
+                  },
+                  {
+                    sku: "SRV-601",
+                    produto: "Search Index Cluster",
+                    setor: "Busca",
+                    pvh: 11,
+                    jpr: 15,
+                    mao: 10,
+                    preco: 2840.0,
+                  },
+                  {
+                    sku: "SRV-634",
+                    produto: "CI/CD Ephemeral Runners",
+                    setor: "Computação",
+                    pvh: 26,
+                    jpr: 32,
+                    mao: 21,
+                    preco: 1290.0,
+                  },
+                  {
+                    sku: "SRV-710",
+                    produto: "Analytics Warehouse Node",
+                    setor: "Banco de Dados",
+                    pvh: 8,
+                    jpr: 12,
+                    mao: 9,
+                    preco: 4590.0,
+                  },
+                  {
+                    sku: "SRV-745",
+                    produto: "WAF & DDoS Edge Shield",
+                    setor: "Segurança",
+                    pvh: 20,
+                    jpr: 20,
+                    mao: 18,
+                    preco: 1980.0,
+                  },
+                  {
+                    sku: "SRV-812",
+                    produto: "Media Transcoder Pool",
+                    setor: "Computação",
+                    pvh: 6,
+                    jpr: 10,
+                    mao: 7,
+                    preco: 2740.0,
+                  },
+                  {
+                    sku: "SRV-890",
+                    produto: "Backup Cold Archive",
+                    setor: "Storage",
+                    pvh: 15,
+                    jpr: 18,
+                    mao: 16,
+                    preco: 980.0,
                   },
                 ]}
                 onCellEdit={(row, col, val) =>

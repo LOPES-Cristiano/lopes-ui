@@ -423,7 +423,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
   return (
     <div
       data-component-id={componentId}
-      className={twMerge('flex flex-col min-h-0 rounded-[var(--radius-card)] border border-border bg-surface text-foreground shadow-[var(--shadow-card)] overflow-hidden', className)}
+      className={twMerge('flex flex-col min-h-0 rounded-sm border border-border bg-surface text-foreground overflow-hidden', className)}
       style={{ height }}
     >
       {ctx &&
@@ -473,7 +473,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full h-8 pl-8 pr-2 text-xs rounded-[var(--radius-control)] border border-input-border bg-input text-input-foreground placeholder:text-input-placeholder focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="w-full h-7 pl-8 pr-2 text-xs rounded-sm border border-input-border bg-input text-input-foreground placeholder:text-input-placeholder focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           />
         </div>
         <button
@@ -481,14 +481,14 @@ export default function Spreadsheet<T = Record<string, unknown>>({
           data-component-id={`${componentId}.toggle-filters`}
           onClick={() => setShowFilters((v) => !v)}
           className={twMerge(
-            'h-8 px-2.5 text-xs rounded-[var(--radius-control)] border inline-flex items-center gap-1.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
+            'h-7 px-2.5 text-xs rounded-sm border inline-flex items-center gap-1.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40',
             showFilters ? 'border-brand-border text-brand-soft-foreground bg-brand-soft' : 'border-border text-muted-foreground hover:text-foreground hover:bg-surface-hover'
           )}
         >
           Filtros
         </button>
         {activeFilters > 0 && (
-          <button type="button" onClick={clearAll} className="h-8 px-2 text-xs rounded-[var(--radius-control)] inline-flex items-center gap-1 text-danger hover:bg-danger-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
+          <button type="button" onClick={clearAll} className="h-7 px-2 text-xs rounded-sm inline-flex items-center gap-1 text-danger hover:bg-danger-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
             <X size={13} /> Limpar ({activeFilters})
           </button>
         )}
@@ -497,7 +497,7 @@ export default function Spreadsheet<T = Record<string, unknown>>({
             type="button"
             data-component-id={`${componentId}.columns`}
             onClick={() => setMenuOpen((v) => !v)}
-            className="h-8 px-2.5 text-xs rounded-[var(--radius-control)] border border-border inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground cursor-pointer transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="h-7 px-2.5 text-xs rounded-sm border border-border inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground cursor-pointer transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <Columns3 size={14} /> <span className="hidden sm:inline">Colunas</span>
           </button>

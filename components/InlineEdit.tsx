@@ -4,6 +4,13 @@ import React, { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { Check, Loader2, Pencil, X } from "lucide-react";
 import { useAccessControl } from "./useAccessControl";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./primitives/select";
 
 export type InlineEditOption = {
   value: string;
@@ -76,7 +83,7 @@ export default function InlineEdit({
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null>(
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement | null>(
     null
   );
 
@@ -224,30 +231,40 @@ export default function InlineEdit({
             className={sharedInputCls}
           />
         ) : type === "select" ? (
-          <select
-            ref={(el) => {
-              inputRef.current = el;
-            }}
-            value={draft}
+          <Select
+            value={draft || undefined}
             disabled={saving}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                void confirmEditing();
-              } else if (e.key === "Escape") {
-                e.preventDefault();
-                cancelEditing();
-              }
-            }}
-            className={sharedInputCls}
+            onValueChange={(next) => setDraft(next)}
           >
-            {options.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              ref={(el) => {
+                inputRef.current = el;
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  void confirmEditing();
+                } else if (e.key === "Escape") {
+                  e.preventDefault();
+                  cancelEditing();
+                }
+              }}
+              className={twMerge(
+                "h-auto min-h-8 w-full rounded-[var(--radius-control)] border-ring bg-input px-2.5 py-1 text-input-foreground ring-2 ring-ring/20",
+                TEXT_SIZE[size],
+                inputClassName
+              )}
+            >
+              <SelectValue placeholder={placeholder} />
+            </SelectTrigger>
+            <SelectContent>
+              {options.map((opt) => (
+                <SelectItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         ) : (
           <input
             ref={(el) => {

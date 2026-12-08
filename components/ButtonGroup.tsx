@@ -24,24 +24,25 @@ export function ButtonGroup({
       data-slot="button-group"
       data-orientation={orientation}
       className={cn(
-        "inline-flex max-w-full overflow-x-auto no-scrollbar",
-        isVertical ? "flex-col items-stretch" : "flex-row items-stretch",
+        "inline-flex max-w-full",
+        isVertical ? "flex-col items-stretch" : "flex-row items-center",
         !attached && "gap-1.5",
+        attached && [
+          "rounded-[var(--radius-control)] shadow-[var(--shadow-control)]",
+          "[&>*]:shadow-none [&>*]:shrink-0",
+          "[&>*:hover]:z-10 [&>*:focus-visible]:z-20",
+        ],
         attached &&
           !isVertical && [
-            "[&>*]:h-auto",
             "[&>*:not(:first-child)]:!rounded-l-none",
             "[&>*:not(:last-child)]:!rounded-r-none",
             "[&>*:not(:first-child)]:-ml-px",
-            "[&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-l-border-strong/60",
-            "[&>*:focus-visible]:z-10",
           ],
         attached &&
           isVertical && [
             "[&>*:not(:first-child)]:!rounded-t-none",
             "[&>*:not(:last-child)]:!rounded-b-none",
             "[&>*:not(:first-child)]:-mt-px",
-            "[&>*:focus-visible]:z-10",
           ],
         className,
       )}

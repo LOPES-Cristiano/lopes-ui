@@ -59,6 +59,13 @@ import {
 import { sanitizeMediaUrl, sanitizeSafeHref } from "../../utils/sanitize";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../primitives/tooltip";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../primitives/select";
+import {
   CALLOUT_META,
   DEFAULT_FONT_SIZE,
   FONT_OPTIONS,
@@ -324,26 +331,33 @@ export function Toolbar({
               label="Diminuir fonte"
               onClick={decreaseFontSize}
             />
-            <select
-              aria-label="Tamanho da fonte"
-              value={currentFontSize}
-              onMouseDown={(e) => e.stopPropagation()}
-              onChange={(e) => {
-                const sz = Number(e.target.value);
+            <Select
+              value={String(currentFontSize)}
+              disabled={!editor.isEditable}
+              onValueChange={(val) => {
+                const sz = Number(val);
                 if (sz === DEFAULT_FONT_SIZE) {
                   clearEditorFontSize(editor);
                 } else {
                   applyEditorFontSize(editor, sz);
                 }
               }}
-              className="h-7 w-[48px] appearance-none rounded-[var(--radius-control)] border border-border bg-transparent px-1 text-center text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus:border-primary cursor-pointer"
             >
-              {FONT_SIZES.map((s) => (
-                <option key={s} value={s} className="bg-surface text-foreground">
-                  {s}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger
+                aria-label="Tamanho da fonte"
+                onMouseDown={(e) => e.stopPropagation()}
+                className="h-7 w-[64px] gap-1 rounded-[var(--radius-control)] border-border bg-transparent px-2 py-0 text-xs text-foreground shadow-none"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="min-w-[64px]">
+                {FONT_SIZES.map((s) => (
+                  <SelectItem key={s} value={String(s)} className="py-1 text-xs">
+                    {s}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <RichTextControl icon={AArrowUp} label="Aumentar fonte" onClick={increaseFontSize} />
           </div>
           {after(

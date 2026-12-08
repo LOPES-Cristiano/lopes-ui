@@ -230,13 +230,25 @@ export function DataTableRow<T = Record<string, unknown>>({
         ? 'py-4 px-4 text-sm'
         : 'py-3 px-3 text-xs sm:text-sm';
 
-  const inlineCount =
-    actionsDisplay === 'menu' && maxInlineActions === undefined
-      ? 0
-      : (maxInlineActions ?? visibleActions.length);
+  const hasExplicitInline = visibleActions.some((a) => a.inline !== undefined);
+  let inlineActions: DataTableAction<T>[];
+  let overflowActions: DataTableAction<T>[];
 
-  const inlineActions = visibleActions.slice(0, inlineCount);
-  const overflowActions = visibleActions.slice(inlineCount);
+  if (hasExplicitInline && actionsDisplay !== 'inline') {
+    inlineActions = visibleActions.filter((a) =>
+      actionsDisplay === 'menu' ? a.inline === true : a.inline !== false,
+    );
+    overflowActions = visibleActions.filter((a) => !inlineActions.includes(a));
+  } else {
+    const inlineCount =
+      actionsDisplay === 'menu'
+        ? (maxInlineActions ?? 0)
+        : actionsDisplay === 'auto'
+          ? (maxInlineActions ?? 2)
+          : (maxInlineActions ?? visibleActions.length);
+    inlineActions = visibleActions.slice(0, inlineCount);
+    overflowActions = visibleActions.slice(inlineCount);
+  }
 
   return (
     <>
@@ -444,7 +456,7 @@ export function DataTableRow<T = Record<string, unknown>>({
                         className="min-w-44 rounded-[var(--radius-overlay)] border border-border bg-popover text-popover-foreground p-1 shadow-[var(--shadow-floating)] animate-in fade-in-0 zoom-in-95 duration-150"
                       >
                         {overflowActions.map((action, overflowIdx) => {
-                          const absoluteIdx = inlineCount + overflowIdx;
+                          const absoluteIdx = inlineActions.length + overflowIdx;
                           const Icon = resolveActionIcon(action, row);
                           const iconCls = resolveActionIconClass(action, row);
                           const isDisabled = action.disabled?.(row);

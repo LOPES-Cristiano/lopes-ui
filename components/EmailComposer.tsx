@@ -18,10 +18,14 @@ import {
   FileImage,
   FileVideo,
   FileAudio,
-  Archive,
+  FileArchive,
   Code2,
   AlertCircle,
   Sparkles,
+  UploadCloud,
+  Users,
+  PenLine,
+  Check,
 } from "lucide-react";
 import RichTextEditor, { type ToolbarGroup } from "./RichTextEditor";
 import { useAccessControl } from "./useAccessControl";
@@ -34,13 +38,48 @@ import {
   TooltipTrigger,
 } from "./primitives/tooltip";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./primitives/select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "./primitives/popover";
+import {
   type EmailAttachment,
-  type EmailPayload,
+  type EmailPayload as BaseEmailPayload,
   type EmailRecipient,
   emailPayloadSchema,
 } from "./schemas/email-composer";
 
-export type { EmailAttachment, EmailPayload, EmailRecipient };
+export type EmailPayload = BaseEmailPayload & {
+  fromId?: string;
+};
+
+export type { EmailAttachment, EmailRecipient };
+
+export type EmailSenderOption = {
+  id: string;
+  label: string;
+  email: string;
+};
+
+export type EmailSignatureOption = {
+  id: string;
+  label: string;
+  html: string;
+};
+
+export type EmailBroadcastList = {
+  id: string;
+  label: string;
+  count?: number;
+  recipients: EmailRecipient[];
+};
 
 export type EmailTemplate = {
   id: string;
@@ -50,6 +89,12 @@ export type EmailTemplate = {
 };
 
 export type EmailComposerProps = {
+  /** Available sender accounts for the "De:" selector */
+  fromOptions?: EmailSenderOption[];
+  /** Initially selected sender account id */
+  defaultFromId?: string;
+  /** Called when the active sender account changes */
+  onFromChange?: (id: string) => void;
   /** Initial TO recipients */
   defaultTo?: EmailRecipient[];
   /** Initial CC */
@@ -62,6 +107,12 @@ export type EmailComposerProps = {
   defaultBody?: string;
   /** HTML email signature — shown below body, styled and sanitized separately */
   signature?: string;
+  /** Selectable HTML signatures (overrides single `signature` when provided) */
+  signatures?: EmailSignatureOption[];
+  /** Initially selected signature id */
+  defaultSignatureId?: string;
+  /** Distribution / broadcast lists for 1-click recipient insertion */
+  broadcastLists?: EmailBroadcastList[];
   /** Autocomplete suggestions for recipient fields */
   contactSuggestions?: EmailRecipient[];
   /** Canned email templates for quick fill */
@@ -92,9 +143,15 @@ export type EmailComposerProps = {
 function attachIcon(mime: string, name?: string) {
   const lowerMime = (mime ?? "").toLowerCase();
   const lowerName = (name ?? "").toLowerCase();
-  if (lowerMime.startsWith("image/")) return FileImage;
-  if (lowerMime.startsWith("video/")) return FileVideo;
-  if (lowerMime.startsWith("audio/")) return FileAudio;
+  if (lowerMime.startsWith("image/") || /\.(png|jpe?g|gif|webp|svg|bmp|ico)$/.test(lowerName)) {
+    return FileImage;
+  }
+  if (lowerMime.startsWith("video/") || /\.(mp4|webm|mov|avi|mkv)$/.test(lowerName)) {
+    return FileVideo;
+  }
+  if (lowerMime.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|flac)$/.test(lowerName)) {
+    return FileAudio;
+  }
   if (
     lowerMime.includes("spreadsheet") ||
     lowerMime.includes("excel") ||
@@ -103,19 +160,30 @@ function attachIcon(mime: string, name?: string) {
   ) {
     return FileSpreadsheet;
   }
-  if (lowerMime.includes("pdf") || lowerMime.includes("text") || lowerMime.includes("word")) {
+  if (
+    lowerMime.includes("pdf") ||
+    lowerMime.includes("text") ||
+    lowerMime.includes("word") ||
+    /\.(pdf|docx?|txt|md|rtf)$/.test(lowerName)
+  ) {
     return FileText;
   }
   if (
     lowerMime.includes("zip") ||
+    lowerMime.includes("compressed") ||
     lowerMime.includes("tar") ||
     lowerMime.includes("gz") ||
     lowerMime.includes("rar") ||
     /\.(zip|rar|7z|tar|gz)$/.test(lowerName)
   ) {
-    return Archive;
+    return FileArchive;
   }
-  if (lowerMime.includes("javascript") || lowerMime.includes("json") || lowerMime.includes("xml")) {
+  if (
+    lowerMime.includes("javascript") ||
+    lowerMime.includes("json") ||
+    lowerMime.includes("xml") ||
+    /\.(js|ts|tsx|jsx|json|xml|html|css)$/.test(lowerName)
+  ) {
     return Code2;
   }
   return File;
@@ -157,12 +225,14 @@ function RecipientField({
   recipients,
   onChange,
   suggestions = [],
+  endAdornment,
   componentId,
 }: {
   label: string;
   recipients: EmailRecipient[];
   onChange: (r: EmailRecipient[]) => void;
   suggestions?: EmailRecipient[];
+  endAdornment?: React.ReactNode;
   componentId?: string;
 }) {
   const [input, setInput] = useState("");
@@ -294,6 +364,7 @@ function RecipientField({
           </div>
         )}
       </div>
+      {endAdornment}
     </div>
   );
 }
@@ -301,12 +372,18 @@ function RecipientField({
 const DEFAULT_TOOLBAR: ToolbarGroup[] = ["history", "inline", "align", "list", "link"];
 
 export default function EmailComposer({
+  fromOptions = [],
+  defaultFromId,
+  onFromChange,
   defaultTo = [],
   defaultCc = [],
   defaultBcc = [],
   defaultSubject = "",
   defaultBody = "",
   signature,
+  signatures = [],
+  defaultSignatureId,
+  broadcastLists = [],
   contactSuggestions = [],
   templates = [],
   bodyToolbar = DEFAULT_TOOLBAR,
@@ -327,6 +404,18 @@ export default function EmailComposer({
   const { canAccess } = useAccessControl();
   const hasPermission = !componentId || canAccess(componentId);
 
+  const [fromId, setFromId] = useState<string>(() => {
+    if (defaultFromId && fromOptions.some((o) => o.id === defaultFromId)) {
+      return defaultFromId;
+    }
+    return fromOptions[0]?.id ?? "";
+  });
+  const [selectedSignatureId, setSelectedSignatureId] = useState<string>(() => {
+    if (defaultSignatureId && signatures.some((s) => s.id === defaultSignatureId)) {
+      return defaultSignatureId;
+    }
+    return signatures[0]?.id ?? "";
+  });
   const [to, setTo] = useState<EmailRecipient[]>(defaultTo);
   const [cc, setCc] = useState<EmailRecipient[]>(defaultCc);
   const [bcc, setBcc] = useState<EmailRecipient[]>(defaultBcc);
@@ -339,16 +428,48 @@ export default function EmailComposer({
   const [validationError, setValidationError] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  const [broadcastOpen, setBroadcastOpen] = useState(false);
+  const [signatureOpen, setSignatureOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const signatureRef = useRef<HTMLDivElement>(null);
   const subjectInputId = useId();
+
+  const activeFromId =
+    fromOptions.length > 0
+      ? (fromOptions.some((o) => o.id === fromId) ? fromId : fromOptions[0].id)
+      : undefined;
+
+  const hasSignatureOptions = signatures.length > 0;
+  const activeSignature = hasSignatureOptions
+    ? signatures.find((s) => s.id === selectedSignatureId)
+    : undefined;
+  const resolvedSignatureHtml = hasSignatureOptions
+    ? selectedSignatureId === "__none__"
+      ? ""
+      : (activeSignature?.html ?? "")
+    : (signature ?? "");
 
   useBodyScrollLock(maximized);
 
   useEffect(() => {
     if (!signatureRef.current) return;
-    safeSetHTML(signatureRef.current, signature ?? "");
-  }, [signature, minimized, maximized]);
+    safeSetHTML(signatureRef.current, resolvedSignatureHtml);
+  }, [resolvedSignatureHtml, minimized, maximized]);
+
+  const handleAddBroadcastList = useCallback((list: EmailBroadcastList) => {
+    setTo((prev) => {
+      const existing = new Set(prev.map((r) => r.email.trim().toLowerCase()));
+      const additions = list.recipients.filter((r) => {
+        const key = r.email.trim().toLowerCase();
+        if (!key || existing.has(key)) return false;
+        existing.add(key);
+        return true;
+      });
+      return additions.length > 0 ? [...prev, ...additions] : prev;
+    });
+    setValidationError(null);
+    setBroadcastOpen(false);
+  }, []);
 
   useEffect(() => {
     if (!maximized && !templatesOpen) return;
@@ -388,7 +509,10 @@ export default function EmailComposer({
       setValidationError(issue ? issue.message : "Verifique os destinatários e o assunto do e-mail.");
       return;
     }
-    await onSend(validation.data);
+    await onSend({
+      ...validation.data,
+      ...(activeFromId ? { fromId: activeFromId } : {}),
+    });
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -425,9 +549,13 @@ export default function EmailComposer({
         onDragOver={(e) => {
           if (!onAttach) return;
           e.preventDefault();
-          setIsDragOver(true);
+          if (!isDragOver) setIsDragOver(true);
         }}
-        onDragLeave={() => setIsDragOver(false)}
+        onDragLeave={(e) => {
+          if (!onAttach) return;
+          if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+          setIsDragOver(false);
+        }}
         onDrop={(e) => {
           if (!onAttach) return;
           e.preventDefault();
@@ -436,6 +564,23 @@ export default function EmailComposer({
           if (files.length > 0) void onAttach(files);
         }}
       >
+        {/* Drag-and-drop overlay */}
+        {!minimized && isDragOver && onAttach && (
+          <div
+            aria-live="polite"
+            className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 rounded-[inherit] border-2 border-dashed border-primary bg-surface/90 backdrop-blur-xs"
+          >
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-soft text-brand">
+              <UploadCloud size={22} />
+            </div>
+            <p className="text-sm font-semibold text-foreground">
+              Solte os arquivos para anexar
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Os arquivos serão adicionados à mensagem
+            </p>
+          </div>
+        )}
         {/* Title bar */}
         <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border px-4 py-2.5">
           <span className="truncate text-sm font-semibold text-foreground">{title}</span>
@@ -504,6 +649,39 @@ export default function EmailComposer({
 
             {/* Recipient fields */}
             <div className="shrink-0">
+              {fromOptions.length > 0 && (
+                <div className="flex min-h-8 items-center gap-2 border-b border-border px-4 py-1.5">
+                  <span className="w-8 shrink-0 text-xs font-semibold text-muted-foreground">
+                    De
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <Select
+                      value={activeFromId}
+                      onValueChange={(value) => {
+                        setFromId(value);
+                        onFromChange?.(value);
+                      }}
+                    >
+                      <SelectTrigger
+                        aria-label="Selecionar remetente"
+                        componentId={componentId ? `${componentId}.from` : undefined}
+                        className="h-8 border-transparent bg-surface-muted/60 px-2.5 text-xs shadow-none hover:bg-surface-hover focus-visible:border-primary"
+                      >
+                        <SelectValue placeholder="Selecione um remetente" />
+                      </SelectTrigger>
+                      <SelectContent className="z-[9600]">
+                        {fromOptions.map((opt) => (
+                          <SelectItem key={opt.id} value={opt.id} className="text-xs">
+                            <span className="font-medium text-foreground">{opt.label}</span>
+                            <span className="ml-1.5 text-muted-foreground">&lt;{opt.email}&gt;</span>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              )}
+
               <RecipientField
                 label="Para"
                 recipients={to}
@@ -512,6 +690,47 @@ export default function EmailComposer({
                   if (validationError) setValidationError(null);
                 }}
                 suggestions={contactSuggestions}
+                endAdornment={
+                  broadcastLists.length > 0 ? (
+                    <Popover open={broadcastOpen} onOpenChange={setBroadcastOpen}>
+                      <PopoverTrigger asChild>
+                        <button
+                          data-component-id={
+                            componentId ? `${componentId}.broadcast-lists` : undefined
+                          }
+                          type="button"
+                          aria-label="Adicionar lista de distribuição"
+                          className="mt-0.5 inline-flex h-6 shrink-0 items-center gap-1 rounded-[var(--radius-control)] border border-border bg-surface-muted/60 px-2 text-[11px] font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
+                        >
+                          <Users size={12} />
+                          <span>Listas</span>
+                        </button>
+                      </PopoverTrigger>
+                      <PopoverContent align="end" className="z-[9600] w-64 p-1.5">
+                        <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          Listas de distribuição
+                        </p>
+                        <div className="mt-0.5 space-y-0.5">
+                          {broadcastLists.map((list) => (
+                            <button
+                              key={list.id}
+                              type="button"
+                              onClick={() => handleAddBroadcastList(list)}
+                              className="flex w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs hover:bg-surface-hover focus-visible:outline-none focus-visible:bg-surface-hover transition-colors cursor-pointer"
+                            >
+                              <span className="truncate font-medium text-foreground">
+                                {list.label}
+                              </span>
+                              <span className="shrink-0 rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-semibold tabular-nums text-brand">
+                                {list.count ?? list.recipients.length}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </PopoverContent>
+                    </Popover>
+                  ) : undefined
+                }
                 componentId={componentId ? `${componentId}.to` : undefined}
               />
               {showCc && (
@@ -598,7 +817,7 @@ export default function EmailComposer({
             </div>
 
             {/* Sanitized Signature */}
-            {signature && (
+            {resolvedSignatureHtml && (
               <div className="border-t border-dashed border-border px-4 py-3">
                 <div
                   ref={signatureRef}
@@ -617,7 +836,7 @@ export default function EmailComposer({
                       key={att.id}
                       className="flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface-muted/60 pl-2.5 pr-1 py-1"
                     >
-                      <AttIcon size={13} className="shrink-0 text-muted-foreground" />
+                      <AttIcon size={13} className="shrink-0 text-brand" />
                       <span className="max-w-[140px] truncate text-xs text-foreground">
                         {att.name}
                       </span>
@@ -713,6 +932,76 @@ export default function EmailComposer({
                       </div>
                     )}
                   </div>
+                )}
+
+                {hasSignatureOptions && (
+                  <Popover open={signatureOpen} onOpenChange={setSignatureOpen}>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <PopoverTrigger asChild>
+                          <button
+                            data-component-id={componentId ? `${componentId}.signatures` : undefined}
+                            type="button"
+                            aria-label="Selecionar assinatura"
+                            className="inline-flex h-8 items-center gap-1 rounded-[var(--radius-control)] px-2 text-xs font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-colors cursor-pointer"
+                          >
+                            <PenLine size={13} />
+                            <span className="hidden sm:inline max-w-[110px] truncate">
+                              {activeSignature ? activeSignature.label : "Sem assinatura"}
+                            </span>
+                          </button>
+                        </PopoverTrigger>
+                      </TooltipTrigger>
+                      <TooltipContent>Alterar assinatura</TooltipContent>
+                    </Tooltip>
+                    <PopoverContent side="top" align="start" className="z-[9600] w-60 p-1.5">
+                      <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Assinatura
+                      </p>
+                      <div className="mt-0.5 space-y-0.5">
+                        {signatures.map((sig) => {
+                          const isSelected = selectedSignatureId === sig.id;
+                          return (
+                            <button
+                              key={sig.id}
+                              type="button"
+                              onClick={() => {
+                                setSelectedSignatureId(sig.id);
+                                setSignatureOpen(false);
+                              }}
+                              className={twMerge(
+                                "flex w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer",
+                                isSelected
+                                  ? "bg-brand-soft text-brand font-semibold"
+                                  : "text-foreground hover:bg-surface-hover"
+                              )}
+                            >
+                              <span className="truncate">{sig.label}</span>
+                              {isSelected && <Check size={13} className="shrink-0" />}
+                            </button>
+                          );
+                        })}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedSignatureId("__none__");
+                            setSignatureOpen(false);
+                          }}
+                          className={twMerge(
+                            "flex w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer",
+                            selectedSignatureId === "__none__"
+                              ? "bg-brand-soft text-brand font-semibold"
+                              : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
+                          )}
+                        >
+                          <span>Sem assinatura</span>
+                          {selectedSignatureId === "__none__" && (
+                            <Check size={13} className="shrink-0" />
+                          )}
+                        </button>
+                      </div>
+                    </PopoverContent>
+                  </Popover>
                 )}
 
                 <button

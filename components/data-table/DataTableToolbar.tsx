@@ -24,6 +24,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../primitives/dropdown-menu';
+import DatePickerField from '../form/DatePickerField';
 import {
   Select,
   SelectContent,
@@ -635,6 +636,24 @@ export function DataTableToolbar<T = Record<string, unknown>>({
                       );
                     }
 
+                    if (field.type === 'date') {
+                      return (
+                        <div
+                          key={field.key}
+                          className="min-w-[140px] sm:min-w-[160px] flex-1 sm:flex-initial"
+                        >
+                          <DatePickerField
+                            size="sm"
+                            value={currentVal}
+                            onChange={(val) => onFilterChange?.(field.key, val)}
+                            placeholder={field.placeholder ?? field.label ?? 'dd/mm/aaaa'}
+                            clearable
+                            componentId={`erp.data-table.filter-input-${field.key}`}
+                          />
+                        </div>
+                      );
+                    }
+
                     return (
                       <div
                         key={field.key}
@@ -646,13 +665,7 @@ export function DataTableToolbar<T = Record<string, unknown>>({
                         />
                         <input
                           data-component-id={`erp.data-table.filter-input-${field.key}`}
-                          type={
-                            field.type === 'number'
-                              ? 'number'
-                              : field.type === 'date'
-                                ? 'date'
-                                : 'text'
-                          }
+                          type={field.type === 'number' ? 'number' : 'text'}
                           value={currentVal}
                           onChange={(e) => onFilterChange?.(field.key, e.target.value)}
                           placeholder={

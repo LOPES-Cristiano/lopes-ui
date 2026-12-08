@@ -30,6 +30,7 @@ export type TabsItem = {
 
 export type TabsVariant =
   | "pills"
+  | "segmented"
   | "underline"
   | "enclosed"
   | "lifted"
@@ -64,6 +65,8 @@ export type TabsProps = TabsPrimitiveRootProps & {
 const LIST_VARIANT_CLS: Record<TabsVariant, string> = {
   pills:
     "w-fit max-w-full overflow-x-auto no-scrollbar self-start rounded-[var(--radius-card)] bg-surface-muted p-1 gap-1 text-muted-foreground",
+  segmented:
+    "w-fit max-w-full overflow-x-auto no-scrollbar self-start h-auto min-h-0 rounded-[var(--radius-card)] border border-border/70 bg-surface-muted p-1 gap-0.5 text-muted-foreground",
   underline:
     "w-full max-w-full overflow-x-auto no-scrollbar justify-start h-auto rounded-none border-b border-border bg-transparent p-0 gap-4 sm:gap-6 text-muted-foreground",
   bordered:
@@ -81,6 +84,8 @@ const LIST_VARIANT_CLS: Record<TabsVariant, string> = {
 const TRIGGER_VARIANT_CLS: Record<TabsVariant, string> = {
   pills:
     "relative rounded-[var(--radius-control)] data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-[var(--shadow-control)]",
+  segmented:
+    "relative rounded-[var(--radius-control)] hover:text-foreground data-[state=active]:bg-surface data-[state=active]:text-foreground data-[state=active]:font-semibold data-[state=active]:shadow-[var(--shadow-control)] data-[state=active]:ring-1 data-[state=active]:ring-border/80",
   underline:
     "relative -mb-px rounded-none border-b-2 border-transparent px-1 pb-2.5 pt-1.5 hover:text-foreground data-[state=active]:border-brand data-[state=active]:bg-transparent data-[state=active]:text-brand data-[state=active]:shadow-none",
   bordered:
@@ -255,7 +260,8 @@ export default function Tabs({
         const isDisabled = Boolean(item.disabled || !itemAllowed);
         const isActive = item.value === effectiveValue;
         const useMotionPill =
-          !prefersReducedMotion && (variant === "pills" || variant === "enclosed");
+          !prefersReducedMotion &&
+          (variant === "pills" || variant === "segmented" || variant === "enclosed");
         const useMotionUnderline =
           !prefersReducedMotion && (variant === "underline" || variant === "bordered");
         const canClose =
@@ -278,7 +284,7 @@ export default function Tabs({
               SIZE_CLS[size],
               !isVertical && "snap-start shrink-0 whitespace-nowrap",
               useMotionPill &&
-                "data-[state=active]:bg-transparent data-[state=active]:border-transparent data-[state=active]:shadow-none",
+                "data-[state=active]:bg-transparent data-[state=active]:border-transparent data-[state=active]:shadow-none data-[state=active]:ring-0",
               useMotionUnderline && "data-[state=active]:border-transparent",
               canClose && "pr-8",
               fullWidth && !isVertical && (canClose ? "w-full" : "flex-1"),
@@ -289,10 +295,17 @@ export default function Tabs({
             {isActive && useMotionPill && (
               <motion.span
                 layoutId={`${tabsMotionId}-pill`}
-                transition={{ type: "spring", stiffness: 430, damping: 34 }}
+                transition={
+                  variant === "segmented"
+                    ? { type: "spring", stiffness: 460, damping: 34 }
+                    : { type: "spring", stiffness: 430, damping: 34 }
+                }
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute inset-0 z-0 rounded-[var(--radius-control)] bg-card shadow-[var(--shadow-control)]",
+                  "pointer-events-none absolute inset-0 z-0 rounded-[var(--radius-control)] shadow-[var(--shadow-control)]",
+                  variant === "segmented"
+                    ? "bg-surface ring-1 ring-border/80"
+                    : "bg-card",
                   variant === "enclosed" && "border border-border",
                   activeIndicatorClassName,
                 )}

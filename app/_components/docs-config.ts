@@ -3,7 +3,7 @@
  * Ao criar uma nova página na showcase, registre-a aqui.
  */
 
-import { SORTED_REGISTRY, slugify } from "@/app/components/registry";
+import { SORTED_REGISTRY, getComponentMenuHref } from "@/app/components/registry";
 
 export type DocsLink = {
   title: string;
@@ -143,10 +143,10 @@ export const SIDEBAR_GROUPS: DocsGroup[] = [
   },
 ];
 
-/** Todos os componentes A–Z, apontando para o feed /components. */
+/** Todos os componentes A–Z, apontando direto para a demonstração real (sem seções vazias). */
 export const COMPONENT_LINKS: DocsLink[] = SORTED_REGISTRY.map((c) => ({
   title: c.name,
-  href: `/components#${slugify(c.name)}`,
+  href: getComponentMenuHref(c),
   description: c.description,
 }));
 

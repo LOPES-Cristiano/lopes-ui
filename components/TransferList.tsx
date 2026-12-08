@@ -280,7 +280,7 @@ export default function TransferList<T = unknown>({
     <div
       data-component-id={componentId}
       className={cn(
-        "relative flex flex-col md:flex-row items-stretch bg-card border border-border rounded-[var(--radius-card)] shadow-[var(--shadow-card)] overflow-hidden",
+        "relative flex flex-col md:flex-row items-stretch bg-surface border border-border rounded-md overflow-hidden",
         disabled && "opacity-60 pointer-events-none",
         className
       )}
@@ -294,9 +294,9 @@ export default function TransferList<T = unknown>({
       )}
 
       {/* ── Left Column: Source (Vinculados) ── */}
-      <div className="flex-1 flex flex-col min-w-0 border-b md:border-b-0 md:border-r border-border bg-card">
+      <div className="flex-1 flex flex-col min-w-0 border-b md:border-b-0 md:border-r border-border bg-surface">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-emerald-500/5 shrink-0">
+        <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-border bg-surface-muted/60 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <input
               data-component-id={componentId ? `${componentId}.source.select-all` : undefined}
@@ -304,10 +304,10 @@ export default function TransferList<T = unknown>({
               checked={allSourceSelected}
               onChange={toggleAllSource}
               disabled={filteredSource.length === 0}
-              className="h-4 w-4 rounded border-input-border text-success focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer disabled:cursor-not-allowed"
+              className="h-4 w-4 rounded-sm border-input-border text-success focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer disabled:cursor-not-allowed"
             />
-            {sourceIcon || <ShieldCheck size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" />}
-            <span className="text-xs font-bold uppercase tracking-wider text-foreground truncate">
+            {sourceIcon || <ShieldCheck size={15} className="text-success shrink-0" />}
+            <span className="text-xs font-semibold uppercase tracking-wider text-foreground truncate">
               {sourceTitle} ({sourceItems.length})
             </span>
           </div>
@@ -320,7 +320,7 @@ export default function TransferList<T = unknown>({
 
         {/* Search Bar */}
         {showSearch && (
-          <div className="px-3 py-2 border-b border-border/60 bg-muted/10 shrink-0">
+          <div className="px-3 py-2 border-b border-border bg-surface-muted/25 shrink-0">
             <div className="relative">
               <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
@@ -329,14 +329,14 @@ export default function TransferList<T = unknown>({
                 placeholder={sourceSearchPlaceholder}
                 value={searchSource}
                 onChange={(e) => setSearchSource(e.target.value)}
-                className="w-full pl-7 pr-3 py-1 text-xs bg-input text-input-foreground placeholder:text-input-placeholder border border-input-border rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                className="w-full h-7 pl-7 pr-3 text-xs bg-input text-input-foreground placeholder:text-input-placeholder border border-input-border rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               />
             </div>
           </div>
         )}
 
         {/* Items List */}
-        <div className="flex-1 overflow-y-auto p-2 space-y-1" style={{ maxHeight: `calc(${containerHeight} - 88px)` }}>
+        <div className="flex-1 overflow-y-auto divide-y divide-border/70" style={{ maxHeight: `calc(${containerHeight} - 84px)` }}>
           {filteredSource.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-48 text-center p-4 text-xs text-muted-foreground">
               <CheckCircle2 size={24} className="text-muted-foreground/40 mb-1.5" />
@@ -352,11 +352,11 @@ export default function TransferList<T = unknown>({
                   onDoubleClick={() => handleRemoveSingle(item)}
                   title="Duplo-clique para remover"
                   className={cn(
-                    "group flex items-center justify-between p-2 rounded-[var(--radius-control)] border transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer select-none",
+                    "group flex items-center justify-between px-3.5 py-2.5 transition-colors cursor-pointer select-none",
                     item.disabled && "opacity-45 cursor-not-allowed",
                     isChecked
-                      ? "bg-emerald-500/10 border-emerald-500/30 text-foreground"
-                      : "bg-background hover:bg-muted/40 border-border/60"
+                      ? "bg-success-soft/50 text-foreground"
+                      : "bg-surface hover:bg-surface-hover"
                   )}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -409,7 +409,7 @@ export default function TransferList<T = unknown>({
       </div>
 
       {/* ── Center: Action Toolbar ── */}
-      <div className="flex flex-wrap md:flex-col items-center justify-center gap-2 p-2.5 sm:p-3 bg-muted/30 border-y md:border-y-0 md:border-x border-border shrink-0">
+      <div className="flex flex-wrap md:flex-col items-center justify-center gap-2 p-3 bg-surface-muted/40 border-y md:border-y-0 md:border-r border-border shrink-0 md:w-32">
         <Button
           componentId={componentId ? `${componentId}.add-selected` : undefined}
           variant="primary"
@@ -418,7 +418,7 @@ export default function TransferList<T = unknown>({
           disabled={selectedTarget.size === 0}
           title="Adicionar selecionados da direita para a esquerda"
           leftIcon={<ArrowLeft size={14} />}
-          className="shadow-xs text-xs px-2.5"
+          className="md:w-full rounded-sm shadow-none text-xs px-2.5"
         >
           <span>Adicionar</span>
           {selectedTarget.size > 0 && ` (${selectedTarget.size})`}
@@ -432,7 +432,7 @@ export default function TransferList<T = unknown>({
           disabled={selectedSource.size === 0}
           title="Remover selecionados da esquerda para a direita"
           rightIcon={<ArrowRight size={14} />}
-          className="shadow-xs text-xs px-2.5 text-destructive hover:bg-destructive/10 border-destructive/20"
+          className="md:w-full rounded-sm shadow-none text-xs px-2.5 text-destructive hover:bg-destructive/10 border-destructive/20"
         >
           <span>Remover</span>
           {selectedSource.size > 0 && ` (${selectedSource.size})`}
@@ -445,7 +445,7 @@ export default function TransferList<T = unknown>({
             onClick={handleAddAll}
             disabled={filteredTarget.length === 0}
             title="Adicionar todos os disponíveis visíveis"
-            className="flex items-center justify-center gap-1 p-1 text-[10px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted rounded-[var(--radius-control)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="flex items-center justify-center gap-1 p-1 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-surface-hover rounded-sm disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <ChevronsLeft size={13} />
             <span>Todos</span>
@@ -456,7 +456,7 @@ export default function TransferList<T = unknown>({
             onClick={handleRemoveAll}
             disabled={filteredSource.length === 0}
             title="Remover todos os vinculados visíveis"
-            className="flex items-center justify-center gap-1 p-1 text-[10px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted rounded-[var(--radius-control)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="flex items-center justify-center gap-1 p-1 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-surface-hover rounded-sm disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             <span>Todos</span>
             <ChevronsRight size={13} />
@@ -465,9 +465,9 @@ export default function TransferList<T = unknown>({
       </div>
 
       {/* ── Right Column: Target (Disponíveis) ── */}
-      <div className="flex-1 flex flex-col min-w-0 bg-card">
+      <div className="flex-1 flex flex-col min-w-0 bg-surface">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/40 shrink-0">
+        <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-border bg-surface-muted/60 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <input
               data-component-id={componentId ? `${componentId}.target.select-all` : undefined}
@@ -475,10 +475,10 @@ export default function TransferList<T = unknown>({
               checked={allTargetSelected}
               onChange={toggleAllTarget}
               disabled={filteredTarget.length === 0}
-              className="h-4 w-4 rounded border-input-border text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer disabled:cursor-not-allowed"
+              className="h-4 w-4 rounded-sm border-input-border text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 shrink-0 cursor-pointer disabled:cursor-not-allowed"
             />
-            {targetIcon || <Users size={16} className="text-muted-foreground shrink-0" />}
-            <span className="text-xs font-bold uppercase tracking-wider text-foreground truncate">
+            {targetIcon || <Users size={15} className="text-muted-foreground shrink-0" />}
+            <span className="text-xs font-semibold uppercase tracking-wider text-foreground truncate">
               {targetTitle} ({targetItems.length})
             </span>
           </div>
@@ -491,7 +491,7 @@ export default function TransferList<T = unknown>({
 
         {/* Search Bar */}
         {showSearch && (
-          <div className="px-3 py-2 border-b border-border/60 bg-muted/10 shrink-0">
+          <div className="px-3 py-2 border-b border-border bg-surface-muted/25 shrink-0">
             <div className="relative">
               <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
@@ -500,14 +500,14 @@ export default function TransferList<T = unknown>({
                 placeholder={targetSearchPlaceholder}
                 value={searchTarget}
                 onChange={(e) => setSearchTarget(e.target.value)}
-                className="w-full pl-7 pr-3 py-1 text-xs bg-input text-input-foreground placeholder:text-input-placeholder border border-input-border rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                className="w-full h-7 pl-7 pr-3 text-xs bg-input text-input-foreground placeholder:text-input-placeholder border border-input-border rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               />
             </div>
           </div>
         )}
 
         {/* Items List */}
-        <div className="flex-1 overflow-y-auto p-2 space-y-1" style={{ maxHeight: `calc(${containerHeight} - 88px)` }}>
+        <div className="flex-1 overflow-y-auto divide-y divide-border/70" style={{ maxHeight: `calc(${containerHeight} - 84px)` }}>
           {filteredTarget.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-48 text-center p-4 text-xs text-muted-foreground">
               <XCircle size={24} className="text-muted-foreground/40 mb-1.5" />
@@ -523,11 +523,11 @@ export default function TransferList<T = unknown>({
                   onDoubleClick={() => handleAddSingle(item)}
                   title="Duplo-clique para vincular"
                   className={cn(
-                    "group flex items-center justify-between p-2 rounded-[var(--radius-control)] border transition-[color,background-color,border-color,box-shadow,opacity] cursor-pointer select-none",
+                    "group flex items-center justify-between px-3.5 py-2.5 transition-colors cursor-pointer select-none",
                     item.disabled && "opacity-45 cursor-not-allowed",
                     isChecked
-                      ? "bg-primary/10 border-primary/30 text-foreground"
-                      : "bg-background hover:bg-muted/40 border-border/60"
+                      ? "bg-brand-soft/50 text-foreground"
+                      : "bg-surface hover:bg-surface-hover"
                   )}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">

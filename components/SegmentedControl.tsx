@@ -79,6 +79,10 @@ function renderItemIcon(
   return icon;
 }
 
+/**
+ * SegmentedControl — compact radio-group selector with a sliding spring pill.
+ * Shares the same visual surface and spring physics as `<Tabs variant="segmented" />`.
+ */
 export default function SegmentedControl({
   data,
   value: controlledValue,
@@ -279,7 +283,7 @@ export default function SegmentedControl({
             {item.badge !== undefined && item.badge !== null && (
               <span
                 className={twMerge(
-                  "ml-0.5 inline-flex items-center justify-center rounded-full px-1.5 py-0.2 text-[10px] font-bold leading-tight",
+                  "ml-0.5 inline-flex items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none tabular-nums",
                   isActive && variant === "primary"
                     ? "bg-primary-foreground/20 text-primary-foreground"
                     : "bg-surface-hover text-muted-foreground"

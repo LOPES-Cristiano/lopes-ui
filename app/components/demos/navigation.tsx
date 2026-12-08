@@ -890,10 +890,10 @@ const COMMANDS: CommandItem[] = [
             <SectionHeader
               label="Navegação em Abas"
               title="Tabs"
-              description="Componente de abas standalone com 5 variantes visuais (pills, underline, enclosed, lifted, bordered), orientação horizontal ou vertical, ícones e contadores."
+              description="Componente de abas standalone com variantes visuais (pills, segmented, underline, enclosed, lifted, bordered, card e editable-card), orientação horizontal ou vertical, ícones, contadores e uso sem painéis."
             />
 
-            <DemoCard id="tabs-variants" title="Variantes: Pills, Underline e Lifted">
+            <DemoCard id="tabs-variants" title="Variantes: Pills, Segmented, Underline e Editable-Card">
               <div className="space-y-8">
                 <div className="space-y-2.5">
                   <p className="text-xs font-semibold text-muted-foreground">Variante Pills (Padrão)</p>
@@ -918,6 +918,21 @@ const COMMANDS: CommandItem[] = [
                         badge: 4,
                         content: <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">Papéis de acesso, permissões por componente (componentId) e trilhas de auditoria.</div>,
                       },
+                    ]}
+                  />
+                </div>
+
+                <div className="space-y-2.5 pt-4 border-t border-border">
+                  <p className="text-xs font-semibold text-muted-foreground">Variante Segmented (seletor compacto sem painéis)</p>
+                  <Tabs
+                    variant="segmented"
+                    size="sm"
+                    defaultValue="semanal"
+                    items={[
+                      { value: "diario", label: "Diário" },
+                      { value: "semanal", label: "Semanal" },
+                      { value: "mensal", label: "Mensal" },
+                      { value: "anual", label: "Anual" },
                     ]}
                   />
                 </div>
@@ -1146,33 +1161,33 @@ function TableOfContentsShowcaseDemo() {
 
 function EditableTabsShowcaseDemo() {
   const [counter, setCounter] = React.useState(3);
-  const [activeTab, setActiveTab] = React.useState("orc-1");
+  const [activeTab, setActiveTab] = React.useState("rel-1");
   const [tabs, setTabs] = React.useState([
     {
-      value: "orc-1",
-      label: "Orçamento #1 · Sala",
+      value: "rel-1",
+      label: "Relatório #1 · Vendas",
       closable: false,
-      detail: "Sofá Retrátil 3 Lugares + Painel Ripado TV 75\" — São Paulo (SP)",
+      detail: "Resumo consolidado de receita recorrente, taxa de conversão e pipeline comercial do trimestre.",
     },
     {
-      value: "orc-2",
-      label: "Orçamento #2 · Quarto",
+      value: "rel-2",
+      label: "Relatório #2 · Operações",
       closable: true,
-      detail: "Colchão Molas Ensacadas Queen + Guarda-Roupa 6 Portas — Curitiba (PR)",
+      detail: "Indicadores de SLA, throughput de filas e disponibilidade dos serviços em produção.",
     },
   ]);
 
   const handleAdd = () => {
-    const nextId = `orc-${counter}`;
+    const nextId = `rel-${counter}`;
     const nextNum = counter;
     setCounter((c) => c + 1);
     setTabs((prev) => [
       ...prev,
       {
         value: nextId,
-        label: `Orçamento #${nextNum} · Eletro`,
+        label: `Relatório #${nextNum} · Métricas`,
         closable: true,
-        detail: `Geladeira Frost Free Inverter 450L + Lava e Seca 11kg (127V) — Cotação #${nextNum}`,
+        detail: `Painel personalizado #${nextNum} com KPIs em tempo real e exportação agendada.`,
       },
     ]);
     setActiveTab(nextId);

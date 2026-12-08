@@ -15,7 +15,7 @@ import MotionCollapse from "@/components/MotionCollapse";
 import StaggerList, { StaggerItem } from "@/components/StaggerList";
 import Button from "@/components/Button";
 import toast from "@/components/Toast";
-import { Terminal, CheckCircle2, ChevronDown, Plus, RotateCcw } from "lucide-react";
+import { Terminal, CheckCircle2, ChevronDown, Plus, RotateCcw, X } from "lucide-react";
 import { SectionHeader, DemoCard, PropsTable } from "@/app/showcase/_shared";
 
 /** Seções de demonstração da categoria "animation". Cada chave é o id da seção (âncora usada na showcase e em /components). */
@@ -162,15 +162,15 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
           <DemoCard id="text-rotate-inline" title="Inline numa frase & Stagger do centro">
             <div className="space-y-8">
               <p className="text-2xl font-semibold text-foreground">
-                Conforto e qualidade para{" "}
+                Construa interfaces rápidas para{" "}
                 <TextRotate
                   inline
                   staggerDuration={0.04}
                   items={[
-                    { content: "sua Sala", className: "bg-success-soft text-success-soft-foreground px-2 rounded-[var(--radius-control)]" },
-                    { content: "seu Quarto", className: "bg-brand-soft text-brand-soft-foreground px-2 rounded-[var(--radius-control)]" },
-                    { content: "sua Cozinha", className: "bg-warning-soft text-warning-soft-foreground px-2 rounded-[var(--radius-control)]" },
-                    { content: "seu Lar", className: "bg-danger-soft text-danger-soft-foreground px-2 rounded-[var(--radius-control)]" },
+                    { content: "Dashboards", className: "bg-success-soft text-success-soft-foreground px-2 rounded-[var(--radius-control)]" },
+                    { content: "Portais", className: "bg-brand-soft text-brand-soft-foreground px-2 rounded-[var(--radius-control)]" },
+                    { content: "ERPs", className: "bg-warning-soft text-warning-soft-foreground px-2 rounded-[var(--radius-control)]" },
+                    { content: "Apps Web", className: "bg-danger-soft text-danger-soft-foreground px-2 rounded-[var(--radius-control)]" },
                   ] satisfies TextRotateItem[]}
                 />
               </p>
@@ -456,53 +456,88 @@ function StepperShowcaseDemo() {
 }
 
 function TourShowcaseDemo() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
+  const [onlyActive, setOnlyActive] = useState(false);
 
   return (
-    <div className="flex flex-col items-center justify-center py-2">
-      {open ? (
-        <Tour
-          currentStep={step}
-          onStepChange={setStep}
-          onSkip={() => setOpen(false)}
-          onFinish={() => {
-            setOpen(false);
-            toast.success("Tour concluído com sucesso!");
-          }}
-          steps={[
-            {
-              title: "Busca Global Instantânea (⌘K)",
-              badge: "Atalho",
-              description:
-                "Pressione Ctrl+K ou Cmd+K a qualquer momento para navegar entre mais de 110 componentes, páginas exemplo e ações rápidas.",
-            },
-            {
-              title: "Controle de Acesso RBAC Nativo",
-              badge: "Enterprise",
-              description:
-                "Passe componentId diretamente em qualquer botão, campo, editor ou cartão para gerenciar visibilidade e bloqueio via AccessControlProvider.",
-            },
-            {
-              title: "Editores Next-Gen & Padrões Mantine UI",
-              badge: "Novo",
-              description:
-                "Experimente o novo RichTextEditor com Slash Commands (/), CodeEditor com syntax highlight ao vivo, SegmentedControl e FileDropzone.",
-            },
-          ]}
-        />
-      ) : (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button
+            id="tour-demo-search"
+            variant="outline"
+            size="sm"
+            onClick={() => toast("Busca rápida acionada!")}
+          >
+            Buscar registros (⌘K)
+          </Button>
+          <Button
+            id="tour-demo-filter"
+            variant={onlyActive ? "primary" : "outline"}
+            size="sm"
+            onClick={() => {
+              setOnlyActive((v) => !v);
+              toast(onlyActive ? "Mostrando todos os registros" : "Filtrando apenas ativos");
+            }}
+          >
+            {onlyActive ? "Apenas ativos ✓" : "Filtrar ativos"}
+          </Button>
+          <Button
+            id="tour-demo-export"
+            variant="outline"
+            size="sm"
+            onClick={() => toast.success("Relatório exportado em CSV!")}
+          >
+            Exportar CSV
+          </Button>
+        </div>
+
         <Button
-          variant="outline"
+          variant="primary"
           size="sm"
           onClick={() => {
             setStep(0);
             setOpen(true);
           }}
         >
-          Reiniciar Tour de Demonstração
+          Iniciar Tour Guiado
         </Button>
-      )}
+      </div>
+
+      <Tour
+        open={open}
+        currentStep={step}
+        onStepChange={setStep}
+        onSkip={() => setOpen(false)}
+        onFinish={() => {
+          setOpen(false);
+          toast.success("Tour concluído com sucesso!");
+        }}
+        steps={[
+          {
+            target: "#tour-demo-search",
+            title: "1. Busca Instantânea",
+            badge: "Atalho",
+            description:
+              "Clique neste botão (ou use Ctrl+K) para pesquisar registros e comandos rapidamente. Você pode interagir com o botão mesmo com o tour aberto.",
+          },
+          {
+            target: "#tour-demo-filter",
+            title: "2. Filtros Rápidos",
+            badge: "Filtro",
+            description:
+              "Ative ou desative o filtro de registros ativos com um clique para reduzir o ruído visual da tabela.",
+          },
+          {
+            target: "#tour-demo-export",
+            title: "3. Exportação Direta",
+            badge: "Ação",
+            description:
+              "Exporte os resultados filtrados em CSV ou XLSX a qualquer momento.",
+          },
+        ]}
+      />
     </div>
   );
 }
@@ -662,27 +697,39 @@ function MotionCollapseShowcaseDemo() {
   );
 }
 
+const INITIAL_STAGGER_ITEMS = [
+  { sku: "SRV-3091", name: "API Gateway Edge Node", branch: "São Paulo (SP)" },
+  { sku: "DBX-8820", name: "PostgreSQL HA Primary", branch: "Curitiba (PR)" },
+  { sku: "CCH-7740", name: "Redis Cache Cluster", branch: "São Paulo (SP)" },
+  { sku: "OBS-6102", name: "Observability Collector", branch: "Curitiba (PR)" },
+];
+
 const EXTRA_CATALOG_ITEMS = [
-  { sku: "ELE-9104", name: "Lava e Seca 11kg Inverter Inox", branch: "Curitiba (PR)" },
-  { sku: "DOR-4412", name: "Guarda-Roupa Casal 6 Portas c/ Espelho", branch: "Campinas (SP)" },
-  { sku: "COZ-2280", name: "Cozinha Compacta 7 Peças Freijó/Off-White", branch: "Ribeirão Preto (SP)" },
-  { sku: "EST-5190", name: "Poltrona Reclinável do Papai Couro Sintético", branch: "São Paulo (SP)" },
+  { sku: "WRK-9104", name: "Worker Queue Processor", branch: "Curitiba (PR)" },
+  { sku: "STR-4412", name: "Object Storage CDN", branch: "Campinas (SP)" },
+  { sku: "SEC-2280", name: "WAF & DDoS Edge Shield", branch: "Ribeirão Preto (SP)" },
+  { sku: "AUT-5190", name: "Auth Identity Broker", branch: "São Paulo (SP)" },
 ];
 
 function StaggerListShowcaseDemo() {
   const [runKey, setRunKey] = useState(0);
   const [extraIdx, setExtraIdx] = useState(0);
-  const [items, setItems] = useState([
-    { sku: "EST-3091", name: "Sofá Retrátil Imperial 3 Lugares", branch: "São Paulo (SP)" },
-    { sku: "ELE-8820", name: "Geladeira Frost Free Inverter 450L", branch: "Curitiba (PR)" },
-    { sku: "COL-7740", name: "Colchão King Molas Ensacadas + Box", branch: "São Paulo (SP)" },
-    { sku: "ELE-6102", name: "Smart TV 55\" 4K UHD QLED", branch: "Curitiba (PR)" },
-  ]);
+  const [items, setItems] = useState(INITIAL_STAGGER_ITEMS);
 
   const handleAdd = () => {
     const next = EXTRA_CATALOG_ITEMS[extraIdx % EXTRA_CATALOG_ITEMS.length];
     setItems((prev) => [{ ...next, sku: `${next.sku}-${extraIdx + 1}` }, ...prev]);
     setExtraIdx((i) => i + 1);
+  };
+
+  const handleRemove = (sku: string) => {
+    setItems((prev) => prev.filter((item) => item.sku !== sku));
+  };
+
+  const handleReset = () => {
+    setItems(INITIAL_STAGGER_ITEMS);
+    setExtraIdx(0);
+    setRunKey((k) => k + 1);
   };
 
   return (
@@ -704,37 +751,59 @@ function StaggerListShowcaseDemo() {
         >
           Adicionar item ao topo
         </Button>
+        {(items.length !== INITIAL_STAGGER_ITEMS.length || extraIdx > 0) && (
+          <Button size="sm" variant="ghost" onClick={handleReset}>
+            Restaurar padrão
+          </Button>
+        )}
       </div>
 
-      <StaggerList
-        key={runKey}
-        as="ul"
-        staggerDelay={0.05}
-        offsetY={10}
-        className="space-y-2"
-        ariaLabel="Itens em separação"
-      >
-        {items.map((item) => (
-          <StaggerItem
-            key={item.sku}
-            as="li"
-            animateLayout
-            className="flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-3"
-          >
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-foreground truncate">
-                {item.name}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                SKU <span className="font-mono">{item.sku}</span> · {item.branch}
-              </p>
-            </div>
-            <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-0.5 text-[11px] font-semibold text-success-soft-foreground">
-              Em estoque
-            </span>
-          </StaggerItem>
-        ))}
-      </StaggerList>
+      {items.length === 0 ? (
+        <div className="rounded-[var(--radius-card)] border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
+          Todos os itens foram removidos. Clique em <strong>Adicionar item ao topo</strong> ou <strong>Restaurar padrão</strong>.
+        </div>
+      ) : (
+        <StaggerList
+          key={runKey}
+          as="ul"
+          staggerDelay={0.05}
+          offsetY={10}
+          className="space-y-2"
+          ariaLabel="Serviços ativos"
+        >
+          {items.map((item) => (
+            <StaggerItem
+              key={item.sku}
+              as="li"
+              animateLayout
+              className="flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-3"
+            >
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground truncate">
+                  {item.name}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  ID <span className="font-mono">{item.sku}</span> · {item.branch}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-[11px] font-semibold text-success-soft-foreground">
+                  Ativo
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleRemove(item.sku)}
+                  aria-label={`Remover ${item.name}`}
+                  title="Remover item"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-muted-foreground transition-colors hover:bg-danger-soft hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                >
+                  <X size={14} aria-hidden="true" />
+                </button>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerList>
+      )}
     </div>
   );
 }

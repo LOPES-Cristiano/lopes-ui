@@ -943,9 +943,9 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             id="button-group-demo"
             title="Horizontal (Attached), Split Button e Vertical"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-              <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-3">
-                <p className="text-xs font-semibold text-foreground">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
+              <div className="space-y-2.5">
+                <p className="text-xs font-medium text-muted-foreground">
                   Ações de Documento (Attached)
                 </p>
                 <ButtonGroup>
@@ -976,8 +976,8 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                 </ButtonGroup>
               </div>
 
-              <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-3">
-                <p className="text-xs font-semibold text-foreground">
+              <div className="space-y-2.5">
+                <p className="text-xs font-medium text-muted-foreground">
                   Split Button (Ação Principal + Menu)
                 </p>
                 <ButtonGroup>
@@ -996,6 +996,7 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                     size="sm"
                     shape="square"
                     aria-label="Mais opções"
+                    className="border-l border-primary-foreground/20"
                     onClick={() => toast("Opções de publicação")}
                   >
                     <ChevronDown size={14} />
@@ -1003,8 +1004,8 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                 </ButtonGroup>
               </div>
 
-              <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-4 space-y-3">
-                <p className="text-xs font-semibold text-foreground">
+              <div className="space-y-2.5">
+                <p className="text-xs font-medium text-muted-foreground">
                   Orientação Vertical
                 </p>
                 <ButtonGroup orientation="vertical">
@@ -2039,7 +2040,7 @@ toast.promise(salvarConfiguracoes(), {
           <SectionHeader
             label="Ações Flutuantes"
             title="FloatButton, FloatButtonGroup & BackTop"
-            description="Botões de ação flutuantes individuais ou agrupados (menu expansível por clique ou hover, formas circle/square e contadores badge) acompanhados do botão BackTop com anel radial SVG de progresso de rolagem."
+            description="Botões de ação flutuantes individuais ou agrupados (expansão up/down/left/right por clique ou hover, modo inline, formas circle/square e contadores badge) acompanhados do botão BackTop com anel radial SVG de progresso de rolagem."
           />
 
           <DemoCard id="float-button-demo" title="Grupos Flutuantes (Click / Hover / Square) & BackTop Radial">
@@ -2726,7 +2727,8 @@ function FloatButtonShowcaseDemo() {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div className="flex flex-col items-center justify-end min-h-[220px] rounded-[var(--radius-card)] border border-dashed border-border-strong bg-surface-muted/40 p-6 gap-3">
         <FloatButtonGroup
-          floating={false}
+          inline
+          direction="up"
           trigger="click"
           type="primary"
           tooltip="Atendimento Rápido"

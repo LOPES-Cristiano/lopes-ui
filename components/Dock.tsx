@@ -113,7 +113,7 @@ export default function Dock({
       aria-label="Dock navigation"
       {...(componentId ? { "data-component-id": componentId } : {})}
       onMouseLeave={() => setHoveredIdx(null)}
-      className={cn("flex max-w-full overflow-x-auto no-scrollbar items-center", positionCls, surfaceCls, s.container, className)}
+      className={cn("flex max-w-full overflow-visible items-center", positionCls, surfaceCls, s.container, className)}
     >
       {visibleItems.map((item, idx) => {
         const isAllowed = hasRootPermission && (!item.componentId || canAccess(item.componentId));
@@ -121,13 +121,13 @@ export default function Dock({
         const isActive = activeId !== undefined ? activeId === item.id : Boolean(item.active);
 
         // Calculate magnification scale based on distance from hovered icon
-        let scaleStyle: React.CSSProperties | undefined;
+        let iconScaleStyle: React.CSSProperties | undefined;
         if (magnify && hoveredIdx !== null && !isDisabled) {
           const distance = Math.abs(hoveredIdx - idx);
           if (distance === 0) {
-            scaleStyle = { transform: "translate3d(0, -4px, 0) scale3d(1.16, 1.16, 1)" };
+            iconScaleStyle = { transform: "translate3d(0, -3px, 0) scale3d(1.22, 1.22, 1)" };
           } else if (distance === 1) {
-            scaleStyle = { transform: "translate3d(0, -1.5px, 0) scale3d(1.06, 1.06, 1)" };
+            iconScaleStyle = { transform: "translate3d(0, -1px, 0) scale3d(1.08, 1.08, 1)" };
           }
         }
 
@@ -148,9 +148,8 @@ export default function Dock({
               item.onClick?.();
               onSelect?.(item);
             }}
-            style={scaleStyle}
             className={cn(
-              "group relative flex flex-col items-center justify-center rounded-[var(--radius-control)] origin-bottom will-change-transform transition-[transform,background-color,color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer disabled:cursor-not-allowed",
+              "group relative flex shrink-0 flex-col items-center justify-center rounded-[var(--radius-control)] transition-[background-color,color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer disabled:cursor-not-allowed",
               s.btn,
               isActive
                 ? "bg-brand-soft text-brand-soft-foreground font-semibold"
@@ -158,10 +157,13 @@ export default function Dock({
               isDisabled && "opacity-40 cursor-not-allowed hover:bg-transparent"
             )}
           >
-            <span className="relative inline-flex items-center justify-center">
+            <span
+              style={iconScaleStyle}
+              className="relative inline-flex items-center justify-center origin-bottom will-change-transform transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none"
+            >
               {renderDockIcon(item.icon, s.icon)}
               {item.badge !== undefined && item.badge !== null && (
-                <span className="absolute -top-2 -right-3 flex min-w-[18px] h-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground shadow-[var(--shadow-control)]">
+                <span className="absolute -top-1.5 -right-2.5 flex min-w-[18px] h-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground shadow-[var(--shadow-control)]">
                   {item.badge}
                 </span>
               )}

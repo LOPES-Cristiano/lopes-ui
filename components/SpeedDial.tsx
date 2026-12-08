@@ -127,6 +127,13 @@ function renderIconNode(
   return icon;
 }
 
+/**
+ * SpeedDial — declarative Floating Action Button menu (`actions[]`).
+ *
+ * Unified in capabilities (`direction: "up" | "down" | "left" | "right"`, `inline`) with
+ * `FloatButtonGroup` (`components/FloatButton.tsx`). Prefer `FloatButtonGroup` for composable
+ * `FloatButton` children, or keep `SpeedDial` for data-driven `actions[]` lists.
+ */
 export default function SpeedDial({
   actions,
   direction = "up",

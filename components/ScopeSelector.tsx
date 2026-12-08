@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Building2,
   Check,
@@ -101,7 +102,10 @@ export function ScopeSelector({
 
   const [internalOpen, setInternalOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [coords, setCoords] = useState<{ top?: number; bottom?: number; left: number; width: number } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const isOpen = controlledOpen !== undefined ? controlledOpen : internalOpen;
@@ -119,11 +123,49 @@ export function ScopeSelector({
     [controlledOpen, onOpenChange],
   );
 
+  const updateCoords = useCallback(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const margin = 8;
+    const panelWidth = Math.min(320, vw - margin * 2);
+    const estHeight = 320;
+
+    let left = align === 'right' ? rect.right - panelWidth : rect.left;
+    left = Math.max(margin, Math.min(left, vw - panelWidth - margin));
+
+    const spaceBelow = vh - rect.bottom - margin;
+    const spaceAbove = rect.top - margin;
+    const openUp = dropUp || (spaceBelow < estHeight && spaceAbove > spaceBelow);
+
+    if (openUp) {
+      setCoords({ bottom: vh - rect.top + 8, left, width: panelWidth });
+    } else {
+      setCoords({ top: rect.bottom + 8, left, width: panelWidth });
+    }
+  }, [align, dropUp]);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    updateCoords();
+    window.addEventListener('resize', updateCoords);
+    window.addEventListener('scroll', updateCoords, true);
+    return () => {
+      window.removeEventListener('resize', updateCoords);
+      window.removeEventListener('scroll', updateCoords, true);
+    };
+  }, [isOpen, updateCoords]);
+
   useEffect(() => {
     if (!isOpen) return;
 
     function handleClickOutside(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      const inContainer = containerRef.current?.contains(target);
+      const inPopover = popoverRef.current?.contains(target);
+      if (!inContainer && !inPopover) {
         setOpen(false);
       }
     }
@@ -199,6 +241,7 @@ export function ScopeSelector({
     >
       {variant === 'inline' ? (
         <button
+          ref={triggerRef}
           type="button"
           disabled={effectiveDisabled}
           aria-haspopup="listbox"
@@ -229,6 +272,7 @@ export function ScopeSelector({
         </button>
       ) : (
         <button
+          ref={triggerRef}
           type="button"
           disabled={effectiveDisabled}
           aria-haspopup="listbox"
@@ -266,17 +310,24 @@ export function ScopeSelector({
 
       {inheritanceBadge && <span className="shrink-0">{inheritanceBadge}</span>}
 
-      {isOpen && (
-        <div
-          role="listbox"
-          aria-label="Seleção de escopo"
-          data-floating-open="true"
-          className={cn(
-            'absolute z-[7800] w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-[var(--radius-overlay)] border border-border bg-popover text-popover-foreground p-2 shadow-[var(--shadow-floating)] animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none',
-            dropUp ? 'bottom-full mb-2' : 'top-full mt-2',
-            align === 'right' ? 'right-0 left-auto' : 'left-0 right-auto',
-          )}
-        >
+      {isOpen &&
+        coords &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            ref={popoverRef}
+            role="listbox"
+            aria-label="Seleção de escopo"
+            data-floating-open="true"
+            style={{
+              position: 'fixed',
+              top: coords.top,
+              bottom: coords.bottom,
+              left: coords.left,
+              width: coords.width,
+            }}
+            className="z-[9200] rounded-[var(--radius-overlay)] border border-border bg-popover text-popover-foreground p-2 shadow-[var(--shadow-floating)] animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none"
+          >
           {options.length > 4 && (
             <div className="relative mb-2">
               <Search
@@ -413,8 +464,9 @@ export function ScopeSelector({
               ))
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </div>
   );
 }

@@ -89,6 +89,7 @@ export default function Stack({
       onClick={handleStackClick}
       className={cn(
         "relative grid place-items-center w-full transition-[padding] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        expandFan && "z-20",
         cycleOnClick && total > 1 && "cursor-pointer select-none",
         className
       )}
