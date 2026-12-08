@@ -17,8 +17,11 @@ import {
   createCertificatePreset,
   createCoinStackPreset,
   createDatabasePreset,
+  createMonitorPreset,
   createPalletBoxesPreset,
+  createPrinterPreset,
   createServerRackPreset,
+  createShieldPreset,
   createTerminalPreset,
   createTruckPreset,
   cylinder,
@@ -139,7 +142,10 @@ type PresetId =
   | "coins"
   | "certificate"
   | "card-reader"
-  | "truck";
+  | "truck"
+  | "monitor"
+  | "printer"
+  | "shield";
 
 const PRESET_CATALOG: ReadonlyArray<{
   id: PresetId;
@@ -204,6 +210,27 @@ const PRESET_CATALOG: ReadonlyArray<{
     actionLabel: ["Avançar rota", "Estacionar"],
     snippet: `const rota = createTruckPreset({ id: "rota", x: 74, y: 78, label: "LOPES" });`,
   },
+  {
+    id: "monitor",
+    name: "Dashboard 3D",
+    fn: "createMonitorPreset",
+    actionLabel: ["Simular queda", "Meta atingida"],
+    snippet: `const bi = createMonitorPreset({ id: "bi", x: 94, y: 76, label: "BI" });`,
+  },
+  {
+    id: "printer",
+    name: "Impressora Fiscal",
+    fn: "createPrinterPreset",
+    actionLabel: ["Recolher cupom", "Emitir NFC-e"],
+    snippet: `const ecf = createPrinterPreset({ id: "ecf", x: 108, y: 66, label: "NFC-e" });`,
+  },
+  {
+    id: "shield",
+    name: "Segurança RBAC",
+    fn: "createShieldPreset",
+    actionLabel: ["Desativar glass", "Ativar proteção"],
+    snippet: `const sec = createShieldPreset({ id: "sec", x: 106, y: 61, label: "RBAC" });`,
+  },
 ];
 
 function createPresetsGalleryScene(altState: boolean) {
@@ -215,11 +242,14 @@ function createPresetsGalleryScene(altState: boolean) {
   const cert = createCertificatePreset({ id: "p-dre", x: 97, y: 83 });
   const reader = createCardReaderPreset({ id: "p-pix", x: 118, y: 56, label: "PIX" });
   const truck = createTruckPreset({ id: "p-trk", x: 74, y: 78, label: "LOPES" });
+  const monitor = createMonitorPreset({ id: "p-bi", x: 94, y: 76, label: "BI" });
+  const printer = createPrinterPreset({ id: "p-ecf", x: 108, y: 66, label: "NFC-e" });
+  const shield = createShieldPreset({ id: "p-sec", x: 106, y: 61, label: "RBAC" });
 
   return makeScene({
     height: 410,
     headroom: 78,
-    parts: combinePresets(terminal, server, pallet, db, coins, cert, reader, truck),
+    parts: combinePresets(terminal, server, pallet, db, coins, cert, reader, truck, monitor, printer, shield),
     poses: [
       terminal.pose({ typed: altState }),
       server.pose({ active: !altState }),
@@ -229,6 +259,9 @@ function createPresetsGalleryScene(altState: boolean) {
       cert.pose({ sealed: !altState }),
       reader.pose({ approved: !altState }),
       truck.pose({ moving: altState }),
+      monitor.pose({ live: !altState }),
+      printer.pose({ printed: !altState }),
+      shield.pose({ protected: !altState }),
     ],
     callouts: [
       { id: "pc0", part: "p-term-card", text: "createTerminalPreset()", tone: "brand", steps: [0], stem: 28 },
@@ -239,6 +272,9 @@ function createPresetsGalleryScene(altState: boolean) {
       { id: "pc5", part: "p-dre-cap", text: "createCertificatePreset()", tone: "brand", steps: [5], stem: 26 },
       { id: "pc6", part: "p-pix-screen", text: "createCardReaderPreset()", tone: "ok", steps: [6], stem: 30 },
       { id: "pc7", part: "p-trk-beacon", text: "createTruckPreset()", tone: "brand", steps: [7], stem: 28 },
+      { id: "pc8", part: "p-bi-bar3", text: "createMonitorPreset()", tone: "ok", steps: [8], stem: 28 },
+      { id: "pc9", part: "p-ecf-receipt", text: "createPrinterPreset()", tone: "brand", steps: [9], stem: 26 },
+      { id: "pc10", part: altState ? "p-sec-core" : "p-sec-dome", text: "createShieldPreset()", tone: "brand", steps: [10], stem: 26 },
     ],
   });
 }
@@ -354,42 +390,45 @@ const ALL_TONES: ReadonlyArray<{ tone: PartTone; label: string }> = [
   { tone: "ok", label: "ok" },
   { tone: "warn", label: "warn" },
   { tone: "danger", label: "danger" },
+  { tone: "glass", label: "glass" },
 ];
 
-const MAT_BENCH = { x: 0, y: 0, w: 400, d: 230, r: 10 };
+const MAT_BENCH = { x: 0, y: 0, w: 340, d: 310, r: 10 };
 
 function createMaterialsScene(useHatch: boolean, useBevel: boolean) {
   const parts: PartDef[] = ALL_TONES.map((item, idx) => ({
     id: `mat-${item.tone}`,
     kind: idx % 2 === 0 ? "slab" : "cyl",
     tone: item.tone,
-    r: 4,
+    r: 5,
     steps: idx % 2 === 0 ? 6 : 36,
     bevel: useBevel ? 1 : 0,
-    hatch: useHatch && idx >= 4,
+    hatch: useHatch && idx >= 4 && item.tone !== "glass",
     label: item.label.toUpperCase(),
     labelSize: 7.5,
+    float: item.tone === "glass" ? 2.2 : undefined,
+    tooltip: `tone="${item.label}"`,
     enter: () => ({ h: 0 }),
   }));
 
   const pose: Group = {};
   ALL_TONES.forEach((item, idx) => {
-    const col = idx % 4;
-    const row = Math.floor(idx / 4);
+    const col = idx % 3;
+    const row = Math.floor(idx / 3);
     pose[`mat-${item.tone}`] = {
-      x: 34 + col * 92,
-      y: 38 + row * 102,
-      w: 54,
-      d: 54,
-      z: BZ,
-      h: 28 + (col % 2) * 12,
+      x: 42 + col * 100,
+      y: 36 + row * 94,
+      w: 56,
+      d: 56,
+      z: item.tone === "glass" ? BZ + 8 : BZ,
+      h: 28 + (col % 2) * 10,
       delay: idx * 35,
     };
   });
 
   return makeScene({
     bench: MAT_BENCH,
-    height: 410,
+    height: 430,
     headroom: 48,
     parts,
     poses: [pose],
@@ -533,6 +572,10 @@ export default function IsometricShowcasePage() {
 
   const [showBench, setShowBench] = useState(true);
   const [tilt, setTilt] = useState(true);
+  const [exploded, setExploded] = useState(false);
+  const [orbit, setOrbit] = useState(false);
+  const [presetExploded, setPresetExploded] = useState(false);
+  const [presetOrbit, setPresetOrbit] = useState(false);
   const [lastClicked, setLastClicked] = useState<string | null>(null);
   const [hoveredPart, setHoveredPart] = useState<string | null>(null);
 
@@ -582,13 +625,33 @@ export default function IsometricShowcasePage() {
                 />
                 Tilt 3D (<code className="font-mono">tilt</code>)
               </label>
+              <label className="inline-flex cursor-pointer items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={exploded}
+                  onChange={(e) => setExploded(e.target.checked)}
+                  className="accent-[var(--brand)]"
+                />
+                Explodir (<code className="font-mono">exploded</code>)
+              </label>
+              <label className="inline-flex cursor-pointer items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={orbit}
+                  onChange={(e) => setOrbit(e.target.checked)}
+                  className="accent-[var(--brand)]"
+                />
+                Rotacionar (<code className="font-mono">orbit</code>)
+              </label>
             </div>
             <span className="font-mono text-[11px] text-brand">
-              {hoveredPart
-                ? `Hover: ${hoveredPart}`
-                : lastClicked
-                  ? `Última peça clicada: ${lastClicked}`
-                  : "Passe o mouse ou clique nas peças 3D"}
+              {orbit
+                ? "Arraste para girar · duplo clique reseta"
+                : hoveredPart
+                  ? `Hover: ${hoveredPart}`
+                  : lastClicked
+                    ? `Última peça clicada: ${lastClicked}`
+                    : "Passe o mouse ou clique nas peças 3D"}
             </span>
           </div>
 
@@ -597,6 +660,8 @@ export default function IsometricShowcasePage() {
             steps={STEPS}
             showBench={showBench}
             tilt={tilt}
+            exploded={exploded}
+            orbit={orbit}
             figureClassName="max-w-[680px]"
             ariaLabelPrefix="Demonstração Lopes UI Isometric"
             onPartHover={setHoveredPart}
@@ -610,8 +675,8 @@ export default function IsometricShowcasePage() {
 
         <HR />
 
-        {/* Demo 2: Catálogo dos 8 Objetos Prontos (Presets) */}
-        <DemoCard id="isometric-presets" title="2. Objetos Prontos (8 Presets composáveis via combinePresets)">
+        {/* Demo 2: Catálogo dos 11 Objetos Prontos (Presets) */}
+        <DemoCard id="isometric-presets" title="2. Objetos Prontos (11 Presets composáveis via combinePresets)">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
               {PRESET_CATALOG.map((item, idx) => (
@@ -634,21 +699,49 @@ export default function IsometricShowcasePage() {
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setPresetAlt((v) => !v)}
-              aria-pressed={presetAlt}
-              className="min-h-9 w-full sm:w-auto rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {presetAlt ? activePreset.actionLabel[1] : activePreset.actionLabel[0]}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setPresetAlt((v) => !v)}
+                aria-pressed={presetAlt}
+                className="min-h-9 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {presetAlt ? activePreset.actionLabel[1] : activePreset.actionLabel[0]}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPresetExploded((v) => !v)}
+                aria-pressed={presetExploded}
+                className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  presetExploded
+                    ? "border-brand-border bg-brand-soft text-brand-soft-foreground"
+                    : "border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground"
+                }`}
+              >
+                Explodir camadas
+              </button>
+              <button
+                type="button"
+                onClick={() => setPresetOrbit((v) => !v)}
+                aria-pressed={presetOrbit}
+                className={`min-h-9 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  presetOrbit
+                    ? "border-brand-border bg-brand-soft text-brand-soft-foreground"
+                    : "border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground"
+                }`}
+              >
+                Orbit 3D
+              </button>
+            </div>
           </div>
 
           <div className="isx-canvas flex items-center justify-center rounded-xl border border-border/80 px-4 py-6 sm:px-8 sm:py-8">
             <IsometricBench
               scene={presetsScene}
               step={presetIdx}
-              tilt
+              tilt={!presetOrbit}
+              exploded={presetExploded}
+              orbit={presetOrbit}
               className="max-w-[640px]"
               label={`Objeto pronto: ${activePreset.name}`}
             />
@@ -726,8 +819,8 @@ export default function IsometricShowcasePage() {
 
         <HR />
 
-        {/* Demo 4: Paleta dos 8 Materiais */}
-        <DemoCard id="isometric-materials" title="4. Materiais Semânticos (8 tons data-c: Light & Dark automáticos)">
+        {/* Demo 4: Paleta dos 9 Materiais */}
+        <DemoCard id="isometric-materials" title="4. Materiais Semânticos (9 tons data-c incluindo glass: Light & Dark automáticos)">
           <div className="mb-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
             <label className="inline-flex cursor-pointer items-center gap-2">
               <input
@@ -755,7 +848,7 @@ export default function IsometricShowcasePage() {
               scene={materialsScene}
               step={0}
               className="max-w-[680px]"
-              label="Galeria dos 8 materiais isométricos: base, mid, ink, screen, brand, ok, warn e danger"
+              label="Galeria dos 9 materiais isométricos: base, mid, ink, screen, brand, ok, warn, danger e glass"
             />
           </div>
 
@@ -789,8 +882,9 @@ export default function IsometricShowcasePage() {
 
         <PropsTable
           rows={[
-            ["IsometricShowcase", "scene, steps, stepMs, autoPlay, showBench, onPartClick, headingAs", "Palco completo com barra de progresso lopes-grow-x, play/pause, setas do teclado e prefers-reduced-motion."],
-            ["IsometricBench / BenchFigure", "scene, step, label, showBench, onPartClick, interactiveParts", "Renderizador SVG imperativo com física de molas em 8 canais (x, y, z, w, d, h, o, g), ordenação topológica AABB e sombras de contato."],
+            ["IsometricShowcase", "scene, steps, stepMs, autoPlay, showBench, tilt, exploded, orbit, onPartClick", "Palco completo com barra de progresso lopes-grow-x, play/pause, setas do teclado e prefers-reduced-motion."],
+            ["IsometricBench / BenchFigure", "scene, step, label, showBench, tilt, exploded, orbit, onPartClick, interactiveParts", "Renderizador SVG imperativo com física de molas em 8 canais, ordenação topológica AABB, sombras de contato, câmera orbit e modo explodido."],
+            ["PartDef", "tone (9 tons + glass), label, sideLabel, float, pulse, tooltip, dots, knurl, hatch, bevel", "Definição declarativa de peças com rótulos no topo ou lateral, flutuação/pulso ambiente e tooltip no hover."],
             ["makeScene", "parts, poses, callouts, wire, wireSteps, fit, bench, bz, height", "Construtor declarativo com auto-enquadramento (fitProjection) e cálculo de estados de entrada/saída."],
             ["iso-kit", "iso, slabOf, cylinder, extrude, knurl, coil, dotGrid, topTicks, faceTextSvg", "Primitivas geométricas 3D puras (77 exports) para ilustrações técnicas e câmeras customizadas."],
           ]}

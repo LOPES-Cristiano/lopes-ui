@@ -5,7 +5,7 @@
  */
 import { boxCorners, fitProjection, iso, type Point3, type Projection } from "./iso-kit";
 
-export type PartTone = "base" | "mid" | "ink" | "screen" | "brand" | "ok" | "warn" | "danger";
+export type PartTone = "base" | "mid" | "ink" | "screen" | "brand" | "ok" | "warn" | "danger" | "glass";
 export type CalloutTone = "brand" | "ok" | "warn" | "danger" | "ink";
 export type Key = "x" | "y" | "z" | "w" | "d" | "h" | "o" | "g";
 export const KEYS: Key[] = ["x", "y", "z", "w", "d", "h", "o", "g"];
@@ -62,6 +62,18 @@ export interface PartDef {
   label?: string;
   /** Tamanho do rótulo em unidades de cena (default: 8.5) */
   labelSize?: number;
+  /** Rótulo técnico impresso na face lateral (usa sideMatrix do iso-kit) */
+  sideLabel?: string;
+  /** Qual face lateral recebe o rótulo (default: "left") */
+  sideLabelFace?: "left" | "right";
+  /** Tamanho do rótulo lateral em unidades de cena (default: 8.5) */
+  sideLabelSize?: number;
+  /** Amplitude em unidades Z para flutuação senoidal contínua (respeita prefers-reduced-motion) */
+  float?: number;
+  /** Respiração suave contínua no glow de LEDs (respeita prefers-reduced-motion) */
+  pulse?: boolean;
+  /** Texto exibido em tooltip flutuante ao passar o mouse / focar a peça */
+  tooltip?: string;
   /** Rótulo acessível para peças clicáveis (fallback: label ou id) */
   ariaLabel?: string;
   /** Como a peça entra (e sai, pelo mesmo caminho) a partir da pose final. */
@@ -86,6 +98,10 @@ export interface WireDef {
   tone?: CalloutTone;
   /** Inverte o sentido visual do fluxo de pacotes no cabo */
   reverse?: boolean;
+  /** Exibe ponto luminoso de dados percorrendo o cabo (default: true) */
+  packet?: boolean;
+  /** Raio de arredondamento (fillet) nos cantos do cabo em px SVG (default: 8) */
+  smooth?: number;
 }
 
 export type Group = Record<string, PoseIn>;

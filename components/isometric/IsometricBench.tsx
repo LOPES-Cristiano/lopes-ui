@@ -2,6 +2,8 @@
 
 import React, { useEffect, useId, useMemo, useRef } from "react";
 import {
+  AZIMUTH,
+  ELEVATION,
   corners,
   cylinder,
   depthOf,
@@ -12,9 +14,11 @@ import {
   pathOf,
   planOutline,
   pointsAt,
+  sideMatrix,
   slabOf,
   topMatrix,
   topTicks,
+  type Flat,
   type Projection,
   type SolidPaths,
 } from "./iso-kit";
@@ -56,15 +60,63 @@ function labelMatrixOf(p: Pose, P: Projection): string {
   return topMatrix([p.x + p.w / 2, p.y + p.d / 2], p.z + p.h + 0.1, P, "x");
 }
 
+function sideLabelMatrixOf(def: PartDef, p: Pose, P: Projection): string {
+  const face = def.sideLabelFace ?? "left";
+  if (face === "right") {
+    return sideMatrix([p.x + p.w, p.y + p.d / 2], p.z + p.h / 2, P, "right");
+  }
+  return sideMatrix([p.x + p.w / 2, p.y + p.d], p.z + p.h / 2, P, "left");
+}
+
+/** Polilinha 2D com cantos suavizados (fillet quadrático) para cabos isométricos. */
+function wirePathOf(pts: Flat[], radius = 8): string {
+  if (pts.length === 0) return "";
+  if (pts.length < 3 || radius <= 0) return pathOf(pts);
+
+  // Remove pontos consecutivos duplicados
+  const clean: Flat[] = [pts[0]!];
+  for (let i = 1; i < pts.length; i++) {
+    const prev = clean[clean.length - 1]!;
+    const cur = pts[i]!;
+    if (Math.hypot(cur[0] - prev[0], cur[1] - prev[1]) > 0.5) clean.push(cur);
+  }
+  if (clean.length < 3) return pathOf(clean);
+
+  const f = (n: number) => (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, "");
+  let d = `M${f(clean[0]![0])} ${f(clean[0]![1])}`;
+  for (let i = 1; i < clean.length - 1; i++) {
+    const p0 = clean[i - 1]!;
+    const p1 = clean[i]!;
+    const p2 = clean[i + 1]!;
+    const v1x = p0[0] - p1[0];
+    const v1y = p0[1] - p1[1];
+    const v2x = p2[0] - p1[0];
+    const v2y = p2[1] - p1[1];
+    const l1 = Math.hypot(v1x, v1y);
+    const l2 = Math.hypot(v2x, v2y);
+    const r = Math.min(radius, l1 * 0.45, l2 * 0.45);
+    if (r < 0.5) {
+      d += `L${f(p1[0])} ${f(p1[1])}`;
+      continue;
+    }
+    const sx = p1[0] + (v1x / l1) * r;
+    const sy = p1[1] + (v1y / l1) * r;
+    const ex = p1[0] + (v2x / l2) * r;
+    const ey = p1[1] + (v2y / l2) * r;
+    d += `L${f(sx)} ${f(sy)}Q${f(p1[0])} ${f(p1[1])} ${f(ex)} ${f(ey)}`;
+  }
+  const last = clean[clean.length - 1]!;
+  d += `L${f(last[0])} ${f(last[1])}`;
+  return d;
+}
+
 const keyOf = (def: PartDef, p: Pose, P: Projection) =>
   depthOf([p.x + p.w / 2, p.y + p.d / 2, p.z + p.h / 2], P) + (def.bias ?? 0);
 
 const topCenter = (p: Pose, P: Projection) => iso([p.x + p.w / 2, p.y + p.d / 2, p.z + p.h], P);
 
 /** Ordenação topológica exata de AABBs 3D (algoritmo do pintor sem falhas de oclusão). */
-function sortPartIds(
-  visible: Array<{ id: string; p: Pose; k: number }>,
-): string[] {
+function sortPartIds(visible: Array<{ id: string; p: Pose; k: number }>): string[] {
   const n = visible.length;
   if (n <= 1) return visible.map((v) => v.id);
 
@@ -105,7 +157,6 @@ function sortPartIds(
       if (done[i] || indeg[i] !== 0) continue;
       if (pick === -1 || visible[i]!.k < visible[pick]!.k) pick = i;
     }
-    // Fallback em caso de ciclo transitório durante voo de mola
     if (pick === -1) {
       for (let i = 0; i < n; i++) {
         if (done[i]) continue;
@@ -126,7 +177,7 @@ function sortPartIds(
 function shadowPathOf(def: PartDef, p: Pose, bz: number, P: Projection): string {
   if (p.o < 0.05 || p.w < 4 || p.d < 4 || p.h < 3) return "";
   const lift = p.z - bz;
-  if (lift < -1 || lift > 28) return "";
+  if (lift < -1 || lift > 36) return "";
   const spread = 1.6 + Math.max(0, lift) * 0.1;
   const shift = 2.2 + Math.max(0, lift) * 0.14;
   if (def.kind === "cyl") {
@@ -143,8 +194,9 @@ function shadowPathOf(def: PartDef, p: Pose, bz: number, P: Projection): string 
 }
 
 /* Bancada estática: tampo, pés, grade técnica sutil, sulco, pinos de canto e régua. */
-function benchArt(scene: Scene) {
-  const { BENCH, BZ, PROJ: P } = scene;
+function benchArt(scene: Scene, proj: Projection = scene.PROJ) {
+  const { BENCH, BZ } = scene;
+  const P = proj;
   const top = slabOf(BENCH, 0, BZ, P, 10, 1.4);
   const feet = corners(BENCH, 18).map(([x, y]) => cylinder(x, y, 5.5, -7, 7, P, 20));
   const groove = planOutline(insetPlan(BENCH, 6), BZ, P, 10);
@@ -154,7 +206,6 @@ function benchArt(scene: Scene) {
   );
   const ticks = topTicks(24, BENCH.w - 24, 6, 5, BENCH.d - 10, BZ, [2.2, 4.4], P, "x");
 
-  // Grade técnica isométrica discreta dentro do sulco
   const gridLines: string[] = [];
   const step = 28;
   const m = 12;
@@ -167,6 +218,18 @@ function benchArt(scene: Scene) {
 
   const halo = slabOf(BENCH, -8, 8, P).fill;
   return { top, feet, groove, screws, ticks, grid: gridLines.join(""), halo };
+}
+
+function updateSolidGroup(g: SVGGElement | null, solid: SolidPaths) {
+  if (!g) return;
+  g.querySelector('path[data-r="fill"]')?.setAttribute("d", solid.fill);
+  for (let i = 0; i < 4; i++) {
+    g.querySelector(`path[data-r="s${i}"]`)?.setAttribute("d", solid.shades[i] ?? "");
+  }
+  g.querySelector('path[data-r="top"]')?.setAttribute("d", solid.top);
+  g.querySelector('path[data-r="crease"]')?.setAttribute("d", solid.crease);
+  g.querySelector('path[data-r="bevel"]')?.setAttribute("d", solid.bevel ?? "");
+  g.querySelector('path[data-r="edge"]')?.setAttribute("d", solid.outline);
 }
 
 /* ------------------------------------------------------------------ */
@@ -194,13 +257,15 @@ export function StaticSolid({
   paths,
   tone,
   className,
+  dataBenchPart,
 }: {
   paths: SolidPaths;
   tone: string;
   className?: string;
+  dataBenchPart?: string;
 }) {
   return (
-    <g className={className} data-c={tone}>
+    <g className={className} data-c={tone} data-bench-part={dataBenchPart}>
       <SolidMarkup paths={paths} />
     </g>
   );
@@ -215,6 +280,7 @@ interface PartRefs {
   paths: Record<string, SVGPathElement>;
   dots: SVGCircleElement[];
   labelEl: SVGTextElement | null;
+  sideLabelEl: SVGTextElement | null;
 }
 
 interface PartState {
@@ -223,9 +289,11 @@ interface PartState {
   goal: Pose;
   pending: Partial<Record<Key, { value: number; at: number }>>;
   shown: boolean;
+  phase: number;
 }
 
-const spr = (): Spring => ({ at: 0, rate: 0 });
+const spr = (at = 0): Spring => ({ at, rate: 0 });
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
 export interface IsometricBenchProps {
   scene: Scene;
@@ -246,6 +314,10 @@ export interface IsometricBenchProps {
   hoverLift?: number;
   /** Inclinação 3D sutil (parallax) seguindo o ponteiro (respeita prefers-reduced-motion; default: false) */
   tilt?: boolean;
+  /** Separa suavemente as camadas empilhadas no eixo Z para inspeção arquitetural (default: false) */
+  exploded?: boolean;
+  /** Permite arrastar para rotacionar a câmera 3D (duplo clique reseta; default: false) */
+  orbit?: boolean;
 }
 
 export function IsometricBench({
@@ -260,6 +332,8 @@ export function IsometricBench({
   activePart = null,
   hoverLift = 3.5,
   tilt = false,
+  exploded = false,
+  orbit = false,
 }: IsometricBenchProps) {
   const { W, H, PROJ: P, PARTS, PART_BY_ID, wires } = scene;
   const uid = useId().replace(/:/g, "");
@@ -271,6 +345,7 @@ export function IsometricBench({
   const shadowRefs = useRef(new Map<string, SVGPathElement>());
   const wireRefs = useRef(new Map<string, SVGGElement>());
   const pillRefs = useRef(new Map<string, HTMLDivElement>());
+  const tooltipRef = useRef<HTMLDivElement>(null);
   const parts = useRef(new Map<string, PartRefs>());
   const order = useRef<string[]>([]);
   const clock = useRef(0);
@@ -280,6 +355,17 @@ export function IsometricBench({
   const tiltEnabled = useRef(tilt);
   const tiltTarget = useRef({ rx: 0, ry: 0 });
   const tiltSpring = useRef({ rx: spr(), ry: spr() });
+  const explodedRef = useRef(exploded);
+  const explodedSpring = useRef<Spring>(spr(exploded ? 1 : 0));
+  const tooltipSpring = useRef<Spring>(spr(0));
+  const lastTooltipText = useRef("");
+  const orbitEnabled = useRef(orbit);
+  const baseAz = P.azimuth ?? AZIMUTH;
+  const baseEl = P.elevation ?? ELEVATION;
+  const orbitTarget = useRef({ az: baseAz, el: baseEl });
+  const orbitSpring = useRef({ az: spr(baseAz), el: spr(baseEl) });
+  const lastOrbit = useRef({ az: baseAz, el: baseEl });
+  const dragRef = useRef<{ id: number; x: number; y: number; az: number; el: number } | null>(null);
   const onPartClickRef = useRef(onPartClick);
   const onPartHoverRef = useRef(onPartHover);
 
@@ -310,12 +396,12 @@ export function IsometricBench({
   const initialStates = useMemo(
     () =>
       new Map<string, PartState>(
-        PARTS.map((def) => {
+        PARTS.map((def, idx) => {
           const p = initialPose(scene, def, step);
           const springs = Object.fromEntries(
             KEYS.map((k) => [k, { at: p[k], rate: 0 }]),
           ) as Record<Key, Spring>;
-          return [def.id, { springs, target: p, goal: { ...p }, pending: {}, shown: p.o > 0.01 }];
+          return [def.id, { springs, target: p, goal: { ...p }, pending: {}, shown: p.o > 0.01, phase: idx * 1.1 }];
         }),
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -354,10 +440,75 @@ export function IsometricBench({
     return { x: s.x.at, y: s.y.at, z: s.z.at, w: s.w.at, d: s.d.at, h: s.h.at, o: s.o.at, g: s.g.at };
   };
 
-  function drawPart(def: PartDef, p: Pose, st: PartState) {
+  function getLiveProj(): Projection {
+    const az = orbitSpring.current.az.at;
+    const el = orbitSpring.current.el.at;
+    if (Math.abs(az - baseAz) < 0.01 && Math.abs(el - baseEl) < 0.01) return P;
+    return { ...P, azimuth: az, elevation: el };
+  }
+
+  function redrawBenchAndWires(proj: Projection) {
+    const sc = live.current;
+    const bEl = benchRef.current;
+    if (bEl) {
+      const a = benchArt(sc, proj);
+      bEl.querySelector('path[data-b="halo"]')?.setAttribute("d", a.halo);
+      a.feet.forEach((f, i) => updateSolidGroup(bEl.querySelector(`g[data-bench-part="foot-${i}"]`), f));
+      updateSolidGroup(bEl.querySelector('g[data-bench-part="top"]'), a.top);
+      bEl.querySelector('path[data-b="grid"]')?.setAttribute("d", a.grid);
+      bEl.querySelector('path[data-b="groove"]')?.setAttribute("d", a.groove);
+      bEl.querySelector('path[data-b="ticks-minor"]')?.setAttribute("d", a.ticks.minor);
+      bEl.querySelector('path[data-b="ticks-major"]')?.setAttribute("d", a.ticks.major);
+      a.screws.forEach(([x, y], i) => {
+        bEl.querySelectorAll<SVGCircleElement>(`g[data-b="screw-${i}"] circle`).forEach((c) => {
+          c.setAttribute("cx", x.toFixed(1));
+          c.setAttribute("cy", y.toFixed(1));
+        });
+      });
+    }
+    for (const w of sc.wires) {
+      const wg = wireRefs.current.get(w.id);
+      if (!wg) continue;
+      const d = wirePathOf(
+        w.points.map((pt) => iso(pt, proj)),
+        w.smooth ?? 8,
+      );
+      wg.querySelectorAll<SVGPathElement>("path").forEach((el) => el.setAttribute("d", d));
+      wg.querySelector("animateMotion")?.setAttribute("path", d);
+      const ends = w.points.length ? [iso(w.points[0]!, proj), iso(w.points[w.points.length - 1]!, proj)] : [];
+      wg.querySelectorAll<SVGCircleElement>("circle.isx-wire-end").forEach((c, idx) => {
+        const pt = ends[idx];
+        if (!pt) return;
+        c.setAttribute("cx", pt[0].toFixed(1));
+        c.setAttribute("cy", pt[1].toFixed(1));
+      });
+    }
+  }
+
+  function displayPoseOf(def: PartDef, st: PartState, now: number, calm: boolean): Pose {
+    const p = current(def.id);
+    const sc = live.current;
+    let z = p.z;
+    let g = p.g;
+    const exVal = explodedSpring.current.at;
+    if (exVal > 0.001 && st.goal.z > sc.BZ + 0.5) {
+      z += (st.goal.z - sc.BZ) * 0.55 * exVal;
+    }
+    if (!calm && p.o > 0.05) {
+      if (def.float) {
+        z += Math.sin(now * 0.0024 + st.phase) * def.float;
+      }
+      if (def.pulse && def.glow && p.g > 0.05) {
+        g = p.g * (0.68 + 0.32 * Math.sin(now * 0.0038 + st.phase));
+      }
+    }
+    return z === p.z && g === p.g ? p : { ...p, z, g };
+  }
+
+  function drawPart(def: PartDef, p: Pose, st: PartState, proj: Projection) {
     const refs = parts.current.get(def.id);
     if (!refs) return;
-    const solid = solidOf(def, p, P);
+    const solid = solidOf(def, p, proj);
     const sh = shadowRefs.current.get(def.id);
     if (!solid) {
       if (st.shown) {
@@ -372,10 +523,10 @@ export function IsometricBench({
       st.shown = true;
     }
     if (sh) {
-      const sd = shadowPathOf(def, p, live.current.BZ, P);
+      const sd = shadowPathOf(def, p, live.current.BZ, proj);
       if (sd) {
         const lift = Math.max(0, p.z - live.current.BZ);
-        const so = Math.min(1, p.o) * Math.max(0, 1 - lift / 28);
+        const so = Math.min(1, p.o) * Math.max(0, 1 - lift / 36);
         sh.style.display = so > 0.02 ? "" : "none";
         sh.setAttribute("d", sd);
         sh.setAttribute("opacity", so.toFixed(3));
@@ -393,14 +544,14 @@ export function IsometricBench({
     r.bevel?.setAttribute("d", solid.bevel ?? "");
     r.edge?.setAttribute("d", solid.outline);
     if (r.knurl) {
-      r.knurl.setAttribute("d", knurlOf(def, p, P));
+      r.knurl.setAttribute("d", knurlOf(def, p, proj));
     }
     if (r.glow) {
       r.glow.setAttribute("d", solid.top);
       r.glow.setAttribute("opacity", p.g.toFixed(3));
     }
     if (refs.dots.length > 0) {
-      const coords = dotsOf(def, p, P);
+      const coords = dotsOf(def, p, proj);
       refs.dots.forEach((el, idx) => {
         const pt = coords[idx];
         if (!pt) return;
@@ -409,16 +560,19 @@ export function IsometricBench({
       });
     }
     if (refs.labelEl) {
-      refs.labelEl.setAttribute("transform", labelMatrixOf(p, P));
+      refs.labelEl.setAttribute("transform", labelMatrixOf(p, proj));
+    }
+    if (refs.sideLabelEl) {
+      refs.sideLabelEl.setAttribute("transform", sideLabelMatrixOf(def, p, proj));
     }
   }
 
-  function sortParts() {
+  function sortParts(posesMap: Map<string, Pose>, proj: Projection) {
     const layer = layerRef.current;
     if (!layer) return;
     const vis = PARTS.filter((d) => state.current.get(d.id)!.shown).map((d) => {
-      const p = current(d.id);
-      return { id: d.id, p, k: keyOf(d, p, P) };
+      const p = posesMap.get(d.id) ?? current(d.id);
+      return { id: d.id, p, k: keyOf(d, p, proj) };
     });
     const ids = sortPartIds(vis);
     const prev = order.current;
@@ -438,10 +592,33 @@ export function IsometricBench({
     const sc = live.current;
     let moving = false;
 
+    // Modo explodido (mola suave)
+    const expMoving = fade(explodedSpring.current, explodedRef.current ? 1 : 0, dt, calm, 140, 20);
+    moving = expMoving || moving;
+
+    // Câmera orbit (mola suave)
+    const azMoving = fade(orbitSpring.current.az, orbitTarget.current.az, dt, calm, 130, 22);
+    const elMoving = fade(orbitSpring.current.el, orbitTarget.current.el, dt, calm, 130, 22);
+    moving = azMoving || elMoving || moving;
+    const curAz = orbitSpring.current.az.at;
+    const curEl = orbitSpring.current.el.at;
+    const orbitDirty =
+      Math.abs(curAz - lastOrbit.current.az) > 0.005 || Math.abs(curEl - lastOrbit.current.el) > 0.005;
+    if (orbitDirty) {
+      lastOrbit.current = { az: curAz, el: curEl };
+    }
+    const proj = getLiveProj();
+    if (orbitDirty) {
+      redrawBenchAndWires(proj);
+    }
+
+    const displayPoses = new Map<string, Pose>();
+    let idleActive = false;
+
     for (const def of PARTS) {
       const st = state.current.get(def.id)!;
       const cfg = springOf(sc, def.id);
-      let dirty = false;
+      let dirty = expMoving || orbitDirty;
       const isHovered = hoveredId.current === def.id && st.target.o > 0.5;
       for (const k of KEYS) {
         const pend = st.pending[k];
@@ -475,7 +652,16 @@ export function IsometricBench({
         }
         dirty = true;
       }
-      if (dirty) drawPart(def, current(def.id), st);
+
+      const dp = displayPoseOf(def, st, now, calm);
+      displayPoses.set(def.id, dp);
+
+      if (!calm && dp.o > 0.05 && (def.float || (def.pulse && def.glow && dp.g > 0.05))) {
+        dirty = true;
+        idleActive = true;
+      }
+
+      if (dirty) drawPart(def, dp, st, proj);
     }
 
     // Múltiplos cabos animados
@@ -500,12 +686,12 @@ export function IsometricBench({
         sp = spr();
         ex.pills.set(c.id, sp);
       }
-      const host = current(c.part);
+      const host = displayPoses.get(c.part) ?? current(c.part);
       const want = c.steps.includes(ex.step) && host.o > 0.6 ? 1 : 0;
       moving = fade(sp, want, dt, calm) || moving;
       const el = pillRefs.current.get(c.id);
       if (el) {
-        const [sx, sy] = topCenter(host, P);
+        const [sx, sy] = topCenter(host, proj);
         el.style.left = `${(sx / W) * 100}%`;
         el.style.top = `${(sy / H) * 100}%`;
         el.style.opacity = sp.at.toFixed(3);
@@ -521,8 +707,32 @@ export function IsometricBench({
       el.style.visibility = !sp || sp.at < 0.01 ? "hidden" : "visible";
     }
 
-    // Tilt 3D suave seguindo ponteiro
-    if (tiltEnabled.current && stageRef.current) {
+    // Tooltip flutuante no hover
+    const tipEl = tooltipRef.current;
+    if (tipEl) {
+      const hId = hoveredId.current;
+      const hDef = hId ? PART_BY_ID.get(hId) : undefined;
+      const hPose = hId ? (displayPoses.get(hId) ?? current(hId)) : undefined;
+      const tipText = hDef?.tooltip;
+      const wantTip = Boolean(tipText && hPose && hPose.o > 0.5) ? 1 : 0;
+      moving = fade(tooltipSpring.current, wantTip, dt, calm, 220, 26) || moving;
+      if (tipText && tipText !== lastTooltipText.current) {
+        lastTooltipText.current = tipText;
+        tipEl.textContent = tipText;
+      }
+      if (hPose && tipText) {
+        const [sx, sy] = topCenter(hPose, proj);
+        tipEl.style.left = `${(sx / W) * 100}%`;
+        tipEl.style.top = `${(sy / H) * 100}%`;
+      }
+      const tv = tooltipSpring.current.at;
+      tipEl.style.opacity = tv.toFixed(3);
+      tipEl.style.setProperty("--rise", `${((1 - tv) * 6).toFixed(2)}px`);
+      tipEl.style.visibility = tv < 0.01 ? "hidden" : "visible";
+    }
+
+    // Tilt 3D suave seguindo ponteiro (desabilitado enquanto arrasta orbit)
+    if (tiltEnabled.current && stageRef.current && !dragRef.current) {
       const tx = calm ? 0 : tiltTarget.current.rx;
       const ty = calm ? 0 : tiltTarget.current.ry;
       const m1 = fade(tiltSpring.current.rx, tx, dt, calm, 110, 20);
@@ -536,9 +746,24 @@ export function IsometricBench({
           : `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
     }
 
-    sortParts();
-    return moving;
+    sortParts(displayPoses, proj);
+    return moving || idleActive;
   }, visible);
+
+  useEffect(() => {
+    explodedRef.current = exploded;
+    kick();
+  }, [exploded, kick]);
+
+  useEffect(() => {
+    orbitEnabled.current = orbit;
+    if (!orbit) {
+      orbitTarget.current = { az: baseAz, el: baseEl };
+      dragRef.current = null;
+      rootRef.current?.removeAttribute("data-dragging");
+      kick();
+    }
+  }, [orbit, baseAz, baseEl, kick]);
 
   useEffect(() => {
     const ex = extra.current;
@@ -572,9 +797,11 @@ export function IsometricBench({
       g.querySelectorAll<SVGPathElement>("path[data-r]").forEach((p) => (paths[p.dataset.r!] = p));
       const dots = Array.from(g.querySelectorAll<SVGCircleElement>("circle[data-dot]"));
       const labelEl = g.querySelector<SVGTextElement>("text[data-face-label]");
-      parts.current.set(g.dataset.part!, { g, paths, dots, labelEl });
+      const sideLabelEl = g.querySelector<SVGTextElement>("text[data-side-label]");
+      parts.current.set(g.dataset.part!, { g, paths, dots, labelEl, sideLabelEl });
     }
-    sortParts();
+    const initMap = new Map<string, Pose>(PARTS.map((d) => [d.id, current(d.id)]));
+    sortParts(initMap, P);
     kick();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -584,7 +811,10 @@ export function IsometricBench({
     () =>
       wires.map((w) => ({
         ...w,
-        d: pathOf(w.points.map((pt) => iso(pt, P))),
+        d: wirePathOf(
+          w.points.map((pt) => iso(pt, P)),
+          w.smooth ?? 8,
+        ),
         ends: w.points.length ? [iso(w.points[0]!, P), iso(w.points[w.points.length - 1]!, P)] : [],
       })),
     [wires, P],
@@ -602,7 +832,31 @@ export function IsometricBench({
     kick();
   };
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!orbitEnabled.current || e.button !== 0) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    dragRef.current = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      az: orbitTarget.current.az,
+      el: orbitTarget.current.el,
+    };
+    rootRef.current?.setAttribute("data-dragging", "");
+    tiltTarget.current = { rx: 0, ry: 0 };
+  };
+
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragRef.current && orbitEnabled.current) {
+      const dx = e.clientX - dragRef.current.x;
+      const dy = e.clientY - dragRef.current.y;
+      orbitTarget.current = {
+        az: clamp(dragRef.current.az - dx * 0.25, 18, 72),
+        el: clamp(dragRef.current.el + dy * 0.2, 16, 52),
+      };
+      kick();
+      return;
+    }
     if (!tiltEnabled.current || !rootRef.current) return;
     const rect = rootRef.current.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -611,12 +865,30 @@ export function IsometricBench({
     kick();
   };
 
-  const handlePointerLeave = () => {
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current) return;
+    try {
+      e.currentTarget.releasePointerCapture?.(dragRef.current.id);
+    } catch {
+      // ignore
+    }
+    dragRef.current = null;
+    rootRef.current?.removeAttribute("data-dragging");
+  };
+
+  const handlePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    endDrag(e);
     handleHover(null);
     if (tiltEnabled.current) {
       tiltTarget.current = { rx: 0, ry: 0 };
       kick();
     }
+  };
+
+  const handleDoubleClick = () => {
+    if (!orbitEnabled.current) return;
+    orbitTarget.current = { az: baseAz, el: baseEl };
+    kick();
   };
 
   const markup = useMemo(
@@ -629,17 +901,17 @@ export function IsometricBench({
         </defs>
 
         <g ref={benchRef} style={{ display: showBench ? undefined : "none" }}>
-          <path className="isx-halo" d={art.halo} />
+          <path data-b="halo" className="isx-halo" d={art.halo} />
           {art.feet.map((f, i) => (
-            <StaticSolid key={i} paths={f} tone="base" />
+            <StaticSolid key={i} paths={f} tone="base" dataBenchPart={`foot-${i}`} />
           ))}
-          <StaticSolid paths={art.top} tone="base" />
-          <path className="isx-ln isx-grid" d={art.grid} />
-          <path className="isx-ln isx-faint" d={art.groove} />
-          <path className="isx-ln isx-faint" d={art.ticks.minor} />
-          <path className="isx-ln isx-mid" d={art.ticks.major} />
+          <StaticSolid paths={art.top} tone="base" dataBenchPart="top" />
+          <path data-b="grid" className="isx-ln isx-grid" d={art.grid} />
+          <path data-b="groove" className="isx-ln isx-faint" d={art.groove} />
+          <path data-b="ticks-minor" className="isx-ln isx-faint" d={art.ticks.minor} />
+          <path data-b="ticks-major" className="isx-ln isx-mid" d={art.ticks.major} />
           {art.screws.map(([x, y], i) => (
-            <g key={i}>
+            <g key={i} data-b={`screw-${i}`}>
               <circle className="isx-screw-ring" cx={x} cy={y} r={2.2} />
               <circle className="isx-screw" cx={x} cy={y} r={0.75} />
             </g>
@@ -649,7 +921,7 @@ export function IsometricBench({
               const p = initialPose(scene, def, step);
               const sd = shadowPathOf(def, p, scene.BZ, P);
               const lift = Math.max(0, p.z - scene.BZ);
-              const so = Math.min(1, p.o) * Math.max(0, 1 - lift / 28);
+              const so = Math.min(1, p.o) * Math.max(0, 1 - lift / 36);
               return (
                 <path
                   key={def.id}
@@ -683,6 +955,18 @@ export function IsometricBench({
               data-reverse={w.reverse ? "" : undefined}
               d={w.d}
             />
+            {w.packet !== false && w.d ? (
+              <circle className="isx-wire-packet" data-tone={w.tone ?? "brand"} r={2.6}>
+                <animateMotion
+                  dur="1.9s"
+                  repeatCount="indefinite"
+                  path={w.d}
+                  keyPoints={w.reverse ? "1;0" : "0;1"}
+                  keyTimes="0;1"
+                  calcMode="linear"
+                />
+              </circle>
+            ) : null}
             {w.ends.map(([x, y], i) => (
               <circle key={i} className="isx-wire-end" cx={x} cy={y} r={2.2} />
             ))}
@@ -694,6 +978,7 @@ export function IsometricBench({
             const p = initialPose(scene, def, step);
             const solid = solidOf(def, p, P);
             const clickable = Boolean(onPartClick) && (!interactiveSet || interactiveSet.has(def.id));
+            const hoverable = clickable || Boolean(def.tooltip);
             const dotCoords = dotsOf(def, p, P);
             return (
               <g
@@ -710,10 +995,10 @@ export function IsometricBench({
                 opacity={p.o}
                 style={{ display: solid ? undefined : "none" }}
                 onClick={clickable ? () => onPartClickRef.current?.(def.id) : undefined}
-                onMouseEnter={clickable ? () => handleHover(def.id) : undefined}
-                onMouseLeave={clickable ? () => handleHover(null) : undefined}
-                onFocus={clickable ? () => handleHover(def.id) : undefined}
-                onBlur={clickable ? () => handleHover(null) : undefined}
+                onMouseEnter={hoverable ? () => handleHover(def.id) : undefined}
+                onMouseLeave={hoverable ? () => handleHover(null) : undefined}
+                onFocus={hoverable ? () => handleHover(def.id) : undefined}
+                onBlur={hoverable ? () => handleHover(null) : undefined}
                 onKeyDown={
                   clickable
                     ? (e) => {
@@ -750,6 +1035,18 @@ export function IsometricBench({
                     dominantBaseline="central"
                   >
                     {def.label}
+                  </text>
+                ) : null}
+                {def.sideLabel ? (
+                  <text
+                    data-side-label=""
+                    className="isx-side-label"
+                    transform={sideLabelMatrixOf(def, p, P)}
+                    fontSize={def.sideLabelSize ?? 8.5}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                  >
+                    {def.sideLabel}
                   </text>
                 ) : null}
               </g>
@@ -795,14 +1092,24 @@ export function IsometricBench({
     <div
       ref={rootRef}
       className={`isx ${className ?? ""}`}
+      data-orbit={orbit ? "" : undefined}
       style={{ aspectRatio: `${W} / ${H}`, width: `min(100%, calc(72dvh * ${W / H}))` }}
+      onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
       onPointerLeave={handlePointerLeave}
+      onDoubleClick={handleDoubleClick}
     >
       <div ref={stageRef} className="isx-stage">
         {markup}
         <div className="isx-pills" aria-hidden="true">
           {pills}
+          <div
+            ref={tooltipRef}
+            className="isx-tooltip"
+            style={{ opacity: 0, visibility: "hidden" }}
+          />
         </div>
       </div>
     </div>

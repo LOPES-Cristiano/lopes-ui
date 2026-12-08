@@ -10,8 +10,11 @@ import {
   createCertificatePreset,
   createCoinStackPreset,
   createDatabasePreset,
+  createMonitorPreset,
   createPalletBoxesPreset,
+  createPrinterPreset,
   createServerRackPreset,
+  createShieldPreset,
   createTerminalPreset,
   createTruckPreset,
   makeScene,
@@ -108,7 +111,7 @@ describe("lopes-ui/isometric", () => {
     expect(screen.getByText("Primeira etapa")).toBeInTheDocument();
   });
 
-  it("composes all 8 ready-made presets via combinePresets without errors", () => {
+  it("composes all 11 ready-made presets via combinePresets and renders sideLabel, glass, orbit and exploded", () => {
     const all = [
       createTerminalPreset({ id: "t1" }),
       createServerRackPreset({ id: "s1" }),
@@ -117,7 +120,10 @@ describe("lopes-ui/isometric", () => {
       createCoinStackPreset({ id: "c1" }),
       createCertificatePreset({ id: "cert1" }),
       createCardReaderPreset({ id: "pix1" }),
-      createTruckPreset({ id: "trk1" }),
+      createTruckPreset({ id: "trk1", label: "LOPES" }),
+      createMonitorPreset({ id: "bi1", label: "BI" }),
+      createPrinterPreset({ id: "ecf1", label: "NFC-e" }),
+      createShieldPreset({ id: "sec1", label: "RBAC" }),
     ];
 
     const scene = makeScene({
@@ -126,8 +132,13 @@ describe("lopes-ui/isometric", () => {
       callouts: [],
     });
 
-    expect(scene.PARTS.length).toBeGreaterThanOrEqual(30);
-    render(<IsometricBench scene={scene} step={7} label="Caminhão pronto" />);
-    expect(screen.getByRole("img", { name: "Caminhão pronto" })).toBeInTheDocument();
+    expect(scene.PARTS.length).toBeGreaterThanOrEqual(45);
+    const { container } = render(
+      <IsometricBench scene={scene} step={10} exploded orbit label="Segurança RBAC pronta" />,
+    );
+    expect(screen.getByRole("img", { name: "Segurança RBAC pronta" })).toBeInTheDocument();
+    expect(container.querySelector(".isx[data-orbit]")).toBeTruthy();
+    expect(container.querySelector('g[data-c="glass"]')).toBeTruthy();
+    expect(container.querySelector("text[data-side-label]")).toBeTruthy();
   });
 });

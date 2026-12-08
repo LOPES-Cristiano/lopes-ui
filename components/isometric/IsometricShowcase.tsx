@@ -25,6 +25,10 @@ export interface IsometricShowcaseProps {
   showBench?: boolean;
   /** Inclinação 3D sutil (parallax) seguindo o ponteiro (default: true) */
   tilt?: boolean;
+  /** Separa suavemente as camadas empilhadas no eixo Z (default: false) */
+  exploded?: boolean;
+  /** Permite arrastar para rotacionar a câmera 3D (duplo clique reseta; default: false) */
+  orbit?: boolean;
   /** Elevação física ao passar o mouse em peças interativas (default: 3.5) */
   hoverLift?: number;
   /** Classe extra no container externo */
@@ -50,6 +54,8 @@ export function IsometricShowcase({
   autoPlay = true,
   showBench = true,
   tilt = true,
+  exploded = false,
+  orbit = false,
   hoverLift = 3.5,
   className,
   figureClassName = "max-w-[680px]",
@@ -104,6 +110,8 @@ export function IsometricShowcase({
           step={step}
           showBench={showBench}
           tilt={tilt}
+          exploded={exploded}
+          orbit={orbit}
           hoverLift={hoverLift}
           className={figureClassName}
           label={`${ariaLabelPrefix}, etapa ${step + 1}: ${current.title}`}
