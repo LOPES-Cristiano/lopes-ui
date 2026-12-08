@@ -52,7 +52,7 @@ export function IsometricShowcase({
   tilt = true,
   hoverLift = 3.5,
   className,
-  figureClassName = "max-w-[500px]",
+  figureClassName = "max-w-[680px]",
   ariaLabelPrefix = "Bancada isométrica",
   onPartClick,
   onPartHover,
@@ -98,7 +98,7 @@ export function IsometricShowcase({
 
   return (
     <div className={cn("flex w-full flex-col gap-6", className)}>
-      <div className="relative flex w-full items-center justify-center py-2">
+      <div className="isx-canvas relative flex w-full items-center justify-center rounded-xl border border-border/80 px-4 py-6 sm:px-8 sm:py-8">
         <IsometricBench
           scene={scene}
           step={step}
@@ -113,12 +113,17 @@ export function IsometricShowcase({
         />
       </div>
 
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0 space-y-1">
+      <div className="flex items-start justify-between gap-4 px-1">
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center rounded-full border border-brand-border bg-brand-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-soft-foreground">
+              {String(step + 1).padStart(2, "0")} · {current.tag}
+            </span>
+          </div>
           <Heading className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
             {current.title}
           </Heading>
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{current.caption}</p>
+          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">{current.caption}</p>
         </div>
 
         {steps.length > 1 ? (
@@ -131,7 +136,7 @@ export function IsometricShowcase({
             aria-pressed={!isAutoPlaying}
             aria-label={isAutoPlaying ? "Pausar demonstração" : "Reproduzir demonstração"}
             title={isAutoPlaying ? "Pausar" : "Reproduzir"}
-            className="mt-0.5 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-1 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {isAutoPlaying ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
           </button>
@@ -140,7 +145,7 @@ export function IsometricShowcase({
 
       {steps.length > 1 ? (
         <ol
-          className="grid gap-3"
+          className="grid gap-4 px-1"
           style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
           aria-label="Etapas da demonstração"
           onKeyDown={handleKeyDown}
@@ -156,7 +161,7 @@ export function IsometricShowcase({
                   aria-current={active ? "step" : undefined}
                   className="group w-full cursor-pointer rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <div className="h-[2px] w-full overflow-hidden rounded-full bg-border">
+                  <div className="h-[3px] w-full overflow-hidden rounded-full bg-border/80">
                     <div
                       key={active ? `${cycle}-${isAutoPlaying}` : "idle"}
                       className={cn(
@@ -178,7 +183,7 @@ export function IsometricShowcase({
                   </div>
                   <span
                     className={cn(
-                      "mt-2 block truncate font-mono text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors",
+                      "mt-2.5 block truncate font-mono text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors",
                       active ? "text-foreground" : "text-muted-foreground group-hover:text-foreground/80",
                     )}
                   >
