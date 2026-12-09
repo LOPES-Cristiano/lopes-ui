@@ -1,94 +1,98 @@
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import TreeView, { type TreeNode } from "../../components/TreeView";
 import Timeline, { type TimelineItem } from "../../components/Timeline";
 
-const catalogNodes: TreeNode[] = [
+const workspaceNodes: TreeNode[] = [
   {
-    id: "sala",
-    label: "Sala de Estar",
+    id: "src",
+    label: "src",
     children: [
-      { id: "sofa-3l", label: "Sofá Retrátil 3 Lugares" },
-      { id: "rack-tv", label: "Rack para TV 65" },
+      { id: "button-tsx", label: "Button.tsx" },
+      { id: "input-tsx", label: "Input.tsx" },
     ],
   },
   {
-    id: "cozinha",
-    label: "Cozinha e Eletros",
+    id: "components",
+    label: "components",
     children: [
-      { id: "geladeira", label: "Refrigerador Frost Free" },
+      { id: "modal-tsx", label: "Modal.tsx" },
     ],
   },
 ];
 
 describe("TreeView", () => {
-  it("renders root nodes and expands/collapses a folder on click", () => {
-    render(<TreeView items={catalogNodes} />);
+  it("renders root nodes and expands/collapses a folder on click", async () => {
+    await act(async () => {
+      render(<TreeView items={workspaceNodes} />);
+    });
 
     expect(screen.getByRole("tree")).toBeInTheDocument();
 
-    const salaNode = screen.getByRole("treeitem", { name: "Sala de Estar" });
-    const cozinhaNode = screen.getByRole("treeitem", { name: "Cozinha e Eletros" });
+    const srcNode = screen.getByRole("treeitem", { name: "src" });
+    const componentsNode = screen.getByRole("treeitem", { name: "components" });
 
-    expect(salaNode).toHaveAttribute("aria-expanded", "false");
-    expect(cozinhaNode).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByText("Sofá Retrátil 3 Lugares")).not.toBeInTheDocument();
+    expect(srcNode).toHaveAttribute("aria-expanded", "false");
+    expect(componentsNode).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByText("Button.tsx")).not.toBeInTheDocument();
 
     // Expand folder
-    fireEvent.click(salaNode);
-    expect(salaNode).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("treeitem", { name: "Sofá Retrátil 3 Lugares" })).toBeInTheDocument();
-    expect(screen.getByRole("treeitem", { name: "Rack para TV 65" })).toBeInTheDocument();
+    fireEvent.click(srcNode);
+    expect(srcNode).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("treeitem", { name: "Button.tsx" })).toBeInTheDocument();
+    expect(screen.getByRole("treeitem", { name: "Input.tsx" })).toBeInTheDocument();
 
     // Collapse folder
-    fireEvent.click(salaNode);
-    expect(salaNode).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByText("Sofá Retrátil 3 Lugares")).not.toBeInTheDocument();
+    fireEvent.click(srcNode);
+    expect(srcNode).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByText("Button.tsx")).not.toBeInTheDocument();
   });
 
-  it("selects multiple nodes in multiple selectionMode", () => {
+  it("selects multiple nodes in multiple selectionMode", async () => {
     const onSelectionChange = vi.fn();
-    const expandedCatalog: TreeNode[] = [
+    const expandedWorkspace: TreeNode[] = [
       {
-        id: "sala",
-        label: "Sala de Estar",
+        id: "src",
+        label: "src",
         defaultExpanded: true,
         children: [
-          { id: "sofa-3l", label: "Sofá Retrátil 3 Lugares" },
-          { id: "rack-tv", label: "Rack para TV 65" },
+          { id: "button-tsx", label: "Button.tsx" },
+          { id: "input-tsx", label: "Input.tsx" },
         ],
       },
     ];
 
-    render(
-      <TreeView
-        items={expandedCatalog}
-        selectionMode="multiple"
-        cascadeSelection={false}
-        onSelectionChange={onSelectionChange}
-      />,
-    );
+    await act(async () => {
+      render(
+        <TreeView
+          items={expandedWorkspace}
+          selectionMode="multiple"
+          cascadeSelection={false}
+          onSelectionChange={onSelectionChange}
+        />,
+      );
+    });
 
-    const sofaItem = screen.getByRole("treeitem", { name: "Sofá Retrátil 3 Lugares" });
-    const rackItem = screen.getByRole("treeitem", { name: "Rack para TV 65" });
+    const buttonItem = screen.getByRole("treeitem", { name: "Button.tsx" });
+    const inputItem = screen.getByRole("treeitem", { name: "Input.tsx" });
 
-    expect(sofaItem).toHaveAttribute("aria-selected", "false");
-    expect(rackItem).toHaveAttribute("aria-selected", "false");
+    expect(buttonItem).toHaveAttribute("aria-selected", "false");
+    expect(inputItem).toHaveAttribute("aria-selected", "false");
 
-    fireEvent.click(sofaItem);
-    expect(sofaItem).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(buttonItem);
+    expect(buttonItem).toHaveAttribute("aria-selected", "true");
     expect(onSelectionChange).toHaveBeenCalledTimes(1);
     const firstSelection = onSelectionChange.mock.calls[0][0] as Set<string>;
-    expect(Array.from(firstSelection)).toEqual(["sofa-3l"]);
+    expect(Array.from(firstSelection)).toEqual(["button-tsx"]);
 
-    fireEvent.click(rackItem);
-    expect(sofaItem).toHaveAttribute("aria-selected", "true");
-    expect(rackItem).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(inputItem);
+    expect(buttonItem).toHaveAttribute("aria-selected", "true");
+    expect(inputItem).toHaveAttribute("aria-selected", "true");
     expect(onSelectionChange).toHaveBeenCalledTimes(2);
     const secondSelection = onSelectionChange.mock.calls[1][0] as Set<string>;
-    expect(secondSelection.has("sofa-3l")).toBe(true);
-    expect(secondSelection.has("rack-tv")).toBe(true);
+    expect(secondSelection.has("button-tsx")).toBe(true);
+    expect(secondSelection.has("input-tsx")).toBe(true);
   });
 });
 

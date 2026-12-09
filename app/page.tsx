@@ -17,7 +17,10 @@ const INSTALL_CODE = `npm install github:LOPES-Cristiano/lopes-ui`;
 const INIT_CODE = `npx lopes-ui init
 
 # Para usar o RichTextEditor (Tiptap):
-npx lopes-ui init --tiptap`;
+npx lopes-ui init --tiptap
+
+# Diagnosticar peer dependencies, Tailwind CSS v4 e RSC:
+npx lopes-ui doctor`;
 const USAGE_CODE = `import { Button, Chart, DataTable, toast, Toaster } from "lopes-ui";
 
 export default function MyPage() {
@@ -99,16 +102,22 @@ export default function Home() {
 
         <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <Link
-            href="/components"
+            href="/docs"
             className="inline-flex h-10 sm:h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[var(--shadow-control)] transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          >
+            Documentação
+          </Link>
+          <Link
+            href="/components"
+            className="inline-flex h-10 sm:h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground shadow-2xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             Explorar Componentes
           </Link>
           <Link
-            href="/templates"
+            href="/docs/playground"
             className="inline-flex h-10 sm:h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground shadow-2xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
-            Ver Templates
+            Playground Interativo
           </Link>
           <CopyCommand command="npx lopes-ui init" />
         </div>
@@ -137,13 +146,22 @@ export default function Home() {
               );
             })}
           </div>
-          <Link
-            href="/ui-builder"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <span>Abrir no UI Builder</span>
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/docs/playground"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span>Playground Interativo</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/ui-builder"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span>Abrir no UI Builder</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-background shadow-[var(--shadow-card)]">
@@ -297,13 +315,22 @@ export default function Home() {
                 Navegue por fundações, categorias de componentes e laboratórios interativos.
               </p>
             </div>
-            <Link
-              href="/components"
-              className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:underline"
-            >
-              Índice completo A–Z ({SORTED_REGISTRY.length})
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/docs"
+                className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Guias & Documentação
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/components"
+                className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:underline"
+              >
+                Índice completo A–Z ({SORTED_REGISTRY.length})
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -362,10 +389,17 @@ export default function Home() {
             <span className="absolute -left-[29px] sm:-left-[33px] top-0 flex size-4 items-center justify-center rounded-full border border-border bg-background text-[10px] font-semibold text-foreground">
               2
             </span>
-            <h3 className="text-sm font-semibold text-foreground">Configure com a CLI</h3>
+            <h3 className="text-sm font-semibold text-foreground">Configure e valide com a CLI</h3>
             <p className="text-xs text-muted-foreground">
               Adiciona o <code className="rounded bg-muted px-1 font-mono text-foreground">@source</code> no{" "}
-              <code className="rounded bg-muted px-1 font-mono text-foreground">globals.css</code> e instala dependências faltantes.
+              <code className="rounded bg-muted px-1 font-mono text-foreground">globals.css</code>, instala dependências faltantes e verifica o ambiente com{" "}
+              <Link
+                href="/docs/cli"
+                className="font-mono text-foreground underline underline-offset-4 transition-colors hover:text-brand"
+              >
+                npx lopes-ui doctor
+              </Link>
+              .
             </p>
             <CodeBlock filename="terminal" language="bash" code={INIT_CODE} />
           </div>

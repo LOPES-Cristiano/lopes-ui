@@ -24,6 +24,9 @@ const eslintConfig = defineConfig([
     "dist/**",
     // CLI source uses Node.js require()-style dynamic imports intentionally
     "cli/**",
+    // Playwright reports and test artifacts
+    "playwright-report/**",
+    "test-results/**",
   ]),
 ]);
 

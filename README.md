@@ -15,7 +15,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-18181b?style=flat-square&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org)
 [![Licença MIT](https://img.shields.io/badge/licença-MIT-18181b?style=flat-square)](./LICENSE)
 
-[Documentação](https://ui.lopessoftware.com.br/showcase/tokens) ·
+[Documentação](https://ui.lopessoftware.com.br/docs) ·
+[Playground](https://ui.lopessoftware.com.br/docs/playground) ·
 [Componentes (A–Z)](https://ui.lopessoftware.com.br/components) ·
 [Templates](https://ui.lopessoftware.com.br/templates) ·
 [UI Builder](https://ui.lopessoftware.com.br/ui-builder) ·
@@ -78,8 +79,8 @@ export default function App() {
 
 O repositório opera em duas frentes:
 
-1. **Biblioteca empacotada (`dist/`)** — compilada com `tsup` em ESM e CJS com declarações TypeScript, diretiva `"use client"` injetada automaticamente nos bundles de componentes/hooks (compatibilidade com React Server Components), folha de tokens `lopes-ui/styles.css` e **9 subpaths** que isolam dependências opcionais pesadas (Tiptap, TanStack, Shiki, MapLibre, cenas isométricas). O pacote publica apenas `dist/` (`"files": ["dist"]`) e expõe o binário `lopes-ui` (`dist/cli.js`).
-2. **Showcase interativo & UI Builder (`app/`)** — aplicação Next.js na porta **3002** com catálogo vivo de **158 entradas** em `app/components/registry.ts`, vitrines temáticas (`/showcase/*`), templates corporativos (`/templates`) e construtor visual (`/ui-builder`).
+1. **Biblioteca empacotada (`dist/`)** — compilada com `tsup` em ESM e CJS com declarações TypeScript, diretiva `"use client"` injetada automaticamente nos bundles de componentes/hooks (verificada em CI via `check:bundle` com orçamento de tamanho e redução de **-46,9%** em `dist/index.mjs`), folha de tokens `lopes-ui/styles.css` e **9 subpaths** que isolam dependências opcionais pesadas (Tiptap, TanStack, Shiki, MapLibre, cenas isométricas). O pacote publica apenas `dist/` (`"files": ["dist"]`) e expõe o binário `lopes-ui` (`dist/cli.js`).
+2. **Showcase interativo, Documentação & Playground (`app/`)** — aplicação Next.js na porta **3002** com hub de documentação (`/docs` + 4 guias), Playground Interativo (`/docs/playground`), `ThemeCustomizer` ao vivo no cabeçalho, busca `⌘K` com sinônimos, catálogo vivo de **158 entradas** com **100% de cobertura `Preview | Código`** em todos os **217 `DemoCard`s**, vitrines temáticas (`/showcase/*`), templates corporativos (`/templates`) e construtor visual (`/ui-builder`).
 
 ---
 
@@ -117,6 +118,7 @@ npx lopes-ui init --tiptap        # + extensões @tiptap/* (RichTextEditor, Emai
 npx lopes-ui init --spreadsheet   # + @tanstack/react-table e @tanstack/react-virtual
 npx lopes-ui init --code          # + shiki (CodeBlock)
 npx lopes-ui init --all           # todos os grupos opcionais
+npx lopes-ui doctor               # diagnostica peer dependencies, Tailwind v4 (@source) e RSC
 npx lopes-ui init --help
 ```
 
@@ -173,11 +175,14 @@ npm run dev      # http://localhost:3002
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` / `npm run test:watch` | Vitest (jsdom) |
 | `npm run check:registry` | Garante que todo arquivo de `components/` e `components/form/` está em `app/components/registry.ts` |
+| `npm run check:bundle` | Valida orçamento de tamanho dos bundles em `dist/` e diretivas `"use client"` (RSC) |
 
 ### Rotas do showcase
 
-- `/` — visão geral e atalhos.
-- `/components` e `/components/[slug]` — catálogo pesquisável (página corrida A–Z, demos ao vivo).
+- `/` — visão geral, preview ao vivo e atalhos.
+- `/docs` — hub de documentação + 4 guias (`/docs/theming`, `/docs/rbac`, `/docs/forms`, `/docs/cli`).
+- `/docs/playground` — Playground Interativo com edição de props e código TSX ao vivo.
+- `/components` e `/components/[slug]` — catálogo pesquisável A–Z (217 `DemoCard`s com 100% `Preview | Código`).
 - `/showcase/{actions, animation, animations, communication, data, display, enterprise, forms, isometric, navigation, primitives, tokens}` — vitrines por domínio.
 - `/templates` — layouts corporativos prontos; `/ui-builder` — construtor visual.
 - `/access-denied` — demonstração de bloqueio RBAC 403; `/cause-error` — teste de `ErrorBoundary`.
@@ -188,25 +193,29 @@ npm run dev      # http://localhost:3002
 
 ```text
 lopes-ui/
+├── .github/                  # Workflows de CI e templates de PR / Issues
 ├── app/                      # Showcase Next.js (porta 3002)
-│   ├── _components/          # Casca exclusiva do showcase (AppSidebar, SiteHeader, ui-builder)
+│   ├── _components/          # Casca exclusiva do showcase (AppSidebar, SiteHeader, ThemeCustomizer, ui-builder)
+│   ├── docs/                 # Hub de documentação, guias (theming, rbac, forms, cli) e Playground
 │   ├── components/           # Catálogo: registry.ts, ComponentsFeed.tsx, demos/<categoria>.tsx, [slug]/
 │   ├── showcase/             # Vitrines por domínio (cascas finas sobre app/components/demos)
 │   ├── templates/  ui-builder/  access-denied/  cause-error/
-├── cli/index.ts              # Binário `npx lopes-ui init`
-├── components/               # Código-fonte da biblioteca (129 .tsx na raiz + subpacotes = 158 componentes)
+├── cli/index.ts              # Binário `npx lopes-ui init` e `npx lopes-ui doctor`
+├── components/               # Código-fonte da biblioteca (158 componentes, módulos coesos)
 │   ├── primitives/           # 18 primitivas Radix + CVA
-│   ├── form/                 # ~32 arquivos: campos, seletores e <ZodForm />
+│   ├── form/                 # Campos, seletores (incluindo SelectField modularizado) e <ZodForm />
 │   ├── header/               # Brand, Nav, SearchInput, ProfileMenu, ProfileActions, ProfileTrigger
 │   ├── sidebar/              # Submódulos do <Sidebar /> (pins, grupos, submenus, storage, UserPopover)
-│   ├── data-table/           # Submódulos do <DataTable /> e DataTableMobileCard
-│   ├── chart/  isometric/  rich-text/  spreadsheet/  schemas/
+│   ├── data-table/           # Submódulos do <DataTable />, DataTableToolbar e DataTableMobileCard
+│   ├── chart/                # Chart2D, Chart3D e utilitários modulares
+│   ├── code-editor/  kanban/  email-composer/  isometric/  rich-text/  spreadsheet/  schemas/
 │   └── patterns/form-modal/  # CompoundFormModal / FormDialog
 ├── hooks/                    # Hooks reutilizáveis (lopes-ui/hooks)
 ├── utils/                    # Utilitários puros (lopes-ui/utils)
 ├── styles/lopes-ui.css       # Fonte da verdade dos tokens → copiado para dist/styles.css
-├── scripts/check-registry.mjs
-├── tests/                    # Vitest + Testing Library
+├── scripts/                  # check-registry.mjs e check-bundle.mjs
+├── tests/                    # 38 suítes Vitest + Testing Library e E2E smoke com Playwright
+├── CONTRIBUTING.md           # Guia de contribuição e padrões de PR
 ├── index.ts                  # Re-export raiz (+ Map/MapView/MapMarker/MapControls/useMap)
 └── tsup.config.ts            # 3 bundles: biblioteca ("use client"), utils (isomórfico), CLI (node18)
 ```
@@ -471,6 +480,8 @@ Primitivas alinhadas ao catálogo de tarefas do backend (`@RequireTask`):
 
 ## 16. Convenções e guia de contribuição
 
+Consulte também o guia completo em [`CONTRIBUTING.md`](./CONTRIBUTING.md) e utilize os templates de PR e Issues em `.github/`.
+
 ### Restrições de stack
 - `"use client"` apenas quando necessário (os bundles da lib já recebem o banner).
 - Tailwind v4 apenas — sem CSS modules/styled-components; `cn`/`twMerge` para condicionais. Use os **tokens semânticos** (`bg-surface`, `text-muted-foreground`, `border-border`, `bg-brand`…) em vez de cores cruas.
@@ -484,7 +495,7 @@ Primitivas alinhadas ao catálogo de tarefas do backend (`@RequireTask`):
 - [ ] Elementos interativos aceitam `componentId` e emitem `data-component-id`.
 - [ ] Exportado em `components/index.ts` (ou no `index.ts` do subpath; novos subpaths exigem entrada em `tsup.config.ts` e `exports` do `package.json`).
 - [ ] Entrada em `app/components/registry.ts` + demo em `app/components/demos/<categoria>.tsx`.
-- [ ] `npm run check:registry && npm run typecheck && npm test && npm run build:lib`.
+- [ ] `npm run check:registry && npm run typecheck && npm test && npm run build:lib && npm run check:bundle`.
 
 ### Acessibilidade e movimento (obrigatórios)
 1. Nunca remover `outline` sem `focus-visible:ring-2 focus-visible:ring-ring/40` (ou `focus-within` no container).
@@ -511,8 +522,8 @@ Primitivas alinhadas ao catálogo de tarefas do backend (`@RequireTask`):
 ## 17. Testes e qualidade
 
 - **Vitest** (`vitest.config.mts`): ambiente `jsdom`, `globals`, setup em `tests/setup.ts`, padrão `tests/**/*.test.{ts,tsx}`, alias `@` → raiz.
-- Suítes atuais: `Chart`, `ui-builder-coverage` e, em `tests/components/`, `AccessControl`, `Button`, `DateField`, `FormFields`, `Isometric`, `ModalAndDrawer`, `OTPInput`, `Primitives`, `Tabs`, `TagsInput`.
-- Gates antes de publicar: `npm run lint`, `npm run typecheck`, `npm test`, `npm run check:registry`, `npm run build:lib`.
+- **Cobertura atual:** **38 suítes de testes unitários (343 testes)** cobrindo componentes, hooks, utilitários, RBAC, formulários, gráficos, árvores, modais, `Isometric` e `ui-builder-coverage`, além de **testes E2E smoke com Playwright**.
+- **Gates antes de publicar:** `npm run lint`, `npm run typecheck`, `npm test`, `npm run check:registry`, `npm run build:lib` e `npm run check:bundle`.
 
 ---
 
@@ -524,7 +535,7 @@ Primitivas alinhadas ao catálogo de tarefas do backend (`@RequireTask`):
 2. **Utils** — ESM + CJS isomórfico (sem `"use client"`), utilizável no servidor.
 3. **CLI** — CJS para `node18` → `dist/cli.js` (bin `lopes-ui`).
 
-O build roda automaticamente em `prepare` (instalação via git/`npm install`). Apenas `dist/` é publicado. `sideEffects` restringe-se a `**/*.css`.
+O build roda automaticamente em `prepare` (instalação via git/`npm install`). Apenas `dist/` é publicado. `sideEffects` restringe-se a `**/*.css`. Na v1.5.0, o bundle raiz (`dist/index.mjs`) foi reduzido em **-46,9%** (com modularização de `Chart2D`, `Chart3D`, `CodeEditor`, `KanbanBoard`, `SelectField`, `EmailComposer`, `rich-text/Toolbar` e `DataTableToolbar`), e `npm run check:bundle` garante em CI o orçamento de tamanho e a presença correta de `"use client"` para RSC.
 
 ---
 

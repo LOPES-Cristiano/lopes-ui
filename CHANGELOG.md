@@ -8,18 +8,23 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ## [1.5.0] - 2026-04-12
 
 ### Adicionado
-- Catálogo consolidado com **158 componentes** acessíveis em `lopes-ui` e seus subpaths.
-- Nova documentação guiada em `/docs` com referência de instalação, tokens, tema, shell e boas práticas.
-- **Theme Customizer ao vivo** para pré-visualização e ajuste em tempo real de tokens de cor, raio e modo claro/escuro.
+- Catálogo consolidado com **158 componentes** acessíveis em `lopes-ui` e seus subpaths, com **100% de cobertura `Preview | Código`** em todos os **217 `DemoCard`s**.
+- Novo hub de documentação em `/docs` + **4 guias técnicos completos** (`/docs/theming`, `/docs/rbac`, `/docs/forms`, `/docs/cli`) e **Playground Interativo** em `/docs/playground` com geração de código TSX em tempo real.
+- **Theme Customizer ao vivo** integrado ao cabeçalho (`SiteHeader`) para pré-visualização e ajuste em tempo real de tokens de cor, raio e modo claro/escuro, aliado à busca `⌘K` com sinônimos.
+- Novo comando **`npx lopes-ui doctor`** na CLI para diagnosticar peer dependencies, configuração do Tailwind CSS v4 (`@source`) e diretivas RSC.
+- Gate de CI **`npm run check:bundle`** com orçamento de tamanho de bundle e verificação automática da diretiva `"use client"` para React Server Components (RSC).
+- Governança de contribuição com **`CONTRIBUTING.md`** e templates oficiais de Pull Request e Issues.
 - `EmailComposer` com seleção de múltiplos remetentes (`fromOptions`), popover de múltiplas assinaturas HTML (`signatures`) e listas de distribuição (`broadcastLists`) com inserção em 1 clique e deduplicação automática.
 - `Tabs` com nova variante visual `segmented`.
 - `FloatButtonGroup` com expansão nas **4 direções** (`up`, `down`, `left`, `right`).
 - `Tour` com **modo spotlight** ancorado em elementos do DOM via seletor CSS (`target`), cálculo automático de posicionamento e fechamento por `Escape`.
 - Motor vetorial 3D **Isometric** (`lopes-ui/isometric`) com cenas interativas, presets e bancada (`IsometricBench`, `IsometricShowcase`).
 - Suporte a `variant="animated"` em componentes interativos com respeito a `prefers-reduced-motion`.
-- Cobertura expandida para **22+ suítes de testes unitários** com Vitest e Testing Library.
+- Cobertura de testes expandida para **38 suítes unitárias (343 testes)** com Vitest e Testing Library + **testes E2E smoke com Playwright**.
 
 ### Alterado
+- **Otimização de bundle:** redução de **-46,9%** em `dist/index.mjs`, protegida por orçamento automático via `check:bundle`.
+- **Modularização arquitetural** de componentes complexos em submódulos coesos: `Chart2D`, `Chart3D`, `CodeEditor`, `KanbanBoard`, `SelectField`, `EmailComposer`, `rich-text/Toolbar` e `DataTableToolbar`.
 - Página `/templates` completamente redesenhada com layouts corporativos prontos para uso.
 - `Drawer` agora é redimensionável (`resizable`) por padrão.
 - `ScopeSelector` migrado para dropdown em **portal** (`createPortal`), evitando recortes por containers com `overflow`.
