@@ -113,13 +113,13 @@ function asBool(val: unknown, fallback = false): boolean {
 const DEMO_SVG_IMG_1 =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300"><rect width="480" height="300" fill="#eef2ff"/><rect x="40" y="130" width="400" height="110" rx="18" fill="#4f46e5" opacity="0.18"/><text x="240" y="145" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#312e81">Sofá Retrátil Bari 2,90m</text><text x="240" y="175" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4338ca">Lopes ERP · RO &amp; AM</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300"><rect width="480" height="300" fill="#eef2ff"/><rect x="40" y="130" width="400" height="110" rx="18" fill="#4f46e5" opacity="0.18"/><text x="240" y="145" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#312e81">Suite Enterprise Cloud</text><text x="240" y="175" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4338ca">Lopes Cloud · SP &amp; PR</text></svg>`,
   );
 
 const DEMO_SVG_IMG_2 =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300"><rect width="480" height="300" fill="#ecfdf5"/><rect x="40" y="130" width="400" height="110" rx="18" fill="#059669" opacity="0.18"/><text x="240" y="145" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#065f46">Ambiente Completo Lopes</text><text x="240" y="175" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#047857">Conforto e qualidade para o seu lar</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300"><rect width="480" height="300" fill="#ecfdf5"/><rect x="40" y="130" width="400" height="110" rx="18" fill="#059669" opacity="0.18"/><text x="240" y="145" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#065f46">Analytics BI em Tempo Real</text><text x="240" y="175" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#047857">Plataforma corporativa escalável</text></svg>`,
   );
 
 type DemoProductRow = {
@@ -133,11 +133,11 @@ type DemoProductRow = {
 };
 
 const DEMO_PRODUCT_ROWS: DemoProductRow[] = [
-  { id: "1", sku: "EST-290", produto: "Sofá Retrátil Bari 2,90m", categoria: "Eletrônicos", filial: "São Paulo (SP)", estoque: 18, preco: 3890 },
-  { id: "2", sku: "ELE-474", produto: "Geladeira Frost Free Inverter 474L", categoria: "Linha Branca", filial: "Curitiba Centro (PR)", estoque: 24, preco: 4590 },
-  { id: "3", sku: "COL-158", produto: "Conjunto Box Queen Molas Ensacadas", categoria: "Periféricos", filial: "Campinas (SP)", estoque: 14, preco: 2690 },
-  { id: "4", sku: "DOR-600", produto: "Guarda-Roupa Casal 6 Portas c/ Espelho", categoria: "Dormitórios", filial: "Curitiba C. Nova (PR)", estoque: 9, preco: 2390 },
-  { id: "5", sku: "COZ-700", produto: "Cozinha Modulada 7 Peças Freijó", categoria: "Cozinhas", filial: "Ribeirão Preto (SP)", estoque: 11, preco: 3150 },
+  { id: "1", sku: "CLD-290", produto: "Suite Enterprise Cloud — 120 Licenças", categoria: "Cloud Core", filial: "São Paulo (SP)", estoque: 18, preco: 3890 },
+  { id: "2", sku: "ANA-474", produto: "Módulo Analytics BI Pro", categoria: "Analytics", filial: "Curitiba Batel (PR)", estoque: 24, preco: 4590 },
+  { id: "3", sku: "AUT-158", produto: "Orquestrador de Workflows B2B", categoria: "Automação", filial: "Campinas (SP)", estoque: 14, preco: 2690 },
+  { id: "4", sku: "SEC-600", produto: "Governança RBAC & SSO SAML 2.0", categoria: "Segurança", filial: "Florianópolis (SC)", estoque: 9, preco: 2390 },
+  { id: "5", sku: "API-700", produto: "Conector ERP & Gateway Webhooks", categoria: "Integrações", filial: "Ribeirão Preto (SP)", estoque: 11, preco: 3150 },
 ];
 
 const DEMO_DATATABLE_COLS: DataTableColumn<DemoProductRow>[] = [
@@ -167,27 +167,27 @@ const DEMO_INBOX_REF = new Date("2026-11-26T14:00:00.000Z").getTime();
 const DEMO_INBOX_ITEMS: InboxItem[] = [
   {
     id: "in1",
-    from: "CD São Paulo (SP)",
-    subject: "Romaneio #ROM-412 liberado para expedição",
-    preview: "12 pedidos de produtos e periféricos carregados na rota BR-364.",
+    from: "Hub São Paulo (SP)",
+    subject: "Release #REL-412 liberado para produção",
+    preview: "12 workspaces enterprise atualizados com zero downtime no cluster SP.",
     date: new Date(DEMO_INBOX_REF - 900_000),
     unread: true,
     starred: true,
   },
   {
     id: "in2",
-    from: "Filial Curitiba Centro (PR)",
-    subject: "Solicitação de transferência — Geladeira Inverter 474L",
-    preview: "Necessário reforço de 6 unidades para campanha do fim de semana.",
+    from: "Unidade Curitiba Batel (PR)",
+    subject: "Solicitação de upgrade — Módulo Analytics BI Pro",
+    preview: "Necessário provisionamento de 60 novas licenças para o trimestre.",
     date: new Date(DEMO_INBOX_REF - 3_600_000),
     unread: true,
     starred: false,
   },
   {
     id: "in3",
-    from: "Equipe Montagem Campinas",
-    subject: "OS #6912 concluída com foto e assinatura",
-    preview: "Cozinha Modulada 7P montada sem pendências técnicas.",
+    from: "Equipe Onboarding Campinas",
+    subject: "OS #6912 concluída com validação técnica",
+    preview: "Integração ERP e SSO SAML 2.0 ativada sem pendências técnicas.",
     date: new Date(DEMO_INBOX_REF - 86_400_000),
     unread: false,
     starred: false,
@@ -206,9 +206,9 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
   const [page, setPage] = useState(asNum(p.page, 2));
   const [inboxSelected, setInboxSelected] = useState(asStr(p.selectedId, "in1"));
   const [sortItems, setSortItems] = useState([
-    { id: "s1", title: "1. Entrega Sofá Retrátil Bari — São Paulo (SP)" },
-    { id: "s2", title: "2. Montagem Guarda-Roupa 6P — Campinas (SP)" },
-    { id: "s3", title: "3. Entrega Geladeira Inverter — Curitiba (PR)" },
+    { id: "s1", title: "1. Provisionamento Workspace Enterprise — São Paulo (SP)" },
+    { id: "s2", title: "2. Configuração SSO SAML 2.0 — Campinas (SP)" },
+    { id: "s3", title: "3. Ativação Analytics BI Pro — Curitiba (PR)" },
   ]);
   const [hiddenSeries, setHiddenSeries] = useState<string[]>([]);
   const [formTab, setFormTab] = useState("geral");
@@ -219,9 +219,9 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
       const rawCards = Array.isArray(p.cards)
         ? p.cards
         : [
-            { title: "Sofá Retrátil Bari 2,90m", subtitle: "CD São Paulo (SP)" },
-            { title: "Geladeira Frost Free 474L", subtitle: "CD Curitiba (PR)" },
-            { title: "Colchão Queen Molas Ensacadas", subtitle: "Lopes ERP" },
+            { title: "Suite Enterprise Cloud", subtitle: "Cluster São Paulo (SP)" },
+            { title: "Módulo Analytics BI Pro", subtitle: "Hub Curitiba (PR)" },
+            { title: "Orquestrador de Workflows", subtitle: "Lopes Cloud" },
           ];
       return (
         <div className="h-full w-full flex items-center justify-center p-3">
@@ -841,18 +841,18 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
             variant={asStr(p.variant, "bordered") as "default" | "minimal" | "bordered"}
             columns={[
               {
-                title: "Departamentos",
+                title: "Plataforma",
                 links: [
-                  { label: "Eletrônicos & Salas", href: "#" },
-                  { label: "Periféricos & Dormitórios", href: "#" },
-                  { label: "Acessórios", href: "#" },
+                  { label: "Cloud & Workspaces", href: "#" },
+                  { label: "Analytics & BI", href: "#" },
+                  { label: "Automações", href: "#" },
                 ],
               },
               {
-                title: "Praças",
+                title: "Unidades",
                 links: [
                   { label: "São Paulo — DDD (11)", href: "#" },
-                  { label: "Paraná — DDD (41)", href: "#" },
+                  { label: "Curitiba — DDD (41)", href: "#" },
                 ],
               },
             ]}
@@ -1089,8 +1089,8 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
           title={asStr(p.title, "Vendas por Praça")}
           subtitle={asStr(p.subtitle)}
           series={[
-            { key: "ro", label: "São Paulo (11)", color: "#4f46e5" },
-            { key: "am", label: "Paraná (41)", color: "#10b981" },
+            { key: "sp", label: "São Paulo (11)", color: "#4f46e5" },
+            { key: "pr", label: "Curitiba (41)", color: "#10b981" },
           ]}
           hiddenSeriesKeys={hiddenSeries}
           onToggleSeries={(k) =>
@@ -1102,18 +1102,18 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
         >
           <div className="h-full w-full flex items-end justify-around gap-3 px-4 py-3">
             {[
-              { lbl: "Salas", ro: 78, am: 86 },
-              { lbl: "Quartos", ro: 64, am: 72 },
-              { lbl: "Eletro", ro: 92, am: 88 },
-              { lbl: "Periféricos", ro: 58, am: 69 },
+              { lbl: "Cloud", sp: 78, pr: 86 },
+              { lbl: "Analytics", sp: 64, pr: 72 },
+              { lbl: "Automação", sp: 92, pr: 88 },
+              { lbl: "Segurança", sp: 58, pr: 69 },
             ].map((b) => (
               <div key={b.lbl} className="flex flex-col items-center gap-1 flex-1">
                 <div className="flex items-end gap-1 h-24">
-                  {!hiddenSeries.includes("ro") && (
-                    <div className="w-4 rounded-t bg-indigo-500" style={{ height: `${b.ro}%` }} />
+                  {!hiddenSeries.includes("sp") && (
+                    <div className="w-4 rounded-t bg-indigo-500" style={{ height: `${b.sp}%` }} />
                   )}
-                  {!hiddenSeries.includes("am") && (
-                    <div className="w-4 rounded-t bg-emerald-500" style={{ height: `${b.am}%` }} />
+                  {!hiddenSeries.includes("pr") && (
+                    <div className="w-4 rounded-t bg-emerald-500" style={{ height: `${b.pr}%` }} />
                   )}
                 </div>
                 <span className="text-[10px] text-zinc-500">{b.lbl}</span>
@@ -1219,12 +1219,12 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
             showToolbar={asBool(p.showToolbar, true)}
             maxHeight={Math.max(120, element.height - 56)}
             data={{
-              numero: "PED-9041",
+              numero: "CTR-9041",
               empresa: "Lopes Sistemas Corporativos Ltda.",
-              praca: "São Paulo — SP (11)",
-              itens: ["Sofá Retrátil Bari 2,90m", "Painel Ripado 2,20m"],
-              totalBrl: 4890.0,
-              montagemInclusa: true,
+              unidade: "São Paulo — SP (11)",
+              modulos: ["Suite Enterprise Cloud", "Módulo Analytics BI Pro"],
+              arrBrl: 48900.0,
+              onboardingIncluso: true,
             }}
           />
         </div>
@@ -1449,7 +1449,7 @@ export default function ExtendedRendererCore({ element, interactive }: ExtendedR
               }}
             >
               <FormSectionHeader title="Identificação" description="Cadastro Corporativo Lopes" />
-              <TextField label="Descrição do Produto" defaultValue="Sofá Retrátil Bari 2,90m" />
+              <TextField label="Nome do Plano / Módulo" defaultValue="Suite Enterprise Cloud — 120 Licenças" />
             </FormModal>
           )}
         </div>

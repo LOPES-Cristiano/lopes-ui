@@ -552,7 +552,20 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             description="Botão base da biblioteca. Suporta variantes, tamanhos, ícones esquerdo/direito e estado de carregamento assíncrono."
           />
 
-          <DemoCard id="button-variants" title="Variantes">
+          <DemoCard
+            id="button-variants"
+            title="Variantes"
+            code={`import Button from "@/components/Button";
+
+<div className="flex flex-wrap items-center gap-3">
+  <Button>Default</Button>
+  <Button variant="primary">Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="destructive">Destructive</Button>
+</div>`}
+          >
             <div className="flex flex-wrap gap-3 items-center">
               <Button onClick={() => toast("clicou")}>Default</Button>
               <Button variant="primary">Primary</Button>
@@ -1090,10 +1103,38 @@ export function useActionsSections(): Record<string, React.ReactNode> {
           </div>
 
           {/* Variants */}
-          <div id="alert-variants" className="space-y-4">
-            <h3 className="text-lg font-semibold text-foreground">
-              Variantes inline
-            </h3>
+          <DemoCard
+            id="alert-variants"
+            title="Variantes inline"
+            code={`import Alert from "@/components/Alert";
+
+<div className="space-y-3">
+  <Alert
+    variant="info"
+    title="Atualização disponível"
+    description="A versão 2.4 da plataforma já está pronta para implantação."
+    dismissible
+  />
+  <Alert
+    variant="success"
+    title="Deploy concluído"
+    description="Todos os serviços do cluster responderam aos health checks."
+    dismissible
+  />
+  <Alert
+    variant="warning"
+    title="Limite próximo"
+    description="O workspace atingiu 85% da cota mensal de requisições."
+    dismissible
+  />
+  <Alert
+    variant="danger"
+    title="Falha na sincronização"
+    description="Não foi possível autenticar com o provedor externo."
+    dismissible
+  />
+</div>`}
+          >
             <div className="space-y-3">
               <Alert
                 variant="info"
@@ -1126,7 +1167,7 @@ export function useActionsSections(): Record<string, React.ReactNode> {
                 dismissible
               />
             </div>
-          </div>
+          </DemoCard>
 
           {/* With actions */}
           <div id="alert-actions" className="space-y-4">
@@ -1349,6 +1390,28 @@ const [open, setOpen] = useState(false);
           <DemoCard
             id="confirm-dialog-danger"
             title="Variantes (Danger, Warning, Info) & Loading Simulado"
+            code={`import { useState } from "react";
+import Button from "@/components/Button";
+import Confirm from "@/components/Confirm";
+
+const [open, setOpen] = useState(false);
+
+<Button variant="destructive" onClick={() => setOpen(true)}>
+  Excluir projeto
+</Button>
+
+<Confirm
+  open={open}
+  tone="danger"
+  title="Excluir projeto?"
+  description="Esta ação não pode ser desfeita. Todos os registros vinculados serão removidos."
+  confirmLabel="Excluir"
+  onConfirm={async () => {
+    await deleteProject();
+    setOpen(false);
+  }}
+  onCancel={() => setOpen(false)}
+/>`}
           >
             <div className="p-6 flex flex-wrap items-center gap-3">
               <ConfirmDialogDemo
@@ -1461,7 +1524,42 @@ const [open, setOpen] = useState(false);
             description="Painel lateral deslizante com backdrop, Escape, slot de footer e 4 lados (right, left, top, bottom)."
           />
 
-          <DemoCard id="drawer-demo" title="Demo interativo">
+          <DemoCard
+            id="drawer-demo"
+            title="Demo interativo"
+            code={`import { useState } from "react";
+import Button from "@/components/Button";
+import Drawer from "@/components/Drawer";
+
+const [open, setOpen] = useState(false);
+
+<Button variant="primary" onClick={() => setOpen(true)}>
+  Abrir detalhes
+</Button>
+
+<Drawer
+  open={open}
+  onClose={() => setOpen(false)}
+  side="right"
+  size="md"
+  title="Configurações do Workspace"
+  description="Gerencie limites, chaves de API e webhooks."
+  footer={
+    <div className="flex justify-end gap-2">
+      <Button variant="outline" size="sm" onClick={() => setOpen(false)}>
+        Cancelar
+      </Button>
+      <Button variant="primary" size="sm" onClick={() => setOpen(false)}>
+        Salvar
+      </Button>
+    </div>
+  }
+>
+  <p className="text-sm text-muted-foreground">
+    Conteúdo do painel lateral.
+  </p>
+</Drawer>`}
+          >
             <DrawerDemo />
           </DemoCard>
 
@@ -1515,7 +1613,41 @@ const [open, setOpen] = useState(false);
             description="Modais empilháveis com controle global de ESC, formulários CRUD em abas, gavetas laterais de agendamento e captura de câmera integrada."
           />
 
-          <DemoCard id="modal-formmodal-demo" title="Modal & FormModal em Abas">
+          <DemoCard
+            id="modal-formmodal-demo"
+            title="Modal & FormModal em Abas"
+            code={`import { useState } from "react";
+import Button from "@/components/Button";
+import Modal from "@/components/Modal";
+
+const [open, setOpen] = useState(false);
+
+<Button variant="primary" onClick={() => setOpen(true)}>
+  Abrir modal
+</Button>
+
+<Modal
+  open={open}
+  onClose={() => setOpen(false)}
+  size="md"
+  title="Confirmar Implantação"
+  description="Publicar release v2.4 no cluster us-east-1."
+  footer={
+    <div className="flex justify-end gap-2">
+      <Button variant="outline" size="sm" onClick={() => setOpen(false)}>
+        Fechar
+      </Button>
+      <Button variant="primary" size="sm" onClick={() => setOpen(false)}>
+        Confirmar
+      </Button>
+    </div>
+  }
+>
+  <p className="text-sm text-muted-foreground">
+    Serviços incluídos: API Gateway, Worker de Filas e Telemetria.
+  </p>
+</Modal>`}
+          >
             <ModalAndFormModalDemo />
           </DemoCard>
 
@@ -1781,6 +1913,26 @@ const [open, setOpen] = useState(false);
           <DemoCard
             id="toasts-preview"
             title="Todos os tipos (ToastPreview com título, descrição, ação e fechar)"
+            code={`import toast from "@/components/Toast";
+
+toast.success("Deploy concluído com sucesso", {
+  description: "Nova versão publicada no cluster de produção.",
+  closeButton: true,
+});
+
+toast.warning("Cota de armazenamento em 88%", {
+  description: "Considere arquivar snapshots antigos.",
+  action: {
+    label: "Gerenciar",
+    onClick: () => console.log("Abrir painel"),
+  },
+});
+
+toast.promise(saveSettings(), {
+  loading: "Salvando configurações...",
+  success: "Configurações aplicadas!",
+  error: "Erro ao salvar preferências.",
+});`}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <ToastPreview
@@ -2465,31 +2617,31 @@ function SortableListShowcaseDemo() {
   const [paradas, setParadas] = React.useState([
     {
       id: "rt-1",
-      pedido: "PED-69042",
-      produto: "Sofá Retrátil 3 Lugares + Painel TV",
-      destino: "Bairro Embratel · São Paulo (SP)",
-      tipo: "Entrega + Montagem",
+      pedido: "CHG-69042",
+      produto: "API Gateway Edge Node + Load Balancer L7",
+      destino: "Região sa-east-1 · São Paulo (SP)",
+      tipo: "Deploy + Migração",
     },
     {
       id: "rt-2",
-      pedido: "PED-69048",
-      produto: "Geladeira Frost Free Inverter 450L",
-      destino: "Av. Sete de Setembro · São Paulo (SP)",
-      tipo: "Entrega Expressa",
+      pedido: "CHG-69048",
+      produto: "Cluster PostgreSQL HA NVMe 2TB",
+      destino: "Região sa-east-1 · São Paulo (SP)",
+      tipo: "Provisionamento Expresso",
     },
     {
       id: "rt-3",
-      pedido: "PED-92115",
-      produto: "Colchão King Molas Ensacadas + Base Box",
-      destino: "Cidade Nova · Curitiba (PR)",
-      tipo: "Entrega Agendada",
+      pedido: "CHG-92115",
+      produto: "Stack Observability APM & Tracing",
+      destino: "Região br-south-1 · Curitiba (PR)",
+      tipo: "Janela Agendada",
     },
     {
       id: "rt-4",
-      pedido: "PED-69055",
-      produto: "Guarda-Roupa Casal 6 Portas c/ Espelho",
-      destino: "Centro · Campinas (SP)",
-      tipo: "Entrega + Montagem",
+      pedido: "CHG-69055",
+      produto: "Object Storage Replicado 20TB",
+      destino: "Região sa-east-2 · Campinas (SP)",
+      tipo: "Deploy + Replicação",
     },
   ]);
 
@@ -2544,12 +2696,12 @@ function SpinContainerShowcaseDemo() {
         <div className="rounded-[var(--radius-card)] border border-border bg-surface p-5 space-y-2">
           <div className="flex items-center justify-between">
             <p className="text-sm font-bold text-foreground">
-              Disponibilidade Imediata — Sofá Retrátil Imperial 3 Lugares
+              Disponibilidade Imediata — Cluster PostgreSQL HA 16 vCPU
             </p>
             <Badge dot label="Em Estoque" tone="success" />
           </div>
           <p className="text-xs text-muted-foreground">
-            14 unidades disponíveis em São Paulo (SP) · 19 unidades em Curitiba (PR) · Montagem especializada inclusa.
+            14 nós disponíveis em São Paulo (SP) · 19 nós em Curitiba (PR) · Provisionamento automatizado incluso.
           </p>
         </div>
       </Spin>
@@ -2641,8 +2793,8 @@ function ResultShowcaseDemo() {
       sub: "Seus Produtos e Serviços estão sendo conferidos na expedição Curitiba (PR).",
     },
     warning: {
-      title: "Confirmação de Voltagem Pendente (127V / 220V)",
-      sub: "Confirme a tensão elétrica do endereço antes da saída do caminhão baú.",
+      title: "Confirmação de Janela de Manutenção Pendente",
+      sub: "Confirme a janela de corte do DNS antes de iniciar a migração do cluster.",
     },
     error: {
       title: "Falha na Autorização da Transação",
@@ -2699,7 +2851,7 @@ function ResultShowcaseDemo() {
             <strong>Unidade:</strong> Lopes Sistemas — São Paulo (SP · DDD 11)
           </span>
           <span>
-            <strong>Itens:</strong> Sofá Retrátil 3L + Geladeira Inverter 450L
+            <strong>Itens:</strong> API Gateway Edge Node + PostgreSQL HA 2TB
           </span>
         </div>
       </State>
@@ -2778,7 +2930,7 @@ function FloatButtonShowcaseDemo() {
 }
 
 function UnsavedChangesDialogShowcaseDemo() {
-  const initialTitle = "Sofá Retrátil Imperial 3 Lugares";
+  const initialTitle = "Cluster PostgreSQL HA — 16 vCPU";
   const initialBranch = "São Paulo (SP) — (11) 3214-8800";
 
   const [savedTitle, setSavedTitle] = React.useState(initialTitle);
@@ -2853,7 +3005,7 @@ function UnsavedChangesDialogShowcaseDemo() {
           size="sm"
           variant="outline"
           onClick={() => {
-            setTitle("Sofá Retrátil Imperial 3 Lugares — Veludo Cinza");
+            setTitle("Cluster PostgreSQL HA — 32 vCPU Multi-AZ");
             setBranch("Curitiba (PR) — (41) 3642-7100");
           }}
         >

@@ -7,6 +7,7 @@
 **Design System & biblioteca de componentes para React 19 e Next.js com Tailwind CSS v4.**  
 158 componentes acessíveis, controle de acesso RBAC nativo, tokens claro/escuro e UI Builder visual.
 
+[![CI](https://github.com/LOPES-Cristiano/lopes-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/LOPES-Cristiano/lopes-ui/actions/workflows/ci.yml)
 [![Versão](https://img.shields.io/badge/versão-1.5.0-18181b?style=flat-square)](https://github.com/LOPES-Cristiano/lopes-ui)
 [![React](https://img.shields.io/badge/React-19-18181b?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
 [![Next.js](https://img.shields.io/badge/Next.js-16-18181b?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org)
@@ -17,7 +18,8 @@
 [Documentação](https://ui.lopessoftware.com.br/showcase/tokens) ·
 [Componentes (A–Z)](https://ui.lopessoftware.com.br/components) ·
 [Templates](https://ui.lopessoftware.com.br/templates) ·
-[UI Builder](https://ui.lopessoftware.com.br/ui-builder)
+[UI Builder](https://ui.lopessoftware.com.br/ui-builder) ·
+[Changelog](./CHANGELOG.md)
 
 </div>
 

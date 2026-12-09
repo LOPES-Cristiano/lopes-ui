@@ -10,8 +10,89 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { cn } from "@/utils/cn";
 import { DocsNav } from "./AppSidebar";
 import { COMPONENT_LINKS, DOCS_PAGES, MAIN_NAV } from "./docs-config";
+import ThemeCustomizer from "./ThemeCustomizer";
 
 const GITHUB_URL = "https://github.com/LOPES-Cristiano/lopes-ui";
+
+/** Sinônimos PT-BR/EN para enriquecer a busca ⌘K dos componentes. */
+const COMPONENT_KEYWORDS: Record<string, string[]> = {
+  DataTable: ["tabela", "grid", "planilha", "dados", "ordenação", "filtro", "paginação", "table"],
+  Spreadsheet: ["tabela", "grid", "planilha", "dados", "excel", "células"],
+  Table: ["tabela", "grid", "planilha", "dados", "linhas", "colunas"],
+  Toast: ["notificação", "aviso", "alerta", "feedback", "snackbar", "mensagem"],
+  NotificationBell: ["notificação", "aviso", "alerta", "feedback", "sino", "inbox"],
+  Alert: ["notificação", "aviso", "alerta", "feedback", "banner", "callout"],
+  Modal: ["popup", "diálogo", "dialog", "modal", "janela", "overlay"],
+  FormModal: ["popup", "diálogo", "dialog", "modal", "formulário", "cadastro"],
+  Drawer: ["popup", "diálogo", "gaveta", "modal", "sheet", "painel lateral"],
+  Confirm: ["popup", "diálogo", "modal", "confirmação", "excluir", "confirmar", "popover"],
+  UnsavedChangesDialog: ["popup", "diálogo", "modal", "confirmação", "alterações", "sair"],
+  Calendar: ["calendário", "data", "agenda", "dia", "mês"],
+  Agenda: ["calendário", "data", "agenda", "eventos", "compromissos"],
+  DateField: ["calendário", "data", "agenda", "input"],
+  DatePickerField: ["calendário", "data", "agenda", "datepicker", "seletor"],
+  DateRangePickerField: ["calendário", "data", "agenda", "período", "intervalo", "range"],
+  MonthPickerField: ["calendário", "data", "mês", "competência"],
+  TimeField: ["hora", "horário", "relógio", "tempo"],
+  TimePickerField: ["hora", "horário", "relógio", "seletor"],
+  Chart: ["gráfico", "chart", "analytics", "barra", "linha", "pizza", "rosca", "dashboard"],
+  TouchChartCard: ["gráfico", "chart", "analytics", "mobile", "touch"],
+  AccessGuard: ["permissão", "rbac", "acesso", "escopo", "autorização", "segurança"],
+  Can: ["permissão", "rbac", "acesso", "escopo", "autorização"],
+  ScopeSelector: ["permissão", "rbac", "acesso", "escopo", "filial", "empresa", "tenant"],
+  TenantSwitcherModal: ["empresa", "filial", "tenant", "escopo", "trocar"],
+  Tabs: ["abas", "tabs", "segmentado", "navegação"],
+  SegmentedControl: ["abas", "tabs", "segmentado", "alternador", "toggle"],
+  Button: ["botão", "ação", "cta", "submit", "btn"],
+  ButtonGroup: ["botão", "ação", "grupo", "toolbar"],
+  FloatButton: ["botão", "ação", "fab", "flutuante"],
+  SpeedDial: ["botão", "ação", "fab", "flutuante", "menu"],
+  ToggleGroup: ["botão", "alternador", "toggle", "seleção"],
+  SelectField: ["select", "dropdown", "combo", "combobox", "busca", "opções"],
+  NativeSelect: ["select", "dropdown", "combo", "nativo"],
+  MultiSelectField: ["select", "dropdown", "combo", "múltiplo", "tags", "busca"],
+  AutocompleteField: ["select", "dropdown", "combo", "combobox", "busca", "pesquisa"],
+  CascaderField: ["select", "dropdown", "cascata", "hierarquia", "categoria"],
+  TreeSelectField: ["select", "dropdown", "árvore", "hierarquia"],
+  TextField: ["input", "campo", "texto", "formulário"],
+  NumberField: ["input", "número", "quantidade", "campo"],
+  PriceInput: ["input", "preço", "moeda", "dinheiro", "real", "brl", "valor"],
+  TextareaField: ["textarea", "texto", "observação", "descrição", "campo"],
+  Checkbox: ["checkbox", "marcar", "seleção", "caixa"],
+  CheckboxGroup: ["checkbox", "marcar", "seleção", "grupo"],
+  Switch: ["switch", "toggle", "interruptor", "ativar"],
+  RadioGroupField: ["radio", "opções", "seleção", "escolha"],
+  SliderField: ["slider", "range", "controle", "faixa"],
+  FileDropzone: ["upload", "arquivo", "anexo", "arrastar", "dropzone"],
+  FileField: ["upload", "arquivo", "anexo", "input"],
+  RichTextEditor: ["editor", "wysiwyg", "tiptap", "texto rico", "html"],
+  OTPInput: ["otp", "código", "pin", "verificação", "2fa", "token"],
+  CommandMenu: ["busca", "pesquisa", "paleta", "atalho", "cmdk", "spotlight"],
+  Sidebar: ["menu", "navegação", "barra lateral", "drawer"],
+  Header: ["topo", "navbar", "cabeçalho", "barra superior"],
+  Breadcrumb: ["migalha", "trilha", "caminho", "navegação"],
+  Pagination: ["páginas", "paginação", "lista"],
+  Accordion: ["sanfona", "faq", "expansível", "colapsável"],
+  KanbanBoard: ["kanban", "quadro", "colunas", "tarefas", "drag"],
+  TreeView: ["árvore", "hierarquia", "pastas", "nós"],
+  Badge: ["selo", "tag", "chip", "status", "pill"],
+  Avatar: ["foto", "usuário", "perfil", "iniciais"],
+  Card: ["cartão", "painel", "box", "container"],
+  StatCard: ["kpi", "métrica", "indicador", "dashboard", "estatística"],
+  Skeleton: ["loading", "carregamento", "shimmer", "placeholder"],
+  Loading: ["spinner", "carregando", "aguarde", "progresso"],
+  Progress: ["progresso", "barra", "porcentagem", "loading"],
+  State: ["vazio", "empty", "erro", "sucesso", "404", "resultado"],
+  CodeBlock: ["código", "syntax", "shiki", "copiar", "snippet"],
+  Snippet: ["comando", "terminal", "copiar", "cli"],
+  HoverCard: ["popover", "tooltip", "preview", "cartão"],
+  QRCode: ["qr", "código", "pix", "escaneável"],
+  Barcode: ["código de barras", "ean", "sku", "etiqueta"],
+  CnpjLookupModal: ["cnpj", "receita", "empresa", "consulta", "cadastro"],
+  ChatWindow: ["chat", "mensagens", "conversa", "suporte", "atendimento"],
+  EmailComposer: ["email", "e-mail", "correio", "enviar"],
+  ThemeToggle: ["tema", "escuro", "claro", "dark", "light"],
+};
 
 function isNavActive(href: string, pathname: string) {
   if (href === "/docs") {
@@ -70,6 +151,7 @@ export default function SiteHeader() {
         href: c.href,
         icon: Box,
         group: "Componentes",
+        keywords: COMPONENT_KEYWORDS[c.title],
       })),
     ],
     [],
@@ -132,6 +214,7 @@ export default function SiteHeader() {
           >
             <GithubMark className="size-4" />
           </a>
+          <ThemeCustomizer />
           <ThemeToggle
             size={17}
             className="size-10 sm:size-8 rounded-md bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground"

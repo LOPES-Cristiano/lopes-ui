@@ -118,9 +118,9 @@ const INVENTORY_ROWS = [
   { sku: "CLD-104", produto: "API Gateway Edge Node (32 vCPU)", categoria: "Rede", filial: "São Paulo — sa-east-1 (SP)", telefone: "(11) 3221-4010", estoque: 14, preco: "R$ 3.490,00", entrega: "Ativação imediata", status: "Disponível" },
   { sku: "CLD-219", produto: "Cluster PostgreSQL HA NVMe 2TB", categoria: "Banco de Dados", filial: "Curitiba — br-south-1 (PR)", telefone: "(41) 3304-8820", estoque: 9, preco: "R$ 4.199,00", entrega: "SLA 99,95%", status: "Disponível" },
   { sku: "CLD-087", produto: "Workers Assíncronos Dedicados", categoria: "Computação", filial: "Campinas — sa-east-2 (SP)", telefone: "(19) 3422-1190", estoque: 4, preco: "R$ 2.890,00", entrega: "Auto-scaling", status: "Capacidade Baixa" },
-  { sku: "BL-MOV-332", produto: "Guarda-Roupa 6 Portas Carvalho / Off-White", categoria: "Dormitórios", filial: "Ribeirão Preto — Setor 01 (SP)", telefone: "(11) 3535-2700", estoque: 7, preco: "R$ 2.150,00", entrega: "Montagem inclusa", status: "Disponível" },
-  { sku: "BL-ELT-512", produto: "Lavadora de Roupas 12kg Inverter Branca", categoria: "Lavanderia", filial: "Florianópolis — Av. Major Amarante (SP)", telefone: "(11) 3321-6540", estoque: 11, preco: "R$ 2.649,00", entrega: "48h · Frota Própria", status: "Disponível" },
-  { sku: "BL-TV-601", produto: "Smart TV 55\" 4K UHD HDR10+", categoria: "Eletrônicos", filial: "Itacoatiara — Centro (PR)", telefone: "(41) 3521-3180", estoque: 2, preco: "R$ 2.999,00", entrega: "72h · Fluvial/Rodov.", status: "Reposição" },
+  { sku: "CLD-332", produto: "Object Storage S3 Compatível 10TB", categoria: "Armazenamento", filial: "Ribeirão Preto — sa-east-3 (SP)", telefone: "(16) 3535-2700", estoque: 7, preco: "R$ 2.150,00", entrega: "Replicação 3x", status: "Disponível" },
+  { sku: "CLD-512", produto: "Stack Observability APM & Logs", categoria: "Observabilidade", filial: "Florianópolis — br-south-2 (SC)", telefone: "(48) 3321-6540", estoque: 11, preco: "R$ 2.649,00", entrega: "SLA 99,99%", status: "Disponível" },
+  { sku: "CLD-601", produto: "Licença Enterprise SSO + Audit Log", categoria: "Segurança", filial: "Curitiba — br-south-1 (PR)", telefone: "(41) 3521-3180", estoque: 2, preco: "R$ 2.999,00", entrega: "Ativação imediata", status: "Reposição" },
 ];
 
 function useCopyToken() {
@@ -347,7 +347,7 @@ export default function TokensPage() {
                 <code className="font-mono text-xs text-brand">font-sans</code>
               </div>
               <p className="font-sans text-2xl font-bold text-foreground tracking-tight">
-                Conforto e qualidade para o seu lar
+                Infraestrutura previsível para operações críticas
               </p>
               <p className="font-sans text-sm text-muted-foreground">
                 Lopes ERP — gestão integrada de lojas em São Paulo (SP) e Paraná (PR).

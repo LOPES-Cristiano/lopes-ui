@@ -88,7 +88,7 @@ export default function PrimitivesPage() {
   const [entregaAgendada, setEntregaAgendada] = useState(true);
   const [montagemInclusa, setMontagemInclusa] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [transferDestino, setTransferDestino] = useState("Curitiba — Vieiralves (PR)");
+  const [transferDestino, setTransferDestino] = useState("Curitiba — Batel (PR)");
 
   return (
     <div className="space-y-6">
@@ -168,7 +168,7 @@ export default function PrimitivesPage() {
               <label htmlFor="prim-produto" className="text-xs font-medium text-foreground">
                 Produto (padrão)
               </label>
-              <Input id="prim-produto" placeholder="Ex: Sofá Retrátil 3 Lugares Linho" />
+              <Input id="prim-produto" placeholder="Ex: Cluster PostgreSQL HA 16 vCPU" />
             </div>
 
             <div className="space-y-1.5">
@@ -216,7 +216,7 @@ export default function PrimitivesPage() {
             </label>
             <Textarea
               id="prim-obs"
-              placeholder="Ex: Confirmar acesso de elevador para entrega de geladeira duplex e sofá 3 lugares..."
+              placeholder="Ex: Confirmar janela de manutenção para migração do cluster e replicação multi-região..."
             />
           </div>
         </div>
@@ -275,9 +275,9 @@ export default function PrimitivesPage() {
           </TabsList>
 
           <TabsContent value="especificacoes" className="rounded-[var(--radius-control)] border border-border bg-surface-muted/30 p-4 text-sm text-foreground">
-            <p className="font-semibold mb-1">Sofá Retrátil 3 Lugares Linho Bege</p>
+            <p className="font-semibold mb-1">Cluster PostgreSQL HA — 16 vCPU / NVMe</p>
             <p className="text-xs text-muted-foreground">
-              Largura 2,30m · Assento retrátil com molas ensacadas · Estrutura em madeira de eucalipto tratado · Revestimento em linho macio.
+              64 GB RAM · Armazenamento NVMe replicado · Failover automático em menos de 15s · Backups contínuos PITR.
             </p>
           </TabsContent>
 
@@ -291,7 +291,7 @@ export default function PrimitivesPage() {
               <span className="font-mono font-semibold">6 unidades</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Curitiba — Vieiralves (PR)</span>
+              <span className="text-muted-foreground">Curitiba — Batel (PR)</span>
               <span className="font-mono font-semibold">9 unidades</span>
             </div>
           </TabsContent>

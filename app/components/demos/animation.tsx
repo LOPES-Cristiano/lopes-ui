@@ -126,13 +126,13 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Lista cronológica de eventos com suporte a ícones, cores semânticas, badges e layout alternado."
           />
 
-          <DemoCard id="timeline-left" title="Rastreamento de Entrega & Montagem">
+          <DemoCard id="timeline-left" title="Rastreamento de Deploy & Provisionamento">
             <Timeline
               items={[
-                { title: "Pedido aprovado", description: "Sofá Retrátil 3L + Geladeira Inverter reservados no CD São Paulo (SP).", date: "08:30", color: "primary", badge: "Faturado" },
-                { title: "NF-e emitida", description: "Nota fiscal autorizada e etiqueta de volume gerada.", date: "09:15", color: "info" },
-                { title: "Em rota de entrega", description: "Caminhão baú saiu para entrega no bairro Embratel.", date: "11:00", color: "warning", badge: "Em trânsito" },
-                { title: "Entregue & Montado", description: "Montagem concluída e canhoto digital assinado pelo cliente.", date: "14:40", color: "success", badge: "Concluído" },
+                { title: "Solicitação aprovada", description: "API Gateway Edge Node + Cluster PostgreSQL reservados em São Paulo (SP).", date: "08:30", color: "primary", badge: "Aprovado" },
+                { title: "Certificado TLS emitido", description: "Domínio validado e política WAF aplicada no edge.", date: "09:15", color: "info" },
+                { title: "Em provisionamento", description: "Instâncias sendo replicadas na zona sa-east-1b.", date: "11:00", color: "warning", badge: "Em progresso" },
+                { title: "Ativo em Produção", description: "Health-checks verdes e tráfego roteado com SLA 99,99%.", date: "14:40", color: "success", badge: "Concluído" },
               ]}
             />
           </DemoCard>
@@ -201,17 +201,17 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Faixa de rolagem infinita suave (horizontal ou vertical) com pausa automática ao passar o mouse e máscaras de gradiente nas bordas."
           />
 
-          <DemoCard id="marquee-demo" title="Faixa Infinita de Departamentos & Praças">
+          <DemoCard id="marquee-demo" title="Faixa Infinita de Serviços & Regiões">
             <Marquee duration={26} pauseOnHover>
               {[
-                "Sofás Retráteis & Salas",
-                "Periféricos Molas Ensacadas",
-                "Refrigeradores Inverter",
-                "Guarda-Roupas & Dormitórios",
+                "API Gateway & Edge Routing",
+                "Observability & APM Tracing",
+                "PostgreSQL HA Clusters",
+                "Object Storage Replicado",
                 "São Paulo — SP (11)",
                 "Curitiba — PR (41)",
-                "Campinas — RO (11)",
-                "Lavadoras & Lava e Seca",
+                "Campinas — SP (19)",
+                "Kubernetes & Auto-Scaling",
               ].map((tag) => (
                 <div
                   key={tag}
@@ -675,7 +675,7 @@ function MotionCollapseShowcaseDemo() {
           onClick={() => setOpenSpecs((v) => !v)}
           className="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-semibold text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <span>Especificações — Sofá Retrátil Imperial 3 Lugares</span>
+          <span>Especificações — Cluster PostgreSQL HA 16 vCPU</span>
           <ChevronDown
             size={16}
             className={`text-muted-foreground transition-transform duration-200 ${openSpecs ? "rotate-180" : ""}`}
@@ -684,16 +684,16 @@ function MotionCollapseShowcaseDemo() {
         <MotionCollapse open={openSpecs} innerClassName="px-4 pb-4 pt-1 border-t border-border">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-muted-foreground pt-2">
             <div>
-              <span className="block font-semibold text-foreground">Dimensões</span>
-              2,30m × 1,15m (aberto 1,75m)
+              <span className="block font-semibold text-foreground">Capacidade</span>
+              16 vCPU · 64 GB RAM · 2 TB NVMe
             </div>
             <div>
-              <span className="block font-semibold text-foreground">Revestimento</span>
-              Veludo Suede Cinza Chumbo · Molas Ensacadas
+              <span className="block font-semibold text-foreground">Alta Disponibilidade</span>
+              Replicação síncrona Multi-AZ · Failover &lt; 15s
             </div>
             <div>
               <span className="block font-semibold text-foreground">Disponibilidade</span>
-              CD São Paulo (SP) e CD Curitiba (PR)
+              Regiões São Paulo (SP) e Curitiba (PR)
             </div>
           </div>
         </MotionCollapse>
@@ -705,7 +705,7 @@ function MotionCollapseShowcaseDemo() {
           onClick={() => setOpenDelivery((v) => !v)}
           className="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-semibold text-foreground hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <span>Política de Entrega & Montagem (keepMounted)</span>
+          <span>Política de SLA & Suporte Enterprise (keepMounted)</span>
           <ChevronDown
             size={16}
             className={`text-muted-foreground transition-transform duration-200 ${openDelivery ? "rotate-180" : ""}`}
@@ -718,7 +718,7 @@ function MotionCollapseShowcaseDemo() {
           innerClassName="px-4 pb-4 pt-2 border-t border-border"
         >
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Entrega própria com caminhão baú e montagem especializada inclusa nas praças de{" "}
+            Operação gerenciada 24/7 com suporte dedicado nas regiões de{" "}
             <strong className="text-foreground">São Paulo — DDD (11)</strong> e <strong className="text-foreground">Paraná — DDD (41)</strong>. O modo{" "}
             <code className="font-mono bg-surface-muted text-foreground px-1 rounded-[var(--radius-control)]">keepMounted</code>{" "}
             mantém o DOM montado para preservar foco e estado de formulários internos.

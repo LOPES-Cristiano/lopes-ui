@@ -62,7 +62,7 @@ const STEPS: readonly IsometricShowcaseStep[] = [
     id: "fiscal",
     tag: "Fiscal",
     title: "Validação e autorização via cabo animado",
-    caption: "Pacotes fluem pelo cabo isométrico até o rack SEFAZ enquanto os indicadores acendem com glow.",
+    caption: "Pacotes fluem pelo cabo isométrico até o servidor SEFAZ enquanto os indicadores acendem com glow.",
   },
   {
     id: "caixa",

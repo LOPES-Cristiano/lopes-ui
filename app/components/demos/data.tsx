@@ -608,10 +608,38 @@ function DataTableFullDemo() {
   return (
     <div className="space-y-14">
       {/* Full-featured */}
-      <div id="datatable-full">
-        <h3 className="text-base font-semibold text-foreground mb-1">
-          Completo
-        </h3>
+      <DemoCard
+        id="datatable-full"
+        title="Completo"
+        code={`import DataTable, { type DataTableColumn } from "@/components/DataTable";
+
+type Member = { id: number; name: string; role: string; salary: number };
+
+const columns: DataTableColumn<Member>[] = [
+  { key: "name", label: "Nome", sortable: true },
+  { key: "role", label: "Cargo", sortable: true },
+  {
+    key: "salary",
+    label: "Salário",
+    align: "right",
+    sortable: true,
+    summary: "sum",
+    render: (v) => \`R$ \${(v as number).toLocaleString("pt-BR")}\`,
+  },
+];
+
+<DataTable<Member>
+  title="Colaboradores"
+  columns={columns}
+  rows={members}
+  rowKey={(r) => r.id}
+  globalSearch
+  columnToggle
+  showSummary
+  pagination
+  defaultPageSize={10}
+/>`}
+      >
         <p className="text-xs text-muted-foreground mb-4">
           Ordenação + busca global + filtros + toggle de colunas + sumário +
           paginação + ações.
@@ -641,7 +669,7 @@ function DataTableFullDemo() {
             </button>
           }
         />
-      </div>
+      </DemoCard>
 
       {/* Simple — no toolbar */}
       <div id="datatable-simple">
@@ -1556,10 +1584,31 @@ export function useDataSections(): Record<string, React.ReactNode> {
             description="Planilha interativa de alta densidade com virtualização, colunas fixadas (pinned), grupos de cabeçalho, filtros por operadores (>, <, intervalo), edição inline, agregação de rodapé e exportação."
           />
 
-          <div id="spreadsheet-demo" className="space-y-3">
-            <h3 className="text-sm font-semibold text-foreground">
-              Alocação e Custos por Região Cloud
-            </h3>
+          <DemoCard
+            id="spreadsheet-demo"
+            title="Alocação e Custos por Região Cloud"
+            code={`import Spreadsheet, { type SpreadsheetColumn } from "@/components/spreadsheet";
+
+type Resource = { sku: string; name: string; nodes: number; cost: number };
+
+const columns: SpreadsheetColumn<Resource>[] = [
+  { key: "sku", header: "SKU", width: 90, pinned: true },
+  { key: "name", header: "Serviço", width: 220, pinned: true },
+  { key: "nodes", header: "Nós", type: "integer", aggregate: "sum", editable: true },
+  { key: "cost", header: "Custo Mensal", type: "currency", aggregate: "sum" },
+];
+
+<Spreadsheet
+  title="Capacidade de Recursos"
+  height={480}
+  showFooter
+  showRowNumbers
+  rowKey={(r) => r.sku}
+  columns={columns}
+  rows={resources}
+  onCellEdit={(row, col, val) => console.log(row.sku, col, val)}
+/>`}
+          >
             <Spreadsheet
                 title="Capacidade de Recursos — Clusters & Serviços"
                 description="Duplo clique em células editáveis ou filtre usando operadores numéricos (ex: >10)"
@@ -1775,7 +1824,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
                   )
                 }
               />
-          </div>
+          </DemoCard>
         </section>
     ),
     "transfer-list": (
@@ -1792,6 +1841,25 @@ export function useDataSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="transfer-list-demo"
             title="Escopos e Permissões Vinculadas"
+            code={`import { useState } from "react";
+import TransferList, { type TransferListItem } from "@/components/TransferList";
+
+const items: TransferListItem[] = [
+  { id: "read:metrics", label: "Ler Métricas", description: "Painéis e alertas" },
+  { id: "write:deploys", label: "Publicar Deploys", description: "Pipelines CI/CD" },
+  { id: "admin:rbac", label: "Gerenciar RBAC", description: "Papéis e auditoria" },
+];
+
+const [selected, setSelected] = useState<string[]>(["read:metrics"]);
+
+<TransferList
+  items={items}
+  value={selected}
+  onChange={setSelected}
+  leftTitle="Escopos disponíveis"
+  rightTitle="Escopos concedidos"
+  searchable
+/>`}
           >
             <TransferListDemo />
           </DemoCard>
@@ -1916,10 +1984,10 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 subtitle="Passe o mouse para destacar e explodir a fatia 3D"
                 height={220}
                 data={[
-                  { label: "Eletrônicos & Salas", value: 420, color: "indigo" },
-                  { label: "Refrigeração & Fogões", value: 315, color: "emerald" },
-                  { label: "Periféricos & Camas Box", value: 225, color: "amber" },
-                  { label: "Smart TVs & Áudio", value: 145, color: "sky" },
+                  { label: "API Gateway & Rede", value: 420, color: "indigo" },
+                  { label: "PostgreSQL & Storage", value: 315, color: "emerald" },
+                  { label: "Observability & APM", value: 225, color: "amber" },
+                  { label: "Licenças Enterprise", value: 145, color: "sky" },
                 ]}
                 centerLabel="R$ 1,10 mi"
                 centerSublabel="Faturamento Total"
@@ -1951,15 +2019,15 @@ export function useDataSections(): Record<string, React.ReactNode> {
               <Chart
                 type="horizontal-bar"
                 allowVariantToggle
-                title="Ranking de Produtos Mais Vendidos"
-                subtitle="Unidades vendidas nos últimos 30 dias (RO + AM)"
+                title="Ranking de Serviços Mais Provisionados"
+                subtitle="Instâncias ativas nos últimos 30 dias (SP + PR)"
                 height={240}
                 data={[
-                  { label: "Sofá Retrátil 4 Lugares", value: 312, color: "indigo" },
-                  { label: "Geladeira Frost Free 450L", value: 268, color: "emerald" },
-                  { label: "Cama Box Queen Molas", value: 224, color: "sky" },
-                  { label: "Guarda-Roupa 6 Portas", value: 189, color: "amber" },
-                  { label: "Smart TV 55\" 4K", value: 164, color: "violet" },
+                  { label: "API Gateway Edge Node", value: 312, color: "indigo" },
+                  { label: "PostgreSQL HA 2TB", value: 268, color: "emerald" },
+                  { label: "Redis Cache Cluster", value: 224, color: "sky" },
+                  { label: "Object Storage 20TB", value: 189, color: "amber" },
+                  { label: "Observability APM", value: 164, color: "violet" },
                 ]}
                 series={[{ key: "value", label: "Unidades", color: "indigo" }]}
                 valueFormatter={(v) => `${v} un.`}
@@ -2170,8 +2238,8 @@ export function useDataSections(): Record<string, React.ReactNode> {
             title="Ficha Cadastral Bordeada — Ant Design Descriptions (layout='table')"
           >
             <DescriptionList
-              title="Pedido #PED-69042 — Entrega & Montagem Especializada"
-              subtitle="Conforto e qualidade para o seu lar · Filial São Paulo (SP)"
+              title="Contrato #CTR-69042 — Provisionamento Cloud Enterprise"
+              subtitle="Infraestrutura B2B de Alta Disponibilidade · Região São Paulo (SP)"
               layout="table"
               columns={3}
               extra={
@@ -2184,17 +2252,17 @@ export function useDataSections(): Record<string, React.ReactNode> {
                   value: "(11) 99245-1820",
                   copyValue: "(11) 99245-1820",
                 },
-                { label: "Filial Origem", value: "RO-PVH-01 · São Paulo" },
+                { label: "Região Origem", value: "SP-SA1-01 · São Paulo" },
                 {
                   label: "Ambiente Principal",
-                  value: "Sala de Estar & Lavanderia",
+                  value: "Produção Multi-AZ & Observability",
                 },
-                { label: "Tensão Elétrica", value: "127V (Conferido)" },
+                { label: "Nível de SLA", value: "99,99% (Ativo)" },
                 { label: "Valor Total", value: "R$ 7.789,90" },
                 {
-                  label: "Itens & Montagem",
+                  label: "Recursos Provisionados",
                   value:
-                    "1x Sofá Retrátil Imperial 3 Lugares (Montagem inclusa) + 1x Geladeira Frost Free Inverter 450L",
+                    "1x API Gateway Edge Node (32 vCPU) + 1x Cluster PostgreSQL HA NVMe 2TB",
                   span: 3,
                 },
               ]}
@@ -2218,41 +2286,41 @@ export function useDataSections(): Record<string, React.ReactNode> {
             title="Payload de Pedido & Logística (Busca ao vivo + Copy Path)"
           >
             <JsonViewer
-              title="pedido_69042_pvh.json"
+              title="contrato_69042_sp.json"
               defaultExpandDepth={2}
               data={{
-                pedido: "PED-69042",
-                empresa: "Distribuidora",
-                slogan: "Conforto e qualidade para o seu lar",
+                pedido: "CTR-69042",
+                empresa: "Lopes Cloud Systems",
+                slogan: "Infraestrutura previsível para operações críticas",
                 filial: {
-                  codigo: "RO-PVH-01",
+                  codigo: "SP-SA1-01",
                   cidade: "São Paulo",
-                  uf: "RO",
+                  uf: "SP",
                   telefone: "(11) 3000 0000",
                 },
                 cliente: {
                   nome: "Mariana Oliveira",
                   contato: "(11) 9 1234 5678",
-                  bairro: "Embratel",
+                  bairro: "Bela Vista",
                 },
                 itens: [
                   {
-                    sku: "EST-3091",
-                    descricao: "Sofá Retrátil 3 Lugares Veludo",
+                    sku: "CLD-3091",
+                    descricao: "API Gateway Edge Node 32 vCPU",
                     qtd: 1,
                     valorUnitario: 3490.0,
-                    requerMontagem: true,
+                    altaDisponibilidade: true,
                   },
                   {
-                    sku: "ELE-8820",
-                    descricao: "Geladeira Frost Free Inverter 450L",
+                    sku: "CLD-8820",
+                    descricao: "Cluster PostgreSQL HA NVMe 2TB",
                     qtd: 1,
                     valorUnitario: 4299.9,
-                    voltagem: "127V",
+                    regiao: "sa-east-1",
                   },
                 ],
                 pagamento: {
-                  modalidade: "Cartão 10x sem juros",
+                  modalidade: "Faturamento Mensal B2B",
                   aprovado: true,
                   total: 7789.9,
                 },
@@ -2289,9 +2357,9 @@ export function useDataSections(): Record<string, React.ReactNode> {
               />
 
               <Barcode
-                label="ETIQUETA DE VOLUME — EXPEDIÇÃO"
-                sublabel="Sofá Retrátil Imperial 3L · Curitiba (PR)"
-                value="BRASIL-AM-EST-69042"
+                label="ETIQUETA DE ATIVO — DATACENTER"
+                sublabel="Cluster PostgreSQL HA 16 vCPU · Curitiba (PR)"
+                value="CLD-PR-DBX-69042"
                 height={54}
                 barWidth={1.7}
                 copyable
@@ -2468,10 +2536,10 @@ function ExpandableDataCardShowcaseDemo() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <ExpandableDataCard
-        code="FIL-RO01"
+        code="REG-SP01"
         tone="brand"
-        title="Filial São Paulo — Salão & Eletrônicos"
-        subtitle="Av. Jatuarana · São Paulo (SP) · (11) 3214-8800"
+        title="Região São Paulo — Rede & API Gateway"
+        subtitle="Av. Paulista · São Paulo (SP) · (11) 3214-8800"
         primaryLabel="Faturamento"
         primaryValue={{ value: 482900.5, format: "currency" }}
         status={<Badge variant="success" size="xs" label="Acima da meta" />}
@@ -2480,19 +2548,19 @@ function ExpandableDataCardShowcaseDemo() {
         defaultExpanded
         highlights={[
           { label: "Ticket Médio", value: "R$ 2.840", mono: true },
-          { label: "Entregas RO", value: "170 pedidos", tone: "success" },
+          { label: "Contratos SP", value: "170 contas", tone: "success" },
         ]}
         details={[
-          { label: "Sofás & Eletrônicos", value: "R$ 198.400,00", mono: true, tone: "brand" },
-          { label: "Geladeiras & Linha Branca", value: "R$ 154.200,50", mono: true },
-          { label: "Periféricos Molas Ensacadas", value: "R$ 89.300,00", mono: true },
-          { label: "Montagens Agendadas", value: "42 equipes em rota", tone: "info" },
+          { label: "API Gateway & Rede", value: "R$ 198.400,00", mono: true, tone: "brand" },
+          { label: "PostgreSQL & Dados", value: "R$ 154.200,50", mono: true },
+          { label: "Observability & APM", value: "R$ 89.300,00", mono: true },
+          { label: "Deploys Gerenciados", value: "42 clusters ativos", tone: "info" },
         ]}
         actions={
           <Button
             size="sm"
             variant="outline"
-            onClick={() => toast.success("Relatório da Filial São Paulo (SP) aberto!")}
+            onClick={() => toast.success("Relatório da Região São Paulo (SP) aberto!")}
           >
             Ver detalhamento
           </Button>
@@ -2500,10 +2568,10 @@ function ExpandableDataCardShowcaseDemo() {
       />
 
       <ExpandableDataCard
-        code="FIL-AM02"
+        code="REG-PR02"
         tone="success"
-        title="Filial Curitiba — Dormitórios & Acessórios"
-        subtitle="Cidade Nova · Curitiba (PR) · (41) 3642-7100"
+        title="Região Curitiba — Dados & Observabilidade"
+        subtitle="Batel · Curitiba (PR) · (41) 3642-7100"
         primaryLabel="Faturamento"
         primaryValue={{ value: 394200.0, format: "currency" }}
         status={<Badge variant="info" size="xs" label="Em ritmo" />}
@@ -2511,13 +2579,13 @@ function ExpandableDataCardShowcaseDemo() {
         progressLabel="78,8% meta"
         highlights={[
           { label: "Ticket Médio", value: "R$ 3.120", mono: true },
-          { label: "Entregas AM", value: "126 pedidos", tone: "info" },
+          { label: "Contratos PR", value: "126 contas", tone: "info" },
         ]}
         details={[
-          { label: "Guarda-Roupas & Quartos", value: "R$ 146.800,00", mono: true },
-          { label: "Climatização & Lavadoras", value: "R$ 138.900,00", mono: true },
-          { label: "Periféricos King & Queen", value: "R$ 108.500,00", mono: true },
-          { label: "Prazo Médio Entrega", value: "48h (frota própria)", tone: "success" },
+          { label: "Object Storage S3", value: "R$ 146.800,00", mono: true },
+          { label: "Kubernetes & Workers", value: "R$ 138.900,00", mono: true },
+          { label: "Licenças Enterprise SSO", value: "R$ 108.500,00", mono: true },
+          { label: "Tempo Médio Ativação", value: "15 min (automatizado)", tone: "success" },
         ]}
         actions={
           <Button
@@ -2625,7 +2693,7 @@ function KpiCarouselShowcaseDemo() {
         title: "Faturamento — Paraná (41)",
         numericValue: 394200.0,
         numberFormat: "currency",
-        trend: { value: 11.8, label: "Curitiba & Itacoatiara" },
+        trend: { value: 11.8, label: "Curitiba & Florianópolis" },
         icon: DollarSign,
         color: "emerald",
         progress: 83,
@@ -2694,16 +2762,16 @@ function KpiCarouselShowcaseDemo() {
 }
 
 const TOUCH_CHART_SERIES: TouchChartSeries[] = [
-  { key: "sofas", label: "Sofás & Eletrônicos", color: "#4f46e5" },
-  { key: "geladeiras", label: "Geladeiras & Eletro", color: "#10b981" },
-  { key: "colchoes", label: "Periféricos & Quartos", color: "#f59e0b" },
+  { key: "gateway", label: "API Gateway & Rede", color: "#4f46e5" },
+  { key: "postgres", label: "PostgreSQL & Dados", color: "#10b981" },
+  { key: "observability", label: "Observability & APM", color: "#f59e0b" },
 ];
 
 const TOUCH_CHART_DATA = [
-  { label: "Jan", sofas: 142, geladeiras: 118, colchoes: 86 },
-  { label: "Fev", sofas: 158, geladeiras: 132, colchoes: 94 },
-  { label: "Mar", sofas: 174, geladeiras: 145, colchoes: 102 },
-  { label: "Abr", sofas: 196, geladeiras: 162, colchoes: 115 },
+  { label: "Jan", gateway: 142, postgres: 118, observability: 86 },
+  { label: "Fev", gateway: 158, postgres: 132, observability: 94 },
+  { label: "Mar", gateway: 174, postgres: 145, observability: 102 },
+  { label: "Abr", gateway: 196, postgres: 162, observability: 115 },
 ];
 
 function TouchChartCardShowcaseDemo() {
@@ -2726,7 +2794,7 @@ function TouchChartCardShowcaseDemo() {
           key: s.key,
           label: s.label,
           color: s.color,
-          value: `R$ ${inspectedRow[s.key as "sofas" | "geladeiras" | "colchoes"]}k`,
+          value: `R$ ${inspectedRow[s.key as "gateway" | "postgres" | "observability"]}k`,
         })),
       }
     : null;
@@ -2761,7 +2829,7 @@ function TouchChartCardShowcaseDemo() {
         <div className="flex flex-wrap items-center justify-between gap-2 text-muted-foreground">
           <span>Base consolidada: Soluções Corporativas & Operações</span>
           <span className="font-mono font-semibold text-foreground">
-            RO (11) · AM (41)
+            SP (11) · PR (41)
           </span>
         </div>
       }
@@ -2774,7 +2842,7 @@ function TouchChartCardShowcaseDemo() {
         series={visibleSeries.map((s) => ({
           key: s.key,
           label: s.label,
-          color: s.key === "sofas" ? "indigo" : s.key === "geladeiras" ? "emerald" : "amber",
+          color: s.key === "gateway" ? "indigo" : s.key === "postgres" ? "emerald" : "amber",
         }))}
         valueFormatter={(v) => `R$ ${v}k`}
       />

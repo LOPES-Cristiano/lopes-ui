@@ -810,8 +810,8 @@ export default function DataDisplayPropsEditors({
                   const cur = Array.isArray(p.events) ? [...p.events] : [];
                   cur.push({
                     id: `ev_${cur.length + 1}`,
-                    title: "NF-e autorizada — Filial Curitiba (41)",
-                    description: "Sofá Retrátil + Geladeira Frost Free",
+                    title: "Fatura emitida — Filial Curitiba (PR)",
+                    description: "Plano Enterprise Cloud + Módulo Analytics BI",
                     actorName: "Camila Souza",
                     timestamp: "Há 5 min",
                     color: "emerald",

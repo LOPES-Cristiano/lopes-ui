@@ -59,9 +59,9 @@ type EstoqueRow = {
 const ESTOQUE_ROWS: EstoqueRow[] = [
   {
     id: 1,
-    sku: "BL-SF-301",
-    produto: "Sofá Retrátil e Reclinável 3 Lugares Suede",
-    categoria: "Eletrônicos",
+    sku: "CLD-GW-301",
+    produto: "API Gateway Edge Node (32 vCPU)",
+    categoria: "Rede",
     filial: "São Paulo (SP)",
     estoque: 18,
     preco: "R$ 3.490,00",
@@ -69,9 +69,9 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
   },
   {
     id: 2,
-    sku: "BL-EL-410",
-    produto: "Geladeira Frost Free Duplex 410L Inox",
-    categoria: "Acessórios",
+    sku: "CLD-DB-410",
+    produto: "Cluster PostgreSQL HA NVMe 2TB",
+    categoria: "Banco de Dados",
     filial: "Curitiba Centro (PR)",
     estoque: 5,
     preco: "R$ 3.899,00",
@@ -79,9 +79,9 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
   },
   {
     id: 3,
-    sku: "BL-CL-158",
-    produto: "Colchão Queen Molas Ensacadas + Box",
-    categoria: "Periféricos",
+    sku: "CLD-OB-158",
+    produto: "Suite Observability APM & Tracing",
+    categoria: "Observabilidade",
     filial: "Campinas (SP)",
     estoque: 12,
     preco: "R$ 2.650,00",
@@ -89,9 +89,9 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
   },
   {
     id: 4,
-    sku: "BL-MV-602",
-    produto: "Guarda-Roupa Casal 6 Portas com Espelho",
-    categoria: "Produtos",
+    sku: "CLD-ST-602",
+    produto: "Object Storage Replicado 20TB",
+    categoria: "Armazenamento",
     filial: "Curitiba Zona Leste (PR)",
     estoque: 0,
     preco: "R$ 2.190,00",
@@ -99,19 +99,19 @@ const ESTOQUE_ROWS: EstoqueRow[] = [
   },
   {
     id: 5,
-    sku: "BL-EL-515",
-    produto: "Fogão 5 Bocas Mesa de Vidro Temperado",
-    categoria: "Acessórios",
-    filial: "Ribeirão Preto (SP)",
+    sku: "CLD-SC-515",
+    produto: "Licença Enterprise SSO & Audit Log",
+    categoria: "Segurança",
+    filial: "Florianópolis (SC)",
     estoque: 9,
     preco: "R$ 1.749,00",
     status: "Disponível",
   },
   {
     id: 6,
-    sku: "BL-EL-130",
-    produto: "Lavadora Automática 13kg Ciclo Rápido",
-    categoria: "Lavanderia",
+    sku: "CLD-WK-130",
+    produto: "Workers Assíncronos Auto-Scaling",
+    categoria: "Computação",
     filial: "São Paulo (SP)",
     estoque: 3,
     preco: "R$ 2.340,00",
@@ -196,7 +196,7 @@ export default function AnimationsShowcasePage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerVariant, setDrawerVariant] = useState<"default" | "animated">("animated");
   const [drawerSide, setDrawerSide] = useState<DrawerSide>("right");
-  const [drawerNome, setDrawerNome] = useState("Sofá Retrátil 3 Lugares Suede");
+  const [drawerNome, setDrawerNome] = useState("API Gateway Edge Node (32 vCPU)");
   const [drawerFilial, setDrawerFilial] = useState("São Paulo (SP) — (11) 3211-4400");
 
   // FormModal states
@@ -227,7 +227,7 @@ export default function AnimationsShowcasePage() {
       setTableLoading(false);
       toast.success("Estoque sincronizado com sucesso!", {
         variant: "animated",
-        description: "6 itens atualizados nas filiais de RO e AM.",
+        description: "6 recursos sincronizados nas regiões SP, PR e SC.",
       });
     }, 2200);
   };
@@ -266,7 +266,7 @@ export default function AnimationsShowcasePage() {
                 toast.success("Pedido #4821 faturado!", {
                   variant: "animated",
                   position: toastPos,
-                  description: "Sofá Retrátil 3 Lugares · Filial São Paulo (SP)",
+                  description: "API Gateway Edge Node · Região São Paulo (SP)",
                   closeButton: true,
                 })
               }
@@ -304,7 +304,7 @@ export default function AnimationsShowcasePage() {
                 toast.warning("Estoque baixo na filial", {
                   variant: "animated",
                   position: toastPos,
-                  description: "Geladeira Frost Free 410L com apenas 5 unidades em Curitiba.",
+                  description: "Cluster PostgreSQL HA com apenas 5 nós livres em Curitiba.",
                   closeButton: true,
                 })
               }
@@ -433,7 +433,7 @@ export default function AnimationsShowcasePage() {
                 type="success"
                 variant="default"
                 message="Pedido #4821 faturado!"
-                description="Sofá Retrátil 3 Lugares · Filial São Paulo (SP)"
+                description="API Gateway Edge Node · Região São Paulo (SP)"
                 closeButton
               />
             </div>
@@ -446,7 +446,7 @@ export default function AnimationsShowcasePage() {
                 type="success"
                 variant="animated"
                 message="Pedido #4821 faturado!"
-                description="Sofá Retrátil 3 Lugares · Filial São Paulo (SP)"
+                description="API Gateway Edge Node · Região São Paulo (SP)"
                 closeButton
               />
             </div>
@@ -629,7 +629,7 @@ export default function AnimationsShowcasePage() {
               <div>
                 <div className="text-xs font-semibold text-foreground">Lopes ERP</div>
                 <div className="text-[11px] text-muted-foreground">
-                  Conforto e qualidade para o seu lar · Praças RO e AM
+                  Plataforma Cloud B2B · Regiões SP, PR e SC
                 </div>
               </div>
               <Badge appearance="soft" variant={drawerVariant === "animated" ? "primary" : "neutral"}>
@@ -662,7 +662,7 @@ export default function AnimationsShowcasePage() {
             label="Descrição do Produto"
             value={drawerNome}
             onChange={(e) => setDrawerNome(e.target.value)}
-            placeholder="Ex.: Sofá Retrátil 3 Lugares"
+            placeholder="Ex.: API Gateway Edge Node"
           />
           <TextField
             label="Filial / Telefone"
@@ -768,9 +768,9 @@ export default function AnimationsShowcasePage() {
                 icon={<Package size={14} className="text-brand" />}
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <TextField label="Nome do Produto" defaultValue="Sofá Retrátil 3 Lugares Suede" />
-                <TextField label="Linha / Categoria" defaultValue="Salas & Eletrônicos" />
-                <TextField label="SKU" defaultValue="BL-SF-301" />
+                <TextField label="Nome do Recurso" defaultValue="API Gateway Edge Node (32 vCPU)" />
+                <TextField label="Linha / Categoria" defaultValue="Rede & Conectividade" />
+                <TextField label="SKU" defaultValue="CLD-GW-301" />
                 <TextField label="Preço Sugerido" defaultValue="R$ 3.490,00" />
               </div>
             </FormSection>
@@ -779,7 +779,7 @@ export default function AnimationsShowcasePage() {
           {modalTab === "filiais" && (
             <FormSection>
               <FormSectionHeader
-                title="Distribuição nas Praças (RO e AM)"
+                title="Distribuição nas Regiões (SP, PR e SC)"
                 description="Saldo disponível para venda imediata e reserva de entrega."
                 icon={<Building2 size={14} className="text-brand" />}
               />
@@ -968,31 +968,31 @@ export default function AnimationsShowcasePage() {
             items={[
               {
                 value: "salas",
-                label: "Salas & Eletrônicos",
+                label: "Rede & Edge",
                 badge: 24,
                 content: (
                   <div className="mt-3 rounded-[var(--radius-control)] border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
-                    Sofás retráteis, poltronas reclináveis, racks e painéis para sala de estar com pronta entrega em São Paulo e Paraná.
+                    API Gateways, balanceadores L7, firewalls gerenciados e edge nodes com baixa latência em São Paulo e Paraná.
                   </div>
                 ),
               },
               {
                 value: "quartos",
-                label: "Quartos & Periféricos",
+                label: "Dados & Storage",
                 badge: 18,
                 content: (
                   <div className="mt-3 rounded-[var(--radius-control)] border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
-                    Periféricos de molas ensacadas, camas box conjugadas e guarda-roupas 6 e 8 portas com montagem própria.
+                    Clusters PostgreSQL HA, cache Redis gerenciado e object storage replicado com backup contínuo PITR.
                   </div>
                 ),
               },
               {
                 value: "eletro",
-                label: "Acessórios",
+                label: "Observabilidade",
                 badge: 31,
                 content: (
                   <div className="mt-3 rounded-[var(--radius-control)] border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
-                    Geladeiras Frost Free, fogões mesa de vidro, lavadoras automáticas e climatizadores com garantia nacional.
+                    Tracing distribuído, métricas Prometheus, logs centralizados e alertas de SLA com retenção enterprise.
                   </div>
                 ),
               },

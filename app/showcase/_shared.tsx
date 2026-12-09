@@ -1,7 +1,9 @@
 "use client";
 
 import React, { Fragment, useState } from "react";
-import { Check, Link2 } from "lucide-react";
+import { Check, Code2, Eye, Link2 } from "lucide-react";
+import CodeBlock from "@/components/CodeBlock";
+import { cn } from "@/utils/cn";
 
 function CopyAnchorButton({ id, title }: { id: string; title: string }) {
   const [copied, setCopied] = useState(false);
@@ -51,7 +53,19 @@ export function SectionHeader({ label, title, description }: { label?: string; t
 }
 
 /** Bloco de exemplo: título (h3) + área de preview com borda, no estilo de documentação. */
-export function DemoCard({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
+export function DemoCard({
+  id,
+  title,
+  code,
+  children,
+}: {
+  id?: string;
+  title: string;
+  code?: string;
+  children: React.ReactNode;
+}) {
+  const [view, setView] = useState<"preview" | "code">("preview");
+
   return (
     <div id={id} className="group/demo mb-6 min-w-0 scroll-mt-20">
       <div className="mb-2.5 flex min-h-6 items-center gap-1.5">
@@ -63,14 +77,56 @@ export function DemoCard({ id, title, children }: { id?: string; title: string; 
           {title}
         </h3>
         {id && <CopyAnchorButton id={id} title={title} />}
+        {code && (
+          <div
+            role="tablist"
+            aria-label={`Alternar visualização de ${title}`}
+            className="ml-auto inline-flex shrink-0 items-center rounded-[var(--radius-control)] border border-border bg-muted/60 p-0.5 text-xs"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === "preview"}
+              onClick={() => setView("preview")}
+              className={cn(
+                "inline-flex cursor-pointer items-center gap-1.5 rounded-[calc(var(--radius-control)-2px)] px-2.5 py-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                view === "preview"
+                  ? "bg-background text-foreground shadow-[var(--shadow-control)]"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Eye className="size-3.5" aria-hidden="true" />
+              <span>Preview</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === "code"}
+              onClick={() => setView("code")}
+              className={cn(
+                "inline-flex cursor-pointer items-center gap-1.5 rounded-[calc(var(--radius-control)-2px)] px-2.5 py-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                view === "code"
+                  ? "bg-background text-foreground shadow-[var(--shadow-control)]"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Code2 className="size-3.5" aria-hidden="true" />
+              <span>Código</span>
+            </button>
+          </div>
+        )}
       </div>
-      <div
-        role="region"
-        aria-label={title}
-        className="overflow-x-auto rounded-[var(--radius-card)] border border-border bg-background p-3.5 sm:p-6"
-      >
-        {children}
-      </div>
+      {code && view === "code" ? (
+        <CodeBlock language="tsx" code={code} className="shadow-none" />
+      ) : (
+        <div
+          role="region"
+          aria-label={title}
+          className="overflow-x-auto rounded-[var(--radius-card)] border border-border bg-background p-3.5 sm:p-6"
+        >
+          {children}
+        </div>
+      )}
     </div>
   );
 }

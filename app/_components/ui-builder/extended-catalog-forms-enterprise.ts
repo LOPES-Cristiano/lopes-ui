@@ -108,10 +108,10 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 64,
     primaryTextProp: "label",
     defaultProps: {
-      label: "Departamentos do Mix",
-      placeholder: "Selecione departamentos...",
+      label: "Módulos da Plataforma",
+      placeholder: "Selecione módulos...",
       searchable: true,
-      defaultValue: ["moveis", "eletro"],
+      defaultValue: ["cloud", "analytics"],
     },
     inspectorFields: [
       { key: "label", label: "Rótulo", kind: "text" },
@@ -133,8 +133,8 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 62,
     primaryTextProp: "label",
     defaultProps: {
-      label: "Buscar Produto no Catálogo",
-      placeholder: "Ex.: Sofá Retrátil, Geladeira, Colchão...",
+      label: "Buscar Plano ou Módulo",
+      placeholder: "Ex.: Cloud Enterprise, Analytics BI, Automação...",
       creatable: true,
     },
     inspectorFields: [
@@ -410,9 +410,9 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 72,
     primaryTextProp: "label",
     defaultProps: {
-      label: "Palavras-chave do Produto",
+      label: "Tags do Workspace",
       placeholder: "Digite e pressione Enter...",
-      defaultValue: ["Sofá Retrátil", "Pronta Entrega RO", "Montagem Inclusa"],
+      defaultValue: ["Cloud Enterprise", "Multi-Região SP/PR", "SLA 99,9%"],
     },
     inspectorFields: [
       { key: "label", label: "Rótulo", kind: "text" },
@@ -433,9 +433,9 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 84,
     primaryTextProp: "label",
     defaultProps: {
-      label: "Observações da Entrega (use @ para mencionar)",
-      placeholder: "Ex.: @montagem_pvh confirmar horário com o cliente...",
-      defaultValue: "Agendar com @equipe_ro na entrega de amanhã.",
+      label: "Observações do Onboarding (use @ para mencionar)",
+      placeholder: "Ex.: @onboarding_sp confirmar janela de migração com o cliente...",
+      defaultValue: "Agendar com @equipe_sp na implantação de amanhã.",
       rows: 2,
     },
     inspectorFields: [
@@ -516,7 +516,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     defaultProps: {
       placeholder: "Descreva os detalhes do produto ou comunicado...",
       defaultValue:
-        "<p><strong>Lopes ERP</strong> — Conforto e qualidade para o seu lar nas praças de <em>São Paulo (11)</em> e <em>Paraná (41)</em>.</p>",
+        "<p><strong>Lopes Cloud</strong> — Plataforma corporativa de gestão e analytics nas unidades de <em>São Paulo (SP)</em> e <em>Curitiba (PR)</em>.</p>",
       showCount: true,
     },
     inspectorFields: [
@@ -651,7 +651,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 40,
     primaryTextProp: "defaultValue",
     defaultProps: {
-      defaultValue: "Sofá Retrátil Bari 2,90m — Terracota",
+      defaultValue: "Suite Enterprise Cloud — 120 Licenças",
       type: "text",
       size: "md",
       showActions: true,
@@ -677,7 +677,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 340,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Central Atendimento RO & AM",
+      title: "Central de Suporte SP & PR",
       defaultOpen: true,
     },
     inspectorFields: [{ key: "title", label: "Título da Janela", kind: "text" }],
@@ -697,7 +697,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     primaryTextProp: "content",
     defaultProps: {
       senderName: "Fernanda Vasconcelos (Curitiba)",
-      content: "Olá! O Sofá Retrátil Bari está disponível para entrega amanhã na Cidade Nova?",
+      content: "Olá! O ambiente Enterprise Cloud já foi provisionado para o time de Curitiba?",
       timestamp: "10:24",
       mine: false,
       status: "read",
@@ -906,7 +906,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     defaultProps: {
       kind: "VENDA",
       ref_id: "PED-9041",
-      title: "Proposta Sala + Dormitório",
+      title: "Proposta Enterprise Cloud + BI",
       status: "analyzing",
       mode: "card",
     },
@@ -963,7 +963,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     primaryTextProp: "title",
     defaultProps: {
       code: "OS-6912",
-      title: "Montagem Cozinha Modulada 7P",
+      title: "Implantação Workspace Enterprise",
       subtitle: "São Paulo (SP) · Equipe Alpha",
       elapsedSeconds: 1845,
       running: true,
@@ -1013,7 +1013,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 52,
     primaryTextProp: "label",
     defaultProps: {
-      task: "estoque.transferir.ro_am",
+      task: "workspaces.transferir.sp_pr",
       label: "Conteúdo liberado pela permissão RBAC",
     },
     inspectorFields: [
@@ -1059,9 +1059,9 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 40,
     primaryTextProp: "triggerLabel",
     defaultProps: {
-      triggerLabel: "Capturar Foto da Montagem",
-      title: "Comprovante Fotográfico de Entrega",
-      description: "Enquadre o móvel montado ou o canhoto assinado",
+      triggerLabel: "Capturar Comprovante",
+      title: "Registro Fotográfico de Auditoria",
+      description: "Enquadre o documento ou comprovante técnico assinado",
     },
     inspectorFields: [
       { key: "triggerLabel", label: "Texto do Gatilho", kind: "text" },
@@ -1089,7 +1089,7 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
       language: "tsx",
       lineNumbers: true,
       showCopy: true,
-      code: `import { StatCard } from "lopes-ui";\n\nexport function ResumoRegional() {\n  return <StatCard title="Vendas RO & AM" value="R$ 1.482.900" />;\n}`,
+      code: `import { StatCard } from "lopes-ui";\n\nexport function ResumoRegional() {\n  return <StatCard title="ARR SP & PR" value="R$ 1.482.900" />;\n}`,
     },
     inspectorFields: [
       { key: "filename", label: "Arquivo", kind: "text" },
@@ -1166,8 +1166,8 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 44,
     primaryTextProp: "prefix",
     defaultProps: {
-      prefix: "Conforto e qualidade para",
-      words: "sua Sala,seu Quarto,sua Cozinha,seu Lar",
+      prefix: "Escalabilidade e controle para",
+      words: "sua Operação,seu Time,seus Dados,sua Empresa",
       duration: 2400,
     },
     inspectorFields: [
@@ -1280,8 +1280,8 @@ export const EXTENDED_CATALOG_FORMS_ENTERPRISE: UICatalogEntry[] = [
     minHeight: 80,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Especificações — Sofá Retrátil Imperial 3 Lugares",
-      content: "Dimensões: 2,30m × 1,15m (aberto 1,75m) · Veludo Suede · Entrega própria em RO e AM.",
+      title: "Especificações — Suite Enterprise Cloud 120 Licenças",
+      content: "SLA 99,9% garantido · SSO SAML 2.0 + Audit Logs · Operação multi-região SP e PR.",
       defaultOpen: true,
     },
     inspectorFields: [

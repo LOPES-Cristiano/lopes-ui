@@ -241,14 +241,25 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
             </div>
 
             {/* Variants soft */}
-            <div id="badge-variants" className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">Variantes (soft)</h3>
-              <div className="flex flex-wrap gap-2 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
+            <DemoCard
+              id="badge-variants"
+              title="Variantes (soft)"
+              code={`import Badge from "@/components/Badge";
+
+<div className="flex flex-wrap items-center gap-2">
+  <Badge label="Ativo" variant="success" dot />
+  <Badge label="Em revisão" variant="warning" />
+  <Badge label="Crítico" variant="danger" solid />
+  <Badge label="Enterprise" variant="primary" />
+  <Badge label="API v2" variant="info" />
+</div>`}
+            >
+              <div className="flex flex-wrap gap-2">
                 {(["default","primary","success","warning","danger","info","violet","pink","orange","teal"] as const).map((v) => (
                   <Badge key={v} label={v.charAt(0).toUpperCase() + v.slice(1)} variant={v} />
                 ))}
               </div>
-            </div>
+            </DemoCard>
 
             {/* Solid */}
             <div id="badge-solid" className="space-y-4">
@@ -324,23 +335,23 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4 border-t border-border">
-                  <BadgeRibbon text="Mais Vendido RO" variant="primary">
+                  <BadgeRibbon text="Mais Usado SP" variant="primary">
                     <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 pt-5 space-y-1">
-                      <p className="text-sm font-bold text-foreground pr-16">Sofá Retrátil 3 Lugares</p>
-                      <p className="text-xs text-muted-foreground">Molas ensacadas + espuma D-33 Soft · São Paulo (11)</p>
+                      <p className="text-sm font-bold text-foreground pr-16">API Gateway Edge</p>
+                      <p className="text-xs text-muted-foreground">WAF + Rate Limiting L7 · São Paulo (11)</p>
                     </div>
                   </BadgeRibbon>
 
-                  <BadgeRibbon text="Inverter 127V" variant="success">
+                  <BadgeRibbon text="Multi-AZ HA" variant="success">
                     <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 pt-5 space-y-1">
-                      <p className="text-sm font-bold text-foreground pr-16">Geladeira Duplex 450L</p>
-                      <p className="text-xs text-muted-foreground">Pronta entrega no CD Curitiba (41)</p>
+                      <p className="text-sm font-bold text-foreground pr-16">PostgreSQL Cluster 2TB</p>
+                      <p className="text-xs text-muted-foreground">Provisionamento imediato em Curitiba (41)</p>
                     </div>
                   </BadgeRibbon>
 
-                  <BadgeRibbon text="10x Sem Juros" variant="warning" placement="start">
+                  <BadgeRibbon text="SLA 99,99%" variant="warning" placement="start">
                     <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted/50 p-4 pt-7 space-y-1">
-                      <p className="text-sm font-bold text-foreground">Colchão King Pocket</p>
+                      <p className="text-sm font-bold text-foreground">Observability Suite</p>
                       <p className="text-xs text-muted-foreground">Fita alinhada à esquerda (<code className="font-mono">placement=&quot;start&quot;</code>)</p>
                     </div>
                   </BadgeRibbon>
@@ -385,8 +396,27 @@ import { Star } from "lucide-react";
             </div>
 
             {/* Variants */}
-            <div id="card-variants">
-              <h3 className="text-base font-semibold text-foreground mb-4">Variantes</h3>
+            <DemoCard
+              id="card-variants"
+              title="Variantes"
+              code={`import Card, { CardHeader, CardBody, CardFooter } from "@/components/Card";
+import Button from "@/components/Button";
+
+<Card variant="default" shadow="sm" radius="xl">
+  <CardHeader
+    title="Resumo do Workspace"
+    description="Métricas consolidadas dos últimos 30 dias"
+  />
+  <CardBody>
+    <p className="text-sm text-muted-foreground">
+      99,98% de disponibilidade registrada nos endpoints críticos.
+    </p>
+  </CardBody>
+  <CardFooter divider>
+    <Button size="sm" variant="primary">Ver relatório</Button>
+  </CardFooter>
+</Card>`}
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
                 <Card variant="default" radius="xl">
@@ -426,7 +456,7 @@ import { Star } from "lucide-react";
                 </Card>
 
               </div>
-            </div>
+            </DemoCard>
 
             {/* Shadows */}
             <div id="card-shadows">
@@ -1096,7 +1126,17 @@ import { Star } from "lucide-react";
               description="Barras de progresso lineares (determinadas, indeterminadas e listradas) e indicadores circulares (RadialProgress) com espessura e diâmetro customizáveis."
             />
 
-            <DemoCard id="progress-demo" title="Barras Lineares e Progresso Circular (RadialProgress)">
+            <DemoCard
+              id="progress-demo"
+              title="Barras Lineares e Progresso Circular (RadialProgress)"
+              code={`import Progress, { RadialProgress } from "@/components/Progress";
+
+<div className="space-y-4">
+  <Progress value={72} label="Uso de armazenamento" showValue variant="primary" />
+  <Progress value={94} label="Cota de API" showValue variant="warning" />
+  <RadialProgress value={86} size={72} variant="success" />
+</div>`}
+            >
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                 <div className="space-y-5">
                   <Progress label="Cobertura de Testes Unitários" value={84} showValue tone="success" />
@@ -1797,32 +1837,32 @@ function CalloutSpoilerHighlightDemo() {
 const SHOWROOM_GALLERY: LightboxMediaItem[] = [
   {
     id: "sala",
-    title: "Showroom Sala de Estar — Sofá Retrátil & Painel Ripado",
-    caption: "Unidade Flagship São Paulo (SP) · Linha Conforto",
+    title: "Arquitetura Edge — API Gateway & WAF Gerenciado",
+    caption: "Região Principal São Paulo (SP) · sa-east-1",
     src:
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#4338ca"/></linearGradient></defs><rect width="960" height="600" fill="url(#g1)"/><rect x="110" y="130" width="740" height="240" rx="28" fill="#e0e7ff" opacity="0.16"/><rect x="180" y="310" width="600" height="145" rx="24" fill="#f8fafc"/><rect x="155" y="340" width="60" height="115" rx="18" fill="#cbd5e1"/><rect x="745" y="340" width="60" height="115" rx="18" fill="#cbd5e1"/><text x="480" y="210" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Sala de Estar &amp; Eletrônicos</text><text x="480" y="255" fill="#c7d2fe" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">Sofá Retrátil Imperial 3 Lugares · São Paulo / SP</text></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#4338ca"/></linearGradient></defs><rect width="960" height="600" fill="url(#g1)"/><rect x="110" y="130" width="740" height="240" rx="28" fill="#e0e7ff" opacity="0.16"/><rect x="180" y="310" width="600" height="145" rx="24" fill="#f8fafc"/><rect x="155" y="340" width="60" height="115" rx="18" fill="#cbd5e1"/><rect x="745" y="340" width="60" height="115" rx="18" fill="#cbd5e1"/><text x="480" y="210" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Rede &amp; Edge Routing</text><text x="480" y="255" fill="#c7d2fe" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">API Gateway Multi-AZ · São Paulo / SP</text></svg>`,
       ),
   },
   {
     id: "quarto",
-    title: "Ambiente Quarto Casal — Colchão Pocket & Guarda-Roupa",
-    caption: "Showroom Curitiba (PR) · Conforto e qualidade para o seu lar",
+    title: "Cluster de Dados — PostgreSQL HA & Object Storage",
+    caption: "Região Curitiba (PR) · Alta Disponibilidade Multi-AZ",
     src:
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs><rect width="960" height="600" fill="url(#g2)"/><rect x="200" y="280" width="560" height="180" rx="22" fill="#f0fdfa"/><rect x="235" y="245" width="215" height="55" rx="14" fill="#ccfbf1"/><rect x="510" y="245" width="215" height="55" rx="14" fill="#ccfbf1"/><text x="480" y="165" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Periféricos &amp; Dormitórios</text><text x="480" y="208" fill="#99f6e4" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">Molas Ensacadas &amp; Guarda-Roupa 6 Portas · Curitiba / PR</text></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs><rect width="960" height="600" fill="url(#g2)"/><rect x="200" y="280" width="560" height="180" rx="22" fill="#f0fdfa"/><rect x="235" y="245" width="215" height="55" rx="14" fill="#ccfbf1"/><rect x="510" y="245" width="215" height="55" rx="14" fill="#ccfbf1"/><text x="480" y="165" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Dados &amp; Armazenamento</text><text x="480" y="208" fill="#99f6e4" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">PostgreSQL HA &amp; Storage 20TB · Curitiba / PR</text></svg>`,
       ),
   },
   {
     id: "cozinha",
-    title: "Linha Branca & Acessórios Inverter",
-    caption: "Refrigeradores Frost Free, Fogões e Lavanderia · RO & AM",
+    title: "Observabilidade & Segurança Enterprise",
+    caption: "APM Tracing, Métricas e Logs Centralizados · SP & PR",
     src:
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs><rect width="960" height="600" fill="url(#g3)"/><rect x="270" y="190" width="180" height="310" rx="18" fill="#e2e8f0"/><line x1="270" y1="315" x2="450" y2="315" stroke="#94a3b8" stroke-width="4"/><rect x="500" y="290" width="190" height="210" rx="18" fill="#f1f5f9"/><circle cx="595" cy="400" r="56" fill="#334155"/><text x="480" y="115" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Cozinha &amp; Acessórios</text><text x="480" y="155" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">Geladeira Inverter 450L + Lava &amp; Seca 11kg</text></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs><rect width="960" height="600" fill="url(#g3)"/><rect x="270" y="190" width="180" height="310" rx="18" fill="#e2e8f0"/><line x1="270" y1="315" x2="450" y2="315" stroke="#94a3b8" stroke-width="4"/><rect x="500" y="290" width="190" height="210" rx="18" fill="#f1f5f9"/><circle cx="595" cy="400" r="56" fill="#334155"/><text x="480" y="115" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle">Observability &amp; SRE</text><text x="480" y="155" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">APM Tracing + Audit Logs + Enterprise SSO</text></svg>`,
       ),
   },
 ];
@@ -1942,12 +1982,12 @@ function QRCodeShowcaseDemo() {
         />
 
         <QRCode
-          value="SHOWROOM-AM-COLCHAO-POCKET-KING-92115"
+          value="CLD-PR-POSTGRES-HA-92115"
           size={176}
           moduleStyle="dots"
           color="#0f766e"
-          title="Etiqueta Showroom Curitiba"
-          caption="Colchão Pocket King · (41)"
+          title="Etiqueta Ativo Curitiba"
+          caption="PostgreSQL Cluster HA · (41)"
           copyable
           downloadable
         />
@@ -1972,19 +2012,19 @@ function WatermarkShowcaseDemo() {
       </div>
 
       <Watermark
-        content={[stamp || "CONFIDENCIAL", "RO (11) · AM (41)"]}
+        content={[stamp || "CONFIDENCIAL", "SP (11) · PR (41)"]}
         className="rounded-[var(--radius-card)] border border-border bg-surface p-6 sm:p-8"
       >
         <div className="max-w-2xl space-y-3">
           <div className="flex items-center justify-between gap-2">
             <Badge variant="primary" size="xs" label="Documento Oficial" />
-            <span className="font-mono text-xs text-muted-foreground">PROTOCOLO #RO-69042</span>
+            <span className="font-mono text-xs text-muted-foreground">PROTOCOLO #SP-69042</span>
           </div>
           <h4 className="text-base font-bold text-foreground">
-            Certificado de Entrega Técnica & Montagem — Lopes Distribuidora Ltda.
+            Certificado de Provisionamento & SLA — Lopes Cloud Systems Ltda.
           </h4>
           <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
-            Declaramos que os produtos (Sofá Retrátil Imperial 3 Lugares e Guarda-Roupa Casal 6 Portas) foram montados e nivelados conforme padrão técnico de qualidade — <em>&ldquo;Conforto e qualidade para o seu lar&rdquo;</em> — com garantia integral assistida nas unidades de São Paulo e Paraná.
+            Declaramos que os recursos (API Gateway Edge Node e Cluster PostgreSQL HA) foram provisionados e auditados conforme padrão enterprise de disponibilidade — <em>&ldquo;Infraestrutura previsível para operações críticas&rdquo;</em> — com suporte 24/7 nas regiões de São Paulo e Paraná.
           </p>
         </div>
       </Watermark>
@@ -2037,32 +2077,32 @@ function MasonryAndRibbonShowcaseDemo() {
   const cards = [
     {
       key: "c1",
-      ribbon: "Mais Vendido RO",
+      ribbon: "Mais Usado SP",
       ribbonVariant: "primary" as const,
       status: "processing" as const,
-      statusText: "Montagem inclusa em São Paulo e Campinas",
-      title: "Sofá Retrátil & Reclinável Imperial 3 Lugares",
-      desc: "Molas ensacadas no assento, espuma D-33 Soft, abertura de 1,80m e revestimento em linho macio.",
+      statusText: "Ativação imediata em São Paulo e Campinas",
+      title: "API Gateway Edge Node (32 vCPU)",
+      desc: "Balanceamento L7, WAF gerenciado, rate limiting distribuído e TLS 1.3 automático no edge.",
       price: "R$ 3.490,00",
     },
     {
       key: "c2",
-      ribbon: "Inverter 127V",
+      ribbon: "Multi-AZ HA",
       ribbonVariant: "success" as const,
       status: "success" as const,
-      statusText: "Pronta entrega CD Curitiba (PR)",
-      title: "Geladeira Frost Free Duplex 450L",
-      desc: "Painel eletrônico externo, turbo freezer e economia de até 35% de energia para sua cozinha.",
+      statusText: "Disponível na região Curitiba (PR)",
+      title: "Cluster PostgreSQL HA NVMe 2TB",
+      desc: "Replicação síncrona entre zonas, failover automático abaixo de 15s e backups contínuos PITR.",
       price: "R$ 4.299,90",
     },
     {
       key: "c3",
-      ribbon: "10x Sem Juros",
+      ribbon: "SLA 99,99%",
       ribbonVariant: "warning" as const,
       status: "default" as const,
-      statusText: "Linha Conforto & Dormitórios",
-      title: "Conjunto Box King Molas Ensacadas Pocket",
-      desc: "Tampo em malha belga respirável com pillow top de alta densidade e tratamento antiácaro. Conforto e qualidade para o seu lar.",
+      statusText: "Observabilidade & SRE",
+      title: "Suite Observability APM & Tracing",
+      desc: "Coleta OpenTelemetry, dashboards de latência p99 e alertas inteligentes para operações críticas.",
       price: "R$ 2.990,00",
     },
     {
@@ -2070,29 +2110,29 @@ function MasonryAndRibbonShowcaseDemo() {
       ribbon: "Novidade",
       ribbonVariant: "teal" as const,
       status: "processing" as const,
-      statusText: "Disponível em RO (11) e AM (41)",
-      title: "Guarda-Roupa Casal 6 Portas c/ Espelho",
-      desc: "Corrediças telescópicas, cabideiros em alumínio e divisão interna ele & ela.",
+      statusText: "Disponível em SP (11) e PR (41)",
+      title: "Object Storage Replicado 20TB",
+      desc: "Compatível com API S3, versionamento imutável e replicação cross-region automática.",
       price: "R$ 2.190,00",
     },
     {
       key: "c5",
-      ribbon: "Lavanderia",
+      ribbon: "Computação",
       ribbonVariant: "info" as const,
       status: "success" as const,
-      statusText: "Garantia oficial 10 anos no motor",
-      title: "Lava e Seca 11kg Smart Inverter",
-      desc: "Lavagem a vapor higienizadora e ciclo rápido de 15 minutos.",
+      statusText: "Auto-scaling horizontal gerenciado",
+      title: "Workers Assíncronos Kubernetes",
+      desc: "Filas dedicadas com escala elástica por métrica de CPU ou profundidade de fila.",
       price: "R$ 3.890,00",
     },
     {
       key: "c6",
-      ribbon: "Sala de Jantar",
+      ribbon: "Segurança",
       ribbonVariant: "violet" as const,
       status: "warning" as const,
-      statusText: "Últimas 4 peças no showroom",
-      title: "Mesa de Jantar 6 Cadeiras Tampo Vidro Off-White",
-      desc: "Cadeiras estofadas ergonômicas em veludo e base estrutural em MDF chanfrado.",
+      statusText: "Conformidade SOC2 & LGPD",
+      title: "Licença Enterprise SSO + Audit Log",
+      desc: "Integração SAML 2.0 / OIDC, políticas RBAC granulares e trilha de auditoria imutável.",
       price: "R$ 2.650,00",
     },
   ];

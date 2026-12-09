@@ -20,15 +20,15 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 150,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Destaques do Showroom",
+      title: "Destaques da Plataforma",
       direction: "bottom",
       maxVisible: 3,
       fanOnHover: true,
       cycleOnClick: true,
       cards: [
-        { title: "Sofá Retrátil Bari 2,90m", subtitle: "Pronta entrega — CD São Paulo (SP)" },
-        { title: "Geladeira Frost Free 474L", subtitle: "Linha Branca Inverter — Curitiba (PR)" },
-        { title: "Colchão Queen Molas Ensacadas", subtitle: "Conforto e qualidade para o seu lar" },
+        { title: "Suite Enterprise Cloud", subtitle: "Provisionamento instantâneo — São Paulo (SP)" },
+        { title: "Módulo Analytics BI Pro", subtitle: "Relatórios em tempo real — Curitiba (PR)" },
+        { title: "Orquestrador de Workflows", subtitle: "Automação corporativa escalável" },
       ],
     },
     inspectorFields: [
@@ -63,7 +63,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "caption",
     defaultProps: {
       ratio: 16 / 9,
-      caption: "Ambiente Sala de Estar — Coleção Lopes SP/PR",
+      caption: "Painel Operacional — Lopes Cloud SP/PR",
       badgeText: "16:9",
     },
     inspectorFields: [
@@ -96,29 +96,29 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       columns: 3,
       cards: [
         {
-          title: "Eletrônicos & Salas",
-          description: "Sofás retráteis, poltronas e racks ripados com entrega própria em RO e AM.",
+          title: "Cloud & Workspaces",
+          description: "Ambientes multi-tenant com SSO e governança em SP e PR.",
           badge: "Destaque",
           colSpan: 2,
           featured: true,
-          cta: "Ver linha completa",
-          iconName: "Sofa",
+          cta: "Explorar módulos",
+          iconName: "Server",
         },
         {
-          title: "Periféricos & Box",
-          description: "Molas ensacadas e espuma D33 certificada.",
-          badge: "68 SKUs",
+          title: "Analytics & BI",
+          description: "Painéis executivos e alertas de SLA em tempo real.",
+          badge: "68 Métricas",
           colSpan: 1,
-          iconName: "BedDouble",
+          iconName: "BarChart3",
         },
         {
-          title: "Linha Branca",
-          description: "Refrigeradores, fogões e lavadoras Inverter.",
+          title: "Automações",
+          description: "Fluxos, webhooks e integrações corporativas.",
           colSpan: 1,
-          iconName: "Refrigerator",
+          iconName: "Network",
         },
         {
-          title: "Montagem Própria",
+          title: "Onboarding Dedicado",
           description: "Equipes técnicas em São Paulo (11) e Curitiba (41).",
           colSpan: 2,
           iconName: "Wrench",
@@ -154,12 +154,12 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       columns: 3,
       gap: 12,
       items: [
-        { id: "m1", title: "Sala Retrátil Bari", subtitle: "São Paulo (SP)", height: 110 },
-        { id: "m2", title: "Cozinha Planejada 7P", subtitle: "Curitiba (PR)", height: 150 },
-        { id: "m3", title: "Dormitório Casal 6P", subtitle: "Campinas (SP)", height: 120 },
-        { id: "m4", title: "Lavanderia Inverter", subtitle: "Ribeirão Preto (SP)", height: 130 },
-        { id: "m5", title: "Home Theater 65\"", subtitle: "Curitiba C. Nova (PR)", height: 100 },
-        { id: "m6", title: "Conjunto Box King", subtitle: "Joinville (SC)", height: 140 },
+        { id: "m1", title: "Workspace Enterprise", subtitle: "São Paulo (SP)", height: 110 },
+        { id: "m2", title: "Pipeline Analytics BI", subtitle: "Curitiba (PR)", height: 150 },
+        { id: "m3", title: "Central de Automações", subtitle: "Campinas (SP)", height: 120 },
+        { id: "m4", title: "Governança & SSO", subtitle: "Ribeirão Preto (SP)", height: 130 },
+        { id: "m5", title: "Portal de APIs", subtitle: "Florianópolis (SC)", height: 100 },
+        { id: "m6", title: "Relatórios Executivos", subtitle: "Joinville (SC)", height: 140 },
       ],
     },
     inspectorFields: [
@@ -181,15 +181,15 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 220,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Pedido #PED-9041 — Sofá Retrátil Bari + Painel Ripado",
-      subtitle: "Cliente: Raimundo Nonato Souza · (11) 99214-3380 · São Paulo (SP)",
-      badgeText: "Faturado",
-      panelTitle: "Resumo Comercial & Logístico",
+      title: "Contrato #CTR-9041 — Suite Enterprise Cloud + BI",
+      subtitle: "Cliente: Horizonte Tecnologia Ltda. · (11) 99214-3380 · São Paulo (SP)",
+      badgeText: "Ativo",
+      panelTitle: "Resumo Comercial & Técnico",
       fields: [
-        { label: "Filial de Origem", value: "Loja 01 — São Paulo Centro (SP)" },
-        { label: "Valor Total", value: "R$ 4.890,00", highlight: true },
-        { label: "Condição", value: "10× sem juros no Crediário" },
-        { label: "Montagem", value: "Agendada para 28/11 — Equipe Norte" },
+        { label: "Unidade de Origem", value: "Hub 01 — São Paulo Paulista (SP)" },
+        { label: "ARR Anual", value: "R$ 48.900,00", highlight: true },
+        { label: "Faturamento", value: "Recorrência anual via boleto ou cartão" },
+        { label: "Onboarding", value: "Agendado para 28/11 — Equipe Enterprise" },
       ],
     },
     inspectorFields: [
@@ -214,7 +214,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     primaryTextProp: "title",
     defaultProps: {
       kind: "browser",
-      url: "https://erp.lopes.app/vendas/ro-am",
+      url: "https://erp.lopes.app/workspaces/sp-pr",
       title: "Portal Lopes ERP",
       body: "Visualização em tempo real do estoque de produtos, periféricos e acessórios nas filiais de São Paulo e Paraná.",
     },
@@ -315,9 +315,9 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       loop: true,
       slidesPerView: 1,
       slides: [
-        { title: "Festival de Eletrônicos — RO & AM", subtitle: "Até 12× sem juros com montagem inclusa" },
-        { title: "Semana da Linha Branca Inverter", subtitle: "Geladeiras, lavadoras e fogões com entrega rápida" },
-        { title: "Dormitórios & Periféricos Premium", subtitle: "Conforto e qualidade para o seu lar" },
+        { title: "Suite Enterprise Cloud — SP & PR", subtitle: "Provisionamento rápido com onboarding dedicado" },
+        { title: "Semana de Automação & Analytics BI", subtitle: "Dashboards em tempo real e alertas de SLA" },
+        { title: "Governança & Segurança Multi-Tenant", subtitle: "Escalabilidade e controle para sua operação" },
       ],
     },
     inspectorFields: [
@@ -342,7 +342,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     defaultProps: {
       showIndicators: true,
       resetOnLeave: true,
-      productTitle: "Sofá Retrátil Bari 2,90m",
+      productTitle: "Suite Enterprise Cloud — 120 Licenças",
     },
     inspectorFields: [
       { key: "productTitle", label: "Título do Produto", kind: "text" },
@@ -403,7 +403,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       hideLabel: "Recolher especificações",
       fadeGradient: true,
       content:
-        "Estrutura em madeira maciça de eucalipto reflorestado, percintas elásticas italianas, molas ensacadas individuais, espuma D33 certificada e revestimento em veludo suede de fácil limpeza. Garantia de 12 meses e montagem especializada nas praças de São Paulo (11) e Paraná (41).",
+        "Arquitetura multi-tenant com criptografia ponta a ponta, SSO SAML 2.0, trilhas de auditoria imutáveis e SLA de 99,9%. Suporte dedicado e onboarding especializado nas unidades de São Paulo (11) e Curitiba (41).",
     },
     inspectorFields: [
       { key: "maxHeight", label: "Altura Recolhida", kind: "number", min: 36, max: 240, suffix: "px" },
@@ -427,7 +427,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 40,
     primaryTextProp: "text",
     defaultProps: {
-      text: "Entrega própria e montagem especializada de Produtos e Serviços em São Paulo (SP) e Curitiba (PR).",
+      text: "Implantação dedicada e suporte corporativo em nuvem nas unidades de São Paulo (SP) e Curitiba (PR).",
       highlight: "Produtos, Acessórios, São Paulo, Curitiba",
       tone: "amber",
       ignoreAccents: true,
@@ -551,9 +551,9 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 40,
     primaryTextProp: "triggerLabel",
     defaultProps: {
-      triggerLabel: "@filial-porto-velho-ro",
-      title: "Filial 01 — São Paulo Centro (SP)",
-      description: "Av. Sete de Setembro · Tel: (11) 3221-4000 · Showroom Produtos & Serviços",
+      triggerLabel: "@unidade-sao-paulo-sp",
+      title: "Unidade 01 — São Paulo Paulista (SP)",
+      description: "Av. Paulista, 1374 · Tel: (11) 3221-4000 · Hub Corporativo Cloud & BI",
       side: "bottom",
     },
     inspectorFields: [
@@ -587,7 +587,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 170,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Operações de Loja — RO & AM",
+      title: "Operações Regionais — SP & PR",
       subtitle: "Atalhos rápidos do salão de vendas",
       columns: 3,
       items: [
@@ -684,7 +684,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 130,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Showroom Sofá Retrátil Bari 2,90m",
+      title: "Preview — Painel Enterprise Cloud",
       caption: "Foto ilustrativa de produto — Clique no Preview para ampliar",
       allowDownload: true,
       allowPrint: true,
@@ -753,23 +753,23 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       events: [
         {
           id: "ag1",
-          title: "Montagem Cozinha Modulada 7P",
+          title: "Onboarding Workspace Enterprise",
           time: "09:00",
-          location: "Bairro Embratel — São Paulo (SP)",
+          location: "Av. Paulista — São Paulo (SP)",
           color: "indigo",
         },
         {
           id: "ag2",
-          title: "Entrega Sofá Retrátil + Rack",
+          title: "Revisão de SLA & Analytics BI",
           time: "14:00",
-          location: "Cidade Nova — Curitiba (PR)",
+          location: "Batel — Curitiba (PR)",
           color: "emerald",
         },
         {
           id: "ag3",
-          title: "Vistoria Garantia Geladeira Inverter",
+          title: "Auditoria de Segurança & SSO",
           time: "16:30",
-          location: "Centro — Campinas (SP)",
+          location: "Cambuí — Campinas (SP)",
           color: "amber",
         },
       ],
@@ -796,7 +796,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     iconName: "MapPin",
     accent: "indigo",
     lopesComponent: "Map",
-    description: "Mapa vetorial MapLibre com marcadores de lojas e rotas em RO e AM",
+    description: "Mapa vetorial MapLibre com marcadores de unidades e hubs em SP e PR",
     defaultWidth: 560,
     defaultHeight: 320,
     minWidth: 260,
@@ -933,8 +933,8 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 110,
     primaryTextProp: "brand",
     defaultProps: {
-      brand: "Lopes ERP",
-      tagline: "Conforto e qualidade para o seu lar — São Paulo (11) e Paraná (41)",
+      brand: "Lopes Cloud",
+      tagline: "Plataforma corporativa SaaS & Analytics — São Paulo (11) e Curitiba (41)",
       copyright: "© 2026 Lopes Sistemas Corporativos Ltda.",
       variant: "bordered",
     },
@@ -1151,8 +1151,8 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 72,
     primaryTextProp: "triggerLabel",
     defaultProps: {
-      triggerLabel: "Política de Montagem Técnica — RO & AM",
-      content: "Montagem inclusa em até 48h úteis após entrega nas capitais São Paulo e Curitiba e cidades atendidas.",
+      triggerLabel: "Política de SLA & Suporte — SP & PR",
+      content: "Atendimento prioritário e onboarding dedicado em até 24h úteis para workspaces corporativos em São Paulo, Curitiba e região.",
       defaultOpen: true,
     },
     inspectorFields: [
@@ -1236,8 +1236,8 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
       items: [
         { id: "resumo", label: "Resumo do Produto", level: 2 },
         { id: "especificacoes", label: "Especificações Técnicas", level: 2 },
-        { id: "estoque", label: "Estoque RO & AM", level: 3 },
-        { id: "montagem", label: "Entrega e Montagem", level: 2 },
+        { id: "workspaces", label: "Workspaces SP & PR", level: 3 },
+        { id: "onboarding", label: "Onboarding & SLA", level: 2 },
       ],
     },
     inspectorFields: [
@@ -1391,7 +1391,7 @@ export const EXTENDED_CATALOG_CORE: UICatalogEntry[] = [
     minHeight: 220,
     primaryTextProp: "title",
     defaultProps: {
-      title: "Planilha de Reposição — Lojas RO & AM",
+      title: "Planilha de Licenças — Unidades SP & PR",
       description: "Clique duas vezes em uma célula para editar quantidades e preços",
       showFooter: true,
       showRowNumbers: true,

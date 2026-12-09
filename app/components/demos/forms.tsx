@@ -230,7 +230,35 @@ export function useFormsSections(): Record<string, React.ReactNode> {
             description="Campos altamente configuráveis com suporte a labels, tooltips, ícones, afixos, validação e layout em colunas."
           />
 
-          <DemoCard id="fields-text" title="TextField — tamanhos e 6 variantes visuais">
+          <DemoCard
+            id="fields-text"
+            title="TextField — tamanhos e 6 variantes visuais"
+            code={`import TextField from "@/components/form/TextField";
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <TextField
+    label="Nome do Workspace"
+    placeholder="ex: acme-platform"
+    required
+  />
+  <TextField
+    variant="filled"
+    label="E-mail corporativo"
+    type="email"
+    placeholder="equipe@empresa.com"
+  />
+  <TextField
+    variant="floating"
+    label="Responsável técnico"
+    defaultValue="Marina Costa"
+  />
+  <TextField
+    variant="underlined"
+    label="Região primária"
+    defaultValue="sa-east-1"
+  />
+</div>`}
+          >
             <div className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <TextField size="sm" label="Small" placeholder="Tamanho sm" />
@@ -251,13 +279,13 @@ export function useFormsSections(): Record<string, React.ReactNode> {
                 <TextField
                   variant="underlined"
                   label="Underlined"
-                  defaultValue="Av. Sete de Setembro — RO"
+                  defaultValue="Av. Paulista — SP"
                 />
                 <div className="rounded-[var(--radius-card)] bg-surface-muted/60 px-3 py-1 border border-dashed border-border">
                   <TextField
                     variant="borderless"
                     label="Borderless"
-                    defaultValue="Conforto e qualidade para o seu lar"
+                    defaultValue="Infraestrutura previsível para operações críticas"
                   />
                 </div>
               </div>
@@ -265,7 +293,7 @@ export function useFormsSections(): Record<string, React.ReactNode> {
                 <TextField
                   variant="contained"
                   label="Contained (Label interno ao card)"
-                  defaultValue="Showroom Cidade Nova — Curitiba (PR)"
+                  defaultValue="Escritório Batel — Curitiba (PR)"
                 />
                 <TextField
                   variant="floating"
@@ -611,7 +639,23 @@ import NumberField from "@/components/form/NumberField";
             />
           </div>
 
-          <DemoCard id="select-fields" title="SelectField & NativeSelect">
+          <DemoCard
+            id="select-fields"
+            title="SelectField & NativeSelect"
+            code={`import SelectField from "@/components/form/SelectField";
+
+<SelectField
+  label="Região de Implantação"
+  placeholder="Selecionar região..."
+  clearable
+  defaultValue="sa-east-1"
+  options={[
+    { value: "sa-east-1", label: "São Paulo — sa-east-1" },
+    { value: "us-east-1", label: "N. Virginia — us-east-1" },
+    { value: "eu-west-1", label: "Dublin — eu-west-1" },
+  ]}
+/>`}
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <SelectField
                 label="Região de Implantação"
@@ -665,6 +709,25 @@ import NumberField from "@/components/form/NumberField";
           <DemoCard
             id="picker-fields"
             title="DatePickerField, MonthPickerField e TimePickerField"
+            code={`import DatePickerField from "@/components/form/DatePickerField";
+import MonthPickerField from "@/components/form/MonthPickerField";
+import TimePickerField from "@/components/form/TimePickerField";
+
+<div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <DatePickerField
+    label="Data de Lançamento"
+    defaultValue="2026-10-26"
+  />
+  <MonthPickerField
+    label="Competência"
+    defaultValue="2026-10"
+  />
+  <TimePickerField
+    label="Janela de Deploy"
+    defaultValue="14:30"
+    stepMinutes={15}
+  />
+</div>`}
           >
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <DatePickerField
@@ -1591,19 +1654,19 @@ import FileField   from "@/components/form/FileField";
               toolbarPreset="document"
               showCount
               allowSourceView
-              defaultValue="<h2>Termo de Entrega e Montagem — Produtos &amp; Eletro</h2><p>Confirmamos o agendamento da entrega e montagem especializada para <span data-merge-tag='cliente_nome'>{{cliente_nome}}</span> na unidade <strong>São Paulo — RO</strong>.</p><div data-callout='' data-type='info'><p><strong>Conforto e qualidade para o seu lar:</strong> Nossa equipe técnica realizará a montagem completa dos produtos e o teste funcional dos acessórios no ato da entrega.</p></div><table><tbody><tr><th>Item do Pedido</th><th>Ambiente</th><th>Prazo</th></tr><tr><td>Sofá Retrátil &amp; Reclinável 3 Lugares</td><td>Sala de Estar</td><td>Imediato</td></tr><tr><td>Guarda-Roupa Casal 6 Portas c/ Espelho</td><td>Quarto</td><td>Montagem inclusa</td></tr></tbody></table>"
+              defaultValue="<h2>Termo de Provisionamento e SLA — Cloud Enterprise</h2><p>Confirmamos o agendamento da ativação assistida para <span data-merge-tag='cliente_nome'>{{cliente_nome}}</span> na região <strong>São Paulo — SP</strong>.</p><div data-callout='' data-type='info'><p><strong>Infraestrutura previsível para operações críticas:</strong> Nossa equipe SRE realizará a validação completa dos clusters e os testes de failover no ato da ativação.</p></div><table><tbody><tr><th>Recurso Contratado</th><th>Camada</th><th>SLA</th></tr><tr><td>API Gateway Edge Node (32 vCPU)</td><td>Rede &amp; Edge</td><td>Imediato</td></tr><tr><td>Cluster PostgreSQL HA NVMe 2TB</td><td>Banco de Dados</td><td>Ativação assistida</td></tr></tbody></table>"
             />
           </DemoCard>
 
           <DemoCard id="rte-field" title="RichTextField (Integrado a FieldWrapper / ZodForm)">
             <RichTextField
-              label="Instruções Técnicas para a Equipe de Montagem"
+              label="Instruções Técnicas para a Equipe SRE"
               required
               toolbarPreset="standard"
               minHeight="7rem"
               showCount
               maxLength={800}
-              defaultValue="<p>Verificar nivelamento do piso antes de instalar o <strong>Guarda-Roupa Casal</strong> e confirmar tensão 127V da lavanderia em <em>Curitiba / PR</em>.</p>"
+              defaultValue="<p>Verificar regras de firewall antes de promover o <strong>Cluster PostgreSQL HA</strong> e confirmar replicação síncrona na região <em>Curitiba / PR</em>.</p>"
               helpText="Normaliza HTML vazio (<p></p>) automaticamente para validação obrigatória no ZodForm."
             />
           </DemoCard>
@@ -2371,7 +2434,7 @@ function TextFieldMasksDemo() {
       />
       <TextField
         variant="contained"
-        label="Placa Caminhão Baú"
+        label="Placa Veículo Corporativo"
         mask="plate"
         value={placa}
         onValueChange={(formatted) => setPlaca(formatted)}
@@ -2382,16 +2445,16 @@ function TextFieldMasksDemo() {
 }
 
 function CurrencyFieldShowcaseDemo() {
-  const [valorEstofado, setValorEstofado] = React.useState<number | null>(3490.0);
-  const [valorEletro, setValorEletro] = React.useState<number | null>(4299.9);
+  const [valorGateway, setValorGateway] = React.useState<number | null>(3490.0);
+  const [valorCluster, setValorCluster] = React.useState<number | null>(4299.9);
   const [moeda, setMoeda] = React.useState("BRL");
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
       <CurrencyField
-        label="Valor do Conjunto de Eletrônicos (Multi-Moedas)"
-        value={valorEstofado}
-        onChange={setValorEstofado}
+        label="Assinatura API Gateway Edge (Multi-Moedas)"
+        value={valorGateway}
+        onChange={setValorGateway}
         currency={moeda}
         onCurrencyChange={setMoeda}
         currencies={[
@@ -2404,9 +2467,9 @@ function CurrencyFieldShowcaseDemo() {
 
       <CurrencyField
         variant="contained"
-        label="Geladeira Frost Free Inverter 450L (variant='contained')"
-        value={valorEletro}
-        onChange={setValorEletro}
+        label="Cluster PostgreSQL HA NVMe 2TB (variant='contained')"
+        value={valorCluster}
+        onChange={setValorCluster}
         currency="BRL"
         helpText="Variante Contained com rótulo interno."
       />
@@ -2498,12 +2561,12 @@ function TagsInputShowcaseDemo() {
 
 function MentionsShowcaseDemo() {
   const [note, setNote] = React.useState(
-    "Favor priorizar agendamento de montagem com @rafael.curitiba referente ao pedido #PED-69042 (Sofá Retrátil + Geladeira 127V)."
+    "Favor priorizar janela de provisionamento com @rafael.curitiba referente ao contrato #CTR-69042 (API Gateway + PostgreSQL HA)."
   );
 
   return (
     <MentionsField
-      label="Observação Interna do Pedido — Digite '@' para consultores ou '#' para pedidos"
+      label="Observação Interna do Contrato — Digite '@' para engenheiros ou '#' para contratos"
       prefix={["@", "#"]}
       value={note}
       onChange={setNote}
@@ -2511,14 +2574,14 @@ function MentionsShowcaseDemo() {
       maxLength={280}
       options={{
         "@": [
-          { value: "rafael.curitiba", label: "Rafael Nascimento", description: "Consultor Sênior · Curitiba (PR)", badge: "DDD 92" },
-          { value: "mariana.pvh", label: "Mariana Costa", description: "Supervisora Showroom · São Paulo (SP)", badge: "DDD 69" },
-          { value: "equipe.montagem", label: "Equipe de Montagem", description: "Rota Norte SP/PR", badge: "Logística" },
+          { value: "rafael.curitiba", label: "Rafael Nascimento", description: "Arquiteto Cloud · Curitiba (PR)", badge: "DDD 41" },
+          { value: "mariana.sp", label: "Mariana Costa", description: "Tech Lead SRE · São Paulo (SP)", badge: "DDD 11" },
+          { value: "equipe.sre", label: "Equipe SRE", description: "Operações SP/PR", badge: "Cloud" },
         ],
         "#": [
-          { value: "PED-69042", label: "PED-69042 — Sofá Retrátil 3L + Geladeira 450L", description: "São Paulo (SP) · R$ 7.789,90" },
-          { value: "PED-92115", label: "PED-92115 — Colchão King Pocket + Guarda-Roupa", description: "Curitiba (PR) · R$ 6.190,00" },
-          { value: "PED-69055", label: "PED-69055 — Cozinha Modulada + Fogão 5 Bocas", description: "Campinas (SP) · R$ 4.580,00" },
+          { value: "CTR-69042", label: "CTR-69042 — API Gateway Edge + PostgreSQL HA", description: "São Paulo (SP) · R$ 7.789,90" },
+          { value: "CTR-92115", label: "CTR-92115 — Observability APM + Object Storage", description: "Curitiba (PR) · R$ 6.190,00" },
+          { value: "CTR-69055", label: "CTR-69055 — Workers Kubernetes + Enterprise SSO", description: "Campinas (SP) · R$ 4.580,00" },
         ],
       }}
     />
@@ -2533,27 +2596,27 @@ function RichTextNextGenDemo() {
       stickyToolbar
       variables={[
         { key: "cliente_nome", label: "Nome do Cliente", category: "Cliente", example: "Mariana Oliveira" },
-        { key: "filial_praça", label: "Filial / Praça", category: "Unidade", example: "São Paulo / SP" },
-        { key: "pedido_codigo", label: "Código do Pedido", category: "Pedido", example: "PED-69042" },
-        { key: "data_entrega", label: "Data da Entrega", category: "Logística", example: "05/11/2026" },
+        { key: "regiao_cloud", label: "Região Cloud", category: "Unidade", example: "São Paulo / SP" },
+        { key: "contrato_codigo", label: "Código do Contrato", category: "Contrato", example: "CTR-69042" },
+        { key: "data_ativacao", label: "Data da Ativação", category: "Operações", example: "05/11/2026" },
       ]}
       snippets={[
         {
-          id: "garantia-estofado",
-          title: "Cláusula de Garantia — Eletrônicos & Periféricos",
-          category: "Pós-Venda",
-          description: "Cobertura estrutural e orientações de conservação",
-          html: "<div data-callout='' data-type='success'><p><strong>Garantia Oficial Produtos &amp; Eletro:</strong> Cobertura integral de estrutura e espuma conforme certificado do fabricante, com assistência técnica dedicada em São Paulo e Paraná.</p></div>",
+          id: "sla-enterprise",
+          title: "Cláusula de SLA — Infraestrutura & Dados",
+          category: "Contratos",
+          description: "Garantia de disponibilidade 99,99% e suporte 24/7",
+          html: "<div data-callout='' data-type='success'><p><strong>SLA Enterprise Cloud:</strong> Disponibilidade garantida de 99,99% em arquitetura Multi-AZ com suporte SRE dedicado em São Paulo e Paraná.</p></div>",
         },
         {
-          id: "checklist-eletro",
-          title: "Checklist de Entrega — Acessórios",
-          category: "Logística",
-          description: "Conferência de voltagem e desembalagem assistida",
-          html: "<ul data-type='taskList'><li data-type='taskItem' data-checked='true'><p>Conferir integridade da embalagem no ato do recebimento</p></li><li data-type='taskItem' data-checked='false'><p>Validar tensão elétrica local (127V / 220V) antes de ligar</p></li></ul>",
+          id: "checklist-deploy",
+          title: "Checklist de Ativação — Produção",
+          category: "Operações",
+          description: "Validação de TLS, WAF e backups automáticos",
+          html: "<ul data-type='taskList'><li data-type='taskItem' data-checked='true'><p>Validar certificados TLS e políticas WAF no API Gateway</p></li><li data-type='taskItem' data-checked='false'><p>Confirmar política de backup PITR e failover do PostgreSQL</p></li></ul>",
         },
       ]}
-      defaultValue="<h2>Proposta Comercial — Ambientes Planejados &amp; Eletro</h2><p>Olá <span data-merge-tag='cliente_nome'>{{cliente_nome}}</span>, preparamos o orçamento completo para renovar sua sala e cozinha na unidade <span data-merge-tag='filial_praça'>{{filial_praça}}</span>.</p><div data-callout='' data-type='info'><p><strong>Dica interativa:</strong> Selecione qualquer palavra para abrir o <em>Bubble Menu</em> flutuante, digite <code>/</code> em uma nova linha para abrir os <em>Slash Commands</em> ou digite <code>{{</code> para inserir variáveis dinâmicas.</p></div><ul><li><strong>Sala de Estar:</strong> Sofá Retrátil 3 Lugares em Veludo + Painel Ripado para TV 75&quot;</li><li><strong>Cozinha &amp; Lavanderia:</strong> Geladeira Frost Free Inverter 450L + Lava e Seca 11kg</li></ul>"
+      defaultValue="<h2>Proposta Comercial — Infraestrutura Cloud &amp; Workspaces</h2><p>Olá <span data-merge-tag='cliente_nome'>{{cliente_nome}}</span>, preparamos a arquitetura completa para escalar suas aplicações na região <span data-merge-tag='regiao_cloud'>{{regiao_cloud}}</span>.</p><div data-callout='' data-type='info'><p><strong>Dica interativa:</strong> Selecione qualquer palavra para abrir o <em>Bubble Menu</em> flutuante, digite <code>/</code> em uma nova linha para abrir os <em>Slash Commands</em> ou digite <code>{{</code> para inserir variáveis dinâmicas.</p></div><ul><li><strong>Rede &amp; Edge:</strong> API Gateway Edge Node (32 vCPU) + Load Balancer Multi-AZ</li><li><strong>Dados &amp; Observabilidade:</strong> Cluster PostgreSQL HA NVMe 2TB + Suite APM &amp; Tracing</li></ul>"
       placeholder="Digite '/' para inserir blocos ou '{{' para variáveis..."
     />
   );
@@ -2685,16 +2748,16 @@ function SignaturePadShowcaseDemo() {
 }
 
 function InlineEditShowcaseDemo() {
-  const [produto, setProduto] = React.useState("Sofá Retrátil & Reclinável Imperial 3 Lugares — Linho Bege");
+  const [produto, setProduto] = React.useState("Cluster PostgreSQL HA — 16 vCPU Multi-AZ");
   const [preco, setPreco] = React.useState("3490");
-  const [filial, setFilial] = React.useState("pvh");
-  const [obs, setObs] = React.useState("Entrega agendada para sábado pela manhã com montagem inclusa.");
+  const [filial, setFilial] = React.useState("sp-sa1");
+  const [obs, setObs] = React.useState("Janela de manutenção agendada para sábado às 03h com failover automático.");
 
   const filialLabels: Record<string, string> = {
-    pvh: "São Paulo — Centro (SP)",
-    jpr: "Campinas — Dom Bosco (SP)",
-    mao: "Curitiba — Cidade Nova (PR)",
-    itc: "Itacoatiara — Centro (PR)",
+    "sp-sa1": "São Paulo — sa-east-1 (SP)",
+    "cp-sa2": "Campinas — sa-east-2 (SP)",
+    "pr-br1": "Curitiba — br-south-1 (PR)",
+    "sc-br2": "Florianópolis — br-south-2 (SC)",
   };
 
   return (
@@ -2740,10 +2803,10 @@ function InlineEditShowcaseDemo() {
           type="select"
           value={filial}
           options={[
-            { value: "pvh", label: "São Paulo — Centro (SP)" },
-            { value: "jpr", label: "Campinas — Dom Bosco (SP)" },
-            { value: "mao", label: "Curitiba — Cidade Nova (PR)" },
-            { value: "itc", label: "Itacoatiara — Centro (PR)" },
+            { value: "sp-sa1", label: "São Paulo — sa-east-1 (SP)" },
+            { value: "cp-sa2", label: "Campinas — sa-east-2 (SP)" },
+            { value: "pr-br1", label: "Curitiba — br-south-1 (PR)" },
+            { value: "sc-br2", label: "Florianópolis — br-south-2 (SC)" },
           ]}
           formatDisplay={(v) => filialLabels[v] ?? v}
           onSave={setFilial}
@@ -2762,53 +2825,53 @@ function InlineEditShowcaseDemo() {
 
 const REGIONAL_BRANCH_OPTIONS: CascaderOption[] = [
   {
-    value: "ro",
-    label: "São Paulo (RO · DDD 69)",
+    value: "sp",
+    label: "São Paulo (SP · DDD 11)",
     children: [
       {
-        value: "pvh",
+        value: "capital",
         label: "São Paulo",
         children: [
-          { value: "pvh-centro", label: "Showroom Centro — Sete de Setembro", description: "Produtos & Serviços Completo" },
-          { value: "pvh-jatuarana", label: "Unidade Sul — Jatuarana", description: "Eletrônicos & Periféricos" },
-          { value: "cd-pvh", label: "CD Logístico São Paulo", description: "Expedição & Montagem" },
+          { value: "sp-paulista", label: "Hub Paulista — sa-east-1a", description: "Edge & API Gateway" },
+          { value: "sp-berrini", label: "Unidade Berrini — sa-east-1b", description: "Workspaces & SRE" },
+          { value: "dc-sp", label: "Datacenter Barueri", description: "Clusters PostgreSQL HA" },
         ],
       },
       {
-        value: "jpr",
+        value: "campinas",
         label: "Campinas",
         children: [
-          { value: "jpr-centro", label: "Filial Centro — 1º Distrito" },
-          { value: "jpr-dombosco", label: "Filial Dom Bosco — 2º Distrito" },
+          { value: "cps-cambui", label: "Escritório Cambuí — sa-east-2a" },
+          { value: "cps-technopark", label: "Datacenter Techno Park — sa-east-2b" },
         ],
       },
       {
-        value: "ari",
+        value: "ribeirao",
         label: "Ribeirão Preto",
         children: [
-          { value: "ari-jamari", label: "Filial Av. Jamari" },
+          { value: "rpr-fiura", label: "Unidade Fiúsa — sa-east-3a" },
         ],
       },
     ],
   },
   {
-    value: "am",
-    label: "Paraná (AM · DDD 92)",
+    value: "sul",
+    label: "Região Sul (PR / SC · DDD 41)",
     children: [
       {
-        value: "mao",
+        value: "curitiba",
         label: "Curitiba",
         children: [
-          { value: "mao-cidadenova", label: "Megaloja Cidade Nova", description: "Showroom 2 Andares" },
-          { value: "mao-centro", label: "Filial Eduardo Ribeiro" },
-          { value: "cd-mao", label: "CD Distrital Curitiba", description: "Linha Branca & Dormitórios" },
+          { value: "cwb-batel", label: "Hub Batel — br-south-1a", description: "Engenharia & Suporte" },
+          { value: "cwb-centro", label: "Escritório Centro Cívico" },
+          { value: "dc-cwb", label: "Datacenter Curitiba", description: "Storage & Observability" },
         ],
       },
       {
-        value: "itc",
-        label: "Itacoatiara",
+        value: "florianopolis",
+        label: "Florianópolis",
         children: [
-          { value: "itc-centro", label: "Filial Centro — Av. Parque" },
+          { value: "fln-saco-grande", label: "Hub Inovação SC-401 — br-south-2a" },
         ],
       },
     ],
@@ -2817,44 +2880,44 @@ const REGIONAL_BRANCH_OPTIONS: CascaderOption[] = [
 
 const CATALOG_CASCADER_OPTIONS: CascaderOption[] = [
   {
-    value: "moveis",
-    label: "Produtos & Ambientes",
+    value: "infra",
+    label: "Infraestrutura Cloud",
     children: [
       {
-        value: "salas",
-        label: "Sala de Estar",
+        value: "rede",
+        label: "Rede & Edge",
         children: [
-          { value: "sofa-retratil", label: "Sofá Retrátil & Reclinável" },
-          { value: "painel-tv", label: "Painel Ripado & Rack TV" },
+          { value: "api-gateway", label: "API Gateway Edge Node" },
+          { value: "load-balancer", label: "Load Balancer L7 & WAF" },
         ],
       },
       {
-        value: "quartos",
-        label: "Quarto & Periféricos",
+        value: "dados",
+        label: "Dados & Storage",
         children: [
-          { value: "colchao-molas", label: "Colchão Molas Ensacadas" },
-          { value: "guarda-roupa", label: "Guarda-Roupa 6 Portas" },
+          { value: "postgres-ha", label: "PostgreSQL Cluster HA" },
+          { value: "object-storage", label: "Object Storage S3 20TB" },
         ],
       },
     ],
   },
   {
-    value: "eletro",
-    label: "Acessórios",
+    value: "plataforma",
+    label: "Plataforma & SRE",
     children: [
       {
-        value: "cozinha",
-        label: "Cozinha",
+        value: "observability",
+        label: "Observabilidade",
         children: [
-          { value: "geladeira-inverter", label: "Geladeira Frost Free Inverter" },
-          { value: "fogao-5bocas", label: "Fogão 5 Bocas Mesa de Vidro" },
+          { value: "apm-tracing", label: "APM & Distributed Tracing" },
+          { value: "log-analytics", label: "Centralização de Logs SIEM" },
         ],
       },
       {
-        value: "lavanderia",
-        label: "Lavanderia",
+        value: "seguranca",
+        label: "Segurança & Acesso",
         children: [
-          { value: "lava-seca", label: "Lava e Seca 11kg Inverter" },
+          { value: "enterprise-sso", label: "Enterprise SSO & Audit Log" },
         ],
       },
     ],
@@ -2862,27 +2925,27 @@ const CATALOG_CASCADER_OPTIONS: CascaderOption[] = [
 ];
 
 function CascaderShowcaseDemo() {
-  const [filialPath, setFilialPath] = React.useState<string[]>(["ro", "pvh", "pvh-centro"]);
+  const [filialPath, setFilialPath] = React.useState<string[]>(["sp", "capital", "sp-paulista"]);
   const [linhas, setLinhas] = React.useState<string[][]>([
-    ["moveis", "salas", "sofa-retratil"],
-    ["eletro", "cozinha", "geladeira-inverter"],
+    ["infra", "rede", "api-gateway"],
+    ["plataforma", "observability", "apm-tracing"],
   ]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       <CascaderField
-        label="Unidade de Faturamento & Expedição (Single)"
+        label="Região de Provisionamento & Faturamento (Single)"
         options={REGIONAL_BRANCH_OPTIONS}
         value={filialPath}
         onChange={(next) => setFilialPath(next)}
-        helpText="Navegue pelas colunas ou pesquise sem acentos (ex: 'curitiba', 'jatuarana')."
+        helpText="Navegue pelas colunas ou pesquise sem acentos (ex: 'curitiba', 'barueri')."
       />
 
       <CascaderField
         multiple
         expandTrigger="hover"
         maxTagCount={2}
-        label="Linhas em Campanha Promocional (Multiple + Hover)"
+        label="Serviços Ativos no Workspace (Multiple + Hover)"
         options={CATALOG_CASCADER_OPTIONS}
         value={linhas}
         onChange={(next) => setLinhas(next)}
@@ -2894,53 +2957,53 @@ function CascaderShowcaseDemo() {
 
 const COST_CENTER_TREE_DATA: TreeSelectNode[] = [
   {
-    value: "comercial",
-    label: "Diretoria Comercial — Varejo Casa",
+    value: "engenharia",
+    label: "Diretoria de Engenharia — Plataforma Cloud",
     selectable: false,
     children: [
       {
-        value: "dept-eletrônicos",
-        label: "Salas & Eletrônicos",
+        value: "dept-rede",
+        label: "Rede & Edge",
         children: [
-          { value: "cc-sofas", label: "CC-101 · Sofás Retráteis & Poltronas" },
-          { value: "cc-paineis", label: "CC-102 · Painéis Ripados & Mesas de Jantar" },
+          { value: "cc-gateway", label: "CC-101 · API Gateway & Edge Routing" },
+          { value: "cc-waf", label: "CC-102 · WAF Gerenciado & CDN Global" },
         ],
       },
       {
-        value: "dept-dormitorios",
-        label: "Periféricos & Dormitórios",
+        value: "dept-dados",
+        label: "Dados & Armazenamento",
         children: [
-          { value: "cc-colchoes", label: "CC-201 · Periféricos Pocket & Box Conjugado" },
-          { value: "cc-roupeiros", label: "CC-202 · Guarda-Roupas & Cômodas" },
+          { value: "cc-postgres", label: "CC-201 · Clusters PostgreSQL HA" },
+          { value: "cc-storage", label: "CC-202 · Object Storage & Backups PITR" },
         ],
       },
       {
-        value: "dept-eletro",
-        label: "Acessórios & Linha Branca",
+        value: "dept-sre",
+        label: "Observabilidade & Segurança",
         children: [
-          { value: "cc-refrigeracao", label: "CC-301 · Refrigeradores & Freezers" },
-          { value: "cc-lavanderia", label: "CC-302 · Lavadoras & Lava e Seca" },
+          { value: "cc-apm", label: "CC-301 · APM, Métricas & Logs" },
+          { value: "cc-sso", label: "CC-302 · Enterprise SSO & Governança" },
         ],
       },
     ],
   },
   {
-    value: "logistica",
-    label: "Operações & Montagem (SP/PR)",
+    value: "operacoes",
+    label: "Operações SRE (SP/PR)",
     selectable: false,
     children: [
-      { value: "frota-ro", label: "CC-401 · Frota & Montadores São Paulo (11)" },
-      { value: "frota-am", label: "CC-402 · Frota & Montadores Paraná (41)" },
+      { value: "sre-sp", label: "CC-401 · Equipe SRE São Paulo (11)" },
+      { value: "sre-pr", label: "CC-402 · Equipe SRE Curitiba (41)" },
     ],
   },
 ];
 
 function TreeSelectShowcaseDemo() {
-  const [singleNode, setSingleNode] = React.useState("cc-sofas");
+  const [singleNode, setSingleNode] = React.useState("cc-gateway");
   const [checkedNodes, setCheckedNodes] = React.useState<string[]>([
-    "cc-sofas",
-    "cc-paineis",
-    "frota-ro",
+    "cc-gateway",
+    "cc-waf",
+    "sre-sp",
   ]);
 
   return (
@@ -2950,7 +3013,7 @@ function TreeSelectShowcaseDemo() {
         treeData={COST_CENTER_TREE_DATA}
         value={singleNode}
         onChange={(val) => setSingleNode(val)}
-        treeDefaultExpandedKeys={["comercial", "dept-eletrônicos"]}
+        treeDefaultExpandedKeys={["engenharia", "dept-rede"]}
         helpText="Pastas intermediárias com selectable=false expandem ao clicar."
       />
 

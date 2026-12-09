@@ -61,7 +61,7 @@ export function renderExtendedElementJsx(
     // ── Estrutura & Superfícies / Exibição ──────────────────────────────────
     case "stack":
       ctx.lopesImports.add("Stack");
-      return `<Stack direction=${q(p.direction, "bottom")} maxVisible={${asNum(p.maxVisible, 3)}} fanOnHover={${asBool(p.fanOnHover, true)}} cycleOnClick={${asBool(p.cycleOnClick, true)}}>\n  <div className="rounded-xl border p-4 bg-white">Sofá Retrátil Bari 2,90m</div>\n  <div className="rounded-xl border p-4 bg-white">Geladeira Frost Free 474L</div>\n</Stack>`;
+      return `<Stack direction=${q(p.direction, "bottom")} maxVisible={${asNum(p.maxVisible, 3)}} fanOnHover={${asBool(p.fanOnHover, true)}} cycleOnClick={${asBool(p.cycleOnClick, true)}}>\n  <div className="rounded-xl border p-4 bg-white">Suite Enterprise Cloud — 120 Licenças</div>\n  <div className="rounded-xl border p-4 bg-white">Módulo Analytics BI &amp; Relatórios</div>\n</Stack>`;
 
     case "aspect_ratio":
       ctx.lopesImports.add("AspectRatio");
@@ -70,11 +70,11 @@ export function renderExtendedElementJsx(
     case "bento_grid":
       ctx.lopesImports.add("BentoGrid");
       ctx.lopesImports.add("BentoCard");
-      return `<BentoGrid${cid} columns={${Math.min(4, Math.max(2, asNum(p.columns, 3)))}}>\n  <BentoCard title="Eletrônicos & Salas" description="Entrega própria RO & AM" colSpan={2} featured />\n  <BentoCard title="Periféricos & Box" description="Molas ensacadas e espuma D33" />\n</BentoGrid>`;
+      return `<BentoGrid${cid} columns={${Math.min(4, Math.max(2, asNum(p.columns, 3)))}}>\n  <BentoCard title="Cloud &amp; Workspaces" description="Operação multi-região SP &amp; PR" colSpan={2} featured />\n  <BentoCard title="Analytics &amp; BI" description="Painéis em tempo real e alertas SLA" />\n</BentoGrid>`;
 
     case "masonry":
       ctx.lopesImports.add("Masonry");
-      return `<Masonry${cid} columns={${asNum(p.columns, 3)}} gap={${asNum(p.gap, 12)}}>\n  <div className="rounded-xl border p-4">Sala Retrátil Bari</div>\n  <div className="rounded-xl border p-4">Cozinha Planejada 7P</div>\n  <div className="rounded-xl border p-4">Dormitório Casal 6P</div>\n</Masonry>`;
+      return `<Masonry${cid} columns={${asNum(p.columns, 3)}} gap={${asNum(p.gap, 12)}}>\n  <div className="rounded-xl border p-4">Workspace Enterprise</div>\n  <div className="rounded-xl border p-4">Pipeline de Dados BI</div>\n  <div className="rounded-xl border p-4">Central de Automações</div>\n</Masonry>`;
 
     case "detail_layout":
       ctx.lopesImports.add("DetailHeader");
@@ -105,7 +105,7 @@ export function renderExtendedElementJsx(
       }
       if (kind === "code") {
         ctx.lopesImports.add("CodeMockup");
-        return `<CodeMockup>\n  <pre data-prefix="$"><code>npm run sync:cds -- --region=RO,AM</code></pre>\n</CodeMockup>`;
+        return `<CodeMockup>\n  <pre data-prefix="$"><code>npm run sync:workspaces -- --region=SP,PR</code></pre>\n</CodeMockup>`;
       }
       ctx.lopesImports.add("BrowserMockup");
       return `<BrowserMockup url=${q(p.url, "https://erp.lopes.app")}>\n  <div className="p-4">${esc(asStr(p.body))}</div>\n</BrowserMockup>`;
@@ -121,7 +121,7 @@ export function renderExtendedElementJsx(
 
     case "carousel":
       ctx.lopesImports.add("Carousel");
-      return `<Carousel${cid} arrows={${asBool(p.arrows, true)}} dots={${asBool(p.dots, true)}} loop={${asBool(p.loop, true)}} slidesPerView={${asNum(p.slidesPerView, 1)}}>\n  <div className="p-6 rounded-xl border">Festival de Eletrônicos — RO &amp; AM</div>\n  <div className="p-6 rounded-xl border">Semana da Linha Branca Inverter</div>\n</Carousel>`;
+      return `<Carousel${cid} arrows={${asBool(p.arrows, true)}} dots={${asBool(p.dots, true)}} loop={${asBool(p.loop, true)}} slidesPerView={${asNum(p.slidesPerView, 1)}}>\n  <div className="p-6 rounded-xl border">Lançamento Suite Cloud v4 — SP &amp; PR</div>\n  <div className="p-6 rounded-xl border">Semana de Automação &amp; Analytics BI</div>\n</Carousel>`;
 
     case "hover_gallery":
       ctx.lopesImports.add("HoverGallery");
@@ -186,12 +186,12 @@ export function renderExtendedElementJsx(
 
     case "agenda":
       ctx.lopesImports.add("Agenda");
-      return `<Agenda${cid} size=${q(p.size, "sm")} showTime={${asBool(p.showTime, true)}} showLocation={${asBool(p.showLocation, true)}} events={[{ id: "1", title: "Montagem Cozinha Modulada", date: new Date(), time: "09:00", location: "São Paulo (SP)" }]} />`;
+      return `<Agenda${cid} size=${q(p.size, "sm")} showTime={${asBool(p.showTime, true)}} showLocation={${asBool(p.showLocation, true)}} events={[{ id: "1", title: "Onboarding Workspace Enterprise", date: new Date(), time: "09:00", location: "São Paulo (SP)" }]} />`;
 
     case "map":
       ctx.lopesImports.add("Map");
       ctx.lopesImports.add("MapMarker");
-      return `<Map${cid} center={[${asNum(p.longitude, -63.9039)}, ${asNum(p.latitude, -8.7619)}]} zoom={${asNum(p.zoom, 11)}} theme=${q(p.theme, "liberty")} className="h-80 w-full rounded-xl">\n  <MapMarker longitude={${asNum(p.longitude, -63.9039)}} latitude={${asNum(p.latitude, -8.7619)}}>\n    <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-xs text-white">${esc(asStr(p.markerLabel, "Filial RO"))}</span>\n  </MapMarker>\n</Map>`;
+      return `<Map${cid} center={[${asNum(p.longitude, -46.6333)}, ${asNum(p.latitude, -23.5505)}]} zoom={${asNum(p.zoom, 11)}} theme=${q(p.theme, "liberty")} className="h-80 w-full rounded-xl">\n  <MapMarker longitude={${asNum(p.longitude, -46.6333)}} latitude={${asNum(p.latitude, -23.5505)}}>\n    <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-xs text-white">${esc(asStr(p.markerLabel, "Filial SP"))}</span>\n  </MapMarker>\n</Map>`;
 
     case "cookie_banner":
       ctx.lopesImports.add("CookieBanner");
@@ -210,7 +210,7 @@ export function renderExtendedElementJsx(
       ctx.lopesImports.add("Sidebar");
       ctx.lucideImports.add("LayoutDashboard");
       ctx.lucideImports.add("ShoppingBag");
-      return `<Sidebar groups={[{ label: ${q(p.brandTitle, "Comercial RO & AM")}, items: [{ label: "Dashboard", icon: LayoutDashboard, active: true }, { label: "Pedidos", icon: ShoppingBag }] }]} user={{ name: ${q(p.userName, "Camila Souza")}, role: ${q(p.userRole, "São Paulo (SP)")} }} />`;
+      return `<Sidebar groups={[{ label: ${q(p.brandTitle, "Operações SP & PR")}, items: [{ label: "Dashboard", icon: LayoutDashboard, active: true }, { label: "Contratos", icon: ShoppingBag }] }]} user={{ name: ${q(p.userName, "Camila Souza")}, role: ${q(p.userRole, "São Paulo (SP)")} }} />`;
 
     case "footer":
       ctx.lopesImports.add("Footer");
@@ -257,7 +257,7 @@ export function renderExtendedElementJsx(
 
     case "scroll_area":
       ctx.lopesImports.add("ScrollArea");
-      return `<ScrollArea maxHeight={${asNum(p.maxHeight, 150)}} showScrollShadows={${asBool(p.showScrollShadows, true)}}>\n  <div className="space-y-2 p-2">Lista de filiais RO &amp; AM</div>\n</ScrollArea>`;
+      return `<ScrollArea maxHeight={${asNum(p.maxHeight, 150)}} showScrollShadows={${asBool(p.showScrollShadows, true)}}>\n  <div className="space-y-2 p-2">Lista de filiais SP &amp; PR</div>\n</ScrollArea>`;
 
     case "kbd":
       ctx.lopesImports.add("Kbd");
@@ -274,7 +274,7 @@ export function renderExtendedElementJsx(
     // ── KPIs & Dados ────────────────────────────────────────────────────────
     case "touch_chart_card":
       ctx.lopesImports.add("TouchChartCard");
-      return `<TouchChartCard title=${q(p.title)} subtitle=${q(p.subtitle)} series={[{ key: "ro", label: "São Paulo (11)", color: "#4f46e5" }]}>\n  <div className="p-4">Conteúdo do gráfico</div>\n</TouchChartCard>`;
+      return `<TouchChartCard title=${q(p.title)} subtitle=${q(p.subtitle)} series={[{ key: "sp", label: "São Paulo (SP)", color: "#4f46e5" }]}>\n  <div className="p-4">Conteúdo do gráfico</div>\n</TouchChartCard>`;
 
     case "expandable_data_card":
       ctx.lopesImports.add("ExpandableDataCard");
@@ -282,15 +282,15 @@ export function renderExtendedElementJsx(
 
     case "kpi_carousel":
       ctx.lopesImports.add("KpiCarousel");
-      return `<KpiCarousel${cid} desktopColumns={${asNum(p.desktopColumns, 4)}} showDots={${asBool(p.showDots, true)}} items={[{ id: "k1", title: "Faturamento RO", value: "R$ 842K" }, { id: "k2", title: "Faturamento AM", value: "R$ 918K" }]} />`;
+      return `<KpiCarousel${cid} desktopColumns={${asNum(p.desktopColumns, 4)}} showDots={${asBool(p.showDots, true)}} items={[{ id: "k1", title: "ARR São Paulo", value: "R$ 842K" }, { id: "k2", title: "ARR Curitiba", value: "R$ 918K" }]} />`;
 
     case "data_table":
       ctx.lopesImports.add("DataTable");
-      return `<DataTable title=${q(p.title)} description=${q(p.description)} globalSearch={${asBool(p.globalSearch, true)}} pagination={${asBool(p.pagination, true)}} showSummary={${asBool(p.showSummary, true)}} columns={[{ key: "sku", label: "SKU" }, { key: "produto", label: "Produto" }]} rows={[{ id: "1", sku: "EST-290", produto: "Sofá Retrátil Bari 2,90m" }]} rowKey={(r) => r.id} />`;
+      return `<DataTable title=${q(p.title)} description=${q(p.description)} globalSearch={${asBool(p.globalSearch, true)}} pagination={${asBool(p.pagination, true)}} showSummary={${asBool(p.showSummary, true)}} columns={[{ key: "sku", label: "Código" }, { key: "produto", label: "Plano" }]} rows={[{ id: "1", sku: "CLD-290", produto: "Suite Enterprise Cloud — 120 Licenças" }]} rowKey={(r) => r.id} />`;
 
     case "spreadsheet":
       addSubpath(ctx, "lopes-ui/spreadsheet", "Spreadsheet");
-      return `<Spreadsheet title=${q(p.title)} description=${q(p.description)} showFooter={${asBool(p.showFooter, true)}} showRowNumbers={${asBool(p.showRowNumbers, true)}} columns={[{ key: "sku", header: "SKU" }, { key: "produto", header: "Produto", editable: true }]} rows={[{ id: "1", sku: "EST-290", produto: "Sofá Retrátil Bari 2,90m" }]} rowKey={(r) => r.id} />`;
+      return `<Spreadsheet title=${q(p.title)} description=${q(p.description)} showFooter={${asBool(p.showFooter, true)}} showRowNumbers={${asBool(p.showRowNumbers, true)}} columns={[{ key: "sku", header: "Código" }, { key: "produto", header: "Plano", editable: true }]} rows={[{ id: "1", sku: "CLD-290", produto: "Suite Enterprise Cloud — 120 Licenças" }]} rowKey={(r) => r.id} />`;
 
     case "inbox_list":
       ctx.lopesImports.add("InboxList");
@@ -407,19 +407,19 @@ export function renderExtendedElementJsx(
 
     case "native_select":
       ctx.lopesImports.add("NativeSelect");
-      return `<NativeSelect${cid} defaultValue=${q(p.defaultValue, "ro-pvh")}>\n  <option value="ro-pvh">São Paulo — Centro (SP)</option>\n  <option value="am-mao">Curitiba — Cidade Nova (PR)</option>\n</NativeSelect>`;
+      return `<NativeSelect${cid} defaultValue=${q(p.defaultValue, "sp-cap")}>\n  <option value="sp-cap">São Paulo — Paulista (SP)</option>\n  <option value="pr-cwb">Curitiba — Batel (PR)</option>\n</NativeSelect>`;
 
     case "multi_select_field":
       ctx.lopesImports.add("MultiSelectField");
-      return `<MultiSelectField${cid} label=${q(p.label)} placeholder=${q(p.placeholder)} searchable={${asBool(p.searchable, true)}} options={[{ value: "moveis", label: "Produtos & Eletrônicos" }, { value: "eletro", label: "Eletro & Linha Branca" }]} />`;
+      return `<MultiSelectField${cid} label=${q(p.label)} placeholder=${q(p.placeholder)} searchable={${asBool(p.searchable, true)}} options={[{ value: "cloud", label: "Cloud & Workspaces" }, { value: "analytics", label: "Analytics & BI" }]} />`;
 
     case "autocomplete_field":
       ctx.lopesImports.add("AutocompleteField");
-      return `<AutocompleteField${cid} label=${q(p.label)} placeholder=${q(p.placeholder)} creatable={${asBool(p.creatable, true)}} options={["Sofá Retrátil Bari 2,90m", "Geladeira Frost Free 474L"]} />`;
+      return `<AutocompleteField${cid} label=${q(p.label)} placeholder=${q(p.placeholder)} creatable={${asBool(p.creatable, true)}} options={["Suite Enterprise Cloud — 120 Licenças", "Módulo Analytics BI Pro"]} />`;
 
     case "checkbox_group":
       ctx.lopesImports.add("CheckboxGroup");
-      return `<CheckboxGroup${cid} label=${q(p.label)} variant=${q(p.variant, "card")} columns={${asNum(p.columns, 2)}} options={[{ value: "montagem", label: "Montagem Especializada" }, { value: "garantia", label: "Garantia Estendida" }]} />`;
+      return `<CheckboxGroup${cid} label=${q(p.label)} variant=${q(p.variant, "card")} columns={${asNum(p.columns, 2)}} options={[{ value: "onboarding", label: "Onboarding Dedicado" }, { value: "sla", label: "SLA 99,9% Prioritário" }]} />`;
 
     case "radio_group_field":
       ctx.lopesImports.add("RadioGroupField");
@@ -454,7 +454,7 @@ export function renderExtendedElementJsx(
 
     case "filter_chips":
       ctx.lopesImports.add("FilterChips");
-      return `<FilterChips${cid} label=${q(p.label)} size=${q(p.size, "sm")} defaultValue=${q(p.defaultValue, "eletrônicos")} options={[{ value: "eletrônicos", label: "Eletrônicos" }, { value: "colchoes", label: "Periféricos" }, { value: "eletro", label: "Acessórios" }]} />`;
+      return `<FilterChips${cid} label=${q(p.label)} size=${q(p.size, "sm")} defaultValue=${q(p.defaultValue, "cloud")} options={[{ value: "cloud", label: "Cloud Core" }, { value: "analytics", label: "Analytics BI" }, { value: "automacao", label: "Automações" }]} />`;
 
     case "tag_input_field":
       ctx.lopesImports.add("TagInputField");
@@ -462,7 +462,7 @@ export function renderExtendedElementJsx(
 
     case "mentions_field":
       ctx.lopesImports.add("MentionsField");
-      return `<MentionsField${cid} label=${q(p.label)} placeholder=${q(p.placeholder)} defaultValue=${q(p.defaultValue)} rows={${asNum(p.rows, 2)}} options={[{ value: "equipe_ro", label: "Equipe Montagem RO" }]} />`;
+      return `<MentionsField${cid} label=${q(p.label)} placeholder=${q(p.placeholder)} defaultValue=${q(p.defaultValue)} rows={${asNum(p.rows, 2)}} options={[{ value: "equipe_sp", label: "Equipe Onboarding SP" }]} />`;
 
     case "color_picker_field":
       ctx.lopesImports.add("ColorPickerField");
@@ -528,7 +528,7 @@ export function renderExtendedElementJsx(
     // ── Corporativo & RBAC ──────────────────────────────────────────────────
     case "scope_selector":
       ctx.lopesImports.add("ScopeSelector");
-      return `<ScopeSelector${cid} value="ro-pvh" onChange={() => {}} allowGlobal={${asBool(p.allowGlobal, true)}} globalLabel=${q(p.globalLabel)} sectionLabel=${q(p.sectionLabel)} options={[{ id: "ro-pvh", label: "São Paulo (SP)" }, { id: "am-mao", label: "Curitiba (PR)" }]} />`;
+      return `<ScopeSelector${cid} value="sp-cap" onChange={() => {}} allowGlobal={${asBool(p.allowGlobal, true)}} globalLabel=${q(p.globalLabel)} sectionLabel=${q(p.sectionLabel)} options={[{ id: "sp-cap", label: "São Paulo (SP)" }, { id: "pr-cwb", label: "Curitiba (PR)" }]} />`;
 
     case "tenant_switcher_modal": {
       ctx.lopesImports.add("TenantSwitcherModal");
@@ -538,9 +538,9 @@ export function renderExtendedElementJsx(
       const s = `setTenantOpen${idx}`;
       ctx.stateVars.push({ varName: v, setterName: s, comment: el.name });
       ctx.overlayModalsJsx.push(
-        `<TenantSwitcherModal open={${v}} onClose={() => ${s}(false)} title=${q(p.title)} tenants={[{ id: "ro-pvh", name: "Filial São Paulo (SP)" }]} onSelect={() => ${s}(false)} />`,
+        `<TenantSwitcherModal open={${v}} onClose={() => ${s}(false)} title=${q(p.title)} tenants={[{ id: "sp-cap", name: "Workspace São Paulo (SP)" }]} onSelect={() => ${s}(false)} />`,
       );
-      return `<TenantSwitcherTrigger${cid} currentTenant={{ id: "ro-pvh", name: "Filial São Paulo (SP)" }} onClick={() => ${s}(true)} />`;
+      return `<TenantSwitcherTrigger${cid} currentTenant={{ id: "sp-cap", name: "Workspace São Paulo (SP)" }} onClick={() => ${s}(true)} />`;
     }
 
     case "cnpj_lookup_modal": {
@@ -600,15 +600,15 @@ export function renderExtendedElementJsx(
 
     case "tour":
       ctx.lopesImports.add("Tour");
-      return `<Tour${cid} finishLabel=${q(p.finishLabel, "Concluir")} steps={[{ title: "Catálogo RO & AM", description: "Consulte estoque em tempo real." }]} />`;
+      return `<Tour${cid} finishLabel=${q(p.finishLabel, "Concluir")} steps={[{ title: "Workspaces SP & PR", description: "Monitore métricas e SLAs em tempo real." }]} />`;
 
     case "text_rotate":
       ctx.lopesImports.add("TextRotate");
-      return `<TextRotate inline duration={${asNum(p.duration, 2400)}} items={${JSON.stringify(asStr(p.words, "sua Sala,seu Quarto,seu Lar").split(",").map((w) => w.trim()).filter(Boolean))}} />`;
+      return `<TextRotate inline duration={${asNum(p.duration, 2400)}} items={${JSON.stringify(asStr(p.words, "sua Operação,seu Time,sua Empresa").split(",").map((w) => w.trim()).filter(Boolean))}} />`;
 
     case "marquee":
       ctx.lopesImports.add("Marquee");
-      return `<Marquee${cid} duration={${asNum(p.duration, 24)}} pauseOnHover={${asBool(p.pauseOnHover, true)}} reverse={${asBool(p.reverse, false)}}>\n  <span>Sofás Retráteis</span>\n  <span>Periféricos Molas Ensacadas</span>\n  <span>Linha Branca Inverter</span>\n</Marquee>`;
+      return `<Marquee${cid} duration={${asNum(p.duration, 24)}} pauseOnHover={${asBool(p.pauseOnHover, true)}} reverse={${asBool(p.reverse, false)}}>\n  <span>Cloud Workspaces</span>\n  <span>Analytics BI em Tempo Real</span>\n  <span>Automações Corporativas</span>\n</Marquee>`;
 
     case "animated_number":
       ctx.lopesImports.add("AnimatedNumber");
@@ -625,7 +625,7 @@ export function renderExtendedElementJsx(
     case "stagger_list":
       ctx.lopesImports.add("StaggerList");
       ctx.lopesImports.add("StaggerItem");
-      return `<StaggerList${cid} staggerDelay={${asNum(p.staggerDelay, 0.05)}} offsetY={${asNum(p.offsetY, 10)}}>\n  <StaggerItem>Sofá Retrátil Imperial</StaggerItem>\n  <StaggerItem>Geladeira Frost Free 450L</StaggerItem>\n</StaggerList>`;
+      return `<StaggerList${cid} staggerDelay={${asNum(p.staggerDelay, 0.05)}} offsetY={${asNum(p.offsetY, 10)}}>\n  <StaggerItem>Suite Enterprise Cloud</StaggerItem>\n  <StaggerItem>Módulo Analytics BI Pro</StaggerItem>\n</StaggerList>`;
 
     case "isometric_showcase":
       addSubpath(ctx, "lopes-ui/isometric", "IsometricShowcase");

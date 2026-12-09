@@ -92,8 +92,26 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             </div>
 
             {/* Default */}
-            <div id="accordion-default" className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">Default</h3>
+            <DemoCard
+              id="accordion-default"
+              title="Default"
+              code={`import Accordion from "@/components/Accordion";
+
+<Accordion
+  variant="bordered"
+  items={[
+    {
+      title: "Como configurar SSO corporativo?",
+      content: "Acesse Segurança > SAML 2.0 e informe o XML de metadados do provedor.",
+      defaultOpen: true,
+    },
+    {
+      title: "Quais regiões estão disponíveis?",
+      content: "Operamos clusters dedicados em sa-east-1, us-east-1 e eu-west-1.",
+    },
+  ]}
+/>`}
+            >
               <Accordion
                 items={[
                   { title: "O que é o Lopes UI?", content: "É uma biblioteca de componentes React construída com Next.js e Tailwind CSS." },
@@ -102,7 +120,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
                   { title: "Suporte a dark mode?", content: "Em breve.", disabled: true },
                 ]}
               />
-            </div>
+            </DemoCard>
 
             {/* Variants */}
             <div id="accordion-variants" className="space-y-6">
@@ -260,7 +278,21 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             />
 
             {/* Separadores */}
-            <DemoCard id="breadcrumb-separators" title="Separadores">
+            <DemoCard
+              id="breadcrumb-separators"
+              title="Separadores"
+              code={`import Breadcrumb from "@/components/Breadcrumb";
+
+<Breadcrumb
+  separator="chevron"
+  items={[
+    { label: "Início", href: "/" },
+    { label: "Workspaces", href: "/workspaces" },
+    { label: "Integrações", href: "/workspaces/integrations" },
+    { label: "Webhooks" },
+  ]}
+/>`}
+            >
               <div className="space-y-5">
                 <div className="space-y-1">
                   <p className="text-xs text-muted-foreground mb-2">chevron (padrão)</p>
@@ -799,12 +831,12 @@ const COMMANDS: CommandItem[] = [
                 first={
                   <div className="h-full p-4 bg-surface-muted space-y-2">
                     <p className="text-xs font-bold uppercase tracking-wider text-brand">
-                      Departamentos do Showroom
+                      Módulos da Plataforma
                     </p>
                     <ul className="space-y-1.5 text-xs text-muted-foreground">
-                      <li className="rounded-[var(--radius-control)] bg-surface text-foreground px-2.5 py-1.5 font-medium shadow-2xs">Salas & Eletrônicos Retráteis</li>
-                      <li className="px-2.5 py-1">Periféricos & Guarda-Roupas</li>
-                      <li className="px-2.5 py-1">Refrigeradores & Lavanderia</li>
+                      <li className="rounded-[var(--radius-control)] bg-surface text-foreground px-2.5 py-1.5 font-medium shadow-2xs">API Gateway &amp; Edge</li>
+                      <li className="px-2.5 py-1">PostgreSQL &amp; Storage</li>
+                      <li className="px-2.5 py-1">Observability &amp; Logs</li>
                     </ul>
                   </div>
                 }
@@ -812,14 +844,14 @@ const COMMANDS: CommandItem[] = [
                   <div className="h-full p-5 bg-surface flex flex-col justify-between">
                     <div>
                       <p className="text-sm font-bold text-foreground">
-                        Showroom São Paulo (SP) & Curitiba (PR)
+                        Regiões São Paulo (SP) &amp; Curitiba (PR)
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">
                         Clique nas setas na barra divisória para recolher instantaneamente qualquer painel para 0% e restaurar a proporção anterior com um clique.
                       </p>
                     </div>
                     <p className="text-[11px] font-mono text-muted-foreground">
-                      Conforto e qualidade para o seu lar · DDDs (11) e (41)
+                      Infraestrutura Cloud B2B · DDDs (11) e (41)
                     </p>
                   </div>
                 }
@@ -894,7 +926,35 @@ const COMMANDS: CommandItem[] = [
               description="Componente de abas standalone com variantes visuais (pills, segmented, underline, enclosed, lifted, bordered, card e editable-card), orientação horizontal ou vertical, ícones, contadores e uso sem painéis."
             />
 
-            <DemoCard id="tabs-variants" title="Variantes: Pills, Segmented, Underline e Editable-Card">
+            <DemoCard
+              id="tabs-variants"
+              title="Variantes: Pills, Segmented, Underline e Editable-Card"
+              code={`import Tabs from "@/components/Tabs";
+
+<Tabs
+  variant="pills"
+  items={[
+    {
+      value: "overview",
+      label: "Visão Geral",
+      badge: 12,
+      content: <p className="text-sm text-muted-foreground">Métricas de uso e SLA.</p>,
+    },
+    {
+      value: "apis",
+      label: "Integrações & APIs",
+      badge: 8,
+      content: <p className="text-sm text-muted-foreground">Chaves de API e webhooks.</p>,
+    },
+    {
+      value: "rbac",
+      label: "Segurança & RBAC",
+      badge: 4,
+      content: <p className="text-sm text-muted-foreground">Papéis e trilhas de auditoria.</p>,
+    },
+  ]}
+/>`}
+            >
               <div className="space-y-8">
                 <div className="space-y-2.5">
                   <p className="text-xs font-semibold text-muted-foreground">Variante Pills (Padrão)</p>

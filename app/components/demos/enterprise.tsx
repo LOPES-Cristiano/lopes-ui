@@ -121,36 +121,36 @@ const DEMO_SCOPES: ScopeLevelOption[] = [
 ];
 
 const DEMO_RICH_HTML = `
-  <h3>Política de Entrega e Montagem — Produtos &amp; Eletro</h3>
-  <p>Todos os pedidos de <strong>salas, quartos, cozinhas e acessórios</strong> contam com agendamento assistido nas praças de <strong>São Paulo (11)</strong> e <strong>Paraná (41)</strong>.</p>
+  <h3>Política de SLA e Provisionamento — Infraestrutura Cloud</h3>
+  <p>Todos os ambientes de <strong>rede, bancos de dados, storage e observabilidade</strong> contam com ativação assistida nas regiões de <strong>São Paulo (11)</strong> e <strong>Paraná (41)</strong>.</p>
   <div class="rte-callout" data-callout="info">
-    <p><strong>Conforto e qualidade para o seu lar:</strong> A conferência da embalagem dos acessórios (Geladeira Frost Free, Fogão e Smart TV) é realizada no ato da entrega junto ao cliente.</p>
+    <p><strong>Operação contínua 24/7:</strong> A validação de certificados, regras WAF e replicação dos clusters (PostgreSQL HA, Redis e Object Storage) é executada automaticamente no provisionamento.</p>
   </div>
   <ul>
-    <li><strong>Sofás retráteis e periféricos:</strong> entrega expressa em até 48h úteis para itens em estoque local.</li>
-    <li><strong>Guarda-roupas e cozinhas moduladas:</strong> montagem técnica agendada em até 72h após o recebimento.</li>
+    <li><strong>API Gateways e Workers:</strong> provisionamento expresso em até 15 minutos em zonas de alta disponibilidade.</li>
+    <li><strong>Clusters PostgreSQL e Storage:</strong> migração assistida com janela programada em até 48h após aprovação.</li>
   </ul>
   <table>
     <thead>
       <tr>
-        <th>Praça</th>
+        <th>Região</th>
         <th>DDD</th>
-        <th>SLA Entrega</th>
-        <th>SLA Montagem</th>
+        <th>SLA Ativação</th>
+        <th>SLA Suporte</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>São Paulo, Ribeirão Preto, Campinas e Joinville (SC)</td>
+        <td>São Paulo, Ribeirão Preto, Campinas e Florianópolis (SC)</td>
         <td>(11)</td>
-        <td>Até 48h</td>
-        <td>Até 72h</td>
+        <td>Até 15 min</td>
+        <td>24/7 Crítico</td>
       </tr>
       <tr>
         <td>Curitiba e Região Metropolitana (PR)</td>
         <td>(41)</td>
-        <td>Até 48h</td>
-        <td>Até 72h</td>
+        <td>Até 15 min</td>
+        <td>24/7 Crítico</td>
       </tr>
     </tbody>
   </table>
@@ -179,7 +179,7 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
   const [currentTenantId, setCurrentTenantId] = useState<string | number>(1);
   const [changingTenantId, setChangingTenantId] = useState<string | number | null>(null);
   const [scopeId, setScopeId] = useState<string | number | null>(null);
-  const [catalogCategory, setCatalogCategory] = useState("sofa-retratil");
+  const [catalogCategory, setCatalogCategory] = useState("api-gateway");
 
   // CnpjLookupModal
   const [cnpjOpen, setCnpjOpen] = useState(false);
@@ -260,56 +260,56 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
                 value={catalogCategory}
                 onChange={setCatalogCategory}
                 groupMeta={{
-                  "Sala de Estar & Eletrônicos": { badge: "3" },
-                  "Quarto & Periféricos": { badge: "3" },
-                  "Cozinha & Acessórios": { badge: "3" },
+                  "Rede & Edge": { badge: "3" },
+                  "Dados & Storage": { badge: "3" },
+                  "Observabilidade & Segurança": { badge: "3" },
                 }}
                 options={[
                   {
-                    value: "sofa-retratil",
-                    label: "Sofá Retrátil & Reclinável",
-                    group: "Sala de Estar & Eletrônicos",
-                    description: "Veludo / Linho",
+                    value: "api-gateway",
+                    label: "API Gateway Edge Node",
+                    group: "Rede & Edge",
+                    description: "L7 / WAF",
                   },
                   {
-                    value: "painel-tv",
-                    label: "Painel & Rack para Smart TV",
-                    group: "Sala de Estar & Eletrônicos",
+                    value: "load-balancer",
+                    label: "Load Balancer Multi-AZ",
+                    group: "Rede & Edge",
                   },
                   {
-                    value: "poltrona-decorativa",
-                    label: "Poltrona Decorativa",
-                    group: "Sala de Estar & Eletrônicos",
+                    value: "cdn-global",
+                    label: "CDN Edge Cache Global",
+                    group: "Rede & Edge",
                   },
                   {
-                    value: "guarda-roupa-casal",
-                    label: "Guarda-Roupa Casal 6 Portas",
-                    group: "Quarto & Periféricos",
+                    value: "object-storage",
+                    label: "Object Storage S3 20TB",
+                    group: "Dados & Storage",
                   },
                   {
-                    value: "colchao-molas",
-                    label: "Colchão Molas Ensacadas Queen",
-                    group: "Quarto & Periféricos",
+                    value: "postgres-ha",
+                    label: "PostgreSQL Cluster HA",
+                    group: "Dados & Storage",
                   },
                   {
-                    value: "cama-box",
-                    label: "Base Box Baú Casal",
-                    group: "Quarto & Periféricos",
+                    value: "redis-cluster",
+                    label: "Redis Cache Gerenciado",
+                    group: "Dados & Storage",
                   },
                   {
-                    value: "geladeira-frost-free",
-                    label: "Geladeira Frost Free 450L Inox",
-                    group: "Cozinha & Acessórios",
+                    value: "apm-tracing",
+                    label: "Observability APM & Tracing",
+                    group: "Observabilidade & Segurança",
                   },
                   {
-                    value: "lavadora-14kg",
-                    label: "Lavadora Automática 14kg",
-                    group: "Cozinha & Acessórios",
+                    value: "log-analytics",
+                    label: "Centralização de Logs & SIEM",
+                    group: "Observabilidade & Segurança",
                   },
                   {
-                    value: "fogao-5-bocas",
-                    label: "Fogão 5 Bocas Mesa de Vidro",
-                    group: "Cozinha & Acessórios",
+                    value: "enterprise-sso",
+                    label: "Licença Enterprise SSO",
+                    group: "Observabilidade & Segurança",
                   },
                 ]}
               />
@@ -458,7 +458,7 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
               <ActiveTimerWidget
                 inline
                 code="DEM-408"
-                title="Roteirização de Montagem — Guarda-Roupa Casal 6P"
+                title="Migração de Cluster — PostgreSQL HA Multi-AZ"
                 subtitle="Unidade Curitiba · (41)"
                 running={timerRunning}
                 elapsedSeconds={timerElapsed}

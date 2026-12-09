@@ -91,23 +91,23 @@ const DEMO_NOTIFICATIONS: NotificationItem[] = [
   {
     id: "n1",
     type: "success",
-    title: "NF-e autorizada — Pedido #PED-9041",
-    description: "Sofá Retrátil Bari liberado no CD São Paulo (SP).",
+    title: "Fatura aprovada — Contrato #CTR-9041",
+    description: "Suite Enterprise Cloud provisionada no cluster São Paulo (SP).",
     timestamp: new Date(DEMO_NOTIF_REF - 5 * 60_000),
   },
   {
     id: "n2",
     type: "info",
-    title: "Montagem agendada — Curitiba (PR)",
-    description: "Equipe Cidade Nova confirmada para amanhã às 09:00.",
+    title: "Onboarding agendado — Curitiba (PR)",
+    description: "Equipe de implantação confirmada para amanhã às 09:00.",
     timestamp: new Date(DEMO_NOTIF_REF - 40 * 60_000),
   },
 ];
 
 const DEMO_TENANTS = [
-  { id: "ro-pvh", name: "Filial São Paulo — Centro (SP)", subtitle: "DDD (11) · CD Regional", primary: true },
-  { id: "am-mao", name: "Filial Curitiba — Cidade Nova (PR)", subtitle: "DDD (41) · Filial Norte" },
-  { id: "ro-jpr", name: "Filial Campinas — Av. Brasil (SP)", subtitle: "DDD (11) · Filial Interior" },
+  { id: "sp-cap", name: "Workspace São Paulo — Paulista (SP)", subtitle: "DDD (11) · Sede Corporativa", primary: true },
+  { id: "pr-cwb", name: "Workspace Curitiba — Batel (PR)", subtitle: "DDD (41) · Hub Sul" },
+  { id: "sp-cps", name: "Workspace Campinas — Cambuí (SP)", subtitle: "DDD (19) · Hub Interior" },
 ];
 
 function useDemoIsoScene() {
@@ -266,15 +266,15 @@ export default function ExtendedRendererFormsEnterprise({
         <div className="h-full w-full flex items-center">
           <MultiSelectField
             componentId={element.componentId}
-            label={asStr(p.label, "Departamentos")}
+            label={asStr(p.label, "Módulos")}
             placeholder={asStr(p.placeholder, "Selecione...")}
             searchable={asBool(p.searchable, true)}
-            defaultValue={Array.isArray(p.defaultValue) ? (p.defaultValue as string[]) : ["moveis", "eletro"]}
+            defaultValue={Array.isArray(p.defaultValue) ? (p.defaultValue as string[]) : ["cloud", "analytics"]}
             options={[
-              { value: "moveis", label: "Produtos & Eletrônicos" },
-              { value: "colchoes", label: "Periféricos & Box" },
-              { value: "eletro", label: "Eletro & Linha Branca" },
-              { value: "cozinhas", label: "Cozinhas Moduladas" },
+              { value: "cloud", label: "Cloud & Workspaces" },
+              { value: "analytics", label: "Analytics & BI" },
+              { value: "automacao", label: "Automações & Workflows" },
+              { value: "seguranca", label: "Governança & SSO" },
             ]}
             className="w-full"
           />
@@ -286,15 +286,15 @@ export default function ExtendedRendererFormsEnterprise({
         <div className="h-full w-full flex items-center">
           <AutocompleteField
             componentId={element.componentId}
-            label={asStr(p.label, "Buscar Produto")}
+            label={asStr(p.label, "Buscar Módulo")}
             placeholder={asStr(p.placeholder, "Digite para buscar...")}
             creatable={asBool(p.creatable, true)}
             options={[
-              "Sofá Retrátil Bari 2,90m",
-              "Geladeira Frost Free Inverter 474L",
-              "Conjunto Box Queen Molas Ensacadas",
-              "Guarda-Roupa Casal 6 Portas",
-              "Smart TV 55\" 4K UHD",
+              "Suite Enterprise Cloud — 120 Licenças",
+              "Módulo Analytics BI Pro",
+              "Conector ERP & Webhooks",
+              "Governança RBAC & Audit Logs",
+              "Painel Executivo Multi-Tenant",
             ]}
             className="w-full"
           />
@@ -309,10 +309,10 @@ export default function ExtendedRendererFormsEnterprise({
             label={asStr(p.label, "Serviços Adicionais")}
             variant={asStr(p.variant, "card") as "default" | "card" | "button"}
             columns={Math.min(3, Math.max(1, asNum(p.columns, 2))) as 1 | 2 | 3}
-            defaultValue={Array.isArray(p.defaultValue) ? (p.defaultValue as string[]) : ["montagem"]}
+            defaultValue={Array.isArray(p.defaultValue) ? (p.defaultValue as string[]) : ["onboarding"]}
             options={[
-              { value: "montagem", label: "Montagem Especializada" },
-              { value: "garantia", label: "Garantia Estendida" },
+              { value: "onboarding", label: "Onboarding Dedicado" },
+              { value: "sla", label: "SLA 99,9% Prioritário" },
               { value: "impermeabilizacao", label: "Impermeabilização" },
               { value: "retirada", label: "Retirada de Usado" },
             ]}
@@ -430,14 +430,14 @@ export default function ExtendedRendererFormsEnterprise({
         <div className="h-full w-full flex items-center">
           <FilterChips
             componentId={element.componentId}
-            label={asStr(p.label, "Filtrar por Linha")}
-            defaultValue={asStr(p.defaultValue, "eletrônicos")}
+            label={asStr(p.label, "Filtrar por Módulo")}
+            defaultValue={asStr(p.defaultValue, "cloud")}
             size={asStr(p.size, "sm") as "xs" | "sm" | "md"}
             options={[
-              { value: "eletrônicos", label: "Eletrônicos" },
-              { value: "colchoes", label: "Periféricos" },
-              { value: "eletro", label: "Acessórios" },
-              { value: "cozinhas", label: "Cozinhas" },
+              { value: "cloud", label: "Cloud Core" },
+              { value: "analytics", label: "Analytics BI" },
+              { value: "automacao", label: "Automações" },
+              { value: "seguranca", label: "Segurança" },
             ]}
           />
         </div>
@@ -448,12 +448,12 @@ export default function ExtendedRendererFormsEnterprise({
         <div className="h-full w-full flex items-center">
           <TagInputField
             componentId={element.componentId}
-            label={asStr(p.label, "Tags do Produto")}
+            label={asStr(p.label, "Tags do Workspace")}
             placeholder={asStr(p.placeholder, "Digite e pressione Enter...")}
             defaultValue={
               Array.isArray(p.defaultValue)
                 ? (p.defaultValue as string[])
-                : ["Sofá Retrátil", "Pronta Entrega RO"]
+                : ["Cloud Enterprise", "Multi-Região SP/PR"]
             }
             className="w-full"
           />
@@ -470,9 +470,9 @@ export default function ExtendedRendererFormsEnterprise({
             defaultValue={asStr(p.defaultValue)}
             rows={asNum(p.rows, 2)}
             options={[
-              { value: "equipe_ro", label: "Equipe Montagem RO (11)" },
-              { value: "equipe_am", label: "Equipe Montagem AM (41)" },
-              { value: "cd_pvh", label: "CD São Paulo" },
+              { value: "equipe_sp", label: "Equipe Onboarding SP (11)" },
+              { value: "equipe_pr", label: "Equipe Onboarding PR (41)" },
+              { value: "hub_sp", label: "Hub São Paulo" },
               { value: "cd_mao", label: "CD Curitiba" },
             ]}
             className="w-full"
@@ -586,7 +586,7 @@ export default function ExtendedRendererFormsEnterprise({
       return (
         <div className="h-full w-full flex items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3">
           <InlineEdit
-            defaultValue={asStr(p.defaultValue, "Sofá Retrátil Bari 2,90m")}
+            defaultValue={asStr(p.defaultValue, "Suite Enterprise Cloud — 120 Licenças")}
             type={asStr(p.type, "text") as "text" | "textarea" | "number" | "select"}
             size={asStr(p.size, "md") as "sm" | "md" | "lg"}
             showActions={asBool(p.showActions, true)}
@@ -603,30 +603,30 @@ export default function ExtendedRendererFormsEnterprise({
         <div className="h-full w-full overflow-hidden flex items-end justify-center">
           <ChatWindow
             componentId={element.componentId}
-            title={asStr(p.title, "Central Atendimento RO & AM")}
+            title={asStr(p.title, "Central de Suporte SP & PR")}
             defaultOpen={asBool(p.defaultOpen, true)}
             conversations={[
               {
-                id: "pvh",
-                name: "Loja São Paulo (11)",
+                id: "sp",
+                name: "Unidade São Paulo (SP)",
                 online: true,
                 unread: 2,
-                lastMessage: "Sofá Retrátil Bari reservado no CD!",
+                lastMessage: "Ambiente Enterprise provisionado no cluster SP!",
                 lastMessageTime: "10:25",
                 messages: [
-                  { senderName: "Camila Souza", content: "Cliente confirmou entrega do Sofá Retrátil Bari amanhã.", timestamp: "10:22", showAvatar: true },
-                  { content: "Perfeito! Já incluí na rota da manhã.", mine: true, timestamp: "10:25", status: "read", showAvatar: false },
+                  { senderName: "Camila Souza", content: "Cliente confirmou janela de migração do Workspace Enterprise amanhã.", timestamp: "10:22", showAvatar: true },
+                  { content: "Perfeito! Já incluí no cronograma da manhã.", mine: true, timestamp: "10:25", status: "read", showAvatar: false },
                 ],
               },
               {
-                id: "mao",
-                name: "Loja Curitiba (41)",
+                id: "pr",
+                name: "Unidade Curitiba (PR)",
                 online: true,
                 unread: 0,
-                lastMessage: "Geladeira Inverter 474L faturada.",
+                lastMessage: "Módulo Analytics BI ativado.",
                 lastMessageTime: "09:40",
                 messages: [
-                  { senderName: "Rafael Nascimento", content: "Geladeira Inverter 474L faturada para Cidade Nova.", timestamp: "09:40", showAvatar: true },
+                  { senderName: "Rafael Nascimento", content: "Módulo Analytics BI ativado para o workspace de Curitiba.", timestamp: "09:40", showAvatar: true },
                 ],
               },
             ]}
@@ -800,13 +800,13 @@ export default function ExtendedRendererFormsEnterprise({
             componentId={element.componentId}
             kind={asStr(p.kind, "VENDA") as "VENDA" | "CLIENTE" | "DOCUMENTO" | "PEDIDO" | "CHAMADO"}
             ref_id={asStr(p.ref_id, "PED-9041")}
-            title={asStr(p.title, "Proposta Sala + Dormitório")}
+            title={asStr(p.title, "Proposta Enterprise Cloud + BI")}
             status={asStr(p.status, "analyzing") as "pending" | "analyzing" | "approved" | "rejected" | "warning" | "done"}
             mode={asStr(p.mode, "card") as "chip" | "card"}
             fields={[
-              { label: "Filial", value: "São Paulo (SP)" },
-              { label: "Total", value: "R$ 4.890,00", highlight: true },
-              { label: "Entrega", value: "Montagem Inclusa" },
+              { label: "Unidade", value: "São Paulo (SP)" },
+              { label: "ARR", value: "R$ 48.900,00", highlight: true },
+              { label: "Suporte", value: "Onboarding Incluso" },
             ]}
             actions={[
               {
@@ -829,7 +829,7 @@ export default function ExtendedRendererFormsEnterprise({
             componentId={element.componentId}
             inline
             code={asStr(p.code, "OS-6912")}
-            title={asStr(p.title, "Montagem Cozinha Modulada")}
+            title={asStr(p.title, "Implantação Workspace Enterprise")}
             subtitle={asStr(p.subtitle)}
             running={timerRunning}
             elapsedSeconds={asNum(p.elapsedSeconds, 1845)}
@@ -973,7 +973,7 @@ export default function ExtendedRendererFormsEnterprise({
               {
                 title: "Entrega & Montagem Própria",
                 badge: "Passo 2",
-                description: "Agende a entrega e acompanhe a equipe de montagem direto pelo ERP.",
+                description: "Agende o onboarding e acompanhe a implantação do workspace direto pelo portal.",
               },
             ]}
           />
@@ -981,7 +981,7 @@ export default function ExtendedRendererFormsEnterprise({
       );
 
     case "text_rotate": {
-      const words = asStr(p.words, "sua Sala,seu Quarto,sua Cozinha,seu Lar")
+      const words = asStr(p.words, "sua Operação,seu Time,seus Dados,sua Empresa")
         .split(",")
         .map((w) => w.trim())
         .filter(Boolean);
@@ -991,7 +991,7 @@ export default function ExtendedRendererFormsEnterprise({
           <TextRotate
             inline
             duration={asNum(p.duration, 2400)}
-            items={words.length > 0 ? words : ["seu Lar"]}
+            items={words.length > 0 ? words : ["sua Empresa"]}
             className="text-indigo-600 dark:text-indigo-400"
           />
         </div>
@@ -1009,9 +1009,9 @@ export default function ExtendedRendererFormsEnterprise({
             fadeEdges={asBool(p.fadeEdges, true)}
           >
             {[
-              "Sofás Retráteis & Salas",
-              "Periféricos Molas Ensacadas",
-              "Refrigeradores Inverter",
+              "Cloud Workspaces",
+              "Analytics BI em Tempo Real",
+              "Automações & Workflows",
               "São Paulo — SP (11)",
               "Curitiba — PR (41)",
             ].map((tag) => (
@@ -1086,9 +1086,9 @@ export default function ExtendedRendererFormsEnterprise({
             className="space-y-2"
           >
             {[
-              { sku: "EST-3091", name: "Sofá Retrátil Imperial 3 Lugares", branch: "São Paulo (SP)" },
-              { sku: "ELE-8820", name: "Geladeira Frost Free Inverter 450L", branch: "Curitiba (PR)" },
-              { sku: "COL-7740", name: "Colchão King Molas Ensacadas", branch: "Campinas (SP)" },
+              { sku: "CLD-3091", name: "Suite Enterprise Cloud — 120 Licenças", branch: "São Paulo (SP)" },
+              { sku: "ANA-8820", name: "Módulo Analytics BI Pro", branch: "Curitiba (PR)" },
+              { sku: "AUT-7740", name: "Orquestrador de Workflows B2B", branch: "Campinas (SP)" },
             ].map((item) => (
               <StaggerItem
                 key={item.sku}
