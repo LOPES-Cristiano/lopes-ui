@@ -304,7 +304,18 @@ export function useFormsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="fields-addons" title="Ícones, prefixos, sufixos e addons acoplados">
+          <DemoCard
+            id="fields-addons"
+            title="Ícones, prefixos, sufixos e addons acoplados"
+            code={`import TextField from "@/components/TextField";
+import { Search, Mail } from "lucide-react";
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <TextField label="Busca" leftIcon={<Search />} placeholder="Buscar projetos ou membros..." />
+  <TextField label="Domínio" prefix="https://" suffix=".acmecloud.io" placeholder="portal" />
+  <TextField label="E-mail" leftIcon={<Mail />} placeholder="equipe@acmecloud.io" />
+</div>`}
+          >
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <TextField
@@ -346,11 +357,31 @@ export function useFormsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="fields-masks" title="TextField — Máscaras Progressivas Brasileiras (CPF/CNPJ, Telefone, CEP e Placa)">
+          <DemoCard
+            id="fields-masks"
+            title="TextField — Máscaras Progressivas Brasileiras (CPF/CNPJ, Telefone, CEP e Placa)"
+            code={`import TextField from "@/components/TextField";
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <TextField label="CPF / CNPJ" mask="cpf-cnpj" placeholder="000.000.000-00" />
+  <TextField label="Telefone" mask="phone" placeholder="(11) 99999-0000" />
+  <TextField label="CEP" mask="cep" placeholder="01310-100" />
+</div>`}
+          >
             <TextFieldMasksDemo />
           </DemoCard>
 
-          <DemoCard id="fields-states" title="Estados e validação">
+          <DemoCard
+            id="fields-states"
+            title="Estados e validação"
+            code={`import TextField from "@/components/TextField";
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <TextField label="Desabilitado" disabled defaultValue="Valor anterior" />
+  <TextField label="Somente leitura" readOnly defaultValue="Não editável" />
+  <TextField label="Com erro" error="Campo obrigatório" placeholder="Informe o valor" />
+</div>`}
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <TextField
                 label="Desabilitado"
@@ -378,7 +409,17 @@ export function useFormsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="fields-inline" title="Label inline">
+          <DemoCard
+            id="fields-inline"
+            title="Label inline"
+            code={`import TextField from "@/components/TextField";
+import { User, Mail } from "lucide-react";
+
+<div className="max-w-lg space-y-3">
+  <TextField labelInline labelWidth="w-32" label="Nome" required placeholder="Ana Silva" leftIcon={<User />} />
+  <TextField labelInline labelWidth="w-32" label="E-mail" placeholder="ana@acmecloud.io" leftIcon={<Mail />} />
+</div>`}
+          >
             <div className="max-w-lg space-y-3">
               <TextField
                 labelInline
@@ -416,7 +457,16 @@ export function useFormsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="fields-number" title="NumberField — exemplos">
+          <DemoCard
+            id="fields-number"
+            title="NumberField — exemplos"
+            code={`import NumberField from "@/components/NumberField";
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <NumberField label="Quantidade" placeholder="0" min={0} />
+  <NumberField label="Valor Mensal" prefix="R$" placeholder="0,00" min={0} step={0.01} helpText="Duas casas decimais" />
+</div>`}
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <NumberField label="Quantidade" placeholder="0" min={0} />
               <NumberField
@@ -446,7 +496,25 @@ export function useFormsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="form-complete" title="Form com agrupamentos e colunas">
+          <DemoCard
+            id="form-complete"
+            title="Form com agrupamentos e colunas"
+            code={`import Form from "@/components/Form";
+import TextField from "@/components/TextField";
+import Button from "@/components/Button";
+
+<Form
+  title="Cadastro de usuário"
+  description="Preencha os dados abaixo para criar uma nova conta."
+  card
+  footer={<><Button variant="primary">Criar conta</Button><Button variant="ghost">Cancelar</Button></>}
+>
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <TextField label="Nome" required />
+    <TextField label="E-mail" type="email" required />
+  </div>
+</Form>`}
+          >
             <Form
               title="Cadastro de usuário"
               description="Preencha os dados abaixo para criar uma nova conta."
@@ -794,6 +862,21 @@ const [mfa, setMfa] = useState(true);
           <DemoCard
             id="zod-form-demo"
             title="ZodForm — validação declarativa com schema Zod"
+            code={`import { z } from "zod";
+import ZodForm from "@/components/ZodForm";
+
+const schema = z.object({
+  nome: z.string().min(3, "Informe o nome (mín. 3 caracteres)"),
+  regiao: z.string().min(1, "Selecione a região"),
+  valor: z.number().min(10, "Valor mínimo R$ 10,00"),
+});
+
+<ZodForm
+  schema={schema}
+  onSubmit={(data) => console.log("Validado:", data)}
+>
+  {/* Campos integrados */}
+</ZodForm>`}
           >
             <ZodForm
               schema={z.object({
@@ -860,7 +943,17 @@ const [mfa, setMfa] = useState(true);
             </ZodForm>
           </DemoCard>
 
-          <DemoCard id="datetime-fields" title="DatePickerField, TimePickerField e DateRangePickerField">
+          <DemoCard
+            id="datetime-fields"
+            title="DatePickerField, TimePickerField e DateRangePickerField"
+            code={`import { DatePickerField, TimePickerField, DateRangePickerField } from "@/components/DateTimeFields";
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <DatePickerField label="Data" size="md" />
+  <TimePickerField label="Hora" size="md" />
+  <DateRangePickerField label="Período do relatório" />
+</div>`}
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <DatePickerField label="Data" size="md" />
               <TimePickerField label="Hora" size="md" />
@@ -914,6 +1007,23 @@ const [mfa, setMfa] = useState(true);
           <DemoCard
             id="checkbox-shapes"
             title="CheckboxGroup — quadrado e círculo"
+            code={`import CheckboxGroup from "@/components/CheckboxGroup";
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+  <CheckboxGroup
+    label="Quadrado (multiple)"
+    shape="square"
+    multiple
+    defaultValue={["ts"]}
+    options={[{ value: "ts", label: "TypeScript" }, { value: "py", label: "Python" }]}
+  />
+  <CheckboxGroup
+    label="Círculo (única)"
+    shape="circle"
+    defaultValue={["pro"]}
+    options={[{ value: "starter", label: "Starter" }, { value: "pro", label: "Pro" }]}
+  />
+</div>`}
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <CheckboxGroup
@@ -963,6 +1073,19 @@ const [mfa, setMfa] = useState(true);
           <DemoCard
             id="checkbox-horizontal"
             title="CheckboxGroup — horizontal e tamanhos"
+            code={`import CheckboxGroup from "@/components/CheckboxGroup";
+
+<CheckboxGroup
+  label="Linguagens (horizontal)"
+  shape="square"
+  direction="horizontal"
+  defaultValue={["ts", "py"]}
+  options={[
+    { value: "ts", label: "TypeScript" },
+    { value: "py", label: "Python" },
+    { value: "go", label: "Go" },
+  ]}
+/>`}
           >
             <div className="space-y-6">
               <CheckboxGroup
@@ -992,7 +1115,22 @@ const [mfa, setMfa] = useState(true);
             </div>
           </DemoCard>
 
-          <DemoCard id="checkbox-card" title="CheckboxGroup — variant card">
+          <DemoCard
+            id="checkbox-card"
+            title="CheckboxGroup — variant card"
+            code={`import CheckboxGroup from "@/components/CheckboxGroup";
+
+<CheckboxGroup
+  label="Recursos do plano"
+  variant="card"
+  columns={2}
+  defaultValue={["ai", "analytics"]}
+  options={[
+    { value: "ai", label: "Assistente IA", description: "Automação de fluxos e resumos" },
+    { value: "analytics", label: "Analytics Pro", description: "Métricas em tempo real" },
+  ]}
+/>`}
+          >
             <div className="space-y-8">
               <CheckboxGroup
                 label="Recursos do plano"
@@ -1061,6 +1199,18 @@ const [mfa, setMfa] = useState(true);
           <DemoCard
             id="checkbox-button"
             title="CheckboxGroup — variant button (pills)"
+            code={`import CheckboxGroup from "@/components/CheckboxGroup";
+
+<CheckboxGroup
+  label="Tecnologias"
+  variant="button"
+  defaultValue={["ts", "react"]}
+  options={[
+    { value: "ts", label: "TypeScript" },
+    { value: "react", label: "React" },
+    { value: "next", label: "Next.js" },
+  ]}
+/>`}
           >
             <div className="space-y-6">
               <CheckboxGroup
@@ -1185,7 +1335,22 @@ const [stack, setStack] = useState("nextjs");
             </div>
           </DemoCard>
 
-          <DemoCard id="multiselect-examples" title="MultiSelectField">
+          <DemoCard
+            id="multiselect-examples"
+            title="MultiSelectField"
+            code={`import MultiSelectField from "@/components/MultiSelectField";
+
+<MultiSelectField
+  label="Habilidades"
+  placeholder="Adicionar habilidade..."
+  defaultValue={["ts", "react"]}
+  options={[
+    { value: "ts", label: "TypeScript" },
+    { value: "react", label: "React" },
+    { value: "node", label: "Node.js" },
+  ]}
+/>`}
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <MultiSelectField
                 label="Habilidades"
@@ -1218,7 +1383,16 @@ const [stack, setStack] = useState("nextjs");
             </div>
           </DemoCard>
 
-          <DemoCard id="file-examples" title="FileField — compact e drop zone">
+          <DemoCard
+            id="file-examples"
+            title="FileField — compact e drop zone"
+            code={`import FileField from "@/components/FileField";
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <FileField label="Documento" accept=".pdf,.docx" maxSize={5 * 1024 * 1024} />
+  <FileField label="Imagem de perfil" accept="image/*" />
+</div>`}
+          >
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FileField
@@ -1428,13 +1602,30 @@ import FileField   from "@/components/form/FileField";
           <DemoCard
             id="login-form-basic"
             title="Formulário básico (e-mail + senha)"
+            code={`import LoginForm from "@/components/LoginForm";
+
+<LoginForm
+  onSubmit={async ({ email, password }) => {
+    await signIn(email, password);
+  }}
+/>`}
           >
             <div className="p-6 flex justify-center">
               <LoginFormDemo />
             </div>
           </DemoCard>
 
-          <DemoCard id="login-form-oauth" title="Com OAuth providers">
+          <DemoCard
+            id="login-form-oauth"
+            title="Com OAuth providers"
+            code={`import LoginForm from "@/components/LoginForm";
+
+<LoginForm
+  providers={["google", "github"]}
+  onOAuthClick={(provider) => signInWithProvider(provider)}
+  onSubmit={async ({ email, password }) => await signIn(email, password)}
+/>`}
+          >
             <div className="p-6 flex justify-center">
               <LoginFormDemo withOAuth />
             </div>
@@ -1523,19 +1714,40 @@ const [code, setCode] = useState("");
             </div>
           </DemoCard>
 
-          <DemoCard id="otp-input-mask" title="Modo máscara">
+          <DemoCard
+            id="otp-input-mask"
+            title="Modo máscara"
+            code={`import OTPInput from "@/components/OTPInput";
+
+<OTPInput length={6} mask onComplete={(code) => verifyOtp(code)} />`}
+          >
             <div className="p-6">
               <OTPDemo mask />
             </div>
           </DemoCard>
 
-          <DemoCard id="otp-input-4" title="4 dígitos">
+          <DemoCard
+            id="otp-input-4"
+            title="4 dígitos"
+            code={`import OTPInput from "@/components/OTPInput";
+
+<OTPInput length={4} onComplete={(code) => verifyPin(code)} />`}
+          >
             <div className="p-6">
               <OTPDemo length={4} />
             </div>
           </DemoCard>
 
-          <DemoCard id="otp-input-error" title="Estado de erro">
+          <DemoCard
+            id="otp-input-error"
+            title="Estado de erro"
+            code={`import OTPInput from "@/components/OTPInput";
+
+<div className="space-y-2">
+  <OTPInput length={6} error />
+  <p className="text-sm text-danger">Código inválido. Tente novamente.</p>
+</div>`}
+          >
             <div className="p-6 space-y-2">
               <OTPDemo error />
               <p className="text-sm text-danger">
@@ -1596,13 +1808,36 @@ const [code, setCode] = useState("");
             description="Indicador visual de força de senha com 5 segmentos, rótulo e dica contextual. Pontuação baseada em comprimento, maiúsculas, números e símbolos."
           />
 
-          <DemoCard id="password-strength-demo" title="Demo interativo">
+          <DemoCard
+            id="password-strength-demo"
+            title="Demo interativo"
+            code={`import { useState } from "react";
+import TextField from "@/components/TextField";
+import PasswordStrength from "@/components/PasswordStrength";
+
+const [password, setPassword] = useState("");
+
+<div className="space-y-3">
+  <TextField label="Nova senha" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+  <PasswordStrength password={password} />
+</div>`}
+          >
             <div className="p-6">
               <PasswordStrengthDemo />
             </div>
           </DemoCard>
 
-          <DemoCard id="password-strength-levels" title="Todos os níveis">
+          <DemoCard
+            id="password-strength-levels"
+            title="Todos os níveis"
+            code={`import PasswordStrength from "@/components/PasswordStrength";
+
+<div className="space-y-4">
+  <PasswordStrength password="abc" />
+  <PasswordStrength password="Abcd1234" />
+  <PasswordStrength password="Abcd1234!@#$%" />
+</div>`}
+          >
             <div className="p-6 space-y-5">
               {[
                 { label: "Muito fraca — 'abc'", pw: "abc" },
@@ -1647,7 +1882,21 @@ const [code, setCode] = useState("");
             description="Campos monetários com máscara automática de centavos, símbolo de moeda, formatação localizada e seletor multi-moedas integrado (CurrencyField com variantes default e contained)."
           />
 
-          <DemoCard id="price-input-demo" title="PriceInput — Máscara Monetária por Centavos">
+          <DemoCard
+            id="price-input-demo"
+            title="PriceInput — Máscara Monetária por Centavos"
+            code={`import { useState } from "react";
+import PriceInput from "@/components/PriceInput";
+
+const [cents, setCents] = useState(149900);
+
+<PriceInput
+  label="Valor da Assinatura"
+  value={cents}
+  onChange={setCents}
+  currency="BRL"
+/>`}
+          >
             <PriceInputDemo />
           </DemoCard>
 
@@ -1713,6 +1962,15 @@ const [currency, setCurrency] = useState<"BRL" | "USD" | "EUR">("BRL");
           <DemoCard
             id="rte-demo"
             title="Editor Completo — Digite '/' para comandos ou '{{' para variáveis dinâmicas"
+            code={`import RichTextEditor from "@/components/RichTextEditor";
+
+<RichTextEditor
+  toolbarPreset="full"
+  enableSlashCommands
+  variables={["cliente.nome", "contrato.codigo", "plano.valor"]}
+  placeholder="Digite '/' para comandos ou '{{' para variáveis..."
+  onChange={(html) => setContent(html)}
+/>`}
           >
             <RichTextNextGenDemo />
           </DemoCard>
@@ -1720,6 +1978,15 @@ const [currency, setCurrency] = useState<"BRL" | "USD" | "EUR">("BRL");
           <DemoCard
             id="rte-document"
             title="Modo Documento A4 (variant='document') — Zoom, Quebra de Página e Impressão"
+            code={`import RichTextEditor from "@/components/RichTextEditor";
+
+<RichTextEditor
+  variant="document"
+  toolbarPreset="document"
+  showCount
+  allowSourceView
+  defaultValue="<h2>Termo de Provisionamento e SLA</h2><p>Documento pronto para impressão A4.</p>"
+/>`}
           >
             <RichTextEditor
               variant="document"
@@ -1730,7 +1997,20 @@ const [currency, setCurrency] = useState<"BRL" | "USD" | "EUR">("BRL");
             />
           </DemoCard>
 
-          <DemoCard id="rte-field" title="RichTextField (Integrado a FieldWrapper / ZodForm)">
+          <DemoCard
+            id="rte-field"
+            title="RichTextField (Integrado a FieldWrapper / ZodForm)"
+            code={`import RichTextField from "@/components/RichTextField";
+
+<RichTextField
+  label="Instruções Técnicas"
+  required
+  toolbarPreset="standard"
+  minHeight="7rem"
+  showCount
+  maxLength={800}
+/>`}
+          >
             <RichTextField
               label="Instruções Técnicas para a Equipe SRE"
               required
@@ -1743,7 +2023,17 @@ const [currency, setCurrency] = useState<"BRL" | "USD" | "EUR">("BRL");
             />
           </DemoCard>
 
-          <DemoCard id="rte-email" title="Modo email — toolbar reduzida">
+          <DemoCard
+            id="rte-email"
+            title="Modo email — toolbar reduzida"
+            code={`import RichTextEditor from "@/components/RichTextEditor";
+
+<RichTextEditor
+  toolbar={["history", "inline", "align", "list", "link"]}
+  minHeight="8rem"
+  placeholder="Escreva a mensagem..."
+/>`}
+          >
             <RichTextEditor
               toolbar={["history", "inline", "align", "list", "link"]}
               minHeight="8rem"
@@ -1751,14 +2041,34 @@ const [currency, setCurrency] = useState<"BRL" | "USD" | "EUR">("BRL");
             />
           </DemoCard>
 
-          <DemoCard id="rte-readonly" title="Somente leitura">
+          <DemoCard
+            id="rte-readonly"
+            title="Somente leitura"
+            code={`import RichTextEditor from "@/components/RichTextEditor";
+
+<RichTextEditor
+  readOnly
+  defaultValue="<p>Este conteúdo é <strong>somente leitura</strong>.</p>"
+/>`}
+          >
             <RichTextEditor
               readOnly
               defaultValue="<p>Este conteúdo é <strong>somente leitura</strong>. A toolbar não é exibida e o texto não pode ser editado.</p>"
             />
           </DemoCard>
 
-          <DemoCard id="rte-borderless" title="Variante sem borda (borderless)">
+          <DemoCard
+            id="rte-borderless"
+            title="Variante sem borda (borderless)"
+            code={`import RichTextEditor from "@/components/RichTextEditor";
+
+<RichTextEditor
+  variant="borderless"
+  minHeight="6rem"
+  placeholder="Escreva um comentário..."
+  toolbar={["inline", "link"]}
+/>`}
+          >
             <div className="rounded-[var(--radius-card)] border border-dashed border-border-strong p-2">
               <RichTextEditor
                 variant="borderless"
@@ -1891,6 +2201,15 @@ const [currency, setCurrency] = useState<"BRL" | "USD" | "EUR">("BRL");
           <DemoCard
             id="textarea-demo"
             title="Auto-resize e Contador de Caracteres"
+            code={`import TextareaField from "@/components/TextareaField";
+
+<TextareaField
+  label="Descrição do Projeto"
+  placeholder="Descreva o escopo técnico e os requisitos..."
+  autoResize
+  showCount
+  maxLength={240}
+/>`}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <TextareaField
@@ -2038,6 +2357,13 @@ const [range, setRange] = useState<[number, number]>([20, 80]);
           <DemoCard
             id="input-group-demo"
             title="Prefixos, Sufixos e Botões Acoplados"
+            code={`import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/InputGroup";
+
+<InputGroup label="Domínio da Aplicação" hint="Subdomínio público configurado no DNS.">
+  <InputGroupAddon align="inline-start">https://</InputGroupAddon>
+  <InputGroupInput placeholder="meu-workspace" />
+  <InputGroupAddon align="inline-end">.acmecloud.io</InputGroupAddon>
+</InputGroup>`}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
               <InputGroup
@@ -2222,7 +2548,20 @@ const [tags, setTags] = useState<string[]>(["producao", "critico"]);
             description="Campo de texto com múltiplos gatilhos configuráveis (ex.: '@' para consultores e '#' para pedidos), busca sem acentos em tempo real, navegação por teclado e contador de caracteres."
           />
 
-          <DemoCard id="mentions-field-demo" title="Digite '@' para mencionar consultores ou '#' para vincular pedidos">
+          <DemoCard
+            id="mentions-field-demo"
+            title="Digite '@' para mencionar consultores ou '#' para vincular pedidos"
+            code={`import MentionsField from "@/components/MentionsField";
+
+<MentionsField
+  label="Comentário interno"
+  placeholder="Digite @ para mencionar ou # para vincular um ticket..."
+  triggers={{
+    "@": [{ id: "1", label: "Ana Souza" }, { id: "2", label: "Bruno Lima" }],
+    "#": [{ id: "101", label: "INC-4821" }, { id: "102", label: "PR-904" }],
+  }}
+/>`}
+          >
             <MentionsShowcaseDemo />
           </DemoCard>
         </section>
@@ -2262,7 +2601,20 @@ const [accent, setAccent] = useState("#4f46e5");
             description="Seletor multi-nível em colunas encadeadas com suporte a seleção única ou múltipla (checkboxes), busca instantânea sem acentos em toda a árvore e abertura por clique ou hover."
           />
 
-          <DemoCard id="cascader-demo" title="Praça → Cidade → Filial (SP/PR) & Seleção Múltipla de Ambientes">
+          <DemoCard
+            id="cascader-demo"
+            title="Praça → Cidade → Filial (SP/PR) & Seleção Múltipla de Ambientes"
+            code={`import Cascader from "@/components/Cascader";
+
+<Cascader
+  label="Região de Deploy"
+  placeholder="Selecione região / zona..."
+  options={[
+    { value: "sp", label: "São Paulo (SP)", children: [{ value: "sa-east-1a", label: "Zona A" }, { value: "sa-east-1b", label: "Zona B" }] },
+    { value: "pr", label: "Curitiba (PR)", children: [{ value: "pr-south-1a", label: "Zona A" }] },
+  ]}
+/>`}
+          >
             <CascaderShowcaseDemo />
           </DemoCard>
         </section>
@@ -2275,7 +2627,20 @@ const [accent, setAccent] = useState("#4f46e5");
             description="Dropdown em árvore expansível com busca que revela ancestrais automaticamente, ícones de pasta, seleção única ou múltipla com checkboxes em cascata (treeCheckable) e estado indeterminado."
           />
 
-          <DemoCard id="tree-select-demo" title="Centro de Custo / Departamentos & Seleção Múltipla em Cascata">
+          <DemoCard
+            id="tree-select-demo"
+            title="Centro de Custo / Departamentos & Seleção Múltipla em Cascata"
+            code={`import TreeSelect from "@/components/TreeSelect";
+
+<TreeSelect
+  label="Centro de Custo"
+  multiple
+  treeData={[
+    { value: "eng", label: "Engenharia", children: [{ value: "platform", label: "Plataforma" }, { value: "sec", label: "Segurança" }] },
+    { value: "ops", label: "Operações", children: [{ value: "sre", label: "SRE & Cloud" }] },
+  ]}
+/>`}
+          >
             <TreeSelectShowcaseDemo />
           </DemoCard>
         </section>
@@ -2288,7 +2653,18 @@ const [accent, setAccent] = useState("#4f46e5");
             description="Zona de arrastar e soltar arquivos/pastas com colagem da área de transferência (Ctrl+V), validação de formato e tamanho máximo, miniaturas de imagem e fila de upload com barra de progresso individual e retentativa."
           />
 
-          <DemoCard id="file-dropzone-demo" title="Fila de Upload com Progresso Simulado & Miniaturas">
+          <DemoCard
+            id="file-dropzone-demo"
+            title="Fila de Upload com Progresso Simulado & Miniaturas"
+            code={`import FileDropzone from "@/components/FileDropzone";
+
+<FileDropzone
+  accept={{ "application/pdf": [".pdf"], "image/*": [".png", ".jpg"] }}
+  maxFiles={5}
+  maxSize={10 * 1024 * 1024}
+  onUpload={async (file, onProgress) => await uploadToStorage(file, onProgress)}
+/>`}
+          >
             <FileDropzoneShowcaseDemo />
           </DemoCard>
         </section>
@@ -2301,7 +2677,17 @@ const [accent, setAccent] = useState("#4f46e5");
             description="Quadro de assinatura manuscrita em HTML5 Canvas de alta densidade (Retina/DPR) com suavização por curvas quadráticas de Bézier, seleção de cor/espessura da caneta, desfazer traço e exportação em PNG ou SVG."
           />
 
-          <DemoCard id="signature-pad-demo" title="Canhoto Digital de Entrega e Montagem">
+          <DemoCard
+            id="signature-pad-demo"
+            title="Canhoto Digital de Entrega e Montagem"
+            code={`import SignaturePad from "@/components/SignaturePad";
+
+<SignaturePad
+  label="Assinatura do Responsável"
+  height={160}
+  onSave={(dataUrl) => saveSignature(dataUrl)}
+/>`}
+          >
             <SignaturePadShowcaseDemo />
           </DemoCard>
         </section>
@@ -2314,7 +2700,20 @@ const [accent, setAccent] = useState("#4f46e5");
             description="Edição in-loco com um clique (ou duplo clique) para títulos, preços, observações e seletores de status, com suporte a salvamento assíncrono, spinner e confirmação por Enter / cancelamento por Esc."
           />
 
-          <DemoCard id="inline-edit-demo" title="Clique em qualquer valor abaixo para editar in-loco">
+          <DemoCard
+            id="inline-edit-demo"
+            title="Clique em qualquer valor abaixo para editar in-loco"
+            code={`import { useState } from "react";
+import InlineEdit from "@/components/InlineEdit";
+
+const [title, setTitle] = useState("Plano Enterprise — 50 licenças");
+
+<InlineEdit
+  value={title}
+  onSave={async (next) => setTitle(next)}
+  placeholder="Digite o título..."
+/>`}
+          >
             <InlineEditShowcaseDemo />
           </DemoCard>
         </section>
@@ -2330,6 +2729,16 @@ const [accent, setAccent] = useState("#4f46e5");
           <DemoCard
             id="field-set-demo"
             title="Agrupamento Semântico de Configuração de Ambiente"
+            code={`import { FieldSet, FieldLegend, FieldGroup } from "@/components/FieldSet";
+import TextField from "@/components/TextField";
+
+<FieldSet>
+  <FieldLegend>Configuração do Ambiente de Deploy</FieldLegend>
+  <FieldGroup columns={2}>
+    <TextField label="Região Primária" defaultValue="sa-east-1" />
+    <TextField label="Contato de Alerta" defaultValue="sre@acmecloud.io" />
+  </FieldGroup>
+</FieldSet>`}
           >
             <FieldSet>
               <FieldLegend>

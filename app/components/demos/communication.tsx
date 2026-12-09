@@ -347,7 +347,16 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
 
             {/* Row 1: Bubbles + Status */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <DemoCard id="chat-bubbles" title="Bolhas de texto">
+              <DemoCard
+                id="chat-bubbles"
+                title="Bolhas de texto"
+                code={`import ChatMessage from "@/components/ChatMessage";
+
+<div className="space-y-2">
+  <ChatMessage senderName="Ana Souza" content="Olá! Tudo certo com o deploy?" timestamp="09:41" showAvatar />
+  <ChatMessage mine content="Tudo certo, pipeline verde em produção!" timestamp="09:42" status="read" showAvatar={false} />
+</div>`}
+              >
                 <div className="space-y-2">
                   {CHAT_MESSAGES_ANA.map((msg, i) => (
                     <ChatMessage key={i} {...msg} />
@@ -355,7 +364,19 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                 </div>
               </DemoCard>
 
-              <DemoCard id="chat-status" title="Status de entrega (mine)">
+              <DemoCard
+                id="chat-status"
+                title="Status de entrega (mine)"
+                code={`import ChatMessage from "@/components/ChatMessage";
+
+<div className="space-y-2">
+  <ChatMessage content="Enviando…" mine timestamp="10:00" status="sending" showAvatar={false} />
+  <ChatMessage content="Enviado" mine timestamp="10:00" status="sent" showAvatar={false} />
+  <ChatMessage content="Entregue" mine timestamp="10:01" status="delivered" showAvatar={false} />
+  <ChatMessage content="Lido" mine timestamp="10:01" status="read" showAvatar={false} />
+  <ChatMessage content="Falha no envio" mine timestamp="10:02" status="failed" showAvatar={false} />
+</div>`}
+              >
                 <div className="space-y-2">
                   <ChatMessage content="Enviando…" mine timestamp="10:00" status="sending" showAvatar={false} />
                   <ChatMessage content="Enviado" mine timestamp="10:00" status="sent" showAvatar={false} />
@@ -368,7 +389,23 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
 
             {/* Row 2: Types + Reply */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <DemoCard id="chat-types" title="Tipos de mensagem">
+            <DemoCard
+              id="chat-types"
+              title="Tipos de mensagem"
+              code={`import ChatMessage from "@/components/ChatMessage";
+
+<div className="space-y-2">
+  <ChatMessage
+    type="attachment"
+    senderName="Bruno Lima"
+    attachment={{ name: "relatorio-q4.pdf", size: "3.8 MB" }}
+    content="Segue o relatório para revisão."
+    timestamp="14:10"
+    showAvatar
+  />
+  <ChatMessage type="system" content="Bruno Lima adicionou Carla ao canal" />
+</div>`}
+            >
               <div className="space-y-3">
                 <p className="text-xs font-medium text-muted-foreground uppercase">Arquivo anexado</p>
                 <ChatMessage
@@ -425,7 +462,24 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
               </div>
             </DemoCard>
 
-            <DemoCard id="chat-reply-reactions" title="Reply e reações">
+            <DemoCard
+              id="chat-reply-reactions"
+              title="Reply e reações"
+              code={`import ChatMessage from "@/components/ChatMessage";
+
+<ChatMessage
+  mine
+  replyTo={{ senderName: "Ana Souza", content: "Reunião confirmada para segunda às 10h." }}
+  content="Perfeito, já bloqueei na agenda!"
+  timestamp="08:32"
+  status="read"
+  showAvatar={false}
+  reactions={[
+    { emoji: "👍", count: 2, reacted: true },
+    { emoji: "🎉", count: 1, reacted: false },
+  ]}
+/>`}
+            >
               <div className="space-y-2">
                 <ChatMessage
                   senderName="Ana Souza"
@@ -459,7 +513,16 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
 
             {/* Row 3: Typing + Composers */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <DemoCard id="chat-typing" title="Indicador de digitação">
+              <DemoCard
+                id="chat-typing"
+                title="Indicador de digitação"
+                code={`import ChatMessage from "@/components/ChatMessage";
+
+<div className="space-y-2">
+  <ChatMessage content="Tudo bem?" mine timestamp="11:00" status="read" showAvatar={false} />
+  <ChatMessage senderName="Bruno Lima" type="typing" showAvatar />
+</div>`}
+              >
                 <div className="space-y-2">
                   <ChatMessage content="Tudo bem?" mine timestamp="11:00" status="read" showAvatar={false} />
                   <ChatMessage senderName="Bruno Lima" type="typing" showAvatar={true} />
@@ -489,7 +552,18 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                 </div>
               </DemoCard>
 
-              <DemoCard id="chat-composer-minimal" title="Composer — minimal">
+              <DemoCard
+                id="chat-composer-minimal"
+                title="Composer — minimal"
+                code={`import ChatComposer from "@/components/ChatComposer";
+
+<ChatComposer
+  variant="minimal"
+  placeholder="Mensagem rápida…"
+  onSend={(text) => console.log(text)}
+  onVoice={() => console.log("Gravar áudio")}
+/>`}
+              >
                 <div className="rounded-[var(--radius-card)] border border-border overflow-hidden">
                   <ChatComposer
                     variant="minimal"
@@ -503,7 +577,22 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
 
             {/* Row 4: Reply composer + Conversation list */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <DemoCard id="chat-composer-reply" title="Composer com reply">
+              <DemoCard
+                id="chat-composer-reply"
+                title="Composer com reply"
+                code={`import ChatComposer from "@/components/ChatComposer";
+
+<ChatComposer
+  onSend={(text) => console.log(text)}
+  onAttach={() => {}}
+  onEmoji={() => {}}
+  replyTo={{
+    senderName: "Ana Souza",
+    content: "Reunião confirmada para segunda às 10h.",
+    onCancel: () => {},
+  }}
+/>`}
+              >
                 <div className="rounded-[var(--radius-card)] border border-border overflow-hidden">
                   <ChatComposer
                     onSend={() => {}}
@@ -934,7 +1023,13 @@ const [items, setItems] = useState<NotificationItem[]>([
                 </div>
               </DemoCard>
 
-              <DemoCard id="notification-bell-empty" title="Estado vazio">
+              <DemoCard
+                id="notification-bell-empty"
+                title="Estado vazio"
+                code={`import NotificationBell from "@/components/NotificationBell";
+
+<NotificationBell notifications={[]} />`}
+              >
                 <div className="flex items-center gap-4">
                   <NotificationBell notifications={[]} />
                   <span className="text-sm text-muted-foreground">← sem notificações</span>
@@ -1033,7 +1128,27 @@ const [enabled, setEnabled] = useState(true);
               </div>
             </DemoCard>
 
-            <DemoCard id="switch-label" title="Switch — label, descrição e estados">
+            <DemoCard
+              id="switch-label"
+              title="Switch — label, descrição e estados"
+              code={`import Switch from "@/components/Switch";
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+  <Switch
+    label="Notificações"
+    inlineLabel="Ativar notificações"
+    description="Receba alertas por e-mail e push"
+    defaultChecked
+  />
+  <Switch
+    label="Modo manutenção"
+    inlineLabel="Sistema em manutenção"
+    description="Bloqueia acesso de usuários finais"
+    color="rose"
+  />
+  <Switch inlineLabel="Desabilitado (on)" defaultChecked disabled />
+</div>`}
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <Switch
                   label="Notificações"
@@ -1072,7 +1187,17 @@ const [enabled, setEnabled] = useState(true);
               </div>
             </DemoCard>
 
-            <DemoCard id="switch-label-left" title="Switch — label à esquerda (inverso)">
+            <DemoCard
+              id="switch-label-left"
+              title="Switch — label à esquerda (inverso)"
+              code={`import Switch from "@/components/Switch";
+
+<div className="flex flex-col gap-4 max-w-xs">
+  <Switch inlineLabel="Tema escuro" labelLeft defaultChecked />
+  <Switch inlineLabel="Sons do sistema" labelLeft color="emerald" />
+  <Switch inlineLabel="Sincronização" labelLeft defaultChecked color="sky" />
+</div>`}
+            >
               <div className="flex flex-col gap-4 max-w-xs">
                 <Switch inlineLabel="Tema escuro"       labelLeft defaultChecked />
                 <Switch inlineLabel="Sons do sistema"   labelLeft color="emerald" />
@@ -1080,7 +1205,24 @@ const [enabled, setEnabled] = useState(true);
               </div>
             </DemoCard>
 
-            <DemoCard id="context-menu-basic" title="Context Menu — clique direito">
+            <DemoCard
+              id="context-menu-basic"
+              title="Context Menu — clique direito"
+              code={`import ContextMenu from "@/components/ContextMenu";
+
+<ContextMenu
+  items={[
+    { label: "Ver detalhes", shortcut: "Enter" },
+    { label: "Editar", shortcut: "⌘E", onClick: () => {} },
+    { divider: true, label: "Mover para", children: [{ label: "Rascunhos" }, { label: "Arquivo" }] },
+    { divider: true, label: "Excluir", danger: true, shortcut: "⌫", onClick: () => {} },
+  ]}
+>
+  <div className="flex h-24 w-48 cursor-context-menu items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
+    Clique com o botão direito
+  </div>
+</ContextMenu>`}
+            >
               <div className="flex flex-wrap gap-4">
                 <ContextMenu
                   items={[
@@ -1115,7 +1257,25 @@ const [enabled, setEnabled] = useState(true);
               </div>
             </DemoCard>
 
-            <DemoCard id="context-menu-rich" title="Context Menu — com ícones e submenus">
+            <DemoCard
+              id="context-menu-rich"
+              title="Context Menu — com ícones e submenus"
+              code={`import ContextMenu from "@/components/ContextMenu";
+
+<ContextMenu
+  items={[
+    { label: "Novo arquivo", shortcut: "⌘N", description: "Cria um arquivo em branco" },
+    { label: "Novo a partir de template", children: [{ label: "Documento" }, { label: "Planilha" }] },
+    { divider: true, label: "Compartilhar", shortcut: "⌘⇧S" },
+    { label: "Renomear", shortcut: "F2" },
+    { divider: true, label: "Mover para lixeira", danger: true, shortcut: "⌫" },
+  ]}
+>
+  <div className="rounded-lg border border-border bg-surface p-4 text-sm">
+    Relatório Q4.pdf — clique com o botão direito
+  </div>
+</ContextMenu>`}
+            >
               <ContextMenu
                 items={[
                   { label: "Novo arquivo",   icon: undefined, shortcut: "⌘N",  description: "Cria um arquivo em branco" },

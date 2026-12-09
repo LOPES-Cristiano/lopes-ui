@@ -48,7 +48,17 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             />
           </DemoCard>
 
-          <DemoCard id="codeblock-terminal" title="Terminal">
+          <DemoCard
+            id="codeblock-terminal"
+            title="Terminal"
+            code={`import CodeBlock from "@/components/CodeBlock";
+
+<CodeBlock
+  filename="terminal"
+  language="bash"
+  code="npm install shiki lucide-react tailwind-merge clsx"
+/>`}
+          >
             <CodeBlock
               filename="terminal"
               language="bash"
@@ -56,7 +66,21 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             />
           </DemoCard>
 
-          <DemoCard id="codeblock-linenumbers" title="Números de linha">
+          <DemoCard
+            id="codeblock-linenumbers"
+            title="Números de linha"
+            code={`import CodeBlock from "@/components/CodeBlock";
+
+<CodeBlock
+  filename="useAsyncButton.ts"
+  language="ts"
+  lineNumbers
+  code={\`export function useAsyncButton(fn: () => Promise<void>) {
+  const [loading, setLoading] = useState(false);
+  return { loading, trigger: async () => { setLoading(true); await fn(); setLoading(false); } };
+}\`}
+/>`}
+          >
             <CodeBlock
               filename="useAsyncButton.ts"
               language="ts"
@@ -65,7 +89,18 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             />
           </DemoCard>
 
-          <DemoCard id="codeblock-showmore" title="Recolher (maxLines)">
+          <DemoCard
+            id="codeblock-showmore"
+            title="Recolher (maxLines)"
+            code={`import CodeBlock from "@/components/CodeBlock";
+
+<CodeBlock
+  filename="globals.css"
+  language="css"
+  maxLines={6}
+  code={cssSource}
+/>`}
+          >
             <CodeBlock
               filename="globals.css"
               language="css"
@@ -299,7 +334,21 @@ const [step, setStep] = useState(0);
             </div>
           </DemoCard>
 
-          <DemoCard id="text-rotate-manual" title="Controle Manual via Ref">
+          <DemoCard
+            id="text-rotate-manual"
+            title="Controle Manual via Ref"
+            code={`import { useRef } from "react";
+import TextRotate, { type TextRotateRef } from "@/components/TextRotate";
+import Button from "@/components/Button";
+
+const rotateRef = useRef<TextRotateRef>(null);
+
+<div className="flex items-center gap-3">
+  <Button size="sm" variant="outline" onClick={() => rotateRef.current?.prev()}>Anterior</Button>
+  <TextRotate ref={rotateRef} auto={false} items={["Deploy", "Monitor", "Scale"]} />
+  <Button size="sm" variant="outline" onClick={() => rotateRef.current?.next()}>Próximo</Button>
+</div>`}
+          >
             <TextRotateManualDemo />
           </DemoCard>
         </section>
@@ -379,7 +428,23 @@ const services = ["API Gateway", "APM Tracing", "PostgreSQL HA", "Object Storage
           title="LeaderboardPodium"
           description="Pódio Top-3 com pedestais responsivos (2º | 1º | 3º no mobile e cards no desktop), barras de progresso animadas no compositor e callback de inspeção."
         />
-        <DemoCard id="leaderboard-podium-demo" title="Ranking de Vendedores — Praças RO & AM">
+        <DemoCard
+          id="leaderboard-podium-demo"
+          title="Ranking de Vendedores — Praças RO & AM"
+          code={`import LeaderboardPodium from "@/components/LeaderboardPodium";
+
+<LeaderboardPodium
+  variant="pedestal"
+  title="Top 3 Executivos de Contas"
+  subtitle="Trimestre atual · Enterprise Sales"
+  items={[
+    { id: 1, rank: 1, name: "Camila Souza", subtitle: "São Paulo / SP", value: 6420.5, valueLabel: "MRR", progressPct: 118.4, badgeTone: "emerald" },
+    { id: 2, rank: 2, name: "Rafael Nascimento", subtitle: "Curitiba / PR", value: 5310.0, valueLabel: "MRR", progressPct: 106.2, badgeTone: "emerald" },
+    { id: 3, rank: 3, name: "Juliana Mendes", subtitle: "Campinas / SP", value: 4490.8, valueLabel: "MRR", progressPct: 98.7, badgeTone: "amber" },
+  ]}
+  onItemClick={(item) => console.log(item.name)}
+/>`}
+        >
           <LeaderboardPodiumShowcaseDemo />
         </DemoCard>
       </section>

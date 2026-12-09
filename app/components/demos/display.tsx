@@ -735,7 +735,19 @@ import Button from "@/components/Button";
               description="O Badge também é o indicador de status: use dot sozinho para um ponto compacto e pulse para animar (ping, bounce ou pulse). Substitui o antigo PingIndicator."
             />
 
-            <DemoCard id="ping-indicator-statuses" title="Ponto sozinho, por tom">
+            <DemoCard
+              id="ping-indicator-statuses"
+              title="Ponto sozinho, por tom"
+              code={`import Badge from "@/components/Badge";
+
+<div className="flex flex-wrap items-center gap-6">
+  <Badge dot pulse tone="success" aria-label="Online" />
+  <Badge dot tone="neutral" aria-label="Offline" />
+  <Badge dot pulse tone="warning" aria-label="Degradado" />
+  <Badge dot pulse tone="info" aria-label="Em manutenção" />
+  <Badge dot pulse tone="danger" aria-label="Crítico" />
+</div>`}
+            >
               <div className="flex flex-wrap items-center gap-6">
                 <Badge dot pulse tone="success" aria-label="Online" />
                 <Badge dot tone="neutral" aria-label="Offline" />
@@ -745,7 +757,19 @@ import Button from "@/components/Button";
               </div>
             </DemoCard>
 
-            <DemoCard id="ping-indicator-sizes" title="Tamanhos">
+            <DemoCard
+              id="ping-indicator-sizes"
+              title="Tamanhos"
+              code={`import Badge from "@/components/Badge";
+
+<div className="flex flex-wrap items-center gap-6">
+  {(["xs", "sm", "md", "lg"] as const).map((sz) => (
+    <span key={sz} className="inline-flex items-center gap-2 text-sm">
+      <Badge dot pulse tone="success" size={sz} aria-label={\`Online \${sz}\`} /> {sz}
+    </span>
+  ))}
+</div>`}
+            >
               <div className="flex flex-wrap items-center gap-6">
                 {(["xs", "sm", "md", "lg"] as const).map((sz) => (
                   <span key={sz} className="inline-flex items-center gap-2 text-sm text-muted-foreground">
@@ -755,7 +779,18 @@ import Button from "@/components/Button";
               </div>
             </DemoCard>
 
-            <DemoCard id="ping-indicator-no-anim" title="Animações e com rótulo">
+            <DemoCard
+              id="ping-indicator-no-anim"
+              title="Animações e com rótulo"
+              code={`import Badge from "@/components/Badge";
+
+<div className="flex flex-wrap items-center gap-6">
+  <Badge dot pulse="ping" tone="success">ping</Badge>
+  <Badge dot pulse="bounce" tone="warning">bounce</Badge>
+  <Badge dot pulse="pulse" tone="info">pulse</Badge>
+  <Badge dot tone="neutral">sem animação</Badge>
+</div>`}
+            >
               <div className="flex flex-wrap items-center gap-6">
                 <Badge dot pulse="ping" tone="success">ping</Badge>
                 <Badge dot pulse="bounce" tone="warning">bounce</Badge>
@@ -839,7 +874,17 @@ import Button from "@/components/Button";
               </div>
             </DemoCard>
 
-            <DemoCard id="service-status-uptime" title="UptimeBar standalone">
+            <DemoCard
+              id="service-status-uptime"
+              title="UptimeBar standalone"
+              code={`import { UptimeBar } from "@/components/ServiceStatus";
+
+<div className="space-y-3">
+  <UptimeBar history={historyOk} />
+  <UptimeBar history={historyDegraded} />
+  <UptimeBar history={historyOutage} />
+</div>`}
+            >
               <div className="p-6 space-y-3">
                 <p className="text-xs text-muted-foreground mb-4 font-medium">90 dias — passe o mouse sobre os slots para ver detalhes</p>
                 <UptimeBar history={DEMO_HISTORY_OK} />
@@ -945,7 +990,25 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               </div>
             </DemoCard>
 
-            <DemoCard id="stat-card-segments-ring" title="Variantes Analíticas — StatsSegmentsCard & StatsRingCard">
+            <DemoCard
+              id="stat-card-segments-ring"
+              title="Variantes Analíticas — StatsSegmentsCard & StatsRingCard"
+              code={`import { StatsSegmentsCard, StatsRingCard } from "@/components/StatCard";
+
+<div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+  <StatsSegmentsCard
+    title="Receita por Plano"
+    totalValue="R$ 1.842.500"
+    trend={{ value: 14.8, label: "vs. mês anterior" }}
+    segments={[
+      { label: "Enterprise", value: "R$ 921.250", share: 50, color: "indigo" },
+      { label: "Growth", value: "R$ 552.750", share: 30, color: "emerald" },
+      { label: "Starter", value: "R$ 368.500", share: 20, color: "amber" },
+    ]}
+  />
+  <StatsRingCard title="Uso de Cota Mensal" value="78%" progress={78} color="indigo" />
+</div>`}
+            >
               <div className="p-4 sm:p-6 grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
                 <StatsSegmentsCard
                   title="Mix de Vendas por Departamento"
@@ -977,7 +1040,18 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               </div>
             </DemoCard>
 
-            <DemoCard id="stat-card-colors" title="Paletas de Cor & Skeleton">
+            <DemoCard
+              id="stat-card-colors"
+              title="Paletas de Cor & Skeleton"
+              code={`import StatCard from "@/components/StatCard";
+
+<div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+  {(["default", "indigo", "emerald", "amber"] as const).map((color) => (
+    <StatCard key={color} title={color} value="9.876" color={color} trend={{ value: 5 }} />
+  ))}
+  <StatCard title="Carregando..." value="—" loading />
+</div>`}
+            >
               <div className="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {(["default","indigo","blue","emerald","amber","red","violet","teal"] as const).map((c) => (
                   <StatCard key={c} title={c} value="9.876" color={c} trend={{ value: 5 }} spark={DEMO_SPARK_UP} />
@@ -1087,7 +1161,19 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Badge semântico para status de registros, pedidos de entrega e situações operacionais, com ponto indicador (dot), efeito pulse e aparência sólida. Substitui o antigo StatusBadge."
             />
 
-            <DemoCard id="status-badge-tones" title="Tons semânticos & tamanhos">
+            <DemoCard
+              id="status-badge-tones"
+              title="Tons semânticos & tamanhos"
+              code={`import Badge from "@/components/Badge";
+
+<div className="flex flex-wrap items-center gap-3">
+  <Badge dot tone="success" label="Operacional" />
+  <Badge dot tone="info" label="Sincronizando" pulse />
+  <Badge dot tone="warning" label="Aguardando Revisão" />
+  <Badge dot tone="danger" label="Falha Crítica" />
+  <Badge dot tone="primary" label="Em Processamento" />
+</div>`}
+            >
               <div className="p-6 space-y-4">
                 <div className="flex flex-wrap items-center gap-3">
                   <Badge dot tone="success" label="Operacional" />
@@ -1128,7 +1214,26 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Conjunto de primitivos padronizados (DetailHeader, DetailGrid, DetailPanel, InfoField, MetricField e DetailTabs) para telas e modais de visualização de registros."
             />
 
-            <DemoCard id="detail-layout-demo" title="Ficha do Serviço — Lopes UI Cloud">
+            <DemoCard
+              id="detail-layout-demo"
+              title="Ficha do Serviço — Lopes UI Cloud"
+              code={`import { DetailHeader, DetailPanel } from "@/components/DetailLayout";
+import Avatar from "@/components/Avatar";
+import Badge from "@/components/Badge";
+import { TrendingUp } from "lucide-react";
+
+<div className="space-y-6">
+  <DetailHeader
+    titleLabel="Catálogo de Serviços · SRV #API-6901"
+    titleValue="Gateway de Autenticação & RBAC Multi-Tenant v2"
+    avatar={<Avatar initials="SI" size="lg" />}
+    badge={<Badge dot tone="success" label="Ativo" />}
+  />
+  <DetailPanel title="Indicadores de Uso" icon={TrendingUp}>
+    {/* Métricas e detalhes do serviço */}
+  </DetailPanel>
+</div>`}
+            >
               <div className="p-6 space-y-6 bg-surface rounded-[var(--radius-card)]">
                 <DetailHeader
                   titleLabel="Catálogo de Serviços · SRV #API-6901"
@@ -1166,7 +1271,16 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Seletor de emojis categorizado com busca em português, reações rápidas e histórico de uso recente."
             />
 
-            <DemoCard id=" emoji-picker-demo" title="Seletor interativo">
+            <DemoCard
+              id=" emoji-picker-demo"
+              title="Seletor interativo"
+              code={`import EmojiPicker from "@/components/EmojiPicker";
+
+<EmojiPicker
+  autoFocus={false}
+  onSelectEmoji={(emoji) => console.log("Selecionado:", emoji)}
+/>`}
+            >
               <div className="p-6 flex justify-center">
                 <EmojiPicker
                   autoFocus={false}
@@ -1307,7 +1421,26 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Primitivos de linha de lista (ItemGroup, Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions) para listagens de recursos, integrações e configurações."
             />
 
-            <DemoCard id="item-list-demo" title="Módulos e Integrações Ativas">
+            <DemoCard
+              id="item-list-demo"
+              title="Módulos e Integrações Ativas"
+              code={`import { ItemGroup, Item, ItemMedia, ItemContent, ItemTitle, ItemDescription } from "@/components/Item";
+import Badge from "@/components/Badge";
+import { Package } from "lucide-react";
+
+<ItemGroup className="rounded-lg border border-border divide-y divide-border">
+  <Item interactive>
+    <ItemMedia variant="icon"><Package size={18} /></ItemMedia>
+    <ItemContent>
+      <ItemTitle>
+        <span>Autenticação OAuth 2.0 & SSO</span>
+        <Badge variant="success" size="sm" label="Ativo" />
+      </ItemTitle>
+      <ItemDescription>Integração SAML 2.0 e OIDC para equipes corporativas.</ItemDescription>
+    </ItemContent>
+  </Item>
+</ItemGroup>`}
+            >
               <ItemGroup className="rounded-[var(--radius-card)] border border-border bg-surface divide-y divide-border">
                 <Item interactive>
                   <ItemMedia variant="icon"><Package size={18} /></ItemMedia>
@@ -1517,7 +1650,20 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Galeria interativa que alterna slides conforme o movimento horizontal do cursor (HoverGallery) e cartão com perspectiva 3D e reflexo de luz (Hover3DCard)."
             />
 
-            <DemoCard id="hover-gallery-demo" title="Mova o mouse horizontalmente sobre a galeria e teste a inclinação 3D">
+            <DemoCard
+              id="hover-gallery-demo"
+              title="Mova o mouse horizontalmente sobre a galeria e teste a inclinação 3D"
+              code={`import HoverGallery from "@/components/HoverGallery";
+
+<HoverGallery
+  aspectClassName="aspect-video"
+  images={[
+    { src: "/slides/dashboard.png", alt: "Visão geral" },
+    { src: "/slides/analytics.png", alt: "Analytics" },
+    { src: "/slides/settings.png", alt: "Configurações" },
+  ]}
+/>`}
+            >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 <div className="flex flex-col gap-2.5">
                   <p className="text-xs font-medium text-muted-foreground">HoverGallery (4 painéis ao mover o cursor)</p>
@@ -1575,7 +1721,16 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Posicionamento de badges nos 9 cantos (Indicator), empilhamento 3D de notificações/cartões (Stack), máscaras geométricas (Mask) e proporção fixa (AspectRatio)."
             />
 
-            <DemoCard id="indicator-stack-mask-demo" title="Exemplos Combinados">
+            <DemoCard
+              id="indicator-stack-mask-demo"
+              title="Exemplos Combinados"
+              code={`import Indicator from "@/components/Indicator";
+import Avatar from "@/components/Avatar";
+
+<Indicator label="3" tone="danger" pulse position="top-right">
+  <Avatar initials="AL" size="lg" />
+</Indicator>`}
+            >
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                 <div className="relative flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5 transition-[box-shadow,border-color,background-color] duration-250 hover:z-10 hover:border-border-strong hover:bg-surface hover:shadow-[var(--shadow-floating)]">
                   <p className="text-xs font-semibold text-foreground">Indicator (Badge de Canto + Ping)</p>
@@ -1633,7 +1788,18 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Molduras de navegador web, smartphone e terminal CLI para pré-visualização de portais, aplicações e diagnósticos."
             />
 
-            <DemoCard id="mockups-demo" title="BrowserMockup & CodeMockup">
+            <DemoCard
+              id="mockups-demo"
+              title="BrowserMockup & CodeMockup"
+              code={`import { BrowserMockup, CodeMockup } from "@/components/Mockups";
+
+<div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <BrowserMockup url="https://app.acmecloud.io/dashboard">
+    <p className="text-sm font-medium">Painel de Métricas em Tempo Real</p>
+  </BrowserMockup>
+  <CodeMockup lines={["$ npx lopes-ui init", "✓ Componentes instalados com sucesso"]} />
+</div>`}
+            >
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
                 <BrowserMockup url="https://app.lopes-ui.dev/dashboard">
                   <div className="space-y-2.5">
@@ -1743,7 +1909,23 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Cartão de ações rápidas em grade colorida (ActionsGrid) e painel estruturado de preferências com interruptores acessíveis (SwitchesCard)."
             />
 
-            <DemoCard id="action-grid-demo" title="Atalhos Operacionais da Loja & Preferências de Logística">
+            <DemoCard
+              id="action-grid-demo"
+              title="Atalhos Operacionais da Loja & Preferências de Logística"
+              code={`import ActionGridCard from "@/components/ActionGridCard";
+import { Layers, ShieldCheck, Activity } from "lucide-react";
+
+<ActionGridCard
+  title="Central Operacional"
+  subtitle="Acesso rápido às rotinas da plataforma"
+  columns={3}
+  items={[
+    { id: "catalog", label: "Serviços", icon: Layers, color: "indigo", onClick: () => {} },
+    { id: "security", label: "Auditoria", icon: ShieldCheck, color: "emerald", onClick: () => {} },
+    { id: "metrics", label: "Telemetria", icon: Activity, color: "amber", onClick: () => {} },
+  ]}
+/>`}
+            >
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                 <ActionGridCard
                   title="Central Operacional — Produtos & Serviços"
@@ -1797,7 +1979,24 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Blocos editoriais semânticos recolhíveis (Alert com collapsible e variant tip), truncamento suave de altura com gradiente (Mantine Spoiler) e realce de texto insensível a acentos para português brasileiro (HighlightText)."
             />
 
-            <DemoCard id="callout-spoiler-demo" title="Callouts Semânticos, Spoiler de Ficha Técnica & Busca sem Acentos">
+            <DemoCard
+              id="callout-spoiler-demo"
+              title="Callouts Semânticos, Spoiler de Ficha Técnica & Busca sem Acentos"
+              code={`import Callout from "@/components/Callout";
+import Spoiler from "@/components/Spoiler";
+import Highlight from "@/components/Highlight";
+
+<div className="space-y-4">
+  <Callout variant="info" title="Janela de Manutenção">
+    Atualização programada para domingo às 02h UTC sem downtime esperado.
+  </Callout>
+  <Spoiler maxHeight={72} showLabel="Ver detalhes" hideLabel="Recolher">
+    <Highlight highlight="API Gateway">
+      O API Gateway gerencia autenticação JWT, rate limiting e roteamento multi-região.
+    </Highlight>
+  </Spoiler>
+</div>`}
+            >
               <CalloutSpoilerHighlightDemo />
             </DemoCard>
           </section>
@@ -1810,7 +2009,23 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Visualizador modal e inline de imagens e PDFs com zoom de 25% a 400% (roda do mouse ou duplo clique), arraste panorâmico (pan 2D), rotação 90°, espelhamento, filmstrip de miniaturas e atalhos de teclado."
             />
 
-            <DemoCard id="image-lightbox-demo" title="Galeria de Ambientes — Clique em uma foto para abrir o Lightbox">
+            <DemoCard
+              id="image-lightbox-demo"
+              title="Galeria de Ambientes — Clique em uma foto para abrir o Lightbox"
+              code={`import { useState } from "react";
+import ImageLightbox from "@/components/ImageLightbox";
+
+const [open, setOpen] = useState(false);
+
+<ImageLightbox
+  open={open}
+  onClose={() => setOpen(false)}
+  images={[
+    { src: "/screens/dashboard.png", alt: "Dashboard executivo" },
+    { src: "/screens/reports.png", alt: "Relatórios analíticos" },
+  ]}
+/>`}
+            >
               <ImageLightboxShowcaseDemo />
             </DemoCard>
           </section>
@@ -1847,7 +2062,18 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Container com estampa diagonal em malha alternada (2×2 brick grid), adaptação automática de contraste Light/Dark e proteção MutationObserver que restaura a marca d'água caso removida via DevTools."
             />
 
-            <DemoCard id="watermark-demo" title="Termo de Entrega & Garantia Protegido por Marca d'Água">
+            <DemoCard
+              id="watermark-demo"
+              title="Termo de Entrega & Garantia Protegido por Marca d'Água"
+              code={`import Watermark from "@/components/Watermark";
+
+<Watermark content={["CONFIDENCIAL", "Acme Cloud Corp"]} opacity={0.14}>
+  <div className="rounded-lg border border-border p-6">
+    <h4 className="font-semibold">Relatório Executivo Q4</h4>
+    <p className="text-sm text-muted-foreground">Documento protegido contra redistribuição.</p>
+  </div>
+</Watermark>`}
+            >
               <WatermarkShowcaseDemo />
             </DemoCard>
           </section>
@@ -1888,7 +2114,20 @@ const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }))
               description="Grade multi-colunas balanceada dinamicamente por altura (shortest-column waterfall), ideal para vitrines de ambientes, cartões de tamanhos variados e galerias editoriais."
             />
 
-            <DemoCard id="masonry-demo" title="Vitrine de Ambientes em Cascata Multi-Colunas">
+            <DemoCard
+              id="masonry-demo"
+              title="Vitrine de Ambientes em Cascata Multi-Colunas"
+              code={`import Masonry from "@/components/Masonry";
+
+<Masonry columns={{ default: 1, sm: 2, lg: 3 }} gap={16}>
+  {cards.map((card) => (
+    <div key={card.id} className="rounded-lg border border-border bg-surface p-4">
+      <h4 className="font-semibold text-sm">{card.title}</h4>
+      <p className="text-xs text-muted-foreground mt-1">{card.summary}</p>
+    </div>
+  ))}
+</Masonry>`}
+            >
               <MasonryAndRibbonShowcaseDemo />
             </DemoCard>
           </section>

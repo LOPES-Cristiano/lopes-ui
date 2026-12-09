@@ -949,6 +949,12 @@ const events: ActivityEvent[] = [
           <DemoCard
             id="activity-feed-max-height"
             title="Com altura máxima (scroll)"
+            code={`import ActivityFeed from "@/components/ActivityFeed";
+
+<ActivityFeed
+  events={activityEvents}
+  maxHeight="260px"
+/>`}
           >
             <div className="p-6">
               <ActivityFeed events={DEMO_ACTIVITY} maxHeight="260px" />
@@ -958,6 +964,12 @@ const events: ActivityEvent[] = [
           <DemoCard
             id="activity-feed-load-more"
             title="Com botão Carregar mais"
+            code={`import ActivityFeed from "@/components/ActivityFeed";
+
+<ActivityFeed
+  events={activityEvents.slice(0, 3)}
+  onLoadMore={() => fetchNextPage()}
+/>`}
           >
             <div className="p-6">
               <ActivityFeed
@@ -967,7 +979,13 @@ const events: ActivityEvent[] = [
             </div>
           </DemoCard>
 
-          <DemoCard id="activity-feed-skeleton" title="Estado de carregamento">
+          <DemoCard
+            id="activity-feed-skeleton"
+            title="Estado de carregamento"
+            code={`import ActivityFeed from "@/components/ActivityFeed";
+
+<ActivityFeed events={[]} loading />`}
+          >
             <div className="p-6">
               <ActivityFeed events={[]} loading />
             </div>
@@ -1048,6 +1066,14 @@ const [chips, setChips] = useState<FilterChip[]>([
           <DemoCard
             id="filter-bar-readonly"
             title="Somente leitura (sem remoção)"
+            code={`import FilterBar from "@/components/FilterBar";
+
+<FilterBar
+  filters={[
+    { id: "status", label: "Status", value: "Ativo" },
+    { id: "region", label: "Região", value: "sa-east-1" },
+  ]}
+/>`}
           >
             <FilterBar filters={INITIAL_FILTERS} />
           </DemoCard>
@@ -1119,13 +1145,25 @@ const items: InboxItem[] = [
             <InboxListDemo />
           </DemoCard>
 
-          <DemoCard id="inbox-list-skeleton" title="Skeleton">
+          <DemoCard
+            id="inbox-list-skeleton"
+            title="Skeleton"
+            code={`import InboxList from "@/components/InboxList";
+
+<InboxList items={[]} loading skeletonCount={5} />`}
+          >
             <div className="rounded-[var(--radius-card)] border border-border overflow-hidden max-w-xl">
               <InboxList items={[]} loading skeletonCount={5} />
             </div>
           </DemoCard>
 
-          <DemoCard id="inbox-list-empty" title="Estado vazio">
+          <DemoCard
+            id="inbox-list-empty"
+            title="Estado vazio"
+            code={`import InboxList from "@/components/InboxList";
+
+<InboxList items={[]} />`}
+          >
             <div className="rounded-[var(--radius-card)] border border-border overflow-hidden max-w-xl">
               <InboxList items={[]} />
             </div>
@@ -2018,6 +2056,22 @@ const [selected, setSelected] = useState<string[]>(["read:metrics"]);
           <DemoCard
             id="chart-3d-cylinders-composed"
             title="Colunas 3D Cilíndricas & Gráfico Composto (Barras + Linha de Meta)"
+            code={`import Chart from "@/components/Chart";
+
+<Chart
+  type="bar"
+  variant="3d"
+  barShape="cylinder"
+  allowVariantToggle
+  showValues
+  title="Deploys por Região"
+  height={250}
+  data={[
+    { label: "São Paulo", deploys: 480, color: "indigo" },
+    { label: "Curitiba", deploys: 620, color: "emerald" },
+    { label: "Campinas", deploys: 390, color: "sky" },
+  ]}
+/>`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Chart
@@ -2065,6 +2119,20 @@ const [selected, setSelected] = useState<string[]>(["read:metrics"]);
           <DemoCard
             id="chart-donut"
             title="Rosca (Donut 3D Isométrico) & Pizza (Pie) com Explode Interativo"
+            code={`import Chart from "@/components/Chart";
+
+<Chart
+  type="donut"
+  variant="3d"
+  allowVariantToggle
+  title="Participação por Serviço"
+  height={220}
+  data={[
+    { label: "API Gateway", value: 420, color: "indigo" },
+    { label: "PostgreSQL HA", value: 315, color: "emerald" },
+    { label: "Observability", value: 225, color: "amber" },
+  ]}
+/>`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Chart
@@ -2105,6 +2173,19 @@ const [selected, setSelected] = useState<string[]>(["read:metrics"]);
           <DemoCard
             id="chart-advanced-forms"
             title="Barras Horizontais, Radial / Gauge, Radar & Funil Comercial (2D / 3D)"
+            code={`import Chart from "@/components/Chart";
+
+<Chart
+  type="horizontal-bar"
+  allowVariantToggle
+  title="Ranking de Serviços Provisionados"
+  height={240}
+  data={[
+    { label: "API Gateway Edge", value: 312, color: "indigo" },
+    { label: "PostgreSQL HA 2TB", value: 268, color: "emerald" },
+    { label: "Redis Cache Cluster", value: 224, color: "sky" },
+  ]}
+/>`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Chart
@@ -2339,6 +2420,20 @@ const [selected, setSelected] = useState<string[]>(["read:metrics"]);
           <DemoCard
             id="description-list-table"
             title="Ficha Cadastral Bordeada — Ant Design Descriptions (layout='table')"
+            code={`import DescriptionList from "@/components/DescriptionList";
+import Badge from "@/components/Badge";
+
+<DescriptionList
+  title="Contrato #CTR-69042 — Cloud Enterprise"
+  layout="table"
+  columns={3}
+  extra={<Badge variant="success" size="xs" label="Ativo" />}
+  items={[
+    { label: "Cliente", value: "Mariana Oliveira" },
+    { label: "Telefone", value: "(11) 99245-1820", copyValue: "(11) 99245-1820" },
+    { label: "Região", value: "sa-east-1 (São Paulo)" },
+  ]}
+/>`}
           >
             <DescriptionList
               title="Contrato #CTR-69042 — Provisionamento Cloud Enterprise"
@@ -2456,6 +2551,17 @@ const payload = {
           <DemoCard
             id="barcode-demo"
             title="Chave de Acesso NF-e (44 dígitos Code-128C) & Etiqueta SKU de Produtos"
+            code={`import Barcode from "@/components/Barcode";
+
+<Barcode
+  label="CHAVE DE ACESSO NF-e (DANFE)"
+  sublabel="Filial São Paulo (SP) · Série 001"
+  value="11261004821953000190550010000690421008492017"
+  groupDigits={4}
+  height={54}
+  copyable
+  printable
+/>`}
           >
             <div className="flex flex-wrap items-start gap-6">
               <Barcode
@@ -2496,6 +2602,23 @@ const payload = {
         <DemoCard
           id="expandable-data-card-demo"
           title="Desempenho por Filial & Categoria — Produtos & Serviços (SP/PR)"
+          code={`import ExpandableDataCard from "@/components/ExpandableDataCard";
+import Badge from "@/components/Badge";
+
+<ExpandableDataCard
+  code="REG-SP01"
+  tone="brand"
+  title="Região São Paulo — Rede & API Gateway"
+  primaryLabel="Faturamento"
+  primaryValue={{ value: 482900.5, format: "currency" }}
+  status={<Badge variant="success" size="xs" label="Acima da meta" />}
+  progress={86.4}
+  defaultExpanded
+  details={[
+    { label: "API Gateway", value: "R$ 198.400,00", mono: true },
+    { label: "PostgreSQL HA", value: "R$ 154.200,50", mono: true },
+  ]}
+/>`}
         >
           <ExpandableDataCardShowcaseDemo />
         </DemoCard>
@@ -2527,6 +2650,17 @@ const payload = {
         <DemoCard
           id="kpi-carousel-demo"
           title="Indicadores de Vendas por Praça (Troque o filtro para animar os valores)"
+          code={`import KpiCarousel from "@/components/KpiCarousel";
+import { TrendingUp, Server } from "lucide-react";
+
+<KpiCarousel
+  desktopColumns={4}
+  mobileCardWidth="peek"
+  items={[
+    { id: "mrr", title: "MRR Consolidado", numericValue: 482900, numberFormat: "currency", trend: { value: 12.4, label: "vs mês ant." }, icon: TrendingUp, color: "emerald" },
+    { id: "nodes", title: "Clusters Ativos", numericValue: 126, numberFormat: "integer", trend: { value: 7.4, label: "sa-east-1" }, icon: Server, color: "indigo" },
+  ]}
+/>`}
         >
           <KpiCarouselShowcaseDemo />
         </DemoCard>
@@ -2555,6 +2689,21 @@ const payload = {
         <DemoCard
           id="touch-chart-card-demo"
           title="Faturamento por Linha de Produto — São Paulo (SP) & Curitiba (PR)"
+          code={`import TouchChartCard from "@/components/TouchChartCard";
+
+<TouchChartCard
+  title="Receita por Serviço Cloud"
+  series={[
+    { key: "gateway", label: "API Gateway", color: "#4f46e5" },
+    { key: "postgres", label: "PostgreSQL HA", color: "#10b981" },
+  ]}
+  hiddenSeriesKeys={hiddenKeys}
+  onToggleSeries={(key) => toggleSeries(key)}
+  activeReadout={readout}
+  onClearReadout={() => setReadout(null)}
+>
+  {/* Seu gráfico interativo aqui */}
+</TouchChartCard>`}
         >
           <TouchChartCardShowcaseDemo />
         </DemoCard>

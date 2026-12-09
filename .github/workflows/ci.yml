@@ -42,5 +42,8 @@ jobs:
       - name: Build library bundle
         run: npm run build:lib
 
+      - name: Check bundle budgets
+        run: npm run check:bundle
+
       - name: Build showcase app
         run: npm run build

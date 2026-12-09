@@ -61,6 +61,12 @@ export const DOCS_PAGES: DocsLink[] = [
       "Automação de setup com npx lopes-ui init, diagnóstico com npx lopes-ui doctor e troubleshooting de Tailwind CSS v4 e RSC.",
   },
   {
+    title: "Playground",
+    href: "/docs/playground",
+    label: "Novo",
+    description: "Teste props ao vivo e copie o código TSX gerado em tempo real.",
+  },
+  {
     title: "Design Tokens",
     href: "/showcase/tokens",
     description:
@@ -154,6 +160,7 @@ export const SIDEBAR_GROUPS: DocsGroup[] = [
       page("/docs/rbac"),
       page("/docs/forms"),
       page("/docs/cli"),
+      page("/docs/playground"),
     ],
   },
   {

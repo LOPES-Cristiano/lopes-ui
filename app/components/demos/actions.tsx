@@ -576,7 +576,17 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="button-sizes" title="Tamanhos">
+          <DemoCard
+            id="button-sizes"
+            title="Tamanhos"
+            code={`import Button from "@/components/Button";
+
+<div className="flex flex-wrap gap-3 items-end">
+  <Button size="sm">Small</Button>
+  <Button size="md">Medium</Button>
+  <Button size="lg">Large</Button>
+</div>`}
+          >
             <div className="flex flex-wrap gap-3 items-end">
               <Button size="sm">Small</Button>
               <Button size="md">Medium</Button>
@@ -584,7 +594,18 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="button-icons" title="Com ícones e loading">
+          <DemoCard
+            id="button-icons"
+            title="Com ícones e loading"
+            code={`import Button from "@/components/Button";
+import { Download, MousePointer2 } from "lucide-react";
+
+<div className="flex flex-wrap gap-3 items-center">
+  <Button leftIcon={<MousePointer2 size={16} />} variant="primary">Ação</Button>
+  <Button rightIcon={<Download size={16} />} variant="outline">Baixar</Button>
+  <Button loading={isLoading} onClick={handleSave} variant="primary">Salvar</Button>
+</div>`}
+          >
             <div className="flex flex-wrap gap-3 items-center">
               <Button leftIcon={<MousePointer2 size={16} />} variant="primary">
                 Ação
@@ -598,7 +619,18 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="button-semantic" title="Cores semânticas">
+          <DemoCard
+            id="button-semantic"
+            title="Cores semânticas"
+            code={`import Button from "@/components/Button";
+import { Check, AlertTriangle, Trash2 } from "lucide-react";
+
+<div className="flex flex-wrap gap-3 items-center">
+  <Button variant="success" leftIcon={<Check size={15} />}>Confirmar</Button>
+  <Button variant="warning" leftIcon={<AlertTriangle size={15} />}>Atenção</Button>
+  <Button variant="destructive" leftIcon={<Trash2 size={15} />}>Excluir</Button>
+</div>`}
+          >
             <div className="flex flex-wrap gap-3 items-center">
               <Button variant="success" leftIcon={<Check size={15} />}>
                 Confirmar
@@ -627,7 +659,18 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="button-pill" title="Pill (arredondado)">
+          <DemoCard
+            id="button-pill"
+            title="Pill (arredondado)"
+            code={`import Button from "@/components/Button";
+
+<div className="flex flex-wrap gap-3 items-center">
+  <Button pill variant="primary">Primary</Button>
+  <Button pill variant="success">Sucesso</Button>
+  <Button pill variant="warning">Aviso</Button>
+  <Button pill variant="outline">Outline</Button>
+</div>`}
+          >
             <div className="flex flex-wrap gap-3 items-center">
               <Button pill variant="primary">
                 Primary
@@ -664,6 +707,15 @@ export function useActionsSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="button-square"
             title=" Formatos (square, circle, wide) & Loading Text"
+            code={`import Button from "@/components/Button";
+import { Plus, Search } from "lucide-react";
+
+<div className="flex flex-wrap gap-3 items-center">
+  <Button shape="square" variant="primary" aria-label="Adicionar"><Plus size={16} /></Button>
+  <Button shape="circle" variant="outline" aria-label="Buscar"><Search size={16} /></Button>
+  <Button shape="wide" variant="primary">Continuar</Button>
+  <Button loading loadingText="Salvando..." variant="primary">Salvar</Button>
+</div>`}
           >
             <div className="space-y-4">
               <div className="flex flex-wrap gap-3 items-center">
@@ -718,7 +770,18 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="button-link" title="Link">
+          <DemoCard
+            id="button-link"
+            title="Link"
+            code={`import Button from "@/components/Button";
+import { ArrowRight, ExternalLink } from "lucide-react";
+
+<div className="flex flex-wrap gap-4 items-center">
+  <Button variant="link">Ver mais</Button>
+  <Button variant="link" rightIcon={<ArrowRight size={14} />}>Saiba mais</Button>
+  <Button variant="link" rightIcon={<ExternalLink size={14} />}>Abrir em nova aba</Button>
+</div>`}
+          >
             <div className="flex flex-wrap gap-4 items-center">
               <Button variant="link">Ver mais</Button>
               <Button variant="link" rightIcon={<ArrowRight size={14} />}>
@@ -733,7 +796,18 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="button-disabled" title="Estado desabilitado">
+          <DemoCard
+            id="button-disabled"
+            title="Estado desabilitado"
+            code={`import Button from "@/components/Button";
+
+<div className="flex flex-wrap gap-3 items-center">
+  <Button disabled>Default</Button>
+  <Button disabled variant="primary">Primary</Button>
+  <Button disabled variant="success">Sucesso</Button>
+  <Button disabled variant="warning">Aviso</Button>
+</div>`}
+          >
             <div className="flex flex-wrap gap-3 items-center">
               <Button disabled>Default</Button>
               <Button disabled variant="primary">
@@ -760,7 +834,17 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="button-fullwidth" title="Largura total">
+          <DemoCard
+            id="button-fullwidth"
+            title="Largura total"
+            code={`import Button from "@/components/Button";
+import { Save } from "lucide-react";
+
+<div className="space-y-2 max-w-sm">
+  <Button variant="primary" className="w-full" leftIcon={<Save size={15} />}>Salvar alterações</Button>
+  <Button variant="outline" className="w-full">Cancelar</Button>
+</div>`}
+          >
             <div className="space-y-2 max-w-sm">
               <Button
                 variant="primary"
@@ -782,7 +866,18 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             </div>
           </DemoCard>
 
-          <DemoCard id="button-dashed-tonal" title="Variantes Dashed, Tonal (Filled), Shape Round & Danger Outline/Ghost">
+          <DemoCard
+            id="button-dashed-tonal"
+            title="Variantes Dashed, Tonal (Filled), Shape Round & Danger Outline/Ghost"
+            code={`import Button from "@/components/Button";
+import { Plus, Trash2 } from "lucide-react";
+
+<div className="flex flex-wrap items-center gap-3">
+  <Button variant="dashed" leftIcon={<Plus size={15} />}>Adicionar Item</Button>
+  <Button variant="tonal">Filtro aplicado</Button>
+  <Button variant="destructive-outline" leftIcon={<Trash2 size={15} />}>Revogar</Button>
+</div>`}
+          >
             <div className="flex flex-wrap items-center gap-3">
               <Button variant="dashed" leftIcon={<Plus size={15} />} onClick={() => toast("Novo ambiente adicionado")}>
                 Adicionar Ambiente (Dashed)
@@ -859,7 +954,24 @@ export function useActionsSections(): Record<string, React.ReactNode> {
             description="Button suporta tooltip de hover e diálogo de confirmação nativamente via props tooltip e confirm. Combine com square para ícones compactos."
           />
 
-          <DemoCard id="action-examples" title="Exemplos">
+          <DemoCard
+            id="action-examples"
+            title="Exemplos"
+            code={`import Button from "@/components/Button";
+import { Download } from "lucide-react";
+
+<Button
+  square
+  leftIcon={<Download />}
+  tooltip="Download"
+  aria-label="Baixar relatório"
+  confirm={{
+    title: "Iniciar download?",
+    description: "O arquivo CSV será gerado e baixado.",
+    onConfirm: () => downloadReport(),
+  }}
+/>`}
+          >
             <div className="flex flex-wrap gap-4 items-center">
               <div className="flex flex-col items-center gap-1">
                 <Button
@@ -955,6 +1067,14 @@ export function useActionsSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="button-group-demo"
             title="Horizontal (Attached), Split Button e Vertical"
+            code={`import ButtonGroup from "@/components/ButtonGroup";
+import Button from "@/components/Button";
+
+<ButtonGroup>
+  <Button variant="outline" size="sm">Visualizar</Button>
+  <Button variant="outline" size="sm">Editar</Button>
+  <Button variant="outline" size="sm">Exportar</Button>
+</ButtonGroup>`}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
               <div className="space-y-2.5">
@@ -1070,6 +1190,21 @@ export function useActionsSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="toggle-group-demo"
             title="Seleção Única (Visualização) e Múltipla (Formatação)"
+            code={`import { useState } from "react";
+import ToggleGroup from "@/components/ToggleGroup";
+import { LayoutGrid, List } from "lucide-react";
+
+const [view, setView] = useState("grid");
+
+<ToggleGroup
+  type="single"
+  value={view}
+  onValueChange={setView}
+  items={[
+    { value: "grid", label: "Grade", icon: <LayoutGrid size={15} /> },
+    { value: "list", label: "Lista", icon: <List size={15} /> },
+  ]}
+/>`}
           >
             <ToggleGroupShowcaseDemo />
           </DemoCard>
@@ -1651,7 +1786,22 @@ const [open, setOpen] = useState(false);
             <ModalAndFormModalDemo />
           </DemoCard>
 
-          <DemoCard id="formdrawer-camera-demo" title="Drawer form & CameraCaptureModal">
+          <DemoCard
+            id="formdrawer-camera-demo"
+            title="Drawer form & CameraCaptureModal"
+            code={`import { useState } from "react";
+import Drawer from "@/components/Drawer";
+import Button from "@/components/Button";
+
+const [open, setOpen] = useState(false);
+
+<>
+  <Button variant="primary" onClick={() => setOpen(true)}>Novo Registro</Button>
+  <Drawer open={open} onClose={() => setOpen(false)} title="Cadastrar Registro">
+    {/* Campos do formulário */}
+  </Drawer>
+</>`}
+          >
             <DrawerFormAndCameraDemo />
           </DemoCard>
         </section>
@@ -1664,7 +1814,17 @@ const [open, setOpen] = useState(false);
             description="Tela de estado vazio com preset, ícone, título, descrição e ações. Cobre: lista vazia, sem resulados de busca, erro, sem permissão, offline e 404 inline."
           />
 
-          <DemoCard id="empty-state-presets" title="Presets">
+          <DemoCard
+            id="empty-state-presets"
+            title="Presets"
+            code={`import State from "@/components/State";
+
+<div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+  <State kind="empty" preset="empty" />
+  <State kind="empty" preset="search" />
+  <State kind="empty" preset="error" />
+</div>`}
+          >
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-border border border-border rounded-[var(--radius-card)] overflow-hidden">
               {(
                 [
@@ -1686,7 +1846,19 @@ const [open, setOpen] = useState(false);
             </div>
           </DemoCard>
 
-          <DemoCard id="empty-state-actions" title="Com ações">
+          <DemoCard
+            id="empty-state-actions"
+            title="Com ações"
+            code={`import State from "@/components/State";
+
+<State
+  kind="empty"
+  preset="empty"
+  title="Nenhum registro ainda"
+  description="Crie seu primeiro registro para começar."
+  actions={[{ label: "Criar registro", variant: "primary", onClick: () => {} }]}
+/>`}
+          >
             <div className="p-6">
               <State kind="empty"
                 preset="empty"
@@ -1708,7 +1880,17 @@ const [open, setOpen] = useState(false);
             </div>
           </DemoCard>
 
-          <DemoCard id="empty-state-sizes" title="Tamanhos">
+          <DemoCard
+            id="empty-state-sizes"
+            title="Tamanhos"
+            code={`import State from "@/components/State";
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+  {(["sm", "md", "lg"] as const).map((size) => (
+    <State kind="empty" key={size} preset="search" size={size} />
+  ))}
+</div>`}
+          >
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
               {(["sm", "md", "lg"] as const).map((s) => (
                 <State kind="empty" key={s} preset="search" size={s} />
@@ -1716,7 +1898,22 @@ const [open, setOpen] = useState(false);
             </div>
           </DemoCard>
 
-          <DemoCard id="empty-state-fill" title="fill — ocupa 100% da altura">
+          <DemoCard
+            id="empty-state-fill"
+            title="fill — ocupa 100% da altura"
+            code={`import State from "@/components/State";
+
+<div className="h-72 rounded-lg border border-dashed border-border">
+  <State
+    kind="empty"
+    preset="empty"
+    title="Nenhum resultado"
+    description="Tente ajustar os filtros para encontrar o que procura."
+    size="sm"
+    fill
+  />
+</div>`}
+          >
             <div className="h-72 border border-dashed border-border-strong rounded-[var(--radius-card)] overflow-hidden">
               <State kind="empty"
                 preset="empty"
@@ -1805,7 +2002,17 @@ const [open, setOpen] = useState(false);
             description="Páginas de erro prontas para 404, 403 e 500. Podem ser usadas em tela cheia ou embutidas (inline) em qualquer container."
           />
 
-          <DemoCard id="status-inline" title="Previews inline">
+          <DemoCard
+            id="status-inline"
+            title="Previews inline"
+            code={`import State from "@/components/State";
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <State kind="page" inline variant="404" />
+  <State kind="page" inline variant="403" />
+  <State kind="page" inline variant="500" />
+</div>`}
+          >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {(["404", "403", "500"] as const).map((v) => (
                 <div
@@ -1836,7 +2043,21 @@ const [open, setOpen] = useState(false);
             </div>
           </DemoCard>
 
-          <DemoCard id="status-fullscreen" title="Páginas full-screen">
+          <DemoCard
+            id="status-fullscreen"
+            title="Páginas full-screen"
+            code={`import State from "@/components/State";
+
+export default function NotFoundPage() {
+  return (
+    <State
+      kind="page"
+      variant="404"
+      actions={[{ label: "Voltar ao início", variant: "primary", href: "/" }]}
+    />
+  );
+}`}
+          >
             <div className="flex flex-wrap gap-3">
               <Button
                 square
@@ -1984,6 +2205,17 @@ toast.promise(saveSettings(), {
           <DemoCard
             id="toasts-examples"
             title="Exemplos interativos — clique para disparar no topo/rodapé"
+            code={`import { toast } from "sonner";
+import Button from "@/components/Button";
+
+<div className="flex flex-wrap gap-3">
+  <Button variant="success" size="sm" onClick={() => toast.success("Salvo com sucesso!", { description: "Alterações aplicadas." })}>
+    Sucesso
+  </Button>
+  <Button variant="destructive" size="sm" onClick={() => toast.error("Falha ao processar requisição.")}>
+    Erro
+  </Button>
+</div>`}
           >
             <div className="flex flex-wrap gap-3">
               <Button onClick={notifySuccess} variant="success" size="sm">
@@ -2058,7 +2290,21 @@ toast.promise(salvarConfiguracoes(), {
             description="Popover ancorado ao botão acionador para confirmações rápidas sem bloquear toda a tela com um modal, suportando promessas assíncronas com spinner automático e 4 variantes semânticas."
           />
 
-          <DemoCard id="popconfirm-demo" title="Confirmações Rápidas Assíncronas & Variantes Semânticas">
+          <DemoCard
+            id="popconfirm-demo"
+            title="Confirmações Rápidas Assíncronas & Variantes Semânticas"
+            code={`import Popconfirm from "@/components/Popconfirm";
+import Button from "@/components/Button";
+
+<Popconfirm
+  title="Excluir registro?"
+  description="Esta ação não pode ser desfeita."
+  tone="danger"
+  onConfirm={async () => await deleteRecord()}
+>
+  <Button variant="destructive" size="sm">Excluir</Button>
+</Popconfirm>`}
+          >
             <PopconfirmShowcaseDemo />
           </DemoCard>
         </section>
@@ -2071,7 +2317,25 @@ toast.promise(salvarConfiguracoes(), {
             description="Modal reutilizável de autenticação de senha do operador ou liberação gerencial por supervisor, com detecção de Caps Lock, justificativa obrigatória para trilha de auditoria e tratamento de erro inline."
           />
 
-          <DemoCard id="password-confirm-demo" title="Confirmação do Operador & Liberação de Supervisor (Dica: senha '123456')">
+          <DemoCard
+            id="password-confirm-demo"
+            title="Confirmação do Operador & Liberação de Supervisor (Dica: senha '123456')"
+            code={`import { useState } from "react";
+import PasswordConfirmModal from "@/components/PasswordConfirmModal";
+import Button from "@/components/Button";
+
+const [open, setOpen] = useState(false);
+
+<>
+  <Button variant="destructive" onClick={() => setOpen(true)}>Aprovar Operação Crítica</Button>
+  <PasswordConfirmModal
+    open={open}
+    onClose={() => setOpen(false)}
+    title="Confirme sua senha"
+    onConfirm={async (password) => await verifyPassword(password)}
+  />
+</>`}
+          >
             <PasswordConfirmShowcaseDemo />
           </DemoCard>
         </section>
@@ -2084,7 +2348,22 @@ toast.promise(salvarConfiguracoes(), {
             description="Painel estruturado para conclusão de pedidos, confirmações de pagamento, alertas fiscais e estados HTTP (success, info, warning, error, 403, 404, 500) com halo ilustrado, ações e bloco de recibo."
           />
 
-          <DemoCard id="result-demo" title="Alterne o Status ao Vivo — Pedido Produtos & Serviços">
+          <DemoCard
+            id="result-demo"
+            title="Alterne o Status ao Vivo — Pedido Produtos & Serviços"
+            code={`import Result from "@/components/Result";
+import Button from "@/components/Button";
+
+<Result
+  status="success"
+  title="Provisionamento Concluído"
+  subTitle="Protocolo #REQ-2026-4810 criado e ativo na região sa-east-1."
+  extra={[
+    <Button key="view" variant="primary" size="sm">Ver detalhes</Button>,
+    <Button key="back" variant="outline" size="sm">Voltar</Button>,
+  ]}
+/>`}
+          >
             <ResultShowcaseDemo />
           </DemoCard>
         </section>
@@ -2100,6 +2379,16 @@ toast.promise(salvarConfiguracoes(), {
           <DemoCard
             id="speed-dial-demo"
             title="Direções e Ações Rápidas (Clique no primeiro ou passe o mouse no segundo)"
+            code={`import SpeedDial from "@/components/SpeedDial";
+import { Plus, FileText, Share2 } from "lucide-react";
+
+<SpeedDial
+  direction="up"
+  actions={[
+    { id: "new", label: "Novo documento", icon: <FileText size={16} />, onClick: () => {} },
+    { id: "share", label: "Compartilhar", icon: <Share2 size={16} />, onClick: () => {} },
+  ]}
+/>`}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col items-center justify-end min-h-[240px] rounded-[var(--radius-card)] border border-dashed border-border-strong bg-surface-muted/40 p-6 gap-3">
@@ -2180,7 +2469,17 @@ toast.promise(salvarConfiguracoes(), {
             description="Botões de ação flutuantes individuais ou agrupados (expansão up/down/left/right por clique ou hover, modo inline, formas circle/square e contadores badge) acompanhados do botão BackTop com anel radial SVG de progresso de rolagem."
           />
 
-          <DemoCard id="float-button-demo" title="Grupos Flutuantes (Click / Hover / Square) & BackTop Radial">
+          <DemoCard
+            id="float-button-demo"
+            title="Grupos Flutuantes (Click / Hover / Square) & BackTop Radial"
+            code={`import FloatButton from "@/components/FloatButton";
+import { HelpCircle, MessageSquare } from "lucide-react";
+
+<FloatButton.Group trigger="click" shape="circle">
+  <FloatButton icon={<HelpCircle size={16} />} tooltip="Central de Ajuda" />
+  <FloatButton icon={<MessageSquare size={16} />} tooltip="Suporte" />
+</FloatButton.Group>`}
+          >
             <FloatButtonShowcaseDemo />
           </DemoCard>
         </section>
@@ -2193,7 +2492,18 @@ toast.promise(salvarConfiguracoes(), {
             description="6 variantes de indicadores de carregamento (spinner, dots, ring, ball, bars, infinity) em 5 tamanhos, cores semânticas e wrapper Spin para bloquear containers durante chamadas assíncronas."
           />
 
-          <DemoCard id="loading-variants" title="Variantes e Cores Semânticas">
+          <DemoCard
+            id="loading-variants"
+            title="Variantes e Cores Semânticas"
+            code={`import Loading from "@/components/Loading";
+
+<div className="flex flex-wrap items-center gap-6">
+  <Loading variant="spinner" size="lg" tone="primary" />
+  <Loading variant="dots" size="lg" tone="success" />
+  <Loading variant="ring" size="lg" tone="warning" />
+  <Loading variant="bars" size="lg" tone="info" />
+</div>`}
+          >
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
               <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/40 p-5">
                 <Loading variant="spinner" size="lg" tone="primary" />
@@ -2224,7 +2534,17 @@ toast.promise(salvarConfiguracoes(), {
             </div>
           </DemoCard>
 
-          <DemoCard id="spin-overlay" title="Spin — Container Overlay (<Spin spinning tip>)">
+          <DemoCard
+            id="spin-overlay"
+            title="Spin — Container Overlay (<Spin spinning tip>)"
+            code={`import Spin from "@/components/Spin";
+
+<Spin spinning={isLoading} tip="Carregando métricas...">
+  <div className="rounded-lg border border-border p-6">
+    Conteúdo protegido durante o carregamento.
+  </div>
+</Spin>`}
+          >
             <SpinContainerShowcaseDemo />
           </DemoCard>
         </section>
@@ -2237,7 +2557,24 @@ toast.promise(salvarConfiguracoes(), {
             description="Lista reordenável com alça de arraste (grip handle), indicador visual de posição, botões opcionais de subida/descida e suporte acessível via teclado (Alt + Setas)."
           />
 
-          <DemoCard id="sortable-list-demo" title="Roteirização de Entregas & Montagens — Arraste para reordenar paradas">
+          <DemoCard
+            id="sortable-list-demo"
+            title="Roteirização de Entregas & Montagens — Arraste para reordenar paradas"
+            code={`import { useState } from "react";
+import SortableList from "@/components/SortableList";
+
+const [items, setItems] = useState([
+  { id: "1", title: "1. Validação de schema" },
+  { id: "2", title: "2. Build e testes unitários" },
+  { id: "3", title: "3. Deploy em produção" },
+]);
+
+<SortableList
+  items={items}
+  onReorder={setItems}
+  renderItem={(item) => <span className="text-sm font-medium">{item.title}</span>}
+/>`}
+          >
             <SortableListShowcaseDemo />
           </DemoCard>
         </section>
@@ -2253,6 +2590,13 @@ toast.promise(salvarConfiguracoes(), {
           <DemoCard
             id="pull-to-refresh-demo"
             title="Arraste para baixo em dispositivos touch (ou clique em Atualizar) para recarregar"
+            code={`import PullToRefresh from "@/components/PullToRefresh";
+
+<PullToRefresh onRefresh={async () => await reloadFeed()}>
+  <div className="space-y-2 p-4">
+    {items.map((item) => <div key={item.id}>{item.title}</div>)}
+  </div>
+</PullToRefresh>`}
           >
             <PullToRefreshShowcaseDemo />
           </DemoCard>
@@ -2266,7 +2610,23 @@ toast.promise(salvarConfiguracoes(), {
             description="Alternador visual de dois estados (on/off) com transições fluídas de rotação (rotate), giro 3D (flip) ou opacidade (fade)."
           />
 
-          <DemoCard id="swap-demo" title="Efeitos: Rotate, Flip e Fade">
+          <DemoCard
+            id="swap-demo"
+            title="Efeitos: Rotate, Flip e Fade"
+            code={`import { useState } from "react";
+import Swap from "@/components/Swap";
+import { Sun, Moon } from "lucide-react";
+
+const [dark, setDark] = useState(false);
+
+<Swap
+  active={dark}
+  onChange={setDark}
+  effect="rotate"
+  on={<Moon size={20} />}
+  off={<Sun size={20} />}
+/>`}
+          >
             <SwapShowcaseDemo />
           </DemoCard>
         </section>
@@ -2282,6 +2642,20 @@ toast.promise(salvarConfiguracoes(), {
         <DemoCard
           id="unsaved-changes-dialog-demo"
           title="Simulação de Edição Suja & Tentativa de Saída"
+          code={`import UnsavedChangesDialog from "@/components/UnsavedChangesDialog";
+
+<UnsavedChangesDialog
+  open={confirmExitOpen}
+  onStay={() => setConfirmExitOpen(false)}
+  onDiscard={() => {
+    setConfirmExitOpen(false);
+    navigateBack();
+  }}
+  onSaveAndLeave={async () => {
+    await saveDraft();
+    setConfirmExitOpen(false);
+  }}
+/>`}
         >
           <UnsavedChangesDialogShowcaseDemo />
         </DemoCard>

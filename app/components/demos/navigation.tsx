@@ -208,7 +208,13 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
               description="Grade de acesso rápido a aplicações e módulos do portal. Suporta busca, agrupamento por categoria, atalhos externos e marcadores de novidade."
             />
 
-            <DemoCard id="app-launcher-basic" title="Grade básica (4 colunas)">
+            <DemoCard
+              id="app-launcher-basic"
+              title="Grade básica (4 colunas)"
+              code={`import AppLauncher from "@/components/AppLauncher";
+
+<AppLauncher columns={4} apps={apps} />`}
+            >
               <div className="p-6">
                 <AppLauncher
                   columns={4}
@@ -217,7 +223,18 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
               </div>
             </DemoCard>
 
-            <DemoCard id="app-launcher-search" title="Com busca e tamanho sm">
+            <DemoCard
+              id="app-launcher-search"
+              title="Com busca e tamanho sm"
+              code={`import AppLauncher from "@/components/AppLauncher";
+
+<AppLauncher
+  apps={apps}
+  searchable
+  columns={5}
+  size="sm"
+/>`}
+            >
               <div className="p-6">
                 <AppLauncher
                   apps={DEMO_APPS}
@@ -228,7 +245,17 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
               </div>
             </DemoCard>
 
-            <DemoCard id="app-launcher-grouped" title="Agrupado por categoria">
+            <DemoCard
+              id="app-launcher-grouped"
+              title="Agrupado por categoria"
+              code={`import AppLauncher from "@/components/AppLauncher";
+
+<AppLauncher
+  apps={apps}
+  grouped
+  columns={4}
+/>`}
+            >
               <div className="p-6">
                 <AppLauncher
                   apps={DEMO_APPS}
@@ -333,7 +360,21 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             </DemoCard>
 
             {/* Home icon */}
-            <DemoCard id="breadcrumb-home" title="Com homeIcon">
+            <DemoCard
+              id="breadcrumb-home"
+              title="Com homeIcon"
+              code={`import Breadcrumb from "@/components/Breadcrumb";
+
+<Breadcrumb
+  homeIcon
+  items={[
+    { label: "Início", href: "#" },
+    { label: "Dashboard", href: "#" },
+    { label: "Relatórios", href: "#" },
+    { label: "Vendas Q4" },
+  ]}
+/>`}
+            >
               <div className="space-y-4">
                 <Breadcrumb
                   homeIcon
@@ -357,7 +398,20 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             </DemoCard>
 
             {/* Ícones em itens */}
-            <DemoCard id="breadcrumb-icons" title="Com ícones nos itens">
+            <DemoCard
+              id="breadcrumb-icons"
+              title="Com ícones nos itens"
+              code={`import Breadcrumb from "@/components/Breadcrumb";
+import { Home, Folder, FileText } from "lucide-react";
+
+<Breadcrumb
+  items={[
+    { label: "Início", href: "#", icon: Home },
+    { label: "Projetos", href: "#", icon: Folder },
+    { label: "Especificação", icon: FileText },
+  ]}
+/>`}
+            >
               <Breadcrumb
                 items={[
                   { label: "Início",     href: "#", icon: HomeIcon },
@@ -369,7 +423,22 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             </DemoCard>
 
             {/* Colapso */}
-            <DemoCard id="breadcrumb-collapse" title="Colapso automático (maxItems)">
+            <DemoCard
+              id="breadcrumb-collapse"
+              title="Colapso automático (maxItems)"
+              code={`import Breadcrumb from "@/components/Breadcrumb";
+
+<Breadcrumb
+  maxItems={3}
+  items={[
+    { label: "Início", href: "#" },
+    { label: "Documentos", href: "#" },
+    { label: "Projetos", href: "#" },
+    { label: "2026", href: "#" },
+    { label: "Relatório Final" },
+  ]}
+/>`}
+            >
               <div className="space-y-4">
                 <p className="text-xs text-muted-foreground">maxItems=3 — clique em … para expandir</p>
                 <Breadcrumb
@@ -387,7 +456,20 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             </DemoCard>
 
             {/* Sem links */}
-            <DemoCard id="breadcrumb-no-links" title="Sem links (só texto)">
+            <DemoCard
+              id="breadcrumb-no-links"
+              title="Sem links (só texto)"
+              code={`import Breadcrumb from "@/components/Breadcrumb";
+
+<Breadcrumb
+  items={[
+    { label: "Organização" },
+    { label: "Engenharia" },
+    { label: "Plataforma" },
+    { label: "Core API" },
+  ]}
+/>`}
+            >
               <Breadcrumb
                 items={[
                   { label: "Empresa" },
@@ -513,7 +595,17 @@ const COMMANDS: CommandItem[] = [
               description="Header modular com slots para Brand, Nav, Search e Profile. A navegação suporta até 3 níveis de dropdown por hover."
             />
 
-            <DemoCard id="header-slots" title="Estrutura de slots">
+            <DemoCard
+              id="header-slots"
+              title="Estrutura de slots"
+              code={`import Header from "@/components/Header";
+
+<Header
+  brand={<span className="font-bold">Acme Cloud</span>}
+  nav={<nav className="flex gap-4 text-sm"><a href="#">Dashboard</a><a href="#">Projetos</a></nav>}
+  actions={<Button size="sm">Novo Projeto</Button>}
+/>`}
+            >
               <div className="space-y-2 text-sm text-muted-foreground">
                 <p>O <code className="bg-surface-muted text-foreground px-1.5 py-0.5 rounded-[var(--radius-control)]">Header</code> expõe 4 slots independentes:</p>
                 <ul className="list-disc ml-5 space-y-1">
@@ -548,7 +640,18 @@ const COMMANDS: CommandItem[] = [
               description="Cabeçalho padrão de página com título, descrição, breadcrumb, badge e slot de ações. Usado em todas as telas do ERP e sub-sistemas."
             />
 
-            <DemoCard id="page-header-basic" title="Básico">
+            <DemoCard
+              id="page-header-basic"
+              title="Básico"
+              code={`import PageHeader from "@/components/PageHeader";
+import { Users } from "lucide-react";
+
+<PageHeader
+  title="Usuários"
+  icon={Users}
+  description="Cadastro e permissões de acesso da equipe."
+/>`}
+            >
               <div className="p-6 space-y-6">
                 <PageHeader
                   title="Pedidos"
@@ -562,7 +665,23 @@ const COMMANDS: CommandItem[] = [
               </div>
             </DemoCard>
 
-            <DemoCard id="page-header-actions" title="Com breadcrumb e ações">
+            <DemoCard
+              id="page-header-actions"
+              title="Com breadcrumb e ações"
+              code={`import PageHeader from "@/components/PageHeader";
+import Button from "@/components/Button";
+
+<PageHeader
+  title="Detalhes do Contrato"
+  description="Contrato #CTR-2026-0841"
+  breadcrumbs={[
+    { label: "Início", href: "#" },
+    { label: "Contratos", href: "#" },
+    { label: "#CTR-2026-0841" },
+  ]}
+  actions={<Button size="sm" variant="primary">Exportar PDF</Button>}
+/>`}
+            >
               <div className="p-6">
                 <PageHeader
                   title="Detalhes do pedido"
@@ -585,7 +704,16 @@ const COMMANDS: CommandItem[] = [
               </div>
             </DemoCard>
 
-            <DemoCard id="page-header-variants" title="Variantes">
+            <DemoCard
+              id="page-header-variants"
+              title="Variantes"
+              code={`import PageHeader from "@/components/PageHeader";
+
+<div className="space-y-4">
+  <PageHeader title="Dashboard" description="Visão geral do sistema." variant="default" />
+  <PageHeader title="Configurações" description="Preferências da conta." variant="muted" />
+</div>`}
+            >
               <div className="p-6 space-y-6 divide-y divide-border">
                 <div className="pb-4">
                   <p className="text-xs text-muted-foreground mb-3 font-medium">default</p>
@@ -625,7 +753,20 @@ const COMMANDS: CommandItem[] = [
               description="FAB flutuante que expande um menu de ações rápidas com tooltip. Suporte a 5 posições de ancoragem."
             />
 
-            <DemoCard id="quick-actions-demo" title="FAB no canto inferior direito (clique no botão +)">
+            <DemoCard
+              id="quick-actions-demo"
+              title="FAB no canto inferior direito (clique no botão +)"
+              code={`import QuickActions from "@/components/QuickActions";
+import { Plus, FileText, Upload } from "lucide-react";
+
+<QuickActions
+  position="bottom-right"
+  actions={[
+    { id: "new", label: "Novo documento", icon: FileText, onClick: () => {} },
+    { id: "upload", label: "Importar CSV", icon: Upload, onClick: () => {} },
+  ]}
+/>`}
+            >
               <div className="relative h-48 rounded-[var(--radius-card)] border border-border bg-surface-muted overflow-hidden">
                 <p className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
                   Área de conteúdo — o FAB fica ancorado ao canto
@@ -654,7 +795,16 @@ const COMMANDS: CommandItem[] = [
               description="Badges de tecla de atalho com kbd estilizado e separador + configurável."
             />
 
-            <DemoCard id="shortcut-hint-examples" title="Exemplos">
+            <DemoCard
+              id="shortcut-hint-examples"
+              title="Exemplos"
+              code={`import ShortcutHint from "@/components/ShortcutHint";
+
+<div className="flex flex-wrap items-center gap-4 text-sm">
+  <span className="inline-flex items-center gap-2">Buscar <ShortcutHint keys={[{ key: "⌘" }, { key: "K" }]} /></span>
+  <span className="inline-flex items-center gap-2">Copiar <ShortcutHint keys={[{ key: "Ctrl" }, { key: "C" }]} /></span>
+</div>`}
+            >
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   Buscar
@@ -851,7 +1001,19 @@ import { LayoutDashboard, Users, Settings } from "lucide-react";
               />
             </DemoCard>
 
-            <DemoCard id="split-pane-vertical" title="Vertical">
+            <DemoCard
+              id="split-pane-vertical"
+              title="Vertical"
+              code={`import SplitPane from "@/components/SplitPane";
+
+<SplitPane
+  direction="vertical"
+  defaultSplit={35}
+  className="h-64 rounded-lg overflow-hidden border border-border"
+  first={<div className="h-full p-4">Painel superior</div>}
+  second={<div className="h-full p-4">Painel inferior</div>}
+/>`}
+            >
               <SplitPane
                 direction="vertical"
                 defaultSplit={35}
@@ -869,7 +1031,20 @@ import { LayoutDashboard, Users, Settings } from "lucide-react";
               />
             </DemoCard>
 
-            <DemoCard id="splitter-collapse" title="Ant Design Splitter — Botões de Colapso em 1 Clique (showCollapseButtons)">
+            <DemoCard
+              id="splitter-collapse"
+              title="Ant Design Splitter — Botões de Colapso em 1 Clique (showCollapseButtons)"
+              code={`import SplitPane from "@/components/SplitPane";
+
+<SplitPane
+  direction="horizontal"
+  defaultSplit={38}
+  showCollapseButtons
+  className="h-56 rounded-lg overflow-hidden border border-border"
+  first={<div className="h-full p-4 bg-surface-muted">Painel de Filtros</div>}
+  second={<div className="h-full p-4">Área Principal</div>}
+/>`}
+            >
               <SplitPane
                 direction="horizontal"
                 defaultSplit={38}
@@ -926,7 +1101,20 @@ import { LayoutDashboard, Users, Settings } from "lucide-react";
               description="Rodapé de site com colunas de links, tagline e variantes de estilo."
             />
 
-            <DemoCard id="footer-default" title="Padrão">
+            <DemoCard
+              id="footer-default"
+              title="Padrão"
+              code={`import Footer from "@/components/Footer";
+
+<Footer
+  brand="Lopes UI"
+  tagline="Componentes React modernos para sua aplicação."
+  columns={[
+    { title: "Produto", links: [{ label: "Componentes", href: "#" }, { label: "Changelog", href: "#" }] },
+    { title: "Recursos", links: [{ label: "Documentação", href: "#" }, { label: "Suporte", href: "#" }] },
+  ]}
+/>`}
+            >
               <Footer
                 brand="Lopes UI"
                 tagline="Componentes React modernos para sua aplicação."
@@ -937,11 +1125,30 @@ import { LayoutDashboard, Users, Settings } from "lucide-react";
               />
             </DemoCard>
 
-            <DemoCard id="footer-minimal" title="Minimal">
+            <DemoCard
+              id="footer-minimal"
+              title="Minimal"
+              code={`import Footer from "@/components/Footer";
+
+<Footer variant="minimal" brand="Lopes UI" />`}
+            >
               <Footer variant="minimal" brand="Lopes UI" />
             </DemoCard>
 
-            <DemoCard id="footer-bordered" title="Bordered">
+            <DemoCard
+              id="footer-bordered"
+              title="Bordered"
+              code={`import Footer from "@/components/Footer";
+
+<Footer
+  variant="bordered"
+  brand="Lopes UI"
+  tagline="Design system open source."
+  columns={[
+    { title: "Links", links: [{ label: "Home", href: "#" }, { label: "Docs", href: "#" }] },
+  ]}
+/>`}
+            >
               <Footer
                 variant="bordered"
                 brand="Lopes UI"

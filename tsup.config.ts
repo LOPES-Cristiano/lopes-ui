@@ -2,23 +2,21 @@ import fs from "node:fs/promises";
 import { defineConfig } from "tsup";
 
 const LIB_EXTERNALS = [
-  "react",
-  "react-dom",
-  "next",
-  /^next\//,
-  "lucide-react",
-  "maplibre-gl",
-  "motion",
-  /^motion\//,
-  "shiki",
+  /^react($|\/)/,
+  /^react-dom($|\/)/,
+  /^next($|\/)/,
+  /^lucide-react($|\/)/,
+  /^maplibre-gl($|\/)/,
+  /^motion($|\/)/,
+  /^shiki($|\/)/,
   /^@tiptap\//,
   /^@radix-ui\//,
   /^@tanstack\//,
-  "class-variance-authority",
-  "clsx",
-  "tailwind-merge",
-  "react-hot-toast",
-  "zod",
+  /^class-variance-authority($|\/)/,
+  /^clsx($|\/)/,
+  /^tailwind-merge($|\/)/,
+  /^react-hot-toast($|\/)/,
+  /^zod($|\/)/,
 ];
 
 export default defineConfig([
@@ -34,17 +32,17 @@ export default defineConfig([
       hooks: "hooks/index.ts",
     },
     format: ["esm", "cjs"],
+    target: "es2022",
     dts: true,
     sourcemap: true,
     clean: true,
     splitting: true,
-    treeshake: true,
+    treeshake: false,
+    minify: true,
     tsconfig: "tsconfig.build.json",
     external: LIB_EXTERNALS,
     // Mark client bundles so Next.js RSC won't execute interactive hooks on the server.
-    esbuildOptions(options) {
-      options.banner = { js: '"use client";' };
-    },
+    banner: { js: '"use client";' },
     async onSuccess() {
       await fs.mkdir("dist", { recursive: true });
       await fs.copyFile("styles/lopes-ui.css", "dist/styles.css");
@@ -57,10 +55,12 @@ export default defineConfig([
       utils: "utils/index.ts",
     },
     format: ["esm", "cjs"],
+    target: "es2022",
     dts: true,
     sourcemap: true,
     clean: false,
     treeshake: true,
+    minify: true,
     tsconfig: "tsconfig.build.json",
     external: LIB_EXTERNALS,
   },

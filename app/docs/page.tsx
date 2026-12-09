@@ -9,6 +9,7 @@ import {
   Layers,
   Palette,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   Terminal,
 } from "lucide-react";
@@ -376,6 +377,12 @@ export default function NovoClientePage() {
               desc: "Setup automático com init, diagnóstico doctor e troubleshooting v4/RSC.",
               href: "/docs/cli",
               icon: Terminal,
+            },
+            {
+              title: "Playground Interativo",
+              desc: "Teste props ao vivo nos componentes principais e copie o código TSX gerado.",
+              href: "/docs/playground",
+              icon: SlidersHorizontal,
             },
             {
               title: "Design Tokens",
