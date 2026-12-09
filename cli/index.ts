@@ -51,6 +51,41 @@ const TIPTAP_PEERS: Record<string, string> = {
   "@tiptap/extension-underline": "^3.31.3",
 };
 
+const ESSENTIAL_PEERS = [
+  "lucide-react",
+  "motion",
+  "tailwind-merge",
+  "clsx",
+] as const;
+
+const GLOBALS_CSS_CANDIDATES = [
+  "app/globals.css",
+  "src/app/globals.css",
+  "styles/globals.css",
+  "src/styles/globals.css",
+  "src/index.css",
+  "globals.css",
+] as const;
+
+// ── Doctor Types ─────────────────────────────────────────────────────────────
+
+export type DoctorStatus = "pass" | "warn" | "fail";
+
+export interface DoctorCheck {
+  id: string;
+  label: string;
+  status: DoctorStatus;
+  detail: string;
+  fix?: string;
+}
+
+export interface DoctorReport {
+  projectDir: string;
+  checks: DoctorCheck[];
+  hasFailures: boolean;
+  hasWarnings: boolean;
+}
+
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 function log(msg: string) {
@@ -80,27 +115,26 @@ function installCmd(pm: ReturnType<typeof detectPM>, packages: string[]): string
   return `npm install ${pkgs}`;
 }
 
-function findGlobalsCss(): string | null {
-  const candidates = [
-    "app/globals.css",
-    "src/app/globals.css",
-    "styles/globals.css",
-    "src/styles/globals.css",
-    "globals.css",
-  ];
-  for (const rel of candidates) {
-    const full = path.join(cwd, rel);
+function findGlobalsCss(projectDir: string = cwd): string | null {
+  for (const rel of GLOBALS_CSS_CANDIDATES) {
+    const full = path.join(projectDir, rel);
     if (fs.existsSync(full)) return full;
   }
   return null;
 }
 
 /** Builds the @source path relative to the CSS file's directory. */
-function buildSourceDirective(cssFile: string): string {
+function buildSourceDirective(cssFile: string, projectDir: string = cwd): string {
   const cssDir = path.dirname(cssFile);
-  const distAbs = path.join(cwd, "node_modules", "lopes-ui", "dist");
+  const distAbs = path.join(projectDir, "node_modules", "lopes-ui", "dist");
   const rel = path.relative(cssDir, distAbs).replace(/\\/g, "/");
   return `@source "${rel}";`;
+}
+
+function parseMajorVersion(spec: string | undefined): number | null {
+  if (!spec) return null;
+  const match = spec.match(/(\d+)/);
+  return match ? Number.parseInt(match[1], 10) : null;
 }
 
 function readConsumerPkg(): Record<string, Record<string, string>> {
@@ -195,6 +229,287 @@ function runInit(options: { tiptap: boolean; spreadsheet: boolean; code: boolean
   console.log('  import { formatCurrency } from "lopes-ui/utils";\n');
 }
 
+interface ConsumerPackageJson {
+  name?: string;
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+}
+
+/**
+ * Inspects a consumer project directory and validates all requirements
+ * for using `lopes-ui` with React 19 + Tailwind CSS v4.
+ */
+export function runDoctor(projectDir: string): DoctorReport {
+  const resolvedDir = path.resolve(projectDir);
+  const checks: DoctorCheck[] = [];
+
+  // ── Check 1: package.json exists & readable ────────────────────────────
+  const pkgPath = path.join(resolvedDir, "package.json");
+  if (!fs.existsSync(pkgPath)) {
+    checks.push({
+      id: "package-json",
+      label: "package.json",
+      status: "fail",
+      detail: `package.json não encontrado em ${resolvedDir}.`,
+      fix: "Execute o comando na raiz do projeto (diretório que contém o package.json).",
+    });
+    return {
+      projectDir: resolvedDir,
+      checks,
+      hasFailures: true,
+      hasWarnings: false,
+    };
+  }
+
+  let pkg: ConsumerPackageJson;
+  try {
+    const raw = fs.readFileSync(pkgPath, "utf8");
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("Formato inválido");
+    }
+    pkg = parsed as ConsumerPackageJson;
+  } catch {
+    checks.push({
+      id: "package-json",
+      label: "package.json",
+      status: "fail",
+      detail: "package.json encontrado, mas não pôde ser lido ou contém JSON inválido.",
+      fix: "Verifique e corrija a sintaxe JSON do arquivo package.json.",
+    });
+    return {
+      projectDir: resolvedDir,
+      checks,
+      hasFailures: true,
+      hasWarnings: false,
+    };
+  }
+
+  checks.push({
+    id: "package-json",
+    label: "package.json",
+    status: "pass",
+    detail: pkg.name
+      ? `package.json válido encontrado (${pkg.name}).`
+      : "package.json válido encontrado.",
+  });
+
+  const allDeps: Record<string, string> = {
+    ...(pkg.dependencies ?? {}),
+    ...(pkg.devDependencies ?? {}),
+  };
+
+  // ── Check 2: lopes-ui listed in dependencies or devDependencies ────────
+  const lopesUiSpec = allDeps["lopes-ui"];
+  if (lopesUiSpec) {
+    checks.push({
+      id: "lopes-ui-installed",
+      label: "Pacote lopes-ui",
+      status: "pass",
+      detail: `lopes-ui (${lopesUiSpec}) listado no package.json.`,
+    });
+  } else {
+    checks.push({
+      id: "lopes-ui-installed",
+      label: "Pacote lopes-ui",
+      status: "fail",
+      detail: 'Pacote "lopes-ui" não encontrado em dependencies ou devDependencies.',
+      fix: "Instale o pacote com: npm install lopes-ui",
+    });
+  }
+
+  // ── Check 3: react >= 19 and tailwindcss >= 4 ──────────────────────────
+  const reactSpec = allDeps["react"];
+  const reactMajor = parseMajorVersion(reactSpec);
+  const tailwindSpec = allDeps["tailwindcss"];
+  const tailwindMajor = parseMajorVersion(tailwindSpec);
+
+  const missingRuntime: string[] = [];
+  const outdatedRuntime: string[] = [];
+  const unresolvedRuntime: string[] = [];
+
+  if (!reactSpec) {
+    missingRuntime.push("react >= 19");
+  } else if (reactMajor === null) {
+    unresolvedRuntime.push(`react (${reactSpec})`);
+  } else if (reactMajor < 19) {
+    outdatedRuntime.push(`react@${reactSpec} (esperado >= 19)`);
+  }
+
+  if (!tailwindSpec) {
+    missingRuntime.push("tailwindcss >= 4");
+  } else if (tailwindMajor === null) {
+    unresolvedRuntime.push(`tailwindcss (${tailwindSpec})`);
+  } else if (tailwindMajor < 4) {
+    outdatedRuntime.push(`tailwindcss@${tailwindSpec} (esperado >= 4)`);
+  }
+
+  if (missingRuntime.length > 0 || outdatedRuntime.length > 0) {
+    const problems = [
+      ...(missingRuntime.length > 0 ? [`ausente: ${missingRuntime.join(", ")}`] : []),
+      ...(outdatedRuntime.length > 0 ? [`incompatível: ${outdatedRuntime.join(", ")}`] : []),
+    ];
+    checks.push({
+      id: "react-tailwind-versions",
+      label: "React >= 19 e Tailwind CSS >= 4",
+      status: "fail",
+      detail: `Requisitos de versão não atendidos (${problems.join("; ")}).`,
+      fix: "Atualize para React 19+ e Tailwind CSS v4+: npm install react@^19 react-dom@^19 && npm install -D tailwindcss@^4",
+    });
+  } else if (unresolvedRuntime.length > 0) {
+    checks.push({
+      id: "react-tailwind-versions",
+      label: "React >= 19 e Tailwind CSS >= 4",
+      status: "warn",
+      detail: `Não foi possível verificar estaticamente a versão de: ${unresolvedRuntime.join(", ")}.`,
+      fix: "Confirme que o projeto resolve react >= 19 e tailwindcss >= 4.",
+    });
+  } else {
+    checks.push({
+      id: "react-tailwind-versions",
+      label: "React >= 19 e Tailwind CSS >= 4",
+      status: "pass",
+      detail: `react (${reactSpec}) e tailwindcss (${tailwindSpec}) compatíveis.`,
+    });
+  }
+
+  // ── Check 4: Essential peer deps ───────────────────────────────────────
+  const missingPeers = ESSENTIAL_PEERS.filter((dep) => !allDeps[dep]);
+  if (missingPeers.length === 0) {
+    checks.push({
+      id: "essential-peers",
+      label: "Peer dependencies essenciais",
+      status: "pass",
+      detail: `Todas as dependências essenciais estão presentes (${ESSENTIAL_PEERS.join(", ")}).`,
+    });
+  } else {
+    checks.push({
+      id: "essential-peers",
+      label: "Peer dependencies essenciais",
+      status: "warn",
+      detail: `Dependências ausentes no package.json: ${missingPeers.join(", ")}.`,
+      fix: `Instale as dependências faltantes: npm install ${missingPeers.join(" ")}`,
+    });
+  }
+
+  // ── Check 5 & 6: Global CSS imports lopes-ui/styles.css & @source ──────
+  const cssFile = findGlobalsCss(resolvedDir);
+  if (!cssFile) {
+    checks.push({
+      id: "css-styles-import",
+      label: 'Importação de "lopes-ui/styles.css"',
+      status: "fail",
+      detail:
+        "Arquivo CSS global não encontrado (verificado: app/globals.css, src/app/globals.css, styles/globals.css, src/index.css).",
+      fix: 'Crie o CSS global e adicione: @import "lopes-ui/styles.css";',
+    });
+    checks.push({
+      id: "css-source-directive",
+      label: "Diretiva @source do Tailwind v4",
+      status: "fail",
+      detail:
+        "Não foi possível verificar a diretiva @source porque o arquivo CSS global não foi encontrado.",
+      fix: 'Adicione @source "../node_modules/lopes-ui/dist"; ao arquivo CSS global.',
+    });
+  } else {
+    const relCss = path.relative(resolvedDir, cssFile).replace(/\\/g, "/");
+    let cssContent = "";
+    try {
+      cssContent = fs.readFileSync(cssFile, "utf8");
+    } catch {
+      cssContent = "";
+    }
+
+    const hasStylesImport = /@import\s+["']lopes-ui\/styles\.css["']/.test(cssContent);
+    if (hasStylesImport) {
+      checks.push({
+        id: "css-styles-import",
+        label: 'Importação de "lopes-ui/styles.css"',
+        status: "pass",
+        detail: `@import "lopes-ui/styles.css" encontrado em ${relCss}.`,
+      });
+    } else {
+      checks.push({
+        id: "css-styles-import",
+        label: 'Importação de "lopes-ui/styles.css"',
+        status: "fail",
+        detail: `${relCss} não importa "lopes-ui/styles.css".`,
+        fix: `Adicione @import "lopes-ui/styles.css"; em ${relCss} (ou execute npx lopes-ui init).`,
+      });
+    }
+
+    const hasSourceDirective = /@source\s+["'][^"']*lopes-ui\/dist\/?["']/.test(cssContent);
+    if (hasSourceDirective) {
+      checks.push({
+        id: "css-source-directive",
+        label: "Diretiva @source do Tailwind v4",
+        status: "pass",
+        detail: `Diretiva @source para lopes-ui/dist encontrada em ${relCss}.`,
+      });
+    } else {
+      const suggestedDirective = buildSourceDirective(cssFile, resolvedDir);
+      checks.push({
+        id: "css-source-directive",
+        label: "Diretiva @source do Tailwind v4",
+        status: "fail",
+        detail: `${relCss} não declara @source apontando para lopes-ui/dist (obrigatório no Tailwind v4).`,
+        fix: `Adicione ${suggestedDirective} em ${relCss} (ou execute npx lopes-ui init).`,
+      });
+    }
+  }
+
+  const hasFailures = checks.some((check) => check.status === "fail");
+  const hasWarnings = checks.some((check) => check.status === "warn");
+
+  return {
+    projectDir: resolvedDir,
+    checks,
+    hasFailures,
+    hasWarnings,
+  };
+}
+
+const STATUS_ICON: Record<DoctorStatus, string> = {
+  pass: "✓",
+  warn: "!",
+  fail: "✗",
+};
+
+export function formatDoctorReport(report: DoctorReport): string {
+  const lines: string[] = [];
+  lines.push("");
+  lines.push("  lopes-ui — doctor");
+  lines.push(`  Projeto: ${report.projectDir}`);
+  lines.push("");
+
+  for (const check of report.checks) {
+    const icon = STATUS_ICON[check.status];
+    lines.push(`  ${icon} ${check.label}`);
+    lines.push(`    ${check.detail}`);
+    if (check.fix && check.status !== "pass") {
+      lines.push(`    → Correção: ${check.fix}`);
+    }
+  }
+
+  const passed = report.checks.filter((c) => c.status === "pass").length;
+  const warned = report.checks.filter((c) => c.status === "warn").length;
+  const failed = report.checks.filter((c) => c.status === "fail").length;
+
+  lines.push("");
+  lines.push(`  Resumo: ${passed} aprovado(s), ${warned} aviso(s), ${failed} falha(s).`);
+
+  if (report.hasFailures) {
+    lines.push("  Foram encontradas falhas de configuração. Corrija os itens marcados com ✗.");
+  } else if (report.hasWarnings) {
+    lines.push("  Configuração funcional, mas há avisos recomendados para revisar.");
+  } else {
+    lines.push("  Tudo certo! O projeto está pronto para usar o lopes-ui.");
+  }
+  lines.push("");
+
+  return lines.join("\n");
+}
+
 function printHelp() {
   console.log(`
   lopes-ui CLI
@@ -205,6 +520,7 @@ function printHelp() {
     npx lopes-ui init --spreadsheet  Also install Spreadsheet (lopes-ui/spreadsheet) dependencies
     npx lopes-ui init --code         Also install CodeBlock (lopes-ui/code-block) dependencies
     npx lopes-ui init --all          Install all optional peer dependencies
+    npx lopes-ui doctor              Diagnose lopes-ui setup (package.json, peers, Tailwind v4 CSS)
 
   Options:
     --tiptap       Install Tiptap peer dependencies (for lopes-ui/rich-text)
@@ -217,24 +533,42 @@ function printHelp() {
 
 // ── Entry point ───────────────────────────────────────────────────────────────
 
-const args = process.argv.slice(2);
-const command = args[0];
-const flags = new Set(args.slice(1));
-
-if (!command || command === "--help" || command === "-h" || flags.has("--help") || flags.has("-h")) {
-  printHelp();
-  process.exit(0);
+function isExecutedDirectly(): boolean {
+  if (process.env.VITEST) return false;
+  if (typeof require !== "undefined" && typeof module !== "undefined") {
+    return require.main === module;
+  }
+  return false;
 }
 
-if (command === "init") {
-  const all = flags.has("--all");
-  runInit({
-    tiptap: all || flags.has("--tiptap"),
-    spreadsheet: all || flags.has("--spreadsheet"),
-    code: all || flags.has("--code"),
-  });
-} else {
-  console.error(`  Unknown command: ${command}`);
-  printHelp();
-  process.exit(1);
+function main() {
+  const args = process.argv.slice(2);
+  const command = args[0];
+  const flags = new Set(args.slice(1));
+
+  if (!command || command === "--help" || command === "-h" || flags.has("--help") || flags.has("-h")) {
+    printHelp();
+    process.exit(0);
+  }
+
+  if (command === "init") {
+    const all = flags.has("--all");
+    runInit({
+      tiptap: all || flags.has("--tiptap"),
+      spreadsheet: all || flags.has("--spreadsheet"),
+      code: all || flags.has("--code"),
+    });
+  } else if (command === "doctor") {
+    const report = runDoctor(process.cwd());
+    process.stdout.write(formatDoctorReport(report));
+    process.exit(report.hasFailures ? 1 : 0);
+  } else {
+    console.error(`  Unknown command: ${command}`);
+    printHelp();
+    process.exit(1);
+  }
+}
+
+if (isExecutedDirectly()) {
+  main();
 }

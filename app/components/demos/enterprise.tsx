@@ -224,6 +224,30 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="tenant-switcher-demo"
             title="Troca de Unidade na Sessão + Escopo de Parâmetros"
+            code={`import { useState } from "react";
+import ScopeSelector from "@/components/ScopeSelector";
+import TenantSwitcherModal, { TenantSwitcherTrigger } from "@/components/TenantSwitcherModal";
+
+const [open, setOpen] = useState(false);
+const [tenantId, setTenantId] = useState<string | number>(1);
+const [scopeId, setScopeId] = useState<string | number | null>(null);
+
+<div className="flex flex-wrap items-center gap-4">
+  <TenantSwitcherTrigger currentTenant={currentTenant} onClick={() => setOpen(true)} />
+  <ScopeSelector
+    value={scopeId}
+    onChange={setScopeId}
+    options={scopes}
+    globalLabel="Empresa (todas as unidades)"
+  />
+</div>
+<TenantSwitcherModal
+  open={open}
+  onClose={() => setOpen(false)}
+  tenants={tenants}
+  currentTenantId={tenantId}
+  onSelect={(tenant) => { setTenantId(tenant.id); setOpen(false); }}
+/>`}
           >
             <div className="flex flex-wrap items-center gap-4">
               <TenantSwitcherTrigger
@@ -337,6 +361,25 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="cnpj-lookup-demo"
             title="Consulta Rápida por CNPJ + Indicadores de Alçada"
+            code={`import { useState } from "react";
+import Button from "@/components/Button";
+import CnpjLookupModal from "@/components/CnpjLookupModal";
+
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Consultar CNPJ</Button>
+<CnpjLookupModal
+  open={open}
+  onClose={() => setOpen(false)}
+  onLookupCnpj={async (cnpj) => ({
+    cnpj,
+    legalName: "ACME CLOUD TECNOLOGIA LTDA",
+    tradeName: "Acme Cloud",
+    city: "São Paulo",
+    state: "SP",
+  })}
+  onConfirm={(company) => console.log("Selecionado:", company.legalName)}
+/>`}
           >
             <div className="space-y-5">
               <div className="flex flex-wrap items-center gap-4">
@@ -446,6 +489,14 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="rich-text-viewer-demo"
             title="RichTextViewer (.rte-viewer com suporte a tabelas e callouts)"
+            code={`import RichTextViewer from "@/components/RichTextViewer";
+
+const html = \`
+  <h3>Política de SLA — Infraestrutura Cloud</h3>
+  <p>Operação monitorada <strong>24/7</strong> com replicação multi-zona.</p>
+\`;
+
+<RichTextViewer html={html} maxHeight={210} />`}
           >
             <RichTextViewer html={DEMO_RICH_HTML} maxHeight={210} />
           </DemoCard>
@@ -453,6 +504,25 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="active-timer-demo"
             title="ActiveTimerWidget (Modo Inline para Demonstração)"
+            code={`import { useState } from "react";
+import ActiveTimerWidget from "@/components/ActiveTimerWidget";
+
+const [running, setRunning] = useState(true);
+const [elapsed, setElapsed] = useState(1945);
+const [startedAt, setStartedAt] = useState<number | null>(() => Date.now());
+
+<ActiveTimerWidget
+  inline
+  code="DEM-408"
+  title="Migração de Cluster PostgreSQL HA"
+  subtitle="Operações Cloud"
+  running={running}
+  elapsedSeconds={elapsed}
+  startedAt={startedAt}
+  onPause={() => { setRunning(false); setStartedAt(null); }}
+  onResume={() => { setRunning(true); setStartedAt(Date.now()); }}
+  onStop={(total) => console.log("Total (s):", total)}
+/>`}
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <ActiveTimerWidget
@@ -495,7 +565,26 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
           description="Guarda declarativa de rotas, painéis e seções por tarefa RBAC, integrada ao AccessControlProvider e ao estado 403."
         />
 
-        <DemoCard id="access-guard-demo" title="AccessGuard & AccessDeniedState (403)">
+        <DemoCard
+          id="access-guard-demo"
+          title="AccessGuard & AccessDeniedState (403)"
+          code={`import { AccessGuard } from "@/components/AccessGuard";
+import { AccessControlProvider } from "@/components/useAccessControl";
+
+<AccessControlProvider initialTasks={["ANALYTICS.REPORTS.VIEW"]}>
+  <AccessGuard
+    task="ANALYTICS.REPORTS.VIEW"
+    deniedProps={{
+      resourceName: "Painel Financeiro Consolidado",
+      homeLabel: "Voltar ao início",
+    }}
+  >
+    <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-xs">
+      Acesso autorizado ao relatório consolidado.
+    </div>
+  </AccessGuard>
+</AccessControlProvider>`}
+        >
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <Button
@@ -547,7 +636,22 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
           description="Isolamento de falhas de renderização por painel, com recuperação local sem derrubar o restante da página."
         />
 
-        <DemoCard id="error-boundary-demo" title="ErrorBoundary com Recuperação Local">
+        <DemoCard
+          id="error-boundary-demo"
+          title="ErrorBoundary com Recuperação Local"
+          code={`import { useState } from "react";
+import ErrorBoundary from "@/components/ErrorBoundary";
+
+const [resetKey, setResetKey] = useState(0);
+
+<ErrorBoundary
+  resetKeys={[resetKey]}
+  onReset={() => setResetKey((k) => k + 1)}
+  showDetails
+>
+  <MetricsPanel />
+</ErrorBoundary>`}
+        >
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <Button
@@ -588,7 +692,24 @@ export function useEnterpriseSections(): Record<string, React.ReactNode> {
           description="Banner responsivo de consentimento de cookies com aceite rápido, apenas essenciais ou personalização por categoria."
         />
 
-        <DemoCard id="cookie-banner-demo" title="CookieBanner (Consentimento Granular LGPD)">
+        <DemoCard
+          id="cookie-banner-demo"
+          title="CookieBanner (Consentimento Granular LGPD)"
+          code={`import { useState } from "react";
+import CookieBanner from "@/components/CookieBanner";
+
+const [open, setOpen] = useState(true);
+
+<CookieBanner
+  open={open}
+  storageKey="acme_cookie_consent"
+  policyHref="/privacidade"
+  onConsentChange={(prefs) => {
+    setOpen(false);
+    console.log("Decisão:", prefs.decision);
+  }}
+/>`}
+        >
           <div className="flex flex-wrap items-center gap-3">
             <Button
               size="sm"

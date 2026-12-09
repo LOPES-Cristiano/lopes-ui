@@ -932,6 +932,14 @@ export function useDataSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="activity-feed-basic"
             title="Feed básico com ícones e atores"
+            code={`import ActivityFeed, { type ActivityEvent } from "@/components/ActivityFeed";
+
+const events: ActivityEvent[] = [
+  { id: "1", actor: "Ana Souza", action: "publicou a release v2.4.1", timestamp: "há 10 min", tone: "success" },
+  { id: "2", actor: "Bruno Lima", action: "aprovou o pull request #412", timestamp: "há 1 hora", tone: "info" },
+];
+
+<ActivityFeed events={events} />`}
           >
             <div className="p-6">
               <ActivityFeed events={DEMO_ACTIVITY} />
@@ -1017,7 +1025,23 @@ export function useDataSections(): Record<string, React.ReactNode> {
             description="Chips de filtros ativos com botão de remoção individual e limpeza em massa."
           />
 
-          <DemoCard id="filter-bar-demo" title="Demo interativo">
+          <DemoCard
+            id="filter-bar-demo"
+            title="Demo interativo"
+            code={`import { useState } from "react";
+import FilterBar, { type FilterChip } from "@/components/FilterBar";
+
+const [chips, setChips] = useState<FilterChip[]>([
+  { id: "status", label: "Status", value: "Ativo" },
+  { id: "region", label: "Região", value: "sa-east-1" },
+]);
+
+<FilterBar
+  chips={chips}
+  onRemove={(id) => setChips((prev) => prev.filter((c) => c.id !== id))}
+  onClearAll={() => setChips([])}
+/>`}
+          >
             <FilterBarDemo />
           </DemoCard>
 
@@ -1078,7 +1102,20 @@ export function useDataSections(): Record<string, React.ReactNode> {
             description="Lista de e-mails com seleção, estrela, anexos, remetente, snippet e timestamps relativos em pt-BR."
           />
 
-          <DemoCard id="inbox-list-demo" title="Demo interativo">
+          <DemoCard
+            id="inbox-list-demo"
+            title="Demo interativo"
+            code={`import { useState } from "react";
+import InboxList, { type InboxItem } from "@/components/InboxList";
+
+const [selectedId, setSelectedId] = useState<string>("m1");
+const items: InboxItem[] = [
+  { id: "m1", sender: "Ana Souza", subject: "Revisão do roadmap Q2", preview: "Segue o resumo atualizado...", timestamp: "09:42", unread: true },
+  { id: "m2", sender: "Suporte Cloud", subject: "Manutenção programada", preview: "Janela confirmada para domingo.", timestamp: "ontem" },
+];
+
+<InboxList items={items} selectedId={selectedId} onSelect={(item) => setSelectedId(item.id)} />`}
+          >
             <InboxListDemo />
           </DemoCard>
 
@@ -1127,6 +1164,24 @@ export function useDataSections(): Record<string, React.ReactNode> {
           <DemoCard
             id="kanban-board-demo"
             title="Demo completo (arraste os cartões)"
+            code={`import { useState } from "react";
+import KanbanBoard, { type KanbanColumn } from "@/components/KanbanBoard";
+
+const [columns, setColumns] = useState<KanbanColumn[]>([
+  {
+    id: "todo",
+    title: "A fazer",
+    cards: [{ id: "c1", title: "Configurar SSO SAML", priority: "high", tags: ["Auth"] }],
+  },
+  {
+    id: "doing",
+    title: "Em progresso",
+    cards: [{ id: "c2", title: "Migrar webhooks v2", priority: "medium", tags: ["API"] }],
+  },
+  { id: "done", title: "Concluído", cards: [] },
+]);
+
+<KanbanBoard columns={columns} onColumnsChange={setColumns} />`}
           >
             <KanbanBoard
               columns={DEMO_KANBAN}
@@ -1183,10 +1238,28 @@ export function useDataSections(): Record<string, React.ReactNode> {
           </div>
 
           {/* Variants */}
-          <div id="table-variants">
-            <h3 className="text-base font-semibold text-foreground mb-4">
-              Variantes
-            </h3>
+          <DemoCard
+            id="table-variants"
+            title="Variantes"
+            code={`import Table from "@/components/Table";
+
+const rows = [
+  { name: "Ana Souza", role: "Eng. Frontend", status: "Ativo" },
+  { name: "Bruno Lima", role: "Eng. Backend", status: "Ativo" },
+];
+
+<Table
+  variant="striped"
+  size="sm"
+  columns={[
+    { key: "name", label: "Nome" },
+    { key: "role", label: "Cargo" },
+    { key: "status", label: "Status" },
+  ]}
+  data={rows}
+  rowKey={(r) => r.name}
+/>`}
+          >
             <div className="space-y-6">
               {(
                 [
@@ -1262,7 +1335,7 @@ export function useDataSections(): Record<string, React.ReactNode> {
                 </div>
               ))}
             </div>
-          </div>
+          </DemoCard>
 
           {/* Sizes */}
           <div id="table-sizes">
@@ -1876,6 +1949,24 @@ const [selected, setSelected] = useState<string[]>(["read:metrics"]);
           <DemoCard
             id="chart-area-bar"
             title="Barras Empilhadas & Área Suave — Com Seletor 2D / 3D Integrado"
+            code={`import Chart from "@/components/Chart";
+
+<Chart
+  type="area"
+  allowVariantToggle
+  title="Receita Mensal vs. Meta (R$ mil)"
+  height={250}
+  data={[
+    { label: "Jan", receita: 420, meta: 380 },
+    { label: "Fev", receita: 485, meta: 420 },
+    { label: "Mar", receita: 530, meta: 460 },
+  ]}
+  series={[
+    { key: "receita", label: "Receita", color: "indigo" },
+    { key: "meta", label: "Meta", color: "emerald", dashed: true },
+  ]}
+  valueFormatter={(v) => \`R$ \${v}k\`}
+/>`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Chart
@@ -2178,6 +2269,18 @@ const [selected, setSelected] = useState<string[]>(["read:metrics"]);
           <DemoCard
             id="description-list-demo"
             title="Layouts Horizontal e Grid com Cópia Rápida"
+            code={`import DescriptionList from "@/components/DescriptionList";
+
+<DescriptionList
+  layout="grid"
+  columns={2}
+  items={[
+    { label: "Organização", value: "Acme Cloud Ltda." },
+    { label: "Plano", value: "Enterprise Annual" },
+    { label: "Workspace ID", value: "ws_9f28a41c", copyable: true },
+    { label: "Região", value: "sa-east-1 (São Paulo)" },
+  ]}
+/>`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <DescriptionList
@@ -2284,6 +2387,16 @@ const [selected, setSelected] = useState<string[]>(["read:metrics"]);
           <DemoCard
             id="json-viewer-demo"
             title="Payload de Pedido & Logística (Busca ao vivo + Copy Path)"
+            code={`import JsonViewer from "@/components/JsonViewer";
+
+const payload = {
+  event: "deployment.completed",
+  service: "api-gateway",
+  version: "2.4.1",
+  metrics: { latencyMs: 38, errorRate: 0.001 },
+};
+
+<JsonViewer data={payload} searchable defaultExpandDepth={2} />`}
           >
             <JsonViewer
               title="contrato_69042_sp.json"

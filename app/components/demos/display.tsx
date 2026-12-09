@@ -128,20 +128,39 @@ export function useDisplaySections(): Record<string, React.ReactNode> {
             </div>
 
             {/* Sizes + Status */}
-            <div id="avatar-sizes" className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">Tamanhos &amp; Status</h3>
-              <div className="flex flex-wrap items-end gap-6 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
-                {(["xs","sm","md","lg","xl","2xl"] as const).map((s) => (
-                  <Avatar key={s} name="Cristiano Lopes" size={s} status="online" />
-                ))}
+            <DemoCard
+              id="avatar-sizes"
+              title="Tamanhos & Status"
+              code={`import Avatar, { AvatarGroup } from "@/components/Avatar";
+
+<div className="flex items-center gap-4">
+  <Avatar name="Ana Souza" size="md" status="online" />
+  <Avatar name="Bruno Lima" size="lg" status="away" />
+  <AvatarGroup
+    max={3}
+    avatars={[
+      { name: "Ana Souza" },
+      { name: "Bruno Lima" },
+      { name: "Carla Matos" },
+      { name: "Diego Ferreira" },
+    ]}
+  />
+</div>`}
+            >
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-end gap-6">
+                  {(["xs","sm","md","lg","xl","2xl"] as const).map((s) => (
+                    <Avatar key={s} name="Cristiano Lopes" size={s} status="online" />
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-end gap-6 pt-4 border-t border-border">
+                  <Avatar name="Online" size="lg" status="online" />
+                  <Avatar name="Away" size="lg" status="away" />
+                  <Avatar name="Busy" size="lg" status="busy" />
+                  <Avatar name="Offline" size="lg" status="offline" />
+                </div>
               </div>
-              <div className="flex flex-wrap items-end gap-6 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
-                <Avatar name="Online" size="lg" status="online" />
-                <Avatar name="Away" size="lg" status="away" />
-                <Avatar name="Busy" size="lg" status="busy" />
-                <Avatar name="Offline" size="lg" status="offline" />
-              </div>
-            </div>
+            </DemoCard>
 
             {/* Shape */}
             <div id="avatar-shapes" className="space-y-4">
@@ -766,7 +785,21 @@ import Button from "@/components/Button";
               description="Cards de health check para a página de status do portal. Exporta também o componente standalone UptimeBar estilo Statuspage."
             />
 
-            <DemoCard id="service-status-cards" title="Cards de status">
+            <DemoCard
+              id="service-status-cards"
+              title="Cards de status"
+              code={`import ServiceStatusCard from "@/components/ServiceStatusCard";
+
+<ServiceStatusCard
+  name="API Gateway"
+  description="REST + gRPC"
+  status="operational"
+  latencyMs={42}
+  uptimePct={99.98}
+  history={uptimeHistory}
+  incidents={[]}
+/>`}
+            >
               <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <ServiceStatusCard
                   name="API Gateway"
@@ -845,7 +878,18 @@ import Button from "@/components/Button";
               description="Família completa de cartões de KPI para dashboards: StatCard (com sparkline SVG e tendência), StatsSegmentsCard (distribuição percentual multicategoria) e StatsRingCard (progresso radial de metas)."
             />
 
-            <DemoCard id="stat-card-basic" title="StatCard — Básico">
+            <DemoCard
+              id="stat-card-basic"
+              title="StatCard — Básico"
+              code={`import StatCard from "@/components/StatCard";
+
+<div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+  <StatCard title="Usuários" value="12.4k" trend={{ value: 8.3 }} />
+  <StatCard title="Receita" value="R$ 47k" trend={{ value: -2.1 }} />
+  <StatCard title="Assinaturas" value="1.892" trend={{ value: 14 }} />
+  <StatCard title="Churn" value="3.2%" trend={{ value: -0.5, inverted: true }} color="red" />
+</div>`}
+            >
               <div className="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <StatCard title="Usuários" value="12.4k" trend={{ value: 8.3 }} />
                 <StatCard title="Receita"  value="R$ 47k" trend={{ value: -2.1 }} />
@@ -854,7 +898,21 @@ import Button from "@/components/Button";
               </div>
             </DemoCard>
 
-            <DemoCard id="stat-card-spark" title="StatCard — Com sparkline">
+            <DemoCard
+              id="stat-card-spark"
+              title="StatCard — Com sparkline"
+              code={`import StatCard, { type SparkPoint } from "@/components/StatCard";
+
+const spark: SparkPoint[] = [4, 6, 8, 7, 10, 13, 15].map((value) => ({ value }));
+
+<StatCard
+  title="Sessões Ativas"
+  value="84.2k"
+  trend={{ value: 5.7 }}
+  spark={spark}
+  color="indigo"
+/>`}
+            >
               <div className="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <StatCard
                   title="Sessões"
@@ -1171,7 +1229,21 @@ import Button from "@/components/Button";
               description="Cartão flutuante ativado ao passar o mouse (hover) com delay inteligente para pré-visualizar fichas de usuários, repositórios ou serviços sem sair da tela."
             />
 
-            <DemoCard id="hover-card-demo" title="Passe o mouse sobre os gatilhos abaixo para inspecionar">
+            <DemoCard
+              id="hover-card-demo"
+              title="Passe o mouse sobre os gatilhos abaixo para inspecionar"
+              code={`import HoverCard from "@/components/HoverCard";
+
+<HoverCard
+  trigger={<span className="underline cursor-pointer font-medium">@acme-cloud</span>}
+  content={
+    <div className="space-y-1.5 text-xs">
+      <p className="font-semibold">Acme Cloud Platform</p>
+      <p className="text-muted-foreground">Infraestrutura gerenciada com SLA 99,99%.</p>
+    </div>
+  }
+/>`}
+            >
               <div className="flex flex-wrap items-center gap-4">
                 <HoverCard
                   trigger={
@@ -1282,7 +1354,17 @@ import Button from "@/components/Button";
               description="Contador regressivo animado com rolagem vertical por dígito (odômetro GPU translate3d), ideal para lançamentos de releases, janelas de manutenção e SLAs."
             />
 
-            <DemoCard id="countdown-demo" title="Contagem Regressiva Interativa (Odômetro em Tempo Real)">
+            <DemoCard
+              id="countdown-demo"
+              title="Contagem Regressiva Interativa (Odômetro em Tempo Real)"
+              code={`import Countdown from "@/components/Countdown";
+
+<Countdown
+  targetDate={new Date(Date.now() + 36 * 3600_000)}
+  showLabels
+  onComplete={() => console.log("Janela encerrada")}
+/>`}
+            >
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-border bg-surface-muted/60 px-4 py-3">
                   <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
@@ -1394,7 +1476,17 @@ import Button from "@/components/Button";
               description="Comparador interativo com barra deslizante (drag/touch/teclado) para contrastar temas claro/escuro, antes/depois de layouts ou revisões visuais."
             />
 
-            <DemoCard id="diff-demo" title="Arraste o divisor central para comparar os temas">
+            <DemoCard
+              id="diff-demo"
+              title="Arraste o divisor central para comparar os temas"
+              code={`import Diff from "@/components/Diff";
+
+<Diff
+  before={<div className="p-6 bg-white text-zinc-900">Tema Claro</div>}
+  after={<div className="p-6 bg-zinc-950 text-zinc-100">Tema Escuro</div>}
+  defaultPosition={50}
+/>`}
+            >
               <Diff
                 aspectClassName="h-64 sm:h-72"
                 beforeLabel="Tema Claro (Light Mode)"
@@ -1579,7 +1671,23 @@ import Button from "@/components/Button";
               description="Grade estilo Bento Box responsiva com suporte a múltiplos tamanhos de coluna/linha (colSpan, rowSpan), ícones, badges, cabeçalhos gráficos e links de chamada para ação (CTA)."
             />
 
-            <DemoCard id="bento-grid-demo" title="Bento Grid de Recursos da Plataforma">
+            <DemoCard
+              id="bento-grid-demo"
+              title="Bento Grid de Recursos da Plataforma"
+              code={`import BentoGrid, { BentoCard } from "@/components/BentoGrid";
+
+<BentoGrid columns={3}>
+  <BentoCard
+    colSpan={2}
+    title="Observabilidade em Tempo Real"
+    description="Métricas, logs e traces distribuídos em um único painel."
+  />
+  <BentoCard
+    title="Segurança Enterprise"
+    description="SSO SAML, auditoria e RBAC granular."
+  />
+</BentoGrid>`}
+            >
               <BentoGrid columns={3}>
                 <BentoCard
                   colSpan={2}
@@ -1715,7 +1823,18 @@ import Button from "@/components/Button";
               description="Codificador QR Code puro em TypeScript (zero dependências externas) com correção Reed-Solomon (L, M, Q, H), 3 estilos de módulo (squares, rounded, dots), logo central com zona de silêncio automática, estados de ciclo de vida (active, expired, loading, scanned) e exportação PNG."
             />
 
-            <DemoCard id="qrcode-demo" title="PIX Copia-e-Cola & Etiqueta Digital de Showroom (Interativo)">
+            <DemoCard
+              id="qrcode-demo"
+              title="PIX Copia-e-Cola & Etiqueta Digital de Showroom (Interativo)"
+              code={`import QRCode from "@/components/QRCode";
+
+<QRCode
+  value="https://acmecloud.io/portal/fatura/2026-04"
+  size={180}
+  moduleStyle="rounded"
+  errorCorrectionLevel="M"
+/>`}
+            >
               <QRCodeShowcaseDemo />
             </DemoCard>
           </section>
@@ -1741,7 +1860,22 @@ import Button from "@/components/Button";
               description="Wrapper declarativo <Skeleton loading={...}> que alterna suavemente entre o wireframe animado (pulse ou wave shimmer) e o conteúdo real, além de subcomponentes dedicados."
             />
 
-            <DemoCard id="skeleton-suite-demo" title="Alternância ao Vivo (loading) & Subcomponentes Wave Shimmer">
+            <DemoCard
+              id="skeleton-suite-demo"
+              title="Alternância ao Vivo (loading) & Subcomponentes Wave Shimmer"
+              code={`import Skeleton from "@/components/Skeleton";
+
+<div className="space-y-3 max-w-md">
+  <div className="flex items-center gap-3">
+    <Skeleton variant="circular" width={40} height={40} />
+    <div className="flex-1 space-y-2">
+      <Skeleton variant="text" width="60%" />
+      <Skeleton variant="text" width="40%" />
+    </div>
+  </div>
+  <Skeleton variant="rectangular" height={110} />
+</div>`}
+            >
               <SkeletonShowcaseDemo />
             </DemoCard>
           </section>

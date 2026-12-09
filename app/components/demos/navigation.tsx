@@ -426,10 +426,23 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
             </div>
 
             {/* Trigger */}
-            <div id="command-basic" className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">Demo interativo</h3>
-              <p className="text-sm text-muted-foreground">Clique no botão ou pressione <kbd className="rounded-[var(--radius-control)] border border-border bg-surface-muted px-1.5 py-0.5 text-xs font-medium text-foreground">Ctrl+K</kbd> para abrir.</p>
-              <div className="flex items-center gap-4 p-6 bg-surface rounded-[var(--radius-card)] border border-border">
+            <DemoCard
+              id="command-basic"
+              title="Demo interativo"
+              code={`import CommandMenu from "@/components/CommandMenu";
+import { LayoutDashboard, Settings, LogOut } from "lucide-react";
+
+<CommandMenu
+  triggerLabel="Buscar..."
+  items={[
+    { id: "dash", label: "Dashboard", icon: LayoutDashboard, href: "/dashboard", group: "Navegação" },
+    { id: "settings", label: "Configurações", icon: Settings, onSelect: () => {}, group: "Ações", shortcut: "⌘S" },
+    { id: "logout", label: "Sair", icon: LogOut, onSelect: () => {}, group: "Ações" },
+  ]}
+/>`}
+            >
+              <p className="text-sm text-muted-foreground mb-4">Clique no botão ou pressione <kbd className="rounded-[var(--radius-control)] border border-border bg-surface-muted px-1.5 py-0.5 text-xs font-medium text-foreground">Ctrl+K</kbd> para abrir.</p>
+              <div className="flex items-center gap-4">
                 <CommandMenu
                   triggerLabel="Buscar..."
                   items={[
@@ -453,7 +466,7 @@ export function useNavigationSections(): Record<string, React.ReactNode> {
                   ]}
                 />
               </div>
-            </div>
+            </DemoCard>
 
             {/* Groups */}
             <div id="command-groups" className="space-y-4">
@@ -688,7 +701,27 @@ const COMMANDS: CommandItem[] = [
               description="Sidebar com header, avisos, menus rich com subgrupos, footer de usuário e modo collapsed com tooltips."
             />
 
-            <DemoCard id="sidebar-demo" title="Demo interativo — expanda, recolha, veja os tooltips">
+            <DemoCard
+              id="sidebar-demo"
+              title="Demo interativo — expanda, recolha, veja os tooltips"
+              code={`import Sidebar from "@/components/Sidebar";
+import { LayoutDashboard, Users, Settings } from "lucide-react";
+
+<Sidebar
+  isolated
+  logo={<span className="font-bold text-sm">Acme Cloud</span>}
+  groups={[
+    {
+      label: "Principal",
+      items: [
+        { id: "dash", label: "Dashboard", icon: LayoutDashboard, active: true },
+        { id: "users", label: "Usuários", icon: Users, badge: "12" },
+        { id: "settings", label: "Configurações", icon: Settings },
+      ],
+    },
+  ]}
+/>`}
+            >
               <div className="overflow-hidden rounded-[var(--radius-card)] border border-border h-[520px] flex">
                 <Sidebar
                   isolated
@@ -786,7 +819,21 @@ const COMMANDS: CommandItem[] = [
               description="Divisor arrastável entre dois painéis, horizontal ou vertical. Suporte a teclado (← → ↑ ↓) e limite min/max."
             />
 
-            <DemoCard id="split-pane-horizontal" title="Horizontal (padrão)">
+            <DemoCard
+              id="split-pane-horizontal"
+              title="Horizontal (padrão)"
+              code={`import SplitPane from "@/components/SplitPane";
+
+<SplitPane
+  direction="horizontal"
+  defaultSplit={40}
+  minSize={20}
+  maxSize={80}
+  className="h-64 rounded-lg border border-border"
+  first={<div className="p-4">Painel de Navegação</div>}
+  second={<div className="p-4">Área de Detalhes</div>}
+/>`}
+            >
               <SplitPane
                 direction="horizontal"
                 defaultSplit={40}
@@ -1035,7 +1082,24 @@ const COMMANDS: CommandItem[] = [
               description="Controle de paginação completo com reticências inteligentes, botões Primeira/Última página, seletor de itens por página e resumo de registros."
             />
 
-            <DemoCard id="pagination-demo" title="Paginação Interativa com Seletor de Tamanho de Página">
+            <DemoCard
+              id="pagination-demo"
+              title="Paginação Interativa com Seletor de Tamanho de Página"
+              code={`import { useState } from "react";
+import Pagination from "@/components/Pagination";
+
+const [page, setPage] = useState(1);
+const [pageSize, setPageSize] = useState(20);
+
+<Pagination
+  page={page}
+  totalPages={12}
+  totalItems={240}
+  pageSize={pageSize}
+  onPageChange={setPage}
+  onPageSizeChange={setPageSize}
+/>`}
+            >
               <PaginationShowcaseDemo />
             </DemoCard>
           </section>
@@ -1048,7 +1112,22 @@ const COMMANDS: CommandItem[] = [
               description="Barra de navegação estilo macOS / Mobile Bottom Bar com efeito de magnificação suave ao passar o mouse (magnify), indicador de item ativo e contadores."
             />
 
-            <DemoCard id="dock-demo" title="Passe o mouse e clique nos módulos do Dock">
+            <DemoCard
+              id="dock-demo"
+              title="Passe o mouse e clique nos módulos do Dock"
+              code={`import Dock from "@/components/Dock";
+import { LayoutDashboard, BarChart2, Users, Settings } from "lucide-react";
+
+<Dock
+  items={[
+    { id: "dash", label: "Dashboard", icon: <LayoutDashboard size={18} />, active: true },
+    { id: "analytics", label: "Analytics", icon: <BarChart2 size={18} /> },
+    { id: "team", label: "Equipe", icon: <Users size={18} />, badge: 3 },
+    { id: "settings", label: "Configurações", icon: <Settings size={18} /> },
+  ]}
+  onSelect={(id) => console.log("Módulo:", id)}
+/>`}
+            >
               <div className="rounded-[var(--radius-card)] border border-dashed border-border bg-surface-muted/60 py-8 px-4 flex justify-center">
                 <DockShowcaseDemo />
               </div>
@@ -1063,7 +1142,20 @@ const COMMANDS: CommandItem[] = [
               description="Painel retrátil individual (Collapsible), divisor semântico com rótulo (Separator), container de rolagem com fade (ScrollArea) e teclas de atalho (Kbd)."
             />
 
-            <DemoCard id="primitives-demo" title="Demonstração Combinada">
+            <DemoCard
+              id="primitives-demo"
+              title="Demonstração Combinada"
+              code={`import Collapsible, { CollapsibleTrigger, CollapsibleContent } from "@/components/Collapsible";
+
+<Collapsible defaultOpen>
+  <CollapsibleTrigger className="flex w-full items-center justify-between text-sm font-medium">
+    <span>Configurações Avançadas</span>
+  </CollapsibleTrigger>
+  <CollapsibleContent className="pt-3 text-xs text-muted-foreground">
+    Defina políticas de retenção de logs, webhooks e limites de taxa da API.
+  </CollapsibleContent>
+</Collapsible>`}
+            >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 <div className="space-y-5">
                   <Collapsible defaultOpen>
@@ -1133,7 +1225,26 @@ const COMMANDS: CommandItem[] = [
               description="Sumário lateral (scroll-spy) com barra deslizante animada (variant='rail') ou destaque preenchido (variant='filled'), indentação por nível hierárquico e varredura automática de cabeçalhos DOM."
             />
 
-            <DemoCard id="table-of-contents-demo" title="Variantes Rail (Indicador Deslizante) & Filled">
+            <DemoCard
+              id="table-of-contents-demo"
+              title="Variantes Rail (Indicador Deslizante) & Filled"
+              code={`import { useState } from "react";
+import TableOfContents from "@/components/TableOfContents";
+
+const [activeId, setActiveId] = useState("visao-geral");
+
+<TableOfContents
+  variant="rail"
+  activeId={activeId}
+  onSelect={setActiveId}
+  items={[
+    { id: "visao-geral", label: "Visão Geral", level: 1 },
+    { id: "autenticacao", label: "Autenticação OAuth2", level: 2 },
+    { id: "webhooks", label: "Webhooks & Eventos", level: 2 },
+    { id: "limites", label: "Limites de Taxa", level: 1 },
+  ]}
+/>`}
+            >
               <TableOfContentsShowcaseDemo />
             </DemoCard>
           </section>

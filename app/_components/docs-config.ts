@@ -37,6 +37,30 @@ export const DOCS_PAGES: DocsLink[] = [
       "Instalação, configuração do Tailwind CSS v4, subpaths para tree-shaking, providers globais e controle de acesso RBAC nativo.",
   },
   {
+    title: "Temas & Customização",
+    href: "/docs/theming",
+    description:
+      "Arquitetura de tokens semânticos, criação de temas de marca em globals.css, Dark Mode sem FOUC e Customizador ao vivo.",
+  },
+  {
+    title: "Controle de Acesso (RBAC)",
+    href: "/docs/rbac",
+    description:
+      "AccessControlProvider, AccessGuard, Can, componentId/hideIfDenied, hidratação com /api/me ou JWT e proteção em DataTable e SmartObject.",
+  },
+  {
+    title: "Formulários & Validação",
+    href: "/docs/forms",
+    description:
+      "API unificada de campos, integração completa com react-hook-form + Zod + toast.promise e padrão Drawer form com proteção isDirty.",
+  },
+  {
+    title: "CLI (npx lopes-ui)",
+    href: "/docs/cli",
+    description:
+      "Automação de setup com npx lopes-ui init, diagnóstico com npx lopes-ui doctor e troubleshooting de Tailwind CSS v4 e RSC.",
+  },
+  {
     title: "Design Tokens",
     href: "/showcase/tokens",
     description:
@@ -121,6 +145,15 @@ export const SIDEBAR_GROUPS: DocsGroup[] = [
       page("/docs"),
       page("/showcase/tokens"),
       page("/showcase/primitives"),
+    ],
+  },
+  {
+    title: "Guias",
+    items: [
+      page("/docs/theming"),
+      page("/docs/rbac"),
+      page("/docs/forms"),
+      page("/docs/cli"),
     ],
   },
   {

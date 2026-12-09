@@ -466,7 +466,19 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                 </div>
               </DemoCard>
 
-              <DemoCard id="chat-composer" title="Composer — toolbar">
+              <DemoCard
+                id="chat-composer"
+                title="Composer — toolbar"
+                code={`import ChatComposer from "@/components/ChatComposer";
+
+<ChatComposer
+  placeholder="Escreva uma mensagem..."
+  onSend={(message) => console.log("Enviado:", message)}
+  onAttach={() => console.log("Anexar arquivo")}
+  onEmoji={() => console.log("Abrir emojis")}
+  onVoice={() => console.log("Gravar áudio")}
+/>`}
+              >
                 <div className="rounded-[var(--radius-card)] border border-border overflow-hidden">
                   <ChatComposer
                     onSend={() => {}}
@@ -507,7 +519,28 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
                 </div>
               </DemoCard>
 
-              <DemoCard id="chat-conversation-list" title="Lista de conversas">
+              <DemoCard
+                id="chat-conversation-list"
+                title="Lista de conversas"
+                code={`import ChatConversationItem from "@/components/ChatConversationItem";
+
+<div className="space-y-1">
+  <ChatConversationItem
+    name="Ana Souza"
+    lastMessage="Você pode enviar a pauta antes?"
+    timestamp="09:42"
+    unread={2}
+    online
+    active
+  />
+  <ChatConversationItem
+    name="Bruno Lima"
+    lastMessage="Log do deploy, tudo certo."
+    timestamp="ontem"
+    pinned
+  />
+</div>`}
+              >
                 <div className="space-y-1">
                 <ChatConversationItem
                   name="Ana Souza"
@@ -541,7 +574,28 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             </div>{/* /Row 4 */}
 
             {/* ChatWindow */}
-            <DemoCard id="chat-window" title="Chat Window — flutuante e minimizável">
+            <DemoCard
+              id="chat-window"
+              title="Chat Window — flutuante e minimizável"
+              code={`import ChatWindow, { type ChatConversation } from "@/components/ChatWindow";
+
+const conversations: ChatConversation[] = [
+  {
+    id: "ana",
+    name: "Ana Souza",
+    online: true,
+    unread: 2,
+    lastMessage: "Você pode enviar a pauta antes?",
+    lastMessageTime: "09:42",
+    messages: [
+      { senderName: "Ana Souza", content: "A reunião das 10h está confirmada?", timestamp: "09:40" },
+      { content: "Sim, sala 2.", mine: true, timestamp: "09:41", status: "read" },
+    ],
+  },
+];
+
+<ChatWindow title="Mensagens" conversations={conversations} defaultOpen />`}
+            >
               <p className="text-xs text-muted-foreground mb-4">
                 Clique no botão azul para abrir. Navegue entre conversas, envie mensagens e minimize a janela.
               </p>
@@ -572,7 +626,33 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             </DemoCard>
 
             {/* Smart Object chat */}
-            <DemoCard id="smart-chat" title="Smart Object — objetos vivos no chat">
+            <DemoCard
+              id="smart-chat"
+              title="Smart Object — objetos vivos no chat"
+              code={`import ChatWindow from "@/components/ChatWindow";
+import type { EntitySuggestion } from "@/components/ChatComposer";
+import type { EntityResolver } from "@/components/ChatMessage";
+
+const suggestions: EntitySuggestion[] = [
+  { ref_id: "PROPOSTA123", label: "Proposta Enterprise", meta: "Analisando" },
+  { ref_id: "CLIENTE42", label: "TechCore Sistemas", meta: "Aprovado" },
+];
+
+const resolver: EntityResolver = (refId) => ({
+  kind: "VENDA",
+  title: refId === "PROPOSTA123" ? "Proposta Enterprise" : "TechCore Sistemas",
+  status: "analyzing",
+});
+
+<ChatWindow
+  title="Análise Comercial"
+  conversations={conversations}
+  entitySuggestions={suggestions}
+  entityResolver={resolver}
+  entityRegistry={entityRegistry}
+  defaultOpen
+/>`}
+            >
               <p className="text-xs text-muted-foreground mb-4">
                 Digite <kbd className="px-1.5 py-0.5 rounded bg-muted text-foreground font-mono text-[11px]">@</kbd> no composer para ver sugestões de entidades. Clique num chip <span className="font-semibold text-brand">@VENDA123</span> para abrir o painel de detalhes com ações assíncronas.
               </p>
@@ -603,7 +683,28 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             </DemoCard>
 
             {/* SmartObject card standalone */}
-            <DemoCard id="smart-object-card" title="SmartObject — cartão autônomo">
+            <DemoCard
+              id="smart-object-card"
+              title="SmartObject — cartão autônomo"
+              code={`import SmartObject from "@/components/SmartObject";
+
+<SmartObject
+  kind="VENDA"
+  ref_id="PROPOSTA123"
+  title="Proposta Enterprise SaaS"
+  status="analyzing"
+  mode="card"
+  fields={[
+    { label: "Cliente", value: "TechCore Sistemas Ltda." },
+    { label: "Valor", value: "R$ 48.500,00", highlight: true },
+    { label: "Prazo", value: "15/05/2026", warning: true },
+  ]}
+  actions={[
+    { id: "approve", label: "Aprovar", variant: "success", onClick: async () => {} },
+    { id: "reject", label: "Recusar", variant: "danger", onClick: async () => {} },
+  ]}
+/>`}
+            >
               <p className="text-xs text-muted-foreground mb-4">
                 Variante <code className="text-brand">mode=&quot;card&quot;</code> com campos, status e ações assíncronas.
               </p>
@@ -710,13 +811,45 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
               description="Componente de composição de email com seletor de remetente, listas de distribuição, destinatários com autocomplete, múltiplas assinaturas, modelos, editor rico e anexos via arrastar-e-soltar."
             />
 
-            <DemoCard id="email-composer-window" title="Modo janela — completo (remetente, listas, assinaturas e drag-and-drop)">
+            <DemoCard
+              id="email-composer-window"
+              title="Modo janela — completo (remetente, listas, assinaturas e drag-and-drop)"
+              code={`import EmailComposer from "@/components/EmailComposer";
+
+<EmailComposer
+  fromOptions={[
+    { id: "ops", label: "Operações Cloud", email: "ops@acmecloud.io" },
+    { id: "support", label: "Suporte Enterprise", email: "suporte@acmecloud.io" },
+  ]}
+  defaultFromId="ops"
+  defaultTo={[{ name: "Ana Souza", email: "ana.souza@empresa.com" }]}
+  defaultSubject="Resumo da Release v2.4 & Relatório de SLA"
+  signatures={[
+    { id: "default", label: "Padrão", html: "<strong>Equipe Acme Cloud</strong>" },
+  ]}
+  defaultSignatureId="default"
+  onSend={(payload) => console.log("Enviado:", payload)}
+  onDiscard={() => console.log("Descartado")}
+/>`}
+            >
               <div className="p-6 flex justify-center">
                 <EmailComposerDemo />
               </div>
             </DemoCard>
 
-            <DemoCard id="email-composer-inline" title="Modo inline (em formulário)">
+            <DemoCard
+              id="email-composer-inline"
+              title="Modo inline (em formulário)"
+              code={`import EmailComposer from "@/components/EmailComposer";
+
+<EmailComposer
+  mode="inline"
+  defaultTo={[{ name: "Suporte", email: "suporte@acmecloud.io" }]}
+  defaultSubject="Solicitação de suporte técnico"
+  onSend={(payload) => console.log("Enviado:", payload)}
+  onDiscard={() => console.log("Descartado")}
+/>`}
+            >
               <div className="p-6">
                 <EmailComposer
                   mode="inline"
@@ -767,7 +900,29 @@ export function useCommunicationSections(): Record<string, React.ReactNode> {
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <DemoCard id="notification-bell-demo" title="Demo interativo — clique no sino">
+              <DemoCard
+                id="notification-bell-demo"
+                title="Demo interativo — clique no sino"
+                code={`import { useState } from "react";
+import NotificationBell, { type NotificationItem } from "@/components/NotificationBell";
+
+const [items, setItems] = useState<NotificationItem[]>([
+  {
+    id: "n1",
+    type: "success",
+    title: "Deploy concluído",
+    description: "Versão 2.4.1 publicada em produção.",
+    timestamp: new Date(),
+  },
+]);
+
+<NotificationBell
+  notifications={items}
+  onMarkRead={(id) => setItems((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))}
+  onMarkAllRead={() => setItems((prev) => prev.map((n) => ({ ...n, read: true })))}
+  onDismiss={(id) => setItems((prev) => prev.filter((n) => n.id !== id))}
+/>`}
+              >
                 <div className="flex items-center gap-4">
                   <NotificationBell
                     notifications={demoNotifs}
@@ -845,7 +1000,24 @@ const [notifs, setNotifs] = useState<NotificationItem[]>([
               description="Toggle para ativar/desativar configurações e menu de contexto acionado por clique-direito, clique simples ou teclas de atalho."
             />
 
-            <DemoCard id="switch-sizes" title="Switch — tamanhos e cores">
+            <DemoCard
+              id="switch-sizes"
+              title="Switch — tamanhos e cores"
+              code={`import { useState } from "react";
+import Switch from "@/components/form/Switch";
+
+const [enabled, setEnabled] = useState(true);
+
+<Switch
+  label="Notificações"
+  inlineLabel="Ativar alertas em tempo real"
+  description="Receba eventos críticos por e-mail e push"
+  checked={enabled}
+  onChange={setEnabled}
+  color="emerald"
+  size="md"
+/>`}
+            >
               <div className="flex flex-wrap gap-6 items-start">
                 <Switch size="sm" inlineLabel="Pequeno" defaultChecked />
                 <Switch size="md" inlineLabel="Médio" defaultChecked color="indigo" />

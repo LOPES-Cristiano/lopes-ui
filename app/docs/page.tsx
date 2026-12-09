@@ -2,7 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Layers, Sparkles, Terminal } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  FileText,
+  Layers,
+  Palette,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+} from "lucide-react";
 import CodeBlock from "@/components/CodeBlock";
 import Alert from "@/components/Alert";
 import Badge from "@/components/Badge";
@@ -344,6 +353,30 @@ export default function NovoClientePage() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[
+            {
+              title: "Temas & Customização",
+              desc: "Tokens semânticos, tema de marca em globals.css e Dark Mode sem FOUC.",
+              href: "/docs/theming",
+              icon: Palette,
+            },
+            {
+              title: "Controle de Acesso (RBAC)",
+              desc: "AccessGuard, Can, componentId/hideIfDenied e hidratação via /api/me.",
+              href: "/docs/rbac",
+              icon: ShieldCheck,
+            },
+            {
+              title: "Formulários & Validação",
+              desc: "API unificada de campos, react-hook-form + Zod e padrão Drawer form.",
+              href: "/docs/forms",
+              icon: FileText,
+            },
+            {
+              title: "CLI (npx lopes-ui)",
+              desc: "Setup automático com init, diagnóstico doctor e troubleshooting v4/RSC.",
+              href: "/docs/cli",
+              icon: Terminal,
+            },
             {
               title: "Design Tokens",
               desc: "Explore a paleta semântica claro/escuro, sombras e raios.",

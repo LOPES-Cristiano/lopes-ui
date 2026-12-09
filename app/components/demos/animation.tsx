@@ -29,7 +29,18 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Bloco de código com syntax highlighting (Shiki / GitHub Dark), cabeçalho minimalista estilo Vercel/shadcn, números de linha, recolher automático e abas multi-arquivo."
           />
 
-          <DemoCard id="codeblock-basic" title="Básico">
+          <DemoCard
+            id="codeblock-basic"
+            title="Básico"
+            code={`import CodeBlock from "@/components/CodeBlock";
+
+<CodeBlock
+  filename="Button.tsx"
+  language="tsx"
+  lineNumbers
+  code={'export function Demo() {\n  return <Button variant="primary">Salvar</Button>;\n}'}
+/>`}
+          >
             <CodeBlock
               filename="Button.tsx"
               language="tsx"
@@ -72,7 +83,17 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Componente de linha de comando copiável em um clique e botão autônomo de cópia com feedback visual animado."
           />
 
-          <DemoCard id="snippet-demo" title="Variantes de Snippet e CopyButton">
+          <DemoCard
+            id="snippet-demo"
+            title="Variantes de Snippet e CopyButton"
+            code={`import Snippet, { CopyButton } from "@/components/Snippet";
+
+<div className="flex flex-wrap items-center gap-3">
+  <Snippet code="npx lopes-ui init --all" />
+  <Snippet code="npm run build:lib" variant="dark" />
+  <CopyButton value="https://acmecloud.io/api/v2" label="Copiar URL" />
+</div>`}
+          >
             <div className="flex flex-wrap items-center gap-3">
               <Snippet code="npx lopes-ui init --all" />
               <Snippet code="npm run build:lib" variant="dark" />
@@ -89,7 +110,27 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Editor de código com realce de sintaxe em tempo real sem latência (JSON, SQL, TypeScript, HTML, CSS, YAML, Bash), auto-fechamento de chaves/aspas, seletor de linguagem, botão Executar (Ctrl+Enter), validação ao vivo, busca case-sensitive e modo tela cheia."
           />
 
-          <DemoCard id="code-editor-demo" title="Realce de Sintaxe ao Vivo, Troca de Linguagem & Execução (Ctrl+Enter)">
+          <DemoCard
+            id="code-editor-demo"
+            title="Realce de Sintaxe ao Vivo, Troca de Linguagem & Execução (Ctrl+Enter)"
+            code={`import { useState } from "react";
+import CodeEditor, { type CodeEditorLanguage } from "@/components/CodeEditor";
+
+const [lang, setLang] = useState<CodeEditorLanguage>("sql");
+const [code, setCode] = useState("SELECT id, name, status FROM services LIMIT 20;");
+
+<CodeEditor
+  title="query_metrics.sql"
+  language={lang}
+  allowLanguageChange
+  onLanguageChange={setLang}
+  variant="dark"
+  value={code}
+  onChange={setCode}
+  onExecute={(src) => console.log("Executando:", src)}
+  height={360}
+/>`}
+          >
             <CodeEditorDemo />
           </DemoCard>
 
@@ -113,7 +154,26 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Indicador de progresso por etapas nas orientações horizontal e vertical com 5 variantes visuais: default, outlined, minimal (barra segmentada), navigation (barra clicável com chevron) e dot (pontos de progresso)."
           />
 
-          <DemoCard id="stepper-horizontal" title="5 Variantes Visuais Interativas (Default, Outlined, Minimal, Navigation & Dot)">
+          <DemoCard
+            id="stepper-horizontal"
+            title="5 Variantes Visuais Interativas (Default, Outlined, Minimal, Navigation & Dot)"
+            code={`import { useState } from "react";
+import Stepper from "@/components/Stepper";
+
+const [activeStep, setActiveStep] = useState(1);
+
+<Stepper
+  activeStep={activeStep}
+  onStepClick={setActiveStep}
+  variant="default"
+  steps={[
+    { title: "Configuração", description: "Dados da organização" },
+    { title: "Integrações", description: "Webhooks e chaves API" },
+    { title: "Revisão", description: "Validação de permissões" },
+    { title: "Concluído", description: "Workspace publicado" },
+  ]}
+/>`}
+          >
             <StepperShowcaseDemo />
           </DemoCard>
         </section>
@@ -126,7 +186,20 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Lista cronológica de eventos com suporte a ícones, cores semânticas, badges e layout alternado."
           />
 
-          <DemoCard id="timeline-left" title="Rastreamento de Deploy & Provisionamento">
+          <DemoCard
+            id="timeline-left"
+            title="Rastreamento de Deploy & Provisionamento"
+            code={`import Timeline from "@/components/Timeline";
+
+<Timeline
+  items={[
+    { title: "Solicitação aprovada", description: "Cluster reservado em sa-east-1.", date: "08:30", color: "primary", badge: "Aprovado" },
+    { title: "Certificado TLS emitido", description: "Domínio validado no edge.", date: "09:15", color: "info" },
+    { title: "Em provisionamento", description: "Réplicas sincronizando.", date: "11:00", color: "warning", badge: "Em progresso" },
+    { title: "Ativo em Produção", description: "Health-checks aprovados (SLA 99,99%).", date: "14:40", color: "success", badge: "Concluído" },
+  ]}
+/>`}
+          >
             <Timeline
               items={[
                 { title: "Solicitação aprovada", description: "API Gateway Edge Node + Cluster PostgreSQL reservados em São Paulo (SP).", date: "08:30", color: "primary", badge: "Aprovado" },
@@ -146,7 +219,28 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Cartão interativo de onboarding passo a passo com indicadores de progresso, badges contextuais e navegação por etapas."
           />
 
-          <DemoCard id="tour-demo" title="Demonstração Interativa de Onboarding">
+          <DemoCard
+            id="tour-demo"
+            title="Demonstração Interativa de Onboarding"
+            code={`import { useState } from "react";
+import Tour from "@/components/Tour";
+
+const [open, setOpen] = useState(false);
+const [step, setStep] = useState(0);
+
+<Tour
+  open={open}
+  currentStep={step}
+  onStepChange={setStep}
+  onSkip={() => setOpen(false)}
+  onFinish={() => setOpen(false)}
+  steps={[
+    { target: "#search-btn", title: "1. Busca rápida", description: "Use Ctrl+K para navegar." },
+    { target: "#filter-btn", title: "2. Filtros", description: "Refine os registros em tempo real." },
+    { target: "#export-btn", title: "3. Exportação", description: "Exporte em CSV ou XLSX." },
+  ]}
+/>`}
+          >
             <TourShowcaseDemo />
           </DemoCard>
         </section>
@@ -159,7 +253,24 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Anima uma lista de textos com stagger por caractere, palavra ou linha. Suporta presets de animação e controle imperativo via ref."
           />
 
-          <DemoCard id="text-rotate-inline" title="Inline numa frase & Stagger do centro">
+          <DemoCard
+            id="text-rotate-inline"
+            title="Inline numa frase & Stagger do centro"
+            code={`import TextRotate from "@/components/TextRotate";
+
+<p className="text-2xl font-semibold">
+  Construa interfaces rápidas para{" "}
+  <TextRotate
+    inline
+    staggerDuration={0.04}
+    items={[
+      { content: "Dashboards", className: "bg-success-soft text-success-soft-foreground px-2 rounded" },
+      { content: "Portais", className: "bg-brand-soft text-brand-soft-foreground px-2 rounded" },
+      { content: "ERPs", className: "bg-warning-soft text-warning-soft-foreground px-2 rounded" },
+    ]}
+  />
+</p>`}
+          >
             <div className="space-y-8">
               <p className="text-2xl font-semibold text-foreground">
                 Construa interfaces rápidas para{" "}
@@ -201,7 +312,21 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
             description="Faixa de rolagem infinita suave (horizontal ou vertical) com pausa automática ao passar o mouse e máscaras de gradiente nas bordas."
           />
 
-          <DemoCard id="marquee-demo" title="Faixa Infinita de Serviços & Regiões">
+          <DemoCard
+            id="marquee-demo"
+            title="Faixa Infinita de Serviços & Regiões"
+            code={`import Marquee from "@/components/Marquee";
+
+const services = ["API Gateway", "APM Tracing", "PostgreSQL HA", "Object Storage", "Auto-Scaling"];
+
+<Marquee duration={26} pauseOnHover>
+  {services.map((service) => (
+    <div key={service} className="rounded-lg border border-border bg-surface px-4 py-2 text-xs font-semibold">
+      {service}
+    </div>
+  ))}
+</Marquee>`}
+          >
             <Marquee duration={26} pauseOnHover>
               {[
                 "API Gateway & Edge Routing",
@@ -232,7 +357,17 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
           title="AnimatedNumber"
           description="Contador numérico interpolado por mola (motion/react) com tabular-nums, formatação nativa pt-BR (moeda, percentual, decimal e inteiro) e respeito automático a prefers-reduced-motion."
         />
-        <DemoCard id="animated-number-demo" title="Troca de Dezena & Metas (Produtos & Serviços)">
+        <DemoCard
+          id="animated-number-demo"
+          title="Troca de Dezena & Metas (Produtos & Serviços)"
+          code={`import AnimatedNumber from "@/components/AnimatedNumber";
+
+<div className="grid grid-cols-3 gap-4">
+  <AnimatedNumber value={176900.85} format="currency" className="text-xl font-bold font-mono" />
+  <AnimatedNumber value={103.8} format="percent" className="text-xl font-bold font-mono text-success" />
+  <AnimatedNumber value={142} format="integer" className="text-xl font-bold font-mono" />
+</div>`}
+        >
           <AnimatedNumberShowcaseDemo />
         </DemoCard>
       </section>
@@ -256,7 +391,23 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
           title="MotionCollapse"
           description="Região expansível com animação fluida de altura e opacidade via motion/react, suporte a keepMounted (CSS grid-rows) e respeito automático a prefers-reduced-motion."
         />
-        <DemoCard id="motion-collapse-demo" title="Expansão Suave & Modo keepMounted">
+        <DemoCard
+          id="motion-collapse-demo"
+          title="Expansão Suave & Modo keepMounted"
+          code={`import { useState } from "react";
+import MotionCollapse from "@/components/MotionCollapse";
+
+const [open, setOpen] = useState(true);
+
+<button type="button" onClick={() => setOpen((v) => !v)}>
+  Especificações do Cluster
+</button>
+<MotionCollapse open={open} keepMounted innerClassName="px-4 pb-4 pt-2 border-t border-border">
+  <p className="text-xs text-muted-foreground">
+    16 vCPU · 64 GB RAM · Replicação síncrona Multi-AZ com failover automático.
+  </p>
+</MotionCollapse>`}
+        >
           <MotionCollapseShowcaseDemo />
         </DemoCard>
         <PropsTable
@@ -276,7 +427,25 @@ export function useAnimationSections(): Record<string, React.ReactNode> {
           title="StaggerList & StaggerItem"
           description="Lista com entrada escalonada no compositor (opacity + translateY), limite máximo de itens atrasados para evitar lag em listas longas e animações opcionais de posição (animateLayout)."
         />
-        <DemoCard id="stagger-list-demo" title="Lista Escalonada com Re-execução & Adição Dinâmica">
+        <DemoCard
+          id="stagger-list-demo"
+          title="Lista Escalonada com Re-execução & Adição Dinâmica"
+          code={`import StaggerList, { StaggerItem } from "@/components/StaggerList";
+
+const services = [
+  { id: "api", name: "API Gateway Edge Node", region: "sa-east-1" },
+  { id: "db", name: "PostgreSQL HA Primary", region: "sa-east-1" },
+  { id: "cache", name: "Redis Cache Cluster", region: "us-east-1" },
+];
+
+<StaggerList as="ul" staggerDelay={0.04} className="space-y-2">
+  {services.map((item) => (
+    <StaggerItem key={item.id} as="li" animateLayout className="rounded-lg border border-border p-3 text-sm">
+      {item.name} — <span className="text-muted-foreground">{item.region}</span>
+    </StaggerItem>
+  ))}
+</StaggerList>`}
+        >
           <StaggerListShowcaseDemo />
         </DemoCard>
         <PropsTable

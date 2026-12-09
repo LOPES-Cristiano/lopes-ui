@@ -749,7 +749,28 @@ import TimePickerField from "@/components/form/TimePickerField";
             </div>
           </DemoCard>
 
-          <DemoCard id="checkbox-single" title="Checkbox (unitário)">
+          <DemoCard
+            id="checkbox-single"
+            title="Checkbox (unitário)"
+            code={`import { useState } from "react";
+import Checkbox from "@/components/form/Checkbox";
+
+const [mfa, setMfa] = useState(true);
+
+<div className="space-y-4">
+  <Checkbox
+    checked={mfa}
+    onChange={setMfa}
+    label="Habilitar autenticação em dois fatores (2FA)"
+    description="Exige token TOTP ou chave WebAuthn no login"
+  />
+  <Checkbox
+    indeterminate
+    label="Seleção parcial (indeterminate)"
+    description="Estado intermediário para cabeçalhos de tabela"
+  />
+</div>`}
+          >
             <div className="flex flex-wrap gap-6 items-start">
               <Checkbox
                 defaultChecked
@@ -1097,7 +1118,27 @@ import TimePickerField from "@/components/form/TimePickerField";
             </div>
           </DemoCard>
 
-          <DemoCard id="autocomplete-examples" title="AutocompleteField">
+          <DemoCard
+            id="autocomplete-examples"
+            title="AutocompleteField"
+            code={`import { useState } from "react";
+import AutocompleteField from "@/components/form/AutocompleteField";
+
+const [stack, setStack] = useState("nextjs");
+
+<AutocompleteField
+  label="Framework"
+  placeholder="Buscar stack..."
+  value={stack}
+  onChange={setStack}
+  options={[
+    { value: "react", label: "React" },
+    { value: "nextjs", label: "Next.js" },
+    { value: "vue", label: "Vue" },
+    { value: "svelte", label: "Svelte" },
+  ]}
+/>`}
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <AutocompleteField
                 label="País"
@@ -1462,7 +1503,21 @@ import FileField   from "@/components/form/FileField";
             description="Campo de código de verificação com N boxes, navegação por teclado, paste automático, backspace inteligente e modo máscara."
           />
 
-          <DemoCard id="otp-input-basic" title="6 dígitos (padrão)">
+          <DemoCard
+            id="otp-input-basic"
+            title="6 dígitos (padrão)"
+            code={`import { useState } from "react";
+import OTPInput from "@/components/OTPInput";
+
+const [code, setCode] = useState("");
+
+<OTPInput
+  length={6}
+  value={code}
+  onChange={setCode}
+  onComplete={(token) => console.log("Código validado:", token)}
+/>`}
+          >
             <div className="p-6">
               <OTPDemo />
             </div>
@@ -1596,7 +1651,24 @@ import FileField   from "@/components/form/FileField";
             <PriceInputDemo />
           </DemoCard>
 
-          <DemoCard id="currency-field-demo" title="CurrencyField — Multi-Moedas (BRL, USD, EUR) & Variante Contained">
+          <DemoCard
+            id="currency-field-demo"
+            title="CurrencyField — Multi-Moedas (BRL, USD, EUR) & Variante Contained"
+            code={`import { useState } from "react";
+import { CurrencyField } from "@/components/PriceInput";
+
+const [amount, setAmount] = useState<number | null>(1490.5);
+const [currency, setCurrency] = useState<"BRL" | "USD" | "EUR">("BRL");
+
+<CurrencyField
+  label="Orçamento Mensal"
+  value={amount}
+  onChange={setAmount}
+  currency={currency}
+  onCurrencyChange={setCurrency}
+  variant="contained"
+/>`}
+          >
             <CurrencyFieldShowcaseDemo />
           </DemoCard>
 
@@ -1853,6 +1925,22 @@ import FileField   from "@/components/form/FileField";
           <DemoCard
             id="radio-group-demo"
             title="Variantes: Cards em Grade, Radio.Button (Outline & Solid) e Lista Horizontal"
+            code={`import { useState } from "react";
+import RadioGroupField from "@/components/form/RadioGroupField";
+
+const [plan, setPlan] = useState("pro");
+
+<RadioGroupField
+  label="Plano da Organização"
+  variant="cards"
+  value={plan}
+  onChange={setPlan}
+  options={[
+    { value: "starter", label: "Starter", description: "Até 5 usuários e 50 GB" },
+    { value: "pro", label: "Pro", description: "Usuários ilimitados e SSO" },
+    { value: "enterprise", label: "Enterprise", description: "SLA 99,99% e suporte 24/7" },
+  ]}
+/>`}
           >
             <RadioGroupShowcaseDemo />
           </DemoCard>
@@ -1866,7 +1954,24 @@ import FileField   from "@/components/form/FileField";
             description="Controle segmentado com indicador deslizante animado (ResizeObserver), suporte a ícones, contadores/badges, larguras proporcionais (fullWidth) e navegação completa por setas do teclado."
           />
 
-          <DemoCard id="segmented-control-demo" title="Departamentos & Visualizações com Indicador Animado">
+          <DemoCard
+            id="segmented-control-demo"
+            title="Departamentos & Visualizações com Indicador Animado"
+            code={`import { useState } from "react";
+import SegmentedControl from "@/components/SegmentedControl";
+
+const [period, setPeriod] = useState("30d");
+
+<SegmentedControl
+  value={period}
+  onChange={setPeriod}
+  data={[
+    { value: "7d", label: "7 dias" },
+    { value: "30d", label: "30 dias", badge: "12" },
+    { value: "90d", label: "90 dias" },
+  ]}
+/>`}
+          >
             <SegmentedControlShowcaseDemo />
           </DemoCard>
 
@@ -1893,6 +1998,30 @@ import FileField   from "@/components/form/FileField";
           <DemoCard
             id="slider-demo"
             title="Valor Único e Faixa de Valores (Range [min, max])"
+            code={`import { useState } from "react";
+import SliderField from "@/components/form/SliderField";
+
+const [threshold, setThreshold] = useState(75);
+const [range, setRange] = useState<[number, number]>([20, 80]);
+
+<div className="space-y-6">
+  <SliderField
+    label="Alerta de CPU (%)"
+    value={threshold}
+    onChange={(v) => setThreshold(v as number)}
+    min={0}
+    max={100}
+    formatValue={(v) => \`\${v}%\`}
+  />
+  <SliderField
+    label="Faixa de Latência Aceitável (ms)"
+    range
+    value={range}
+    onChange={(v) => setRange(v as [number, number])}
+    min={0}
+    max={200}
+  />
+</div>`}
           >
             <SliderShowcaseDemo />
           </DemoCard>
@@ -1977,6 +2106,20 @@ import FileField   from "@/components/form/FileField";
           <DemoCard
             id="date-range-picker-demo"
             title="Período de Análise e Relatórios"
+            code={`import { useState } from "react";
+import DateRangePickerField, { type DateRangeValue } from "@/components/form/DateRangePickerField";
+
+const [period, setPeriod] = useState<DateRangeValue>({
+  start: "2026-04-01",
+  end: "2026-04-30",
+});
+
+<DateRangePickerField
+  label="Período do Relatório"
+  value={period}
+  onChange={setPeriod}
+  placeholder="Selecione o intervalo..."
+/>`}
           >
             <DateRangeShowcaseDemo />
           </DemoCard>
@@ -1993,6 +2136,19 @@ import FileField   from "@/components/form/FileField";
           <DemoCard
             id="rating-field-demo"
             title="Estrelas, Meia-Estrela (allowHalf) e Corações"
+            code={`import { useState } from "react";
+import RatingField from "@/components/form/RatingField";
+
+const [score, setScore] = useState(4.5);
+
+<RatingField
+  label="Avaliação do Atendimento"
+  value={score}
+  onChange={setScore}
+  allowHalf
+  showValue
+  hint="Clique nas estrelas para classificar o chamado."
+/>`}
           >
             <RatingShowcaseDemo />
           </DemoCard>
@@ -2009,6 +2165,22 @@ import FileField   from "@/components/form/FileField";
           <DemoCard
             id="filter-chips-demo"
             title="Filtro por Categoria e Região"
+            code={`import { useState } from "react";
+import FilterChips from "@/components/form/FilterChips";
+
+const [selected, setSelected] = useState<string[]>(["api"]);
+
+<FilterChips
+  label="Serviços"
+  multiple
+  value={selected}
+  onChange={(v) => setSelected(v as string[])}
+  options={[
+    { value: "api", label: "API Gateway", count: 12 },
+    { value: "db", label: "Bancos de Dados", count: 5 },
+    { value: "storage", label: "Object Storage", count: 8 },
+  ]}
+/>`}
           >
             <FilterChipsShowcaseDemo />
           </DemoCard>
@@ -2022,7 +2194,22 @@ import FileField   from "@/components/form/FileField";
             description="Família unificada de tags: entrada por digitação com sugestões (TagInputField / mode='input'), adição in-loco com botão '+ Nova Etiqueta' e renomeação por duplo-clique (mode='inline-add'), e pílulas de marcação rápida (CheckableTagGroup)."
           />
 
-          <DemoCard id="tags-input-demo" title="Modos Input com Sugestões, '+ Nova Etiqueta' Editável & CheckableTags">
+          <DemoCard
+            id="tags-input-demo"
+            title="Modos Input com Sugestões, '+ Nova Etiqueta' Editável & CheckableTags"
+            code={`import { useState } from "react";
+import TagInputField from "@/components/form/TagInputField";
+
+const [tags, setTags] = useState<string[]>(["producao", "critico"]);
+
+<TagInputField
+  label="Etiquetas do Serviço"
+  value={tags}
+  onChange={setTags}
+  suggestions={["producao", "staging", "critico", "observabilidade", "sla-99"]}
+  placeholder="Adicionar etiqueta..."
+/>`}
+          >
             <TagsInputShowcaseDemo />
           </DemoCard>
         </section>
@@ -2048,7 +2235,21 @@ import FileField   from "@/components/form/FileField";
             description="Seletor de cores com paleta de swatches rápidos, input HEX validado, seletor nativo e botão de cópia rápida."
           />
 
-          <DemoCard id="color-picker-demo" title="Personalização de Cor de Destaque & Paleta">
+          <DemoCard
+            id="color-picker-demo"
+            title="Personalização de Cor de Destaque & Paleta"
+            code={`import { useState } from "react";
+import ColorPickerField from "@/components/form/ColorPickerField";
+
+const [accent, setAccent] = useState("#4f46e5");
+
+<ColorPickerField
+  label="Cor Primária do Workspace"
+  value={accent}
+  onChange={setAccent}
+  swatches={["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444"]}
+/>`}
+          >
             <ColorPickerShowcaseDemo />
           </DemoCard>
         </section>
