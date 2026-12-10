@@ -3,7 +3,20 @@
 import React, { useRef, useState, useCallback, useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 import { clsx } from "clsx";
-import { Send, Paperclip, Smile, X, Mic, Reply, Zap } from "lucide-react";
+import {
+  Send,
+  Paperclip,
+  Smile,
+  X,
+  Mic,
+  Reply,
+  Zap,
+  FileText,
+  Image as ImageIcon,
+  Headphones,
+  ClipboardPaste,
+  FolderUp,
+} from "lucide-react";
 import EmojiPicker from "./EmojiPicker";
 import { useAccessControl } from "./useAccessControl";
 
@@ -109,22 +122,69 @@ export default function ChatComposer({
   const [slashQuery, setSlashQuery] = useState<string | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [emojiOpen, setEmojiOpen] = useState(false);
+  const [attachMenuOpen, setAttachMenuOpen] = useState(false);
+  const [fileAccept, setFileAccept] = useState("*/*");
   const [stagedFiles, setStagedFiles] = useState<File[]>([]);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const emojiContainerRef = useRef<HTMLDivElement>(null);
+  const attachContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!emojiOpen) return;
+    if (!emojiOpen && !attachMenuOpen) return;
     const onDocDown = (e: MouseEvent) => {
-      if (emojiContainerRef.current && !emojiContainerRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (emojiOpen && emojiContainerRef.current && !emojiContainerRef.current.contains(target)) {
         setEmojiOpen(false);
+      }
+      if (attachMenuOpen && attachContainerRef.current && !attachContainerRef.current.contains(target)) {
+        setAttachMenuOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setEmojiOpen(false);
+        setAttachMenuOpen(false);
       }
     };
     document.addEventListener("mousedown", onDocDown);
-    return () => document.removeEventListener("mousedown", onDocDown);
-  }, [emojiOpen]);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDocDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [emojiOpen, attachMenuOpen]);
+
+  const triggerFilePicker = (accept: string) => {
+    setAttachMenuOpen(false);
+    setFileAccept(accept);
+    setTimeout(() => fileInputRef.current?.click(), 0);
+  };
+
+  const handlePasteClipboardImage = async () => {
+    setAttachMenuOpen(false);
+    try {
+      if (!navigator.clipboard?.read) {
+        textareaRef.current?.focus();
+        return;
+      }
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        const imgType = item.types.find((t) => t.startsWith("image/"));
+        if (imgType) {
+          const blob = await item.getType(imgType);
+          const ext = imgType.split("/")[1] || "png";
+          const file = new File([blob], `print-${Date.now()}.${ext}`, { type: imgType });
+          setStagedFiles((prev) => [...prev, file]);
+          textareaRef.current?.focus();
+          return;
+        }
+      }
+    } catch {
+      textareaRef.current?.focus();
+    }
+  };
 
   const canSend = value.trim().length > 0 || stagedFiles.length > 0;
 
@@ -412,12 +472,13 @@ export default function ChatComposer({
         {variant === "toolbar" && (
           <div className="flex shrink-0 gap-0.5 pb-0.5">
             {showAttachButton && (
-              <>
+              <div ref={attachContainerRef} className="relative">
                 {allowAttachments && (
                   <input
                     ref={fileInputRef}
                     type="file"
                     multiple
+                    accept={fileAccept}
                     className="hidden"
                     onChange={(e) => {
                       const files = Array.from(e.target.files ?? []);
@@ -430,15 +491,70 @@ export default function ChatComposer({
                   type="button"
                   onClick={() => {
                     onAttach?.();
-                    if (allowAttachments) fileInputRef.current?.click();
+                    if (allowAttachments) {
+                      setEmojiOpen(false);
+                      setAttachMenuOpen((o) => !o);
+                    }
                   }}
                   disabled={effectiveDisabled}
-                  className="rounded-[var(--radius-control)] p-1.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                  className={clsx(
+                    "rounded-[var(--radius-control)] p-1.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                    attachMenuOpen && "bg-surface-hover text-primary"
+                  )}
                   aria-label="Anexar arquivo"
                 >
                   <Paperclip size={18} />
                 </button>
-              </>
+                {allowAttachments && attachMenuOpen && (
+                  <div className="absolute bottom-full left-0 mb-2 z-50 w-56 overflow-hidden rounded-[var(--radius-overlay)] border border-border bg-surface p-1.5 shadow-[var(--shadow-floating)]">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        triggerFilePicker(
+                          ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.xml,.zip,.rar"
+                        )
+                      }
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer"
+                    >
+                      <FileText size={18} className="shrink-0 text-violet-500" />
+                      Documento
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => triggerFilePicker("image/*,video/*")}
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer"
+                    >
+                      <ImageIcon size={18} className="shrink-0 text-blue-500" />
+                      Fotos e vídeos
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => triggerFilePicker("audio/*")}
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer"
+                    >
+                      <Headphones size={18} className="shrink-0 text-orange-500" />
+                      Áudio
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handlePasteClipboardImage()}
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer"
+                    >
+                      <ClipboardPaste size={18} className="shrink-0 text-pink-500" />
+                      Colar print
+                    </button>
+                    <div className="my-1 h-px bg-border" />
+                    <button
+                      type="button"
+                      onClick={() => triggerFilePicker("*/*")}
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer"
+                    >
+                      <FolderUp size={18} className="shrink-0 text-sky-500" />
+                      Qualquer arquivo
+                    </button>
+                  </div>
+                )}
+              </div>
             )}
 
             {showEmojiButton && (

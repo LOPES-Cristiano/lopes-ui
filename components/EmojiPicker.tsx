@@ -7,7 +7,6 @@ import {
   Heart,
   Search,
   Clock,
-  Sparkles,
   ThumbsUp,
   X,
   Coffee,
@@ -37,8 +36,6 @@ type EmojiCategory = {
   icon: LucideIcon;
   emojis: EmojiItem[];
 };
-
-const QUICK_REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🔥', '🎉', '👏', '🚀', '🙏'];
 
 const EMOJI_CATEGORIES: EmojiCategory[] = [
   {
@@ -350,7 +347,16 @@ export default function EmojiPicker({
   }
   const searchInputRef = useRef<HTMLInputElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const prefersReducedMotion = useReducedMotion();
+
+  const scrollToCategory = (categoryId: string) => {
+    setActiveCategory(categoryId);
+    setSearch('');
+    requestAnimationFrame(() => {
+      sectionRefs.current[categoryId]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
 
   useEffect(() => {
     if (autoFocus) {
@@ -397,22 +403,89 @@ export default function EmojiPicker({
       animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
       exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
       transition={{ duration: prefersReducedMotion ? 0.08 : 0.16, ease: 'easeOut' }}
-      className={`w-80 sm:w-96 max-w-[calc(100vw-1.5rem)] rounded-[var(--radius-overlay)] border border-border bg-surface/95 backdrop-blur-xl text-foreground shadow-[var(--shadow-floating)] overflow-hidden flex flex-col z-50 select-none ${className}`}
+      className={`w-[520px] max-w-[calc(100vw-1.5rem)] rounded-[var(--radius-overlay)] border border-border bg-surface text-foreground shadow-[var(--shadow-floating)] overflow-hidden flex flex-col z-50 select-none ${className}`}
       onClick={(e) => e.stopPropagation()}
-      >
-      {/* Header com busca e fechar */}
-      <div className="p-3 border-b border-border flex items-center gap-2 bg-surface/90 backdrop-blur-sm">
-        <div className="relative flex-1 flex items-center">
-          <Search aria-hidden="true" size={15} className="absolute left-3 text-muted-foreground pointer-events-none" />
+    >
+      {/* Barra de categorias no topo estilo WhatsApp (ícones limpos + sublinhado ativo) */}
+      <div className="flex items-center justify-between px-3 pt-2.5 pb-1">
+        {recentEmojis.length > 0 && (
+          <button
+            data-component-id={componentId ? `${componentId}.cat-recent` : undefined}
+            type="button"
+            title="Recentes"
+            aria-label="Recentes"
+            onClick={() => scrollToCategory('recent')}
+            className={`relative flex flex-1 flex-col items-center py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer ${
+              activeCategory === 'recent'
+                ? 'text-foreground'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            <Clock size={18} strokeWidth={1.9} />
+            <span
+              className={`mt-1.5 h-[3px] w-6 rounded-full transition-opacity ${
+                activeCategory === 'recent' ? 'bg-primary opacity-100' : 'opacity-0'
+              }`}
+            />
+          </button>
+        )}
+        {EMOJI_CATEGORIES.map((category) => {
+          const Icon = category.icon;
+          const isActive = activeCategory === category.id;
+          return (
+            <button
+              data-component-id={componentId ? `${componentId}.cat-${category.id}` : undefined}
+              key={category.id}
+              type="button"
+              title={category.label}
+              aria-label={category.label}
+              onClick={() => scrollToCategory(category.id)}
+              className={`relative flex flex-1 flex-col items-center py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer ${
+                isActive
+                  ? 'text-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <Icon size={18} strokeWidth={1.9} />
+              <span
+                className={`mt-1.5 h-[3px] w-6 rounded-full transition-opacity ${
+                  isActive ? 'bg-primary opacity-100' : 'opacity-0'
+                }`}
+              />
+            </button>
+          );
+        })}
+        {onClose && (
+          <button
+            data-component-id={componentId ? `${componentId}.close` : undefined}
+            type="button"
+            onClick={onClose}
+            className="ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
+            title="Fechar"
+            aria-label="Fechar"
+          >
+            <X size={16} />
+          </button>
+        )}
+      </div>
+
+      {/* Campo de busca pill estilo WhatsApp */}
+      <div className="px-4 pb-2.5 pt-1">
+        <div className="relative flex items-center">
+          <Search
+            aria-hidden="true"
+            size={15}
+            className="pointer-events-none absolute left-3.5 text-muted-foreground"
+          />
           <input
             data-component-id={componentId ? `${componentId}.search` : undefined}
             ref={searchInputRef}
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar emoji..."
-            aria-label="Buscar emoji"
-            className="w-full h-8 pl-8 pr-7 text-xs rounded-[var(--radius-control)] bg-surface-muted border border-border text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:border-border-strong transition-colors"
+            placeholder="Pesquisar emoji"
+            aria-label="Pesquisar emoji"
+            className="h-9 w-full rounded-full border border-border bg-surface-muted pl-9 pr-8 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:border-primary transition-colors"
           />
           {search && (
             <button
@@ -420,107 +493,33 @@ export default function EmojiPicker({
               type="button"
               aria-label="Limpar busca"
               onClick={() => setSearch('')}
-              className="absolute right-2 text-muted-foreground hover:text-foreground p-0.5 rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              className="absolute right-2.5 rounded-full p-0.5 text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
-              <X aria-hidden="true" size={13} />
+              <X aria-hidden="true" size={14} />
             </button>
           )}
         </div>
-        {onClose && (
-          <button
-            data-component-id={componentId ? `${componentId}.close` : undefined}
-            type="button"
-            onClick={onClose}
-            className="h-8 w-8 rounded-[var(--radius-control)] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
-            title="Fechar"
-          >
-            <X size={16} />
-          </button>
-        )}
       </div>
 
-      {/* Reações rápidas no topo */}
-      <div className="px-3 py-2 border-b border-border bg-surface-muted/50 flex items-center justify-between gap-1 overflow-x-auto scrollbar-none">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground shrink-0 mr-1 flex items-center gap-1">
-          <Sparkles size={11} className="text-warning" /> Top
-        </span>
-        <div className="flex items-center gap-1">
-          {QUICK_REACTIONS.map((emoji) => (
-            <button
-              data-component-id={componentId ? `${componentId}.quick-reaction` : undefined}
-              key={emoji}
-              type="button"
-              onClick={() => handleSelect(emoji)}
-              className="h-7 w-7 rounded-[var(--radius-control)] flex items-center justify-center font-emoji text-base hover:bg-surface-hover hover:scale-125 active:scale-95 transition-[background-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
-              title={emoji}
-            >
-              {emoji}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Navegação por categorias (se não estiver buscando) */}
-      {!search && (
-        <div className="px-2 pt-2 flex items-center justify-between gap-1 border-b border-border bg-surface">
-          {recentEmojis.length > 0 && (
-            <button
-              data-component-id={componentId ? `${componentId}.cat-recent` : undefined}
-              type="button"
-              onClick={() => setActiveCategory('recent')}
-              className={`flex-1 py-1.5 rounded-[var(--radius-control)] flex items-center justify-center text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer ${
-                activeCategory === 'recent'
-                  ? 'bg-primary text-primary-foreground font-semibold shadow-[var(--shadow-control)]'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-surface-hover'
-              }`}
-              title="Recentes"
-            >
-              <Clock size={15} />
-            </button>
-          )}
-          {EMOJI_CATEGORIES.map((category) => {
-            const Icon = category.icon;
-            const isActive = activeCategory === category.id;
-            return (
-              <button
-                data-component-id={componentId ? `${componentId}.cat-${category.id}` : undefined}
-                key={category.id}
-                type="button"
-                onClick={() => setActiveCategory(category.id)}
-                className={`flex-1 py-1.5 rounded-[var(--radius-control)] flex items-center justify-center text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer ${
-                  isActive
-                    ? 'bg-primary text-primary-foreground font-semibold shadow-[var(--shadow-control)]'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-surface-hover'
-                }`}
-                title={category.label}
-              >
-                <Icon size={15} />
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Grid de Emojis */}
+      {/* Grade contínua e espaçosa de emojis */}
       <div
         ref={scrollContainerRef}
-        className="p-3 max-h-64 overflow-y-auto overscroll-contain space-y-3"
+        className="max-h-[380px] space-y-4 overflow-y-auto overscroll-contain px-4 pb-4"
       >
         {search ? (
           <div>
-            <div className="text-[11px] font-semibold text-muted-foreground mb-2 flex items-center justify-between">
-              <span>Resultados para &quot;{search}&quot;</span>
-              <span>{filteredEmojis?.length ?? 0} encontrados</span>
-            </div>
+            <p className="mb-2 text-[12px] font-medium text-muted-foreground">
+              Resultados ({filteredEmojis?.length ?? 0})
+            </p>
             {filteredEmojis && filteredEmojis.length > 0 ? (
-              <div className="grid grid-cols-7 sm:grid-cols-8 gap-1">
+              <div className="grid grid-cols-11 gap-0.5">
                 {filteredEmojis.map((item) => (
                   <button
                     data-component-id={componentId ? `${componentId}.emoji-search-item` : undefined}
                     key={`${item.char}-${item.name}`}
                     type="button"
                     onClick={() => handleSelect(item.char)}
-                    className="h-9 w-9 rounded-[var(--radius-control)] flex items-center justify-center font-emoji text-2xl hover:bg-surface-hover hover:scale-125 active:scale-95 transition-[background-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl font-emoji text-[24px] leading-none hover:bg-surface-hover hover:scale-115 active:scale-95 transition-[background-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                     title={item.name}
                   >
                     {item.char}
@@ -528,26 +527,28 @@ export default function EmojiPicker({
                 ))}
               </div>
             ) : (
-              <div className="py-8 text-center text-xs text-muted-foreground">
-                Nenhum emoji correspondente encontrado.
+              <div className="py-10 text-center text-xs text-muted-foreground">
+                Nenhum emoji encontrado para &ldquo;{search}&rdquo;.
               </div>
             )}
           </div>
         ) : (
-          <div>
-            {activeCategory === 'recent' && recentEmojis.length > 0 && (
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1.5">
-                  <Clock size={12} /> Usados Recentemente
-                </div>
-                <div className="grid grid-cols-7 sm:grid-cols-8 gap-1">
+          <>
+            {recentEmojis.length > 0 && (
+              <div
+                ref={(el) => {
+                  sectionRefs.current.recent = el;
+                }}
+              >
+                <p className="mb-1.5 text-[12px] font-medium text-muted-foreground">Recentes</p>
+                <div className="grid grid-cols-11 gap-0.5">
                   {recentEmojis.map((char) => (
                     <button
                       data-component-id={componentId ? `${componentId}.emoji-recent-item` : undefined}
                       key={char}
                       type="button"
                       onClick={() => handleSelect(char)}
-                      className="h-9 w-9 rounded-[var(--radius-control)] flex items-center justify-center font-emoji text-2xl hover:bg-surface-hover hover:scale-125 active:scale-95 transition-[background-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl font-emoji text-[24px] leading-none hover:bg-surface-hover hover:scale-115 active:scale-95 transition-[background-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                     >
                       {char}
                     </button>
@@ -556,21 +557,22 @@ export default function EmojiPicker({
               </div>
             )}
 
-            {EMOJI_CATEGORIES.filter(
-              (cat) => activeCategory === 'all' || cat.id === activeCategory
-            ).map((cat) => (
-              <div key={cat.id} className="space-y-1.5">
-                <div className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1.5">
-                  <cat.icon size={12} /> {cat.label}
-                </div>
-                <div className="grid grid-cols-7 sm:grid-cols-8 gap-1">
+            {EMOJI_CATEGORIES.map((cat) => (
+              <div
+                key={cat.id}
+                ref={(el) => {
+                  sectionRefs.current[cat.id] = el;
+                }}
+              >
+                <p className="mb-1.5 text-[12px] font-medium text-muted-foreground">{cat.label}</p>
+                <div className="grid grid-cols-11 gap-0.5">
                   {cat.emojis.map((item) => (
                     <button
                       data-component-id={componentId ? `${componentId}.emoji-item` : undefined}
                       key={`${item.char}-${item.name}`}
                       type="button"
                       onClick={() => handleSelect(item.char)}
-                      className="h-9 w-9 rounded-[var(--radius-control)] flex items-center justify-center font-emoji text-2xl hover:bg-surface-hover hover:scale-125 active:scale-95 transition-[background-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl font-emoji text-[24px] leading-none hover:bg-surface-hover hover:scale-115 active:scale-95 transition-[background-color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                       title={item.name}
                     >
                       {item.char}
@@ -579,16 +581,8 @@ export default function EmojiPicker({
                 </div>
               </div>
             ))}
-          </div>
+          </>
         )}
-      </div>
-
-      {/* Footer com dica da fonte Google */}
-      <div className="px-3 py-1.5 bg-surface-muted/60 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground">
-        <span className="flex items-center gap-1">
-          <span className="font-emoji text-xs">✨</span> Google Noto Color Emoji
-        </span>
-        <span className="opacity-70">Clique para inserir</span>
       </div>
     </motion.div>
   );
