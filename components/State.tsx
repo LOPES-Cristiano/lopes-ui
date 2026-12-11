@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import EmptyState, { type EmptyStateProps } from "./state/EmptyState";
 import Result, { type ResultProps } from "./state/Result";
 import { StatusPage, type StatusPageProps } from "./state/StatusPage";
