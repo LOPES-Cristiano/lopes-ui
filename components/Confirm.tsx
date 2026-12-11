@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import ConfirmDialog, { type ConfirmDialogProps } from "./confirm/ConfirmDialog";
 import PasswordConfirmDialog, { type PasswordConfirmDialogProps } from "./confirm/PasswordConfirmDialog";
 import Popconfirm, { type PopconfirmProps } from "./confirm/Popconfirm";
