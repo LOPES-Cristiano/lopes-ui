@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 
